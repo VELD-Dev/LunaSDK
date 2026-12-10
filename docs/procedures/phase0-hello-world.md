@@ -91,3 +91,11 @@ anything else of the game, with `PC = 0x10280` and the instruction
 The console half of the phase 0 criterion (HEN/CFW) needs the static EBOOT
 patch tool (`docs/loader-injection.md`); the module is already a fake-signed
 SELF, as RPCS3 requires too.
+
+## Results
+
+| Date | RPCS3 | Outcome |
+| --- | --- | --- |
+| 2026-12-10 | Flatpak | Patch applied, bootstrap ran; load failed `CELL_ENOENT`: `/dev_hdd0/tmp` is emptied at boot. Loader moved to `USRDIR`. |
+| 2026-12-11 | Flatpak | Load failed `Failed to decrypt file`: RPCS3 needs a SELF. Modules now wrapped with `fself`. |
+| 2026-12-11 | Flatpak | **Item 5 observed**: `[LunaSDK] hello from a GCC-built PRX` in the TTY. Item 6 (normal play) to confirm. |
