@@ -5,7 +5,7 @@
 1. A small bootstrap (hand-written PPC, a few dozen instructions) is placed
    in a free, zero-filled area of the game's code segment.
 2. The game's entry is redirected to it. It:
-   - loads `LunaModLoader.sprx` with LV2 syscall **480**
+   - loads `/dev_hdd0/game/<TITLE_ID>/USRDIR/LunaModLoader.sprx` with LV2 syscall **480**
      (`sys_prx_load_module`), then starts it with syscall **481**
      (`sys_prx_start_module`). Numbers from PSL1GHT `lv2/syscalls.h`;
      syscalls are used because the pilot does not import
@@ -43,6 +43,17 @@ the key of the existing ReLunacy patch for this build.
 
 ## To verify manually
 
-See `docs/procedures/phase0-hello-world.md`. Still open after it:
-the module path for both targets (`/dev_hdd0/tmp/LunaModLoader/...`, plan
-phase 4 "path to be confirmed"), and the console delivery.
+See `docs/procedures/phase0-hello-world.md`. Still open after it: the console
+delivery.
+
+## Module location
+
+**Decision (2026-12-11):** `LunaModLoader.sprx` sits next to the game's
+`EBOOT.BIN`, in `/dev_hdd0/game/<TITLE_ID>/USRDIR/`; mods go in
+`USRDIR/mods/`, subfolders included (a mod may ship more than its `.sprx`).
+Not `/dev_hdd0/tmp/`: RPCS3 empties it at every boot ("Empty
+/dev_hdd0/tmp/", default on, `rpcs3/Emu/System.cpp`), which made the first
+phase 0 run fail with `CELL_ENOENT`. The bootstrap is built per title for
+this reason (`loader/bootstrap/CMakeLists.txt`). Disc releases keep their
+EBOOT on `/dev_bdvd`; their `/dev_hdd0/game/<TITLE_ID>/` update folder is
+the candidate, to be checked when a disc title is added.

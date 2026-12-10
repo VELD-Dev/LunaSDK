@@ -63,9 +63,13 @@ def find_symbol(db: dict, name: str) -> dict:
     raise KeyError(f"symbol {name} not in the symbol database")
 
 
-def bootstrap_patch(blob: bytes, db: dict) -> str:
+def bootstrap_patch(blob: bytes, db: dict, loader_path: str | None = None) -> str:
     if len(blob) % 4:
         raise ValueError("bootstrap size is not a multiple of 4")
+    if loader_path is not None and loader_path.encode() + b"\0" not in blob:
+        raise ValueError(f"bootstrap does not contain the loader path {loader_path!r}")
+    notes = (f"Loads {loader_path} before the game starts." if loader_path
+             else "Loads LunaModLoader before the game starts.")
     entry = find_symbol(db, "process_entry")
     code, insn = int(entry["code"]), int(entry["first_insn"])
     if is_pc_relative(insn):
@@ -84,7 +88,7 @@ def bootstrap_patch(blob: bytes, db: dict) -> str:
         f'      "{db["title"]}":',
         f"        {db['title_id']}: [ {db['app_ver']} ]",
         '    Author: "LunaSDK"',
-        '    Notes: "Loads /dev_hdd0/tmp/LunaModLoader/LunaModLoader.sprx before the game starts."',
+        f'    Notes: "{notes}"',
         "    Patch Version: 1.0",
         "    Patch:",
         f"      - [ calloc, 0x{code:08X}, {len(words)} ] # cave entered from process_entry",
@@ -104,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--bin", required=True)
     b.add_argument("--symbols", required=True)
     b.add_argument("--out")
+    b.add_argument("--loader-path", help="path compiled into the blob (checked, shown in Notes)")
     args = ap.parse_args(argv)
 
     if args.cmd == "ppu-hash":
@@ -116,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.symbols, encoding="utf-8") as f:
         db = yaml.safe_load(f)
     try:
-        text = bootstrap_patch(blob, db)
+        text = bootstrap_patch(blob, db, args.loader_path)
     except (KeyError, ValueError) as exc:
         print(f"rpcs3patch: error: {exc}", file=sys.stderr)
         return 1

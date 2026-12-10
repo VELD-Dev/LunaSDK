@@ -48,5 +48,7 @@ build/
 cmake-build-*/
 *.prx
 *.sprx
+# LunaSDK-built test fixture (our own code, no game data)
+!tests/host/fixtures/hello.sprx
 __pycache__/
 *.pyc

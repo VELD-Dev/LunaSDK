@@ -1,5 +1,5 @@
 
-/var/home/veld/Sources/LunaSDK/tests/host/fixtures/hello.elf:     file format elf64-powerpc
+tests/host/fixtures/hello.elf:     file format elf64-powerpc
 
 
 Disassembly of section .text:

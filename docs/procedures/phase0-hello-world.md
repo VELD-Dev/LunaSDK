@@ -11,24 +11,38 @@ Pilot: A Crack in Time, `NPUA80966` 01.20 (`docs/pilot.md`).
 distrobox enter ps3dev -- env PS3DEV=$HOME/Ghidra-PS3/tools/ps3dev tools/build-phase0.sh
 ```
 
-Expected: `build/phase0/LunaModLoader.sprx` (about 1 KB),
-`build/phase0/bootstrap.bin` (504 bytes), `build/phase0/luna_bootstrap.yml`.
+Expected: `build/ppu/tests/ingame/LunaModLoader.sprx` (about 1 KB),
+`build/ppu/loader/bootstrap/bootstrap-NPUA80966.bin` (about 500 bytes),
+`build/ppu/loader/bootstrap/NPUA80966_patch.yml`, and
+`ctest` reporting 3/3 tests passed.
 
 ## 2. Install (Flatpak RPCS3)
 
 ```sh
 cfg=~/.var/app/net.rpcs3.RPCS3/config/rpcs3
-mkdir -p $cfg/dev_hdd0/tmp/LunaModLoader
-cp build/phase0/LunaModLoader.sprx $cfg/dev_hdd0/tmp/LunaModLoader/
+cp build/ppu/tests/ingame/LunaModLoader.sprx $cfg/dev_hdd0/game/NPUA80966/USRDIR/
 ```
 
-Patch: in RPCS3, **Manage → Game Patches → Import** `build/phase0/luna_bootstrap.yml`,
-then tick **LunaModLoader bootstrap** for A Crack in Time.
+The loader sits next to the game's `EBOOT.BIN`. Not in `/dev_hdd0/tmp/`:
+RPCS3 empties it at every boot (setting "Empty /dev_hdd0/tmp/", on by
+default, `rpcs3/Emu/System.cpp`), and so may the console.
 
-If you prefer to edit `patches/imported_patch.yml` by hand: it already holds
-the key `PPU-139ccf98a8417bd91a222f3d61d6de0860b8c436` (the ReLunacy Lua TTY
-patch). Add the `"LunaModLoader bootstrap":` block **under that existing key**;
-a second copy of the key is a YAML duplicate and one of the two is lost.
+Patch: copy it under the name RPCS3 loads for this title at boot, then
+enable it:
+
+```sh
+cp build/ppu/loader/bootstrap/NPUA80966_patch.yml $cfg/patches/
+```
+
+In RPCS3, **Manage → Game Patches**, tick **LunaModLoader bootstrap** under
+A Crack in Time (01.20). Patches are off until ticked (`patch_config.yml`).
+
+RPCS3 only reads `patches/patch.yml`, `patches/imported_patch.yml` and
+`patches/<TITLE_ID>_patch.yml` at boot (`patch_engine::append_global_patches`
+/ `append_title_patches`, `Utilities/bin_patch.cpp`); a file with another name
+is silently ignored. Dragging the file onto the Patch Manager window instead
+imports it into `imported_patch.yml` (only names ending in `patch.yml` are
+accepted); use one route, not both.
 
 Settings: no change needed. If the result differs from below, run it once
 more with the PPU decoder set to **Interpreter (static)** and report both.
@@ -43,7 +57,7 @@ Boot A Crack in Time. Then read the logs:
 | # | Where | Expected | Proves |
 | --- | --- | --- | --- |
 | 1 | `RPCS3.log` | `Allocated 0x10000 for code at 0x… (entry=0x10280)` | the `calloc` patch applied on the entry |
-| 2 | `RPCS3.log` | `_sys_prx_load_module(path="/dev_hdd0/tmp/LunaModLoader/LunaModLoader.sprx"…` | the bootstrap ran and issued syscall 480 |
+| 2 | `RPCS3.log` | `_sys_prx_load_module(path="/dev_hdd0/game/NPUA80966/USRDIR/LunaModLoader.sprx"…` | the bootstrap ran and issued syscall 480 |
 | 3 | `RPCS3.log` | `Library LunaHello (rtoc=0x…)` and `** Special: [module_start]`, `[module_stop]` | prxgen's module info and export table are read correctly |
 | 4 | `RPCS3.log` | two `_sys_prx_start_module(id=0x…, flags=0x0, …)` lines | the two-step start handshake |
 | 5 | `TTY.log` | `[LunaSDK] hello from a GCC-built PRX` | module_start ran with the right TOC |
@@ -58,6 +72,8 @@ Boot A Crack in Time. Then read the logs:
 | No line 1 | patch not enabled, or the hash differs | the `PPU-…` hash RPCS3 prints for the game |
 | Line 2 present, then an error on load | RPCS3 rejected the PRX file | the `sys_prx` / `ppu_loader` lines after it |
 | `[LunaSDK] bootstrap: could not load or start …` in `TTY.log` | load or start syscall returned an error | the error code in `RPCS3.log` |
+| `_sys_prx_load_module` fails with `CELL_ENOENT` | the `.sprx` is not at the path in line 2 | the path from line 2 and the folder listing |
+| `CELL_PRX_ERROR_UNSUPPORTED_PRX_TYPE, Failed to decrypt file` | the file is not a SELF (e.g. the `.prx` was copied instead of the `.sprx`) | the first 4 bytes of the file (must be `SCE\0`) |
 | Line 3 missing or `Unknown/Illegal type` relocation errors | prxgen layout or relocation bug | `RPCS3.log` from `Library` to the first error |
 | Crash right after module_start | wrong TOC or descriptor | the PPU register dump (r2, LR, PC) |
 | Game crashes later, at boot | a register not restored by the bootstrap | the crash dump |
@@ -72,5 +88,6 @@ anything else of the game, with `PC = 0x10280` and the instruction
 
 ## Not covered here
 
-The console half of the phase 0 criterion (HEN/CFW) needs the PRX wrapped as
-a fake-signed SELF and the static EBOOT patch tool (`docs/loader-injection.md`).
+The console half of the phase 0 criterion (HEN/CFW) needs the static EBOOT
+patch tool (`docs/loader-injection.md`); the module is already a fake-signed
+SELF, as RPCS3 requires too.

@@ -85,6 +85,15 @@ class BootstrapPatch(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PC-relative"):
             rpcs3patch.bootstrap_patch(b"\0\0\0\0", db)
 
+    def test_loader_path_must_be_in_blob(self):
+        path = "/dev_hdd0/game/NPXX00000/USRDIR/LunaModLoader.sprx"
+        blob = b"\x48\0\0\x08" + path.encode() + b"\0"
+        blob += b"\0" * (-len(blob) % 4)
+        text = rpcs3patch.bootstrap_patch(blob, DB, path)
+        self.assertIn(f'Notes: "Loads {path} before', text)
+        with self.assertRaisesRegex(ValueError, "loader path"):
+            rpcs3patch.bootstrap_patch(blob, DB, "/dev_hdd0/game/OTHER/USRDIR/LunaModLoader.sprx")
+
     def test_refuses_unaligned_blob(self):
         with self.assertRaises(ValueError):
             rpcs3patch.bootstrap_patch(b"\0\0\0", DB)

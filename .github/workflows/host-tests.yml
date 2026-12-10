@@ -13,4 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
-      - run: python -m unittest discover -s tests/host -v
+      - run: cmake --preset host
+      - run: ctest --preset host

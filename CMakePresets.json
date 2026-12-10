@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "Host tools and tests",
+      "description": "Python tools and host tests; no PS3 toolchain needed.",
+      "binaryDir": "${sourceDir}/build/host"
+    },
+    {
+      "name": "ppu",
+      "displayName": "PS3 PPU (PSL1GHT)",
+      "description": "PRX modules, bootstrap and RPCS3 patch. Needs PS3DEV (docs/toolchain.md).",
+      "binaryDir": "${sourceDir}/build/ppu",
+      "toolchainFile": "${sourceDir}/sdk/cmake/ps3-ppu.toolchain.cmake"
+    }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "ppu", "configurePreset": "ppu" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } },
+    { "name": "ppu", "configurePreset": "ppu", "output": { "outputOnFailure": true } }
+  ]
+}

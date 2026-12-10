@@ -27,8 +27,8 @@ prebuilt. The version in use is pinned here instead:
 | newlib | 1.20.0 |
 
 Python tools need PyYAML (`tools/requirements.txt`). The ps3dev container's
-Python has none; `tools/build-phase0.sh` then uses the host's Python through
-`distrobox-host-exec`. Old GCC and
+Python has none; CMake (`sdk/cmake/LunaPython.cmake`) then uses the host's
+Python through `distrobox-host-exec`. Old GCC and
 binutils releases do not build under current host compilers, which is why the
 container exists. Phase 7 ships it ready-built for Windows, Linux and macOS.
 
@@ -55,8 +55,41 @@ So, per the plan, the open toolchain has to be completed rather than replaced.
    `sdk/prx/prx_module.S` (module info, export table, descriptor fixups).
 3. `tools/prx/prxgen.py` converts the result into a PRX (see
    `docs/prx-format.md`), refusing anything it cannot relocate.
+4. PSL1GHT's `fself` (`$PS3DEV/bin/fself`) wraps it as a fake-signed SELF
+   (`.sprx`): RPCS3 rejects a plain PRX (`docs/prx-format.md`, "Loading
+   requires a SELF"). `tools/prx/unself.py` then replays RPCS3's fake-SELF
+   extraction and fails the build unless it gives back the exact PRX.
 
-`tools/build-phase0.sh` shows the whole chain.
+`sdk/cmake/LunaPrx.cmake` (`luna_add_prx`) runs the whole chain.
+
+## Building with CMake
+
+Two configurations, both in `CMakePresets.json`:
+
+| Preset | Needs | Builds | Tests (`ctest --preset …`) |
+| --- | --- | --- | --- |
+| `host` | CMake 3.22+, Python 3.9+ with PyYAML | nothing to compile | host tool tests (`tests/host/`) |
+| `ppu` | the above + `PS3DEV` | PRXs, bootstrap, RPCS3 patches | host tests + a check that `tests/host/fixtures/hello.elf` matches the sources |
+
+```sh
+cmake --preset host && ctest --preset host
+# inside the ps3dev container:
+cmake --preset ppu && cmake --build --preset ppu && ctest --preset ppu
+```
+
+`ppu` uses `sdk/cmake/ps3-ppu.toolchain.cmake`. A module is declared with:
+
+```cmake
+luna_add_prx(my_mod NAME MyMod SOURCES main.c)   # -> my_mod.sprx
+```
+
+Cache options: `LUNA_LOADER_PATH_PATTERN` (path the bootstrap loads,
+`{TITLE_ID}` substituted; default `/dev_hdd0/game/{TITLE_ID}/USRDIR/LunaModLoader.sprx`),
+`LUNA_BOOTSTRAP_SYMBOLS` (symbol files to generate a patch for),
+`LUNA_PYTHON` (Python command). After a deliberate change to the hello module
+or `prx.ld`, `cmake --build --preset ppu -t update-fixtures` refreshes the
+host test fixture. The minimum CMake is 3.22 because that is what the ps3dev
+container (Ubuntu 22.04) ships.
 
 ## Original analysis: work needed to produce an SPRX with GCC
 
@@ -68,8 +101,8 @@ So, per the plan, the open toolchain has to be completed rather than replaced.
    - builds the export table with `module_start` / `module_stop`;
    - converts the ELF relocations into the PRX relocation segment;
    - sets the ELF type and program headers the LV2 loader expects.
-3. Wrap the PRX as a fake-signed SPRX for console (`make_self`-style), or load
-   the plain PRX ELF in RPCS3 (to verify).
+3. Wrap the PRX as a fake-signed SPRX (needed by RPCS3 as well, as it turned
+   out).
 
 Every structure layout used by the post-linker must be checked against a
 reference implementation (RPCS3's PRX loader) before it is coded; none is
@@ -77,7 +110,7 @@ taken from memory.
 
 ## Open questions
 
-- Does RPCS3 accept an unsigned PRX ELF through `sys_prx_load_module`?
-  RPCS3's source suggests yes (`docs/prx-format.md`); manual check pending.
+- Does the console (HEN/CFW) accept `fself`'s output for a PRX as is? The
+  program type it writes is "APP" (4); game SPRXs may use another type.
 - Exact PRX layout the post-linker targets: `docs/prx-format.md`.
 - How the loader gets into the game: `docs/loader-injection.md`.

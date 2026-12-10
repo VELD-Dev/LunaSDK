@@ -106,12 +106,28 @@ Syscall 481 (`_sys_prx_start_module(id, flags, opt)`), `opt` =
 
 `loader/bootstrap/bootstrap.S` does exactly this.
 
+## Loading requires a SELF (`rpcs3/Crypto/unself.cpp`, `decrypt_self`)
+
+Checked 2026-12-11, after the first phase 0 run failed with
+`CELL_PRX_ERROR_UNSUPPORTED_PRX_TYPE, Failed to decrypt file`:
+`decrypt_self` returns an empty file for anything that does not start with
+`SCE\0`, **unless the game itself was booted from a `.elf`**. A game booted
+from `EBOOT.BIN` can therefore only load SELF modules. An earlier note here
+read the source the other way; it was wrong.
+
+Fake (debug) SELFs are accepted: with `se_flags & 0x8000`,
+`SELFDecrypter::LoadMetadata` builds one entry per segment ext header that
+has data and `DecryptData` reads it as is. `MakeElf` writes the ELF header,
+the segment data and the section headers, but **not the program headers**:
+those come back only through the debug-SELF gap fill, which copies the bytes
+between segments from the SELF, and which only runs when
+`ext_hdr.shdr_offset != 0`. PSL1GHT's `fself` embeds the whole ELF verbatim
+at `se_hsize` (0x800) and sets `shdr_offset`, so this works.
+`tools/prx/unself.py` replays the path and the build checks every `.sprx`
+with it.
+
 ## Not yet verified
 
-- Whether a plain (non-SELF) PRX goes through `sys_prx_load_module` in
-  RPCS3: `decrypt_self` (`rpcs3/Crypto/unself.cpp`) only decrypts files
-  starting with `SCE\0`, which suggests a plain ELF passes through. Manual
-  check in phase 0.
 - Console requirements (fake-signed SELF wrapping, module attributes).
 - Import table layout (only needed once the loader calls system modules
   through imports rather than syscalls).
