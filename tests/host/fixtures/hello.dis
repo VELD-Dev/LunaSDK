@@ -1,0 +1,29 @@
+
+/var/home/veld/Sources/LunaSDK/tests/host/fixtures/hello.elf:     file format elf64-powerpc
+
+
+Disassembly of section .text:
+
+0000000000000000 <.module_start>:
+   0:	39 20 00 00 	li      r9,0
+   4:	7c 08 02 a6 	mflr    r0
+   8:	f8 01 00 10 	std     r0,16(r1)
+   c:	e8 82 80 00 	ld      r4,-32768(r2)
+  10:	38 60 00 00 	li      r3,0
+  14:	38 a0 00 25 	li      r5,37
+  18:	91 21 ff f0 	stw     r9,-16(r1)
+  1c:	38 c1 ff f0 	addi    r6,r1,-16
+  20:	39 60 01 93 	li      r11,403
+  24:	44 00 00 02 	sc      
+  28:	e8 01 00 10 	ld      r0,16(r1)
+  2c:	38 60 00 00 	li      r3,0
+  30:	7c 08 03 a6 	mtlr    r0
+  34:	4e 80 00 20 	blr
+  38:	00 00 00 00 	.long 0x0
+  3c:	00 00 00 01 	.long 0x1
+	...
+
+0000000000000048 <.module_stop>:
+  48:	38 60 00 00 	li      r3,0
+  4c:	4e 80 00 20 	blr
+	...

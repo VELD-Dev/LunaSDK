@@ -1,0 +1,19 @@
+# Symbol database: Ratchet & Clank Future: A Crack in Time, NPUA80966 01.20.
+# Phase 0 subset; the full format is settled in phase 3 (docs/pilot.md).
+# Status: named = from static analysis, not yet checked in the RPCS3 debugger.
+game: acit
+title: "Ratchet & Clank Future: A Crack in Time"
+title_id: NPUA80966
+app_ver: "01.20"
+eboot_sha1: 4bd056916d41d060ea784c9bfd6790af56c71ed3
+rpcs3_ppu_hash: PPU-139ccf98a8417bd91a222f3d61d6de0860b8c436
+
+symbols:
+  - name: process_entry
+    kind: function
+    opd: 0x00CA6B58          # ELF e_entry
+    code: 0x00010280         # opd[0]
+    toc: 0x00D34770          # opd[1]
+    first_insn: 0x38400000   # li r2, 0 (displaced by the bootstrap)
+    status: named
+    evidence: "ELF header e_entry and the descriptor it points to"
