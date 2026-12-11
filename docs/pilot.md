@@ -74,7 +74,7 @@ Assumptions of the plan:
 
 | Assumption | Static result | In game |
 | --- | --- | --- |
-| Settings used in place | Holds so far: `.fields` offsets are the update object's offsets (class number at +4, moby at +0x14 are themselves `.fields` fields) | Procedure step 5 |
+| Settings used in place | Holds so far: `.fields` offsets are the update object's offsets (class number at +4, moby at +0x14 are themselves `.fields` fields) | Confirmed 2026-12-11 (procedure step 5): in Zolar Forest the SimplePathFollower values at the `.fields` offsets (+0x130, +0x14C) equal ReLunacy's, instance by instance |
 | Class table holds update functions | Holds, through vtables: the 1204 classes with a vtable all have it in writable data (`0xC20448`–`0xC5C7CF`); slot 6 is Update (set in 1141). 151 of 180 named `*_Update` are reached only through vtables; the other direct calls are mostly a child's Update calling its parent's | Confirmed 2026-12-11 (procedure step 4): Ratchet's Update (`0x1705C4`) is called every frame by a `bctrl` in `0x2A1E28`, which runs slot 6 of each moby's update object |
 | Script functions have plain-text names | Holds: 71 `{const char* name, OPD}` tables (Lua base library, Scaleform, and the game's: e.g. `"get_hero"` at `0xC8D818`); 1101 entries match a `lua_<name>` function | Static data, no check needed |
 
@@ -82,3 +82,8 @@ Consequences for phase 5: a vtable entry is a 4-byte OPD pointer in writable
 data, so a table hook needs no code write. It replaces one class's slot: the
 game's virtual calls on that class go through it, but a subclass calling the
 parent's Update directly does not. A code hook on the function catches both.
+
+Observation (2026-12-11, Zolar Forest, 7 instances): the moby table index
+equalled the instance's position in ReLunacy's layer 0 (reference ID
+`0xF000` + index): Fish_Bridge_A/B/C = mobies 0–2, pterodactyl1–4 = mobies
+`0x27`–`0x2A`. Not checked for other layers or levels.

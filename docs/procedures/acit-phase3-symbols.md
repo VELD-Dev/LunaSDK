@@ -115,4 +115,4 @@ for objects that move alike) are a weaker pass: note it as such.
 | 2 | 2026-12-11 | r3 = 0 on entry; at `blr` H = `0x49170480`; H + 0 = `0x00C30818`, H + 4 = `0xF7` (Ratchet, vtable `0xC30818` as in the class table); H + 0x14 = M = `0x49690780`; M + 0x40 = `0x49170480` = H | Pass |
 | 3 | 2026-12-11 | `0x21703C`: no hit while playing, one hit while loading Zolar Forest; `0xEF7D90` = `0x2` (ZolarForest); `0x299ECC`: r3 = `0x2` | Pass (with step 4 of the section) |
 | 4 | 2026-12-11 | `0x1705C4` hit once per frame (not during cutscenes and loads); r3 = `0x4A4E0C00`; LR = `0x2A1F18`, `bctrl` at `0x2A1F14` (in `0x2A1E28`, which calls slot 6 of each moby's update object); r3 + 0 = `0x00C30818`, + 0x18 → `0x00CC5790` → `0x001705C4` | Pass |
-| 5 | | | |
+| 5 | 2026-12-11 | Zolar Forest, read with `ps3mem.py mobies --class SimplePathFollower --show`: mobies 0–2 speed 5, angle 0 = ReLunacy Fish_Bridge_A/B/C (layer 0 #0–2, ref `0xF000`–`0xF002`); mobies `0x27`–`0x2A` speed 10, angle 360 = pterodactyl1–4 (layer 0 #39–42, ref `0xF027`–`0xF02A`) | Pass |
