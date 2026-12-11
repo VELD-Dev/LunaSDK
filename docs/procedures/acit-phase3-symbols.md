@@ -87,6 +87,9 @@ level-placed object instead, whose values come from the level file:
 the level data (`classes.h`, `SimplePathFollowerSettings`):
 `+0x130` "Speed-like value" and `+0x14C` "Angle-like value".
 
+Shortcut: `tools/ps3mem/ps3mem.py mobies --class SimplePathFollower --show`
+([ps3mem.md](../ps3mem.md)) does points 1 and 2 while the game runs.
+
 1. In a level (Zolar Forest is fine), pause and walk the moby table as in
    step 1: for i = 0, 1, 2…, read the update object O = word at
    P + i × 0x180 + 0x40, then O + 4. Stop at the first objects whose class
