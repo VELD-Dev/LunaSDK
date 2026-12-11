@@ -4,7 +4,7 @@
 // Game: Ratchet & Clank Future: A Crack in Time.
 //
 // One struct per class: the settings data of a class object, at the game's
-// offsets. Parents are embedded as `base`; fields that cannot be placed are
+// offsets. A class's parent is its C++ base class; fields that cannot be placed are
 // listed as "Omitted" with the reason (see docs/headergen.md).
 
 #ifndef LUNA_GAMES_ACIT_CLASSES_H
@@ -15,6 +15,13 @@
 #include <type_traits>
 
 #include <luna/types.h>
+
+// offsetof on a class with a base class: supported by GCC and Clang for
+// single, non-virtual inheritance (docs/headergen.md).
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+#endif
 
 namespace Luna::Games::ACIT {
 
@@ -522,15 +529,13 @@ struct IGGGameObjectUpdateSettings {
     Luna::ReadOnly<std::uint32_t> classNumber;
 };
 static_assert(offsetof(IGGGameObjectUpdateSettings, classNumber) == 0x4, "IGGGameObjectUpdateSettings::classNumber");
-static_assert(std::is_standard_layout<IGGGameObjectUpdateSettings>::value, "IGGGameObjectUpdateSettings standard layout");
+static_assert(sizeof(IGGGameObjectUpdateSettings) == 0x8, "IGGGameObjectUpdateSettings size");
 
 /// Class 0x47 "MobyBaseUpdate", parent 0x6.
-struct MobyBaseUpdateSettings {
+struct MobyBaseUpdateSettings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x47;
     using Parent = IGGGameObjectUpdateSettings;
 
-    /// Class 0x6 (inherited fields).
-    IGGGameObjectUpdateSettings base;
     std::uint8_t _pad_0x8[0x8];
     /// Offset 0x10, u8 "Base flag".
     std::uint8_t baseFlag;
@@ -556,8 +561,8 @@ struct MobyBaseUpdateSettings {
     std::uint8_t startDeactivated;
     /// Offset 0x5A, u8 "Initialised"; written by the game (runtime).
     Luna::ReadOnly<std::uint8_t> initialised;
+    std::uint8_t _pad_0x5B[0x1];  // explicit tail padding
 };
-static_assert(offsetof(MobyBaseUpdateSettings, base) == 0, "MobyBaseUpdateSettings::base");
 static_assert(offsetof(MobyBaseUpdateSettings, baseFlag) == 0x10, "MobyBaseUpdateSettings::baseFlag");
 static_assert(offsetof(MobyBaseUpdateSettings, mobyInstance) == 0x14, "MobyBaseUpdateSettings::mobyInstance");
 static_assert(offsetof(MobyBaseUpdateSettings, playingSounds) == 0x20, "MobyBaseUpdateSettings::playingSounds");
@@ -565,26 +570,21 @@ static_assert(offsetof(MobyBaseUpdateSettings, unk_0x3C) == 0x3C, "MobyBaseUpdat
 static_assert(offsetof(MobyBaseUpdateSettings, unk_0x54) == 0x54, "MobyBaseUpdateSettings::unk_0x54");
 static_assert(offsetof(MobyBaseUpdateSettings, startDeactivated) == 0x59, "MobyBaseUpdateSettings::startDeactivated");
 static_assert(offsetof(MobyBaseUpdateSettings, initialised) == 0x5A, "MobyBaseUpdateSettings::initialised");
-static_assert(std::is_standard_layout<MobyBaseUpdateSettings>::value, "MobyBaseUpdateSettings standard layout");
+static_assert(sizeof(MobyBaseUpdateSettings) == 0x5C, "MobyBaseUpdateSettings size");
 
 /// Class 0x4D "PlatformGrappleBase", parent 0x47.
-struct PlatformGrappleBaseSettings {
+struct PlatformGrappleBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(PlatformGrappleBaseSettings, base) == 0, "PlatformGrappleBaseSettings::base");
-static_assert(std::is_standard_layout<PlatformGrappleBaseSettings>::value, "PlatformGrappleBaseSettings standard layout");
+static_assert(sizeof(PlatformGrappleBaseSettings) == 0x5C, "PlatformGrappleBaseSettings size");
 
 /// Class 0x4F "PlatformGrappleCatapult", parent 0x4D.
-struct PlatformGrappleCatapultSettings {
+struct PlatformGrappleCatapultSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4F;
     using Parent = PlatformGrappleBaseSettings;
 
-    /// Class 0x4D (inherited fields).
-    PlatformGrappleBaseSettings base;
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Volume "Target volume".
     Luna::Handle<Luna::Ref::Volume> targetVolume;
@@ -596,53 +596,44 @@ struct PlatformGrappleCatapultSettings {
     /// Offset 0x48C, Controller "Camera".
     Luna::Handle<Luna::Ref::Controller> camera;
 };
-static_assert(offsetof(PlatformGrappleCatapultSettings, base) == 0, "PlatformGrappleCatapultSettings::base");
 static_assert(offsetof(PlatformGrappleCatapultSettings, targetVolume) == 0x468, "PlatformGrappleCatapultSettings::targetVolume");
 static_assert(offsetof(PlatformGrappleCatapultSettings, flightPath) == 0x46C, "PlatformGrappleCatapultSettings::flightPath");
 static_assert(offsetof(PlatformGrappleCatapultSettings, flightTuning) == 0x470, "PlatformGrappleCatapultSettings::flightTuning");
 static_assert(offsetof(PlatformGrappleCatapultSettings, camera) == 0x48C, "PlatformGrappleCatapultSettings::camera");
-static_assert(std::is_standard_layout<PlatformGrappleCatapultSettings>::value, "PlatformGrappleCatapultSettings standard layout");
+static_assert(sizeof(PlatformGrappleCatapultSettings) == 0x490, "PlatformGrappleCatapultSettings size");
 
 /// Class 0x52 (unnamed in the .fields), parent 0x47.
-struct Class_0x52Settings {
+struct Class_0x52Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x118];
     /// Counts down to zero.
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x52Settings, base) == 0, "Class_0x52Settings::base");
 static_assert(offsetof(Class_0x52Settings, timer) == 0x174, "Class_0x52Settings::timer");
-static_assert(std::is_standard_layout<Class_0x52Settings>::value, "Class_0x52Settings standard layout");
+static_assert(sizeof(Class_0x52Settings) == 0x178, "Class_0x52Settings size");
 
 /// Class 0xCF "ControllerBaseUpdate", parent 0x6.
-struct ControllerBaseUpdateSettings {
+struct ControllerBaseUpdateSettings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xCF;
     using Parent = IGGGameObjectUpdateSettings;
 
-    /// Class 0x6 (inherited fields).
-    IGGGameObjectUpdateSettings base;
     std::uint8_t _pad_0x8[0x4];
     /// How far the controller reaches or is active from.
     /// Offset 0xC, float "Range".
     /// Default: 256.
     float range;
 };
-static_assert(offsetof(ControllerBaseUpdateSettings, base) == 0, "ControllerBaseUpdateSettings::base");
 static_assert(offsetof(ControllerBaseUpdateSettings, range) == 0xC, "ControllerBaseUpdateSettings::range");
-static_assert(std::is_standard_layout<ControllerBaseUpdateSettings>::value, "ControllerBaseUpdateSettings standard layout");
+static_assert(sizeof(ControllerBaseUpdateSettings) == 0x10, "ControllerBaseUpdateSettings size");
 
 /// Class 0xD1 "CamArg", parent 0xCF.
-struct CamArgSettings {
+struct CamArgSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD1;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// 0 cuts; other values blend.
     /// Offset 0x14, u32 "Blend in".
@@ -665,22 +656,19 @@ struct CamArgSettings {
     /// Offset 0x4C, float "Blend out time".
     float blendOutTime;
 };
-static_assert(offsetof(CamArgSettings, base) == 0, "CamArgSettings::base");
 static_assert(offsetof(CamArgSettings, blendIn) == 0x14, "CamArgSettings::blendIn");
 static_assert(offsetof(CamArgSettings, blendInTime) == 0x2C, "CamArgSettings::blendInTime");
 static_assert(offsetof(CamArgSettings, blendOut) == 0x34, "CamArgSettings::blendOut");
 static_assert(offsetof(CamArgSettings, unk_0x40) == 0x40, "CamArgSettings::unk_0x40");
 static_assert(offsetof(CamArgSettings, unk_0x48) == 0x48, "CamArgSettings::unk_0x48");
 static_assert(offsetof(CamArgSettings, blendOutTime) == 0x4C, "CamArgSettings::blendOutTime");
-static_assert(std::is_standard_layout<CamArgSettings>::value, "CamArgSettings standard layout");
+static_assert(sizeof(CamArgSettings) == 0x50, "CamArgSettings size");
 
 /// Class 0xD2 "CamArgFollowPath", parent 0xD1.
-struct CamArgFollowPathSettings {
+struct CamArgFollowPathSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0xD2;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
     std::uint8_t _pad_0x50[0x10];
     /// Offset 0x60, Path "Camera path".
     Luna::Handle<Luna::Ref::Path> cameraPath;
@@ -719,7 +707,6 @@ struct CamArgFollowPathSettings {
     /// Offset 0xA4, float "Value B".
     float valueB;
 };
-static_assert(offsetof(CamArgFollowPathSettings, base) == 0, "CamArgFollowPathSettings::base");
 static_assert(offsetof(CamArgFollowPathSettings, cameraPath) == 0x60, "CamArgFollowPathSettings::cameraPath");
 static_assert(offsetof(CamArgFollowPathSettings, lookAtPath) == 0x64, "CamArgFollowPathSettings::lookAtPath");
 static_assert(offsetof(CamArgFollowPathSettings, lookAtVolume) == 0x68, "CamArgFollowPathSettings::lookAtVolume");
@@ -734,15 +721,13 @@ static_assert(offsetof(CamArgFollowPathSettings, hold) == 0x88, "CamArgFollowPat
 static_assert(offsetof(CamArgFollowPathSettings, nextCamera) == 0x8C, "CamArgFollowPathSettings::nextCamera");
 static_assert(offsetof(CamArgFollowPathSettings, fieldOfView) == 0x90, "CamArgFollowPathSettings::fieldOfView");
 static_assert(offsetof(CamArgFollowPathSettings, valueB) == 0xA4, "CamArgFollowPathSettings::valueB");
-static_assert(std::is_standard_layout<CamArgFollowPathSettings>::value, "CamArgFollowPathSettings standard layout");
+static_assert(sizeof(CamArgFollowPathSettings) == 0xA8, "CamArgFollowPathSettings size");
 
 /// Class 0xD7 "PickupBase", parent 0x47.
-struct PickupBaseSettings {
+struct PickupBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD7;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float.
     float unk_0x60;
@@ -788,7 +773,6 @@ struct PickupBaseSettings {
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(PickupBaseSettings, base) == 0, "PickupBaseSettings::base");
 static_assert(offsetof(PickupBaseSettings, unk_0x60) == 0x60, "PickupBaseSettings::unk_0x60");
 static_assert(offsetof(PickupBaseSettings, unk_0x64) == 0x64, "PickupBaseSettings::unk_0x64");
 static_assert(offsetof(PickupBaseSettings, unk_0x68) == 0x68, "PickupBaseSettings::unk_0x68");
@@ -803,15 +787,13 @@ static_assert(offsetof(PickupBaseSettings, unk_0xA4) == 0xA4, "PickupBaseSetting
 static_assert(offsetof(PickupBaseSettings, unk_0xA8) == 0xA8, "PickupBaseSettings::unk_0xA8");
 static_assert(offsetof(PickupBaseSettings, unk_0xAC) == 0xAC, "PickupBaseSettings::unk_0xAC");
 static_assert(offsetof(PickupBaseSettings, vector) == 0xC0, "PickupBaseSettings::vector");
-static_assert(std::is_standard_layout<PickupBaseSettings>::value, "PickupBaseSettings standard layout");
+static_assert(sizeof(PickupBaseSettings) == 0xD0, "PickupBaseSettings size");
 
 /// Class 0xD8 "PickupSpecialBase", parent 0xD7.
-struct PickupSpecialBaseSettings {
+struct PickupSpecialBaseSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xD8;
     using Parent = PickupBaseSettings;
 
-    /// Class 0xD7 (inherited fields).
-    PickupBaseSettings base;
     std::uint8_t _pad_0xD0[0x10];
     /// Offset 0xE0, Controller "Reveal camera".
     Luna::Handle<Luna::Ref::Controller> revealCamera;
@@ -819,49 +801,40 @@ struct PickupSpecialBaseSettings {
     /// Offset 0xE4, Volume "Pickup Trigger".
     Luna::Handle<Luna::Ref::Volume> pickupTrigger;
 };
-static_assert(offsetof(PickupSpecialBaseSettings, base) == 0, "PickupSpecialBaseSettings::base");
 static_assert(offsetof(PickupSpecialBaseSettings, revealCamera) == 0xE0, "PickupSpecialBaseSettings::revealCamera");
 static_assert(offsetof(PickupSpecialBaseSettings, pickupTrigger) == 0xE4, "PickupSpecialBaseSettings::pickupTrigger");
-static_assert(std::is_standard_layout<PickupSpecialBaseSettings>::value, "PickupSpecialBaseSettings standard layout");
+static_assert(sizeof(PickupSpecialBaseSettings) == 0xE8, "PickupSpecialBaseSettings size");
 
 /// Class 0x52E "PlayerBase", parent 0x47.
-struct PlayerBaseSettings {
+struct PlayerBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52E;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Assumed because used by the script functions default_follow_cam_pos, get_follow_cam_dist, get_follow_cam_pitch.
     /// Offset 0x5C, Controller "Player camera?"; written by the game (runtime).
     Luna::ReadOnly<Luna::Handle<Luna::Ref::Controller>> playerCamera;
 };
-static_assert(offsetof(PlayerBaseSettings, base) == 0, "PlayerBaseSettings::base");
 static_assert(offsetof(PlayerBaseSettings, playerCamera) == 0x5C, "PlayerBaseSettings::playerCamera");
-static_assert(std::is_standard_layout<PlayerBaseSettings>::value, "PlayerBaseSettings standard layout");
+static_assert(sizeof(PlayerBaseSettings) == 0x60, "PlayerBaseSettings size");
 
 /// Class 0xE5 "HERO_HeroBase", parent 0x52E.
-struct HEROHeroBaseSettings {
+struct HEROHeroBaseSettings : PlayerBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xE5;
     using Parent = PlayerBaseSettings;
 
-    /// Class 0x52E (inherited fields).
-    PlayerBaseSettings base;
     std::uint8_t _pad_0x60[0xC];
     /// Used by the script function is_hoverboot_thrusting.
     /// Offset 0x6C, u32.
     std::uint32_t unk_0x6C;
 };
-static_assert(offsetof(HEROHeroBaseSettings, base) == 0, "HEROHeroBaseSettings::base");
 static_assert(offsetof(HEROHeroBaseSettings, unk_0x6C) == 0x6C, "HEROHeroBaseSettings::unk_0x6C");
-static_assert(std::is_standard_layout<HEROHeroBaseSettings>::value, "HEROHeroBaseSettings standard layout");
+static_assert(sizeof(HEROHeroBaseSettings) == 0x70, "HEROHeroBaseSettings size");
 
 /// Class 0xF6 "HERO_HeroCharacter", parent 0xE5.
-struct HEROHeroCharacterSettings {
+struct HEROHeroCharacterSettings : HEROHeroBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xF6;
     using Parent = HEROHeroBaseSettings;
 
-    /// Class 0xE5 (inherited fields).
-    HEROHeroBaseSettings base;
     std::uint8_t _pad_0x70[0x114C];
     /// Used by the script function ratchet_arm_nefarious_disguise.
     /// Offset 0x11BC, u32.
@@ -908,7 +881,6 @@ struct HEROHeroCharacterSettings {
     /// Offset 0x1908, u32.
     std::uint32_t unk_0x1908;
 };
-static_assert(offsetof(HEROHeroCharacterSettings, base) == 0, "HEROHeroCharacterSettings::base");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x11BC) == 0x11BC, "HEROHeroCharacterSettings::unk_0x11BC");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x11FC) == 0x11FC, "HEROHeroCharacterSettings::unk_0x11FC");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x11FD) == 0x11FD, "HEROHeroCharacterSettings::unk_0x11FD");
@@ -922,15 +894,13 @@ static_assert(offsetof(HEROHeroCharacterSettings, unk_0x17E0) == 0x17E0, "HEROHe
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x17F0) == 0x17F0, "HEROHeroCharacterSettings::unk_0x17F0");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x1800) == 0x1800, "HEROHeroCharacterSettings::unk_0x1800");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x1908) == 0x1908, "HEROHeroCharacterSettings::unk_0x1908");
-static_assert(std::is_standard_layout<HEROHeroCharacterSettings>::value, "HEROHeroCharacterSettings standard layout");
+static_assert(sizeof(HEROHeroCharacterSettings) == 0x190C, "HEROHeroCharacterSettings size");
 
 /// Class 0xF7 "Ratchet", parent 0xF6.
-struct RatchetSettings {
+struct RatchetSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0xF7;
     using Parent = HEROHeroCharacterSettings;
 
-    /// Class 0xF6 (inherited fields).
-    HEROHeroCharacterSettings base;
     std::uint8_t _pad_0x190C[0xC04];
     /// Used by the script functions is_hoverbooting, is_hoverboot_thrusting, ratchet_deactivate_nefarious_disguise.
     /// Offset 0x2510, u32.
@@ -959,7 +929,6 @@ struct RatchetSettings {
     /// Offset 0x2938, Pod "Lawrence hologram pod".
     Luna::Handle<Luna::Ref::Pod> lawrenceHologramPod;
 };
-static_assert(offsetof(RatchetSettings, base) == 0, "RatchetSettings::base");
 static_assert(offsetof(RatchetSettings, unk_0x2510) == 0x2510, "RatchetSettings::unk_0x2510");
 static_assert(offsetof(RatchetSettings, unk_0x2631) == 0x2631, "RatchetSettings::unk_0x2631");
 static_assert(offsetof(RatchetSettings, glidePitch) == 0x2754, "RatchetSettings::glidePitch");
@@ -967,7 +936,7 @@ static_assert(offsetof(RatchetSettings, underwaterFX) == 0x2761, "RatchetSetting
 static_assert(offsetof(RatchetSettings, unk_0x291C) == 0x291C, "RatchetSettings::unk_0x291C");
 static_assert(offsetof(RatchetSettings, unk_0x2920) == 0x2920, "RatchetSettings::unk_0x2920");
 static_assert(offsetof(RatchetSettings, lawrenceHologramPod) == 0x2938, "RatchetSettings::lawrenceHologramPod");
-static_assert(std::is_standard_layout<RatchetSettings>::value, "RatchetSettings standard layout");
+static_assert(sizeof(RatchetSettings) == 0x293C, "RatchetSettings size");
 
 /// Class 0x11D "ClueBase", no parent.
 struct ClueBaseSettings {
@@ -989,15 +958,13 @@ struct ClueBaseSettings {
 static_assert(offsetof(ClueBaseSettings, volume) == 0x8, "ClueBaseSettings::volume");
 static_assert(offsetof(ClueBaseSettings, enabled) == 0xC, "ClueBaseSettings::enabled");
 static_assert(offsetof(ClueBaseSettings, handle) == 0x10, "ClueBaseSettings::handle");
-static_assert(std::is_standard_layout<ClueBaseSettings>::value, "ClueBaseSettings standard layout");
+static_assert(sizeof(ClueBaseSettings) == 0x14, "ClueBaseSettings size");
 
 /// Class 0x11E "ClueGravity", parent 0x11D.
-struct ClueGravitySettings {
+struct ClueGravitySettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x11E;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Volume the gravity acts in, instead of the Clue's own.
     /// Offset 0x14, ref "Gravity volume".
     Luna::Handle<Luna::Ref::Any> gravityVolume;
@@ -1016,148 +983,119 @@ struct ClueGravitySettings {
     /// Applies on every surface, not only in the air.
     /// Offset 0x22, bool "On any ground".
     std::uint8_t onAnyGround;
+    std::uint8_t _pad_0x23[0x1];  // explicit tail padding
 };
-static_assert(offsetof(ClueGravitySettings, base) == 0, "ClueGravitySettings::base");
 static_assert(offsetof(ClueGravitySettings, gravityVolume) == 0x14, "ClueGravitySettings::gravityVolume");
 static_assert(offsetof(ClueGravitySettings, gravityArea) == 0x18, "ClueGravitySettings::gravityArea");
 static_assert(offsetof(ClueGravitySettings, bend) == 0x1C, "ClueGravitySettings::bend");
 static_assert(offsetof(ClueGravitySettings, directional) == 0x20, "ClueGravitySettings::directional");
 static_assert(offsetof(ClueGravitySettings, inverted) == 0x21, "ClueGravitySettings::inverted");
 static_assert(offsetof(ClueGravitySettings, onAnyGround) == 0x22, "ClueGravitySettings::onAnyGround");
-static_assert(std::is_standard_layout<ClueGravitySettings>::value, "ClueGravitySettings standard layout");
+static_assert(sizeof(ClueGravitySettings) == 0x24, "ClueGravitySettings size");
 
 /// Class 0x120 "ClueGrindRail", parent 0x11D.
-struct ClueGrindRailSettings {
+struct ClueGrindRailSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x120;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, Path "Grindpath".
     Luna::Handle<Luna::Ref::Path> grindpath;
     /// Offset 0x18, Area "Grindrail Area".
     Luna::Handle<Luna::Ref::Area> grindrailArea;
 };
-static_assert(offsetof(ClueGrindRailSettings, base) == 0, "ClueGrindRailSettings::base");
 static_assert(offsetof(ClueGrindRailSettings, grindpath) == 0x14, "ClueGrindRailSettings::grindpath");
 static_assert(offsetof(ClueGrindRailSettings, grindrailArea) == 0x18, "ClueGrindRailSettings::grindrailArea");
-static_assert(std::is_standard_layout<ClueGrindRailSettings>::value, "ClueGrindRailSettings standard layout");
+static_assert(sizeof(ClueGrindRailSettings) == 0x1C, "ClueGrindRailSettings size");
 
 /// Class 0x121 "ClueWind", parent 0x11D.
-struct ClueWindSettings {
+struct ClueWindSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x121;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x8];
     /// Offset 0x1C, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x1C;
     /// Offset 0x20, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x20;
 };
-static_assert(offsetof(ClueWindSettings, base) == 0, "ClueWindSettings::base");
 static_assert(offsetof(ClueWindSettings, unk_0x1C) == 0x1C, "ClueWindSettings::unk_0x1C");
 static_assert(offsetof(ClueWindSettings, unk_0x20) == 0x20, "ClueWindSettings::unk_0x20");
-static_assert(std::is_standard_layout<ClueWindSettings>::value, "ClueWindSettings standard layout");
+static_assert(sizeof(ClueWindSettings) == 0x24, "ClueWindSettings size");
 
 /// Class 0x122 "ClueLedgeGrab", parent 0x11D.
-struct ClueLedgeGrabSettings {
+struct ClueLedgeGrabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x122;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x14;
     /// Offset 0x18, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x18;
 };
-static_assert(offsetof(ClueLedgeGrabSettings, base) == 0, "ClueLedgeGrabSettings::base");
 static_assert(offsetof(ClueLedgeGrabSettings, unk_0x14) == 0x14, "ClueLedgeGrabSettings::unk_0x14");
 static_assert(offsetof(ClueLedgeGrabSettings, unk_0x18) == 0x18, "ClueLedgeGrabSettings::unk_0x18");
-static_assert(std::is_standard_layout<ClueLedgeGrabSettings>::value, "ClueLedgeGrabSettings standard layout");
+static_assert(sizeof(ClueLedgeGrabSettings) == 0x1C, "ClueLedgeGrabSettings size");
 
 /// Class 0x123 "ClueWater", parent 0x11D.
-struct ClueWaterSettings {
+struct ClueWaterSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x123;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueWaterSettings, base) == 0, "ClueWaterSettings::base");
-static_assert(std::is_standard_layout<ClueWaterSettings>::value, "ClueWaterSettings standard layout");
+static_assert(sizeof(ClueWaterSettings) == 0x14, "ClueWaterSettings size");
 
 /// Class 0x125 "ClueQuicksand", parent 0x11D.
-struct ClueQuicksandSettings {
+struct ClueQuicksandSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x125;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x1C];
     /// Offset 0x30, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x30;
 };
-static_assert(offsetof(ClueQuicksandSettings, base) == 0, "ClueQuicksandSettings::base");
 static_assert(offsetof(ClueQuicksandSettings, unk_0x30) == 0x30, "ClueQuicksandSettings::unk_0x30");
-static_assert(std::is_standard_layout<ClueQuicksandSettings>::value, "ClueQuicksandSettings standard layout");
+static_assert(sizeof(ClueQuicksandSettings) == 0x34, "ClueQuicksandSettings size");
 
 /// Class 0x126 "ClueLava", parent 0x11D.
-struct ClueLavaSettings {
+struct ClueLavaSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x126;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueLavaSettings, base) == 0, "ClueLavaSettings::base");
-static_assert(std::is_standard_layout<ClueLavaSettings>::value, "ClueLavaSettings standard layout");
+static_assert(sizeof(ClueLavaSettings) == 0x14, "ClueLavaSettings size");
 
 /// Class 0x127 "ClueFallToDeath", parent 0x11D.
-struct ClueFallToDeathSettings {
+struct ClueFallToDeathSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x127;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueFallToDeathSettings, base) == 0, "ClueFallToDeathSettings::base");
-static_assert(std::is_standard_layout<ClueFallToDeathSettings>::value, "ClueFallToDeathSettings standard layout");
+static_assert(sizeof(ClueFallToDeathSettings) == 0x14, "ClueFallToDeathSettings size");
 
 /// Class 0x129 "ClueDeath", parent 0x11D.
-struct ClueDeathSettings {
+struct ClueDeathSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x129;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, u32.
     std::uint32_t unk_0x14;
 };
-static_assert(offsetof(ClueDeathSettings, base) == 0, "ClueDeathSettings::base");
 static_assert(offsetof(ClueDeathSettings, unk_0x14) == 0x14, "ClueDeathSettings::unk_0x14");
-static_assert(std::is_standard_layout<ClueDeathSettings>::value, "ClueDeathSettings standard layout");
+static_assert(sizeof(ClueDeathSettings) == 0x18, "ClueDeathSettings size");
 
 /// Class 0x12E "ClueSwingshotEquip", parent 0x11D.
-struct ClueSwingshotEquipSettings {
+struct ClueSwingshotEquipSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12E;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueSwingshotEquipSettings, base) == 0, "ClueSwingshotEquipSettings::base");
-static_assert(std::is_standard_layout<ClueSwingshotEquipSettings>::value, "ClueSwingshotEquipSettings standard layout");
+static_assert(sizeof(ClueSwingshotEquipSettings) == 0x14, "ClueSwingshotEquipSettings size");
 
 /// Class 0x130 "ClueHudMap", parent 0x11D.
-struct ClueHudMapSettings {
+struct ClueHudMapSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x130;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x4];
     /// Offset 0x18, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x18;
@@ -1173,40 +1111,34 @@ struct ClueHudMapSettings {
     /// Offset 0x44, u32.
     std::uint32_t unk_0x44;
 };
-static_assert(offsetof(ClueHudMapSettings, base) == 0, "ClueHudMapSettings::base");
 static_assert(offsetof(ClueHudMapSettings, unk_0x18) == 0x18, "ClueHudMapSettings::unk_0x18");
 static_assert(offsetof(ClueHudMapSettings, mapClueArea) == 0x34, "ClueHudMapSettings::mapClueArea");
 static_assert(offsetof(ClueHudMapSettings, width) == 0x38, "ClueHudMapSettings::width");
 static_assert(offsetof(ClueHudMapSettings, unk_0x3C) == 0x3C, "ClueHudMapSettings::unk_0x3C");
 static_assert(offsetof(ClueHudMapSettings, height) == 0x40, "ClueHudMapSettings::height");
 static_assert(offsetof(ClueHudMapSettings, unk_0x44) == 0x44, "ClueHudMapSettings::unk_0x44");
-static_assert(std::is_standard_layout<ClueHudMapSettings>::value, "ClueHudMapSettings standard layout");
+static_assert(sizeof(ClueHudMapSettings) == 0x48, "ClueHudMapSettings size");
 
 /// Class 0x13A "AlarmController", parent 0xCF.
-struct AlarmControllerSettings {
+struct AlarmControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x13A;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x14;
     /// Offset 0x18, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x18;
 };
-static_assert(offsetof(AlarmControllerSettings, base) == 0, "AlarmControllerSettings::base");
 static_assert(offsetof(AlarmControllerSettings, unk_0x14) == 0x14, "AlarmControllerSettings::unk_0x14");
 static_assert(offsetof(AlarmControllerSettings, unk_0x18) == 0x18, "AlarmControllerSettings::unk_0x18");
-static_assert(std::is_standard_layout<AlarmControllerSettings>::value, "AlarmControllerSettings standard layout");
+static_assert(sizeof(AlarmControllerSettings) == 0x1C, "AlarmControllerSettings size");
 
 /// Class 0x160 "CharacterBase", parent 0x47.
-struct CharacterBaseSettings {
+struct CharacterBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x160;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// Used by the script functions set_anim_modifier, npc_set_speed, ally_set_speed.
     /// Offset 0x70, u16.
@@ -1294,7 +1226,6 @@ struct CharacterBaseSettings {
     /// Offset 0x818, Path "Extra path".
     Luna::Handle<Luna::Ref::Path> extraPath;
 };
-static_assert(offsetof(CharacterBaseSettings, base) == 0, "CharacterBaseSettings::base");
 static_assert(offsetof(CharacterBaseSettings, unk_0x70) == 0x70, "CharacterBaseSettings::unk_0x70");
 static_assert(offsetof(CharacterBaseSettings, class_) == 0x78, "CharacterBaseSettings::class_");
 static_assert(offsetof(CharacterBaseSettings, stateMachine) == 0x9C, "CharacterBaseSettings::stateMachine");
@@ -1319,15 +1250,13 @@ static_assert(offsetof(CharacterBaseSettings, introPath) == 0x80C, "CharacterBas
 static_assert(offsetof(CharacterBaseSettings, patrolPath) == 0x810, "CharacterBaseSettings::patrolPath");
 static_assert(offsetof(CharacterBaseSettings, homeArea) == 0x814, "CharacterBaseSettings::homeArea");
 static_assert(offsetof(CharacterBaseSettings, extraPath) == 0x818, "CharacterBaseSettings::extraPath");
-static_assert(std::is_standard_layout<CharacterBaseSettings>::value, "CharacterBaseSettings standard layout");
+static_assert(sizeof(CharacterBaseSettings) == 0x81C, "CharacterBaseSettings size");
 
 /// Class 0x141 (unnamed in the .fields), parent 0x160.
-struct Class_0x141Settings {
+struct Class_0x141Settings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x141;
     using Parent = CharacterBaseSettings;
 
-    /// Class 0x160 (inherited fields).
-    CharacterBaseSettings base;
     std::uint8_t _pad_0x81C[0x354];
     /// Used by the script function ally_setawareness.
     /// Offset 0xB70, u32.
@@ -1398,7 +1327,6 @@ struct Class_0x141Settings {
     /// Offset 0x1148, u32 "Face moby".
     std::uint32_t faceMoby;
 };
-static_assert(offsetof(Class_0x141Settings, base) == 0, "Class_0x141Settings::base");
 static_assert(offsetof(Class_0x141Settings, unk_0xB70) == 0xB70, "Class_0x141Settings::unk_0xB70");
 static_assert(offsetof(Class_0x141Settings, unk_0xB78) == 0xB78, "Class_0x141Settings::unk_0xB78");
 static_assert(offsetof(Class_0x141Settings, unk_0xB80) == 0xB80, "Class_0x141Settings::unk_0xB80");
@@ -1419,15 +1347,13 @@ static_assert(offsetof(Class_0x141Settings, unk_0x1140) == 0x1140, "Class_0x141S
 static_assert(offsetof(Class_0x141Settings, unk_0x1142) == 0x1142, "Class_0x141Settings::unk_0x1142");
 static_assert(offsetof(Class_0x141Settings, hoverSpeedScale) == 0x1144, "Class_0x141Settings::hoverSpeedScale");
 static_assert(offsetof(Class_0x141Settings, faceMoby) == 0x1148, "Class_0x141Settings::faceMoby");
-static_assert(std::is_standard_layout<Class_0x141Settings>::value, "Class_0x141Settings standard layout");
+static_assert(sizeof(Class_0x141Settings) == 0x114C, "Class_0x141Settings size");
 
 /// Class 0x148 (unnamed in the .fields), parent 0x47.
-struct Class_0x148Settings {
+struct Class_0x148Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x148;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Handle of a Moby it follows.
     /// Offset 0x60, component(0xC) "Moby link".
@@ -1441,11 +1367,10 @@ struct Class_0x148Settings {
     /// Offset 0x98, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x148Settings, base) == 0, "Class_0x148Settings::base");
 static_assert(offsetof(Class_0x148Settings, mobyLink) == 0x60, "Class_0x148Settings::mobyLink");
 static_assert(offsetof(Class_0x148Settings, vector) == 0x80, "Class_0x148Settings::vector");
 static_assert(offsetof(Class_0x148Settings, damage) == 0x98, "Class_0x148Settings::damage");
-static_assert(std::is_standard_layout<Class_0x148Settings>::value, "Class_0x148Settings standard layout");
+static_assert(sizeof(Class_0x148Settings) == 0x9C, "Class_0x148Settings size");
 
 /// Class 0x14A (unnamed in the .fields), parent 0x149.
 /// Note: parent 0x149 is not in the .fields; its bytes are padding.
@@ -1462,57 +1387,46 @@ struct Class_0x14ASettings {
 };
 static_assert(offsetof(Class_0x14ASettings, vector1) == 0xE0, "Class_0x14ASettings::vector1");
 static_assert(offsetof(Class_0x14ASettings, vector2) == 0xF0, "Class_0x14ASettings::vector2");
-static_assert(std::is_standard_layout<Class_0x14ASettings>::value, "Class_0x14ASettings standard layout");
+static_assert(sizeof(Class_0x14ASettings) == 0x100, "Class_0x14ASettings size");
 
 /// Class 0x154 "WeaponBase", parent 0x47.
-struct WeaponBaseSettings {
+struct WeaponBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x154;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10C];
     /// Counts down to zero.
     /// Offset 0x168, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(WeaponBaseSettings, base) == 0, "WeaponBaseSettings::base");
 static_assert(offsetof(WeaponBaseSettings, timer) == 0x168, "WeaponBaseSettings::timer");
-static_assert(std::is_standard_layout<WeaponBaseSettings>::value, "WeaponBaseSettings standard layout");
+static_assert(sizeof(WeaponBaseSettings) == 0x16C, "WeaponBaseSettings size");
 
 /// Class 0x15C "SimpleAnimated", parent 0x47.
-struct SimpleAnimatedSettings {
+struct SimpleAnimatedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x15C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, u32 "Animation-like index".
     std::uint32_t animationLikeIndex;
 };
-static_assert(offsetof(SimpleAnimatedSettings, base) == 0, "SimpleAnimatedSettings::base");
 static_assert(offsetof(SimpleAnimatedSettings, animationLikeIndex) == 0x6C, "SimpleAnimatedSettings::animationLikeIndex");
-static_assert(std::is_standard_layout<SimpleAnimatedSettings>::value, "SimpleAnimatedSettings standard layout");
+static_assert(sizeof(SimpleAnimatedSettings) == 0x70, "SimpleAnimatedSettings size");
 
 /// Class 0x171 "EnemyBattlefieldController", parent 0xCF.
-struct EnemyBattlefieldControllerSettings {
+struct EnemyBattlefieldControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x171;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(EnemyBattlefieldControllerSettings, base) == 0, "EnemyBattlefieldControllerSettings::base");
-static_assert(std::is_standard_layout<EnemyBattlefieldControllerSettings>::value, "EnemyBattlefieldControllerSettings standard layout");
+static_assert(sizeof(EnemyBattlefieldControllerSettings) == 0x10, "EnemyBattlefieldControllerSettings size");
 
 /// Class 0x173 "EnemyFirepointController", parent 0xCF.
-struct EnemyFirepointControllerSettings {
+struct EnemyFirepointControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x173;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Area of the firepoints it hands out.
     /// Offset 0x14, Area "Firepoints".
@@ -1520,19 +1434,17 @@ struct EnemyFirepointControllerSettings {
     std::uint8_t _pad_0x18[0x600];
     /// Offset 0x618, u8 "Firepoint count"; written by the game (runtime).
     Luna::ReadOnly<std::uint8_t> firepointCount;
+    std::uint8_t _pad_0x619[0x3];  // explicit tail padding
 };
-static_assert(offsetof(EnemyFirepointControllerSettings, base) == 0, "EnemyFirepointControllerSettings::base");
 static_assert(offsetof(EnemyFirepointControllerSettings, firepoints) == 0x14, "EnemyFirepointControllerSettings::firepoints");
 static_assert(offsetof(EnemyFirepointControllerSettings, firepointCount) == 0x618, "EnemyFirepointControllerSettings::firepointCount");
-static_assert(std::is_standard_layout<EnemyFirepointControllerSettings>::value, "EnemyFirepointControllerSettings standard layout");
+static_assert(sizeof(EnemyFirepointControllerSettings) == 0x61C, "EnemyFirepointControllerSettings size");
 
 /// Class 0x181 "EnemyBase", parent 0x160.
-struct EnemyBaseSettings {
+struct EnemyBaseSettings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x181;
     using Parent = CharacterBaseSettings;
 
-    /// Class 0x160 (inherited fields).
-    CharacterBaseSettings base;
     std::uint8_t _pad_0x81C[0x24];
     /// 1: the enemy waits, deactivated, for a script or a spawner.
     /// Offset 0x840, u32 "Start state".
@@ -1599,7 +1511,6 @@ struct EnemyBaseSettings {
     /// Offset 0x91C, u32.
     std::uint32_t unk_0x91C;
 };
-static_assert(offsetof(EnemyBaseSettings, base) == 0, "EnemyBaseSettings::base");
 static_assert(offsetof(EnemyBaseSettings, startState) == 0x840, "EnemyBaseSettings::startState");
 static_assert(offsetof(EnemyBaseSettings, spawnRule) == 0x844, "EnemyBaseSettings::spawnRule");
 static_assert(offsetof(EnemyBaseSettings, variant) == 0x848, "EnemyBaseSettings::variant");
@@ -1623,32 +1534,26 @@ static_assert(offsetof(EnemyBaseSettings, awarenessComponent) == 0x8B8, "EnemyBa
 static_assert(offsetof(EnemyBaseSettings, awarenessFlag) == 0x8C4, "EnemyBaseSettings::awarenessFlag");
 static_assert(offsetof(EnemyBaseSettings, awarenessRange) == 0x8C8, "EnemyBaseSettings::awarenessRange");
 static_assert(offsetof(EnemyBaseSettings, unk_0x91C) == 0x91C, "EnemyBaseSettings::unk_0x91C");
-static_assert(std::is_standard_layout<EnemyBaseSettings>::value, "EnemyBaseSettings standard layout");
+static_assert(sizeof(EnemyBaseSettings) == 0x920, "EnemyBaseSettings size");
 
 /// Class 0x182 "EnemyBurrowerBeetle", parent 0x181.
-struct EnemyBurrowerBeetleSettings {
+struct EnemyBurrowerBeetleSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x182;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(EnemyBurrowerBeetleSettings, base) == 0, "EnemyBurrowerBeetleSettings::base");
-static_assert(std::is_standard_layout<EnemyBurrowerBeetleSettings>::value, "EnemyBurrowerBeetleSettings standard layout");
+static_assert(sizeof(EnemyBurrowerBeetleSettings) == 0x920, "EnemyBurrowerBeetleSettings size");
 
 /// Class 0x185 "RotaterBase", parent 0x47.
-struct RotaterBaseSettings {
+struct RotaterBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x185;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(RotaterBaseSettings, base) == 0, "RotaterBaseSettings::base");
-static_assert(std::is_standard_layout<RotaterBaseSettings>::value, "RotaterBaseSettings standard layout");
+static_assert(sizeof(RotaterBaseSettings) == 0x5C, "RotaterBaseSettings size");
 
 /// Class 0x187 "NPCBase", parent 0x160.
-struct NPCBaseSettings {
+struct NPCBaseSettings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x187;
     using Parent = CharacterBaseSettings;
 
@@ -1681,8 +1586,6 @@ struct NPCBaseSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x160 (inherited fields).
-    CharacterBaseSettings base;
     std::uint8_t _pad_0x81C[0xF4];
     /// The prompt shown near the object.
     /// Offset 0x910, component(0x98) "Prompt".
@@ -1803,6 +1706,7 @@ struct NPCBaseSettings {
     /// Used by the script function npc_vorselon_set_visible.
     /// Offset 0xD28, bool "Visible".
     std::uint8_t visible_0xD28;
+    std::uint8_t _pad_0xD29[0x3];  // explicit tail padding
 };
 static_assert(sizeof(NPCBaseSettings::Component_0x910) == 0x98, "NPCBaseSettings::Component_0x910 size");
 static_assert(offsetof(NPCBaseSettings::Component_0x910, promptText) == 0x58, "NPCBaseSettings::Component_0x910::promptText");
@@ -1814,7 +1718,6 @@ static_assert(offsetof(NPCBaseSettings::Component_0x910, prompt3DDistance) == 0x
 static_assert(offsetof(NPCBaseSettings::Component_0x910, promptEnabled) == 0x95, "NPCBaseSettings::Component_0x910::promptEnabled");
 static_assert(offsetof(NPCBaseSettings::Component_0x910, promptShowing) == 0x96, "NPCBaseSettings::Component_0x910::promptShowing");
 static_assert(offsetof(NPCBaseSettings::Component_0x910, promptButtonState) == 0x97, "NPCBaseSettings::Component_0x910::promptButtonState");
-static_assert(offsetof(NPCBaseSettings, base) == 0, "NPCBaseSettings::base");
 static_assert(offsetof(NPCBaseSettings, prompt) == 0x910, "NPCBaseSettings::prompt");
 static_assert(offsetof(NPCBaseSettings, f322) == 0x9B0, "NPCBaseSettings::f322");
 static_assert(offsetof(NPCBaseSettings, unk_0xC04) == 0xC04, "NPCBaseSettings::unk_0xC04");
@@ -1856,15 +1759,13 @@ static_assert(offsetof(NPCBaseSettings, unk_0xD1C) == 0xD1C, "NPCBaseSettings::u
 static_assert(offsetof(NPCBaseSettings, unk_0xD20) == 0xD20, "NPCBaseSettings::unk_0xD20");
 static_assert(offsetof(NPCBaseSettings, visible) == 0xD24, "NPCBaseSettings::visible");
 static_assert(offsetof(NPCBaseSettings, visible_0xD28) == 0xD28, "NPCBaseSettings::visible_0xD28");
-static_assert(std::is_standard_layout<NPCBaseSettings>::value, "NPCBaseSettings standard layout");
+static_assert(sizeof(NPCBaseSettings) == 0xD2C, "NPCBaseSettings size");
 
 /// Class 0x18E (unnamed in the .fields), parent 0x148.
-struct Class_0x18ESettings {
+struct Class_0x18ESettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x18E;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
@@ -1874,34 +1775,28 @@ struct Class_0x18ESettings {
     /// Offset 0xE0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x18ESettings, base) == 0, "Class_0x18ESettings::base");
 static_assert(offsetof(Class_0x18ESettings, vector) == 0xC0, "Class_0x18ESettings::vector");
 static_assert(offsetof(Class_0x18ESettings, timer) == 0xE0, "Class_0x18ESettings::timer");
-static_assert(std::is_standard_layout<Class_0x18ESettings>::value, "Class_0x18ESettings standard layout");
+static_assert(sizeof(Class_0x18ESettings) == 0xE4, "Class_0x18ESettings size");
 
 /// Class 0x192 "clank", parent 0xF6.
-struct ClankSettings {
+struct ClankSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x192;
     using Parent = HEROHeroCharacterSettings;
 
-    /// Class 0xF6 (inherited fields).
-    HEROHeroCharacterSettings base;
     std::uint8_t _pad_0x190C[0x788];
     /// A scale it moves or sizes something by.
     /// Offset 0x2094, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
 };
-static_assert(offsetof(ClankSettings, base) == 0, "ClankSettings::base");
 static_assert(offsetof(ClankSettings, factor) == 0x2094, "ClankSettings::factor");
-static_assert(std::is_standard_layout<ClankSettings>::value, "ClankSettings standard layout");
+static_assert(sizeof(ClankSettings) == 0x2098, "ClankSettings size");
 
 /// Class 0x196 (unnamed in the .fields), parent 0x47.
-struct Class_0x196Settings {
+struct Class_0x196Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x196;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x48];
     /// A scale it moves or sizes something by.
     /// Offset 0xA4, float "Factor 1".
@@ -1911,85 +1806,67 @@ struct Class_0x196Settings {
     /// Offset 0xB8, float "Factor 2"; written by the game (runtime).
     Luna::ReadOnly<float> factor2;
 };
-static_assert(offsetof(Class_0x196Settings, base) == 0, "Class_0x196Settings::base");
 static_assert(offsetof(Class_0x196Settings, factor1) == 0xA4, "Class_0x196Settings::factor1");
 static_assert(offsetof(Class_0x196Settings, factor2) == 0xB8, "Class_0x196Settings::factor2");
-static_assert(std::is_standard_layout<Class_0x196Settings>::value, "Class_0x196Settings standard layout");
+static_assert(sizeof(Class_0x196Settings) == 0xBC, "Class_0x196Settings size");
 
 /// Class 0x198 "smuggler", parent 0x187.
-struct SmugglerSettings {
+struct SmugglerSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x198;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 
     // Omitted [0xD24, ref]: in the parent's bytes (inherited fields belong to the parent) (.fields line 483).
 };
-static_assert(offsetof(SmugglerSettings, base) == 0, "SmugglerSettings::base");
-static_assert(std::is_standard_layout<SmugglerSettings>::value, "SmugglerSettings standard layout");
+static_assert(sizeof(SmugglerSettings) == 0xD2C, "SmugglerSettings size");
 
 /// Class 0x19A "swamp flyer / wasp", parent 0x181.
-struct SwampFlyerWaspSettings {
+struct SwampFlyerWaspSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x19A;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(SwampFlyerWaspSettings, base) == 0, "SwampFlyerWaspSettings::base");
-static_assert(std::is_standard_layout<SwampFlyerWaspSettings>::value, "SwampFlyerWaspSettings standard layout");
+static_assert(sizeof(SwampFlyerWaspSettings) == 0x920, "SwampFlyerWaspSettings size");
 
 /// Class 0x19F "MonitorBase", parent 0x47.
-struct MonitorBaseSettings {
+struct MonitorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x19F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(MonitorBaseSettings, base) == 0, "MonitorBaseSettings::base");
-static_assert(std::is_standard_layout<MonitorBaseSettings>::value, "MonitorBaseSettings standard layout");
+static_assert(sizeof(MonitorBaseSettings) == 0x5C, "MonitorBaseSettings size");
 
 /// Class 0x1FD (unnamed in the .fields), parent 0x15C.
-struct Class_0x1FDSettings {
+struct Class_0x1FDSettings : SimpleAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x1FD;
     using Parent = SimpleAnimatedSettings;
 
-    /// Class 0x15C (inherited fields).
-    SimpleAnimatedSettings base;
     std::uint8_t _pad_0x70[0x18];
     /// Counts down to zero.
     /// Offset 0x88, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x1FDSettings, base) == 0, "Class_0x1FDSettings::base");
 static_assert(offsetof(Class_0x1FDSettings, timer) == 0x88, "Class_0x1FDSettings::timer");
-static_assert(std::is_standard_layout<Class_0x1FDSettings>::value, "Class_0x1FDSettings standard layout");
+static_assert(sizeof(Class_0x1FDSettings) == 0x8C, "Class_0x1FDSettings size");
 
 /// Class 0x201 "PlatformBase", parent 0x47.
-struct PlatformBaseSettings {
+struct PlatformBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x201;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xC0];
     /// Used by the script function gear_hazard_set_speed.
     /// Offset 0x11C, float "Speed".
     float speed;
 };
-static_assert(offsetof(PlatformBaseSettings, base) == 0, "PlatformBaseSettings::base");
 static_assert(offsetof(PlatformBaseSettings, speed) == 0x11C, "PlatformBaseSettings::speed");
-static_assert(std::is_standard_layout<PlatformBaseSettings>::value, "PlatformBaseSettings standard layout");
+static_assert(sizeof(PlatformBaseSettings) == 0x120, "PlatformBaseSettings size");
 
 /// Class 0x202 "SoundEnvironment", parent 0xCF.
-struct SoundEnvironmentSettings {
+struct SoundEnvironmentSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x202;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Plays while the listener is inside.
     /// Offset 0x14, sound "Sound".
@@ -2029,7 +1906,6 @@ struct SoundEnvironmentSettings {
     /// Offset 0x50, component(0x30) "Box".
     std::uint8_t box[0x30];
 };
-static_assert(offsetof(SoundEnvironmentSettings, base) == 0, "SoundEnvironmentSettings::base");
 static_assert(offsetof(SoundEnvironmentSettings, sound) == 0x14, "SoundEnvironmentSettings::sound");
 static_assert(offsetof(SoundEnvironmentSettings, fadeIn) == 0x18, "SoundEnvironmentSettings::fadeIn");
 static_assert(offsetof(SoundEnvironmentSettings, fadeOut) == 0x1C, "SoundEnvironmentSettings::fadeOut");
@@ -2045,85 +1921,68 @@ static_assert(offsetof(SoundEnvironmentSettings, reverbPreset) == 0x44, "SoundEn
 static_assert(offsetof(SoundEnvironmentSettings, reverbValueA) == 0x48, "SoundEnvironmentSettings::reverbValueA");
 static_assert(offsetof(SoundEnvironmentSettings, reverbValueB) == 0x4C, "SoundEnvironmentSettings::reverbValueB");
 static_assert(offsetof(SoundEnvironmentSettings, box) == 0x50, "SoundEnvironmentSettings::box");
-static_assert(std::is_standard_layout<SoundEnvironmentSettings>::value, "SoundEnvironmentSettings standard layout");
+static_assert(sizeof(SoundEnvironmentSettings) == 0x80, "SoundEnvironmentSettings size");
 
 /// Class 0x20C (unnamed in the .fields), parent 0x47.
-struct Class_0x20CSettings {
+struct Class_0x20CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// The damage it deals, built at run time.
     /// Offset 0x60, component(0x44) "Damage info".
     std::uint8_t damageInfo[0x44];
 };
-static_assert(offsetof(Class_0x20CSettings, base) == 0, "Class_0x20CSettings::base");
 static_assert(offsetof(Class_0x20CSettings, damageInfo) == 0x60, "Class_0x20CSettings::damageInfo");
-static_assert(std::is_standard_layout<Class_0x20CSettings>::value, "Class_0x20CSettings standard layout");
+static_assert(sizeof(Class_0x20CSettings) == 0xA4, "Class_0x20CSettings size");
 
 /// Class 0x20E (unnamed in the .fields), parent 0xCF.
-struct Class_0x20ESettings {
+struct Class_0x20ESettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20E;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x1670];
     /// Counts down to zero.
     /// Offset 0x1680, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x20ESettings, base) == 0, "Class_0x20ESettings::base");
 static_assert(offsetof(Class_0x20ESettings, timer) == 0x1680, "Class_0x20ESettings::timer");
-static_assert(std::is_standard_layout<Class_0x20ESettings>::value, "Class_0x20ESettings standard layout");
+static_assert(sizeof(Class_0x20ESettings) == 0x1684, "Class_0x20ESettings size");
 
 /// Class 0x210 "PickupGoldBolt", parent 0xD8.
-struct PickupGoldBoltSettings {
+struct PickupGoldBoltSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x210;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
     std::uint8_t _pad_0xE8[0x1C];
     /// 3 by default.
     /// Offset 0x104, float.
     float unk_0x104;
 };
-static_assert(offsetof(PickupGoldBoltSettings, base) == 0, "PickupGoldBoltSettings::base");
 static_assert(offsetof(PickupGoldBoltSettings, unk_0x104) == 0x104, "PickupGoldBoltSettings::unk_0x104");
-static_assert(std::is_standard_layout<PickupGoldBoltSettings>::value, "PickupGoldBoltSettings standard layout");
+static_assert(sizeof(PickupGoldBoltSettings) == 0x108, "PickupGoldBoltSettings size");
 
 /// Class 0x211 "MoveGameObjectController", parent 0xCF.
-struct MoveGameObjectControllerSettings {
+struct MoveGameObjectControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x211;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(MoveGameObjectControllerSettings, base) == 0, "MoveGameObjectControllerSettings::base");
-static_assert(std::is_standard_layout<MoveGameObjectControllerSettings>::value, "MoveGameObjectControllerSettings standard layout");
+static_assert(sizeof(MoveGameObjectControllerSettings) == 0x10, "MoveGameObjectControllerSettings size");
 
 /// Class 0x541 "Button", parent 0x47.
-struct ButtonSettings {
+struct ButtonSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x541;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(ButtonSettings, base) == 0, "ButtonSettings::base");
-static_assert(std::is_standard_layout<ButtonSettings>::value, "ButtonSettings standard layout");
+static_assert(sizeof(ButtonSettings) == 0x5C, "ButtonSettings size");
 
 /// Class 0x213 "ButtonPressure", parent 0x541.
-struct ButtonPressureSettings {
+struct ButtonPressureSettings : ButtonSettings {
     static constexpr std::uint32_t kClassNumber = 0x213;
     using Parent = ButtonSettings;
 
-    /// Class 0x541 (inherited fields).
-    ButtonSettings base;
     std::uint8_t _pad_0x5C[0xDC];
     /// Offset 0x138, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x138;
@@ -2136,34 +1995,28 @@ struct ButtonPressureSettings {
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(ButtonPressureSettings, base) == 0, "ButtonPressureSettings::base");
 static_assert(offsetof(ButtonPressureSettings, unk_0x138) == 0x138, "ButtonPressureSettings::unk_0x138");
 static_assert(offsetof(ButtonPressureSettings, vector) == 0x140, "ButtonPressureSettings::vector");
 static_assert(offsetof(ButtonPressureSettings, timer) == 0x174, "ButtonPressureSettings::timer");
-static_assert(std::is_standard_layout<ButtonPressureSettings>::value, "ButtonPressureSettings standard layout");
+static_assert(sizeof(ButtonPressureSettings) == 0x178, "ButtonPressureSettings size");
 
 /// Class 0x21B "PickupBolt", parent 0xD7.
-struct PickupBoltSettings {
+struct PickupBoltSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x21B;
     using Parent = PickupBaseSettings;
 
-    /// Class 0xD7 (inherited fields).
-    PickupBaseSettings base;
     std::uint8_t _pad_0xD0[0x14];
     /// Offset 0xE4, float "Bolt Value".
     float boltValue;
 };
-static_assert(offsetof(PickupBoltSettings, base) == 0, "PickupBoltSettings::base");
 static_assert(offsetof(PickupBoltSettings, boltValue) == 0xE4, "PickupBoltSettings::boltValue");
-static_assert(std::is_standard_layout<PickupBoltSettings>::value, "PickupBoltSettings standard layout");
+static_assert(sizeof(PickupBoltSettings) == 0xE8, "PickupBoltSettings size");
 
 /// Class 0x21D "PlatformBuoyant", parent 0x201.
-struct PlatformBuoyantSettings {
+struct PlatformBuoyantSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x21D;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0x60];
     /// Used by the script function platform_set_water.
     /// Offset 0x180, u32 "Water".
@@ -2176,14 +2029,13 @@ struct PlatformBuoyantSettings {
     /// Offset 0x1CC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(PlatformBuoyantSettings, base) == 0, "PlatformBuoyantSettings::base");
 static_assert(offsetof(PlatformBuoyantSettings, water) == 0x180, "PlatformBuoyantSettings::water");
 static_assert(offsetof(PlatformBuoyantSettings, timer1) == 0x1C8, "PlatformBuoyantSettings::timer1");
 static_assert(offsetof(PlatformBuoyantSettings, timer2) == 0x1CC, "PlatformBuoyantSettings::timer2");
-static_assert(std::is_standard_layout<PlatformBuoyantSettings>::value, "PlatformBuoyantSettings standard layout");
+static_assert(sizeof(PlatformBuoyantSettings) == 0x1D0, "PlatformBuoyantSettings size");
 
 /// Class 0x220 "VendorBase", parent 0x47.
-struct VendorBaseSettings {
+struct VendorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x220;
     using Parent = MobyBaseUpdateSettings;
 
@@ -2216,8 +2068,6 @@ struct VendorBaseSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x64];
     /// Offset 0xC0, float "Open range".
     float openRange;
@@ -2247,40 +2097,34 @@ static_assert(offsetof(VendorBaseSettings::Component_0x1C0, prompt3DDistance) ==
 static_assert(offsetof(VendorBaseSettings::Component_0x1C0, promptEnabled) == 0x95, "VendorBaseSettings::Component_0x1C0::promptEnabled");
 static_assert(offsetof(VendorBaseSettings::Component_0x1C0, promptShowing) == 0x96, "VendorBaseSettings::Component_0x1C0::promptShowing");
 static_assert(offsetof(VendorBaseSettings::Component_0x1C0, promptButtonState) == 0x97, "VendorBaseSettings::Component_0x1C0::promptButtonState");
-static_assert(offsetof(VendorBaseSettings, base) == 0, "VendorBaseSettings::base");
 static_assert(offsetof(VendorBaseSettings, openRange) == 0xC0, "VendorBaseSettings::openRange");
 static_assert(offsetof(VendorBaseSettings, closeRange) == 0xC4, "VendorBaseSettings::closeRange");
 static_assert(offsetof(VendorBaseSettings, unk_0xC8) == 0xC8, "VendorBaseSettings::unk_0xC8");
 static_assert(offsetof(VendorBaseSettings, prompt) == 0x1C0, "VendorBaseSettings::prompt");
 static_assert(offsetof(VendorBaseSettings, exitVolume) == 0x270, "VendorBaseSettings::exitVolume");
 static_assert(offsetof(VendorBaseSettings, timer) == 0x2A4, "VendorBaseSettings::timer");
-static_assert(std::is_standard_layout<VendorBaseSettings>::value, "VendorBaseSettings standard layout");
+static_assert(sizeof(VendorBaseSettings) == 0x2A8, "VendorBaseSettings size");
 
 /// Class 0x221 "VendorArmor", parent 0x220.
-struct VendorArmorSettings {
+struct VendorArmorSettings : VendorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x221;
     using Parent = VendorBaseSettings;
 
-    /// Class 0x220 (inherited fields).
-    VendorBaseSettings base;
     std::uint8_t _pad_0x2A8[0x10];
     /// Offset 0x2B8, Controller "Camera".
     Luna::Handle<Luna::Ref::Controller> camera;
     /// Offset 0x2BC, Moby "Armor pad".
     Luna::Handle<Luna::Ref::Moby> armorPad;
 };
-static_assert(offsetof(VendorArmorSettings, base) == 0, "VendorArmorSettings::base");
 static_assert(offsetof(VendorArmorSettings, camera) == 0x2B8, "VendorArmorSettings::camera");
 static_assert(offsetof(VendorArmorSettings, armorPad) == 0x2BC, "VendorArmorSettings::armorPad");
-static_assert(std::is_standard_layout<VendorArmorSettings>::value, "VendorArmorSettings standard layout");
+static_assert(sizeof(VendorArmorSettings) == 0x2C0, "VendorArmorSettings size");
 
 /// Class 0x225 "BridgeBase", parent 0x47.
-struct BridgeBaseSettings {
+struct BridgeBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x225;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script function bridge_is_extended.
     /// Offset 0x5C, u16.
     std::uint16_t unk_0x5C;
@@ -2290,30 +2134,24 @@ struct BridgeBaseSettings {
     /// Offset 0x70, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x70;
 };
-static_assert(offsetof(BridgeBaseSettings, base) == 0, "BridgeBaseSettings::base");
 static_assert(offsetof(BridgeBaseSettings, unk_0x5C) == 0x5C, "BridgeBaseSettings::unk_0x5C");
 static_assert(offsetof(BridgeBaseSettings, unk_0x6C) == 0x6C, "BridgeBaseSettings::unk_0x6C");
 static_assert(offsetof(BridgeBaseSettings, unk_0x70) == 0x70, "BridgeBaseSettings::unk_0x70");
-static_assert(std::is_standard_layout<BridgeBaseSettings>::value, "BridgeBaseSettings standard layout");
+static_assert(sizeof(BridgeBaseSettings) == 0x74, "BridgeBaseSettings size");
 
 /// Class 0x22E "CamArgFixedZoom", parent 0xD1.
-struct CamArgFixedZoomSettings {
+struct CamArgFixedZoomSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x22E;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
 };
-static_assert(offsetof(CamArgFixedZoomSettings, base) == 0, "CamArgFixedZoomSettings::base");
-static_assert(std::is_standard_layout<CamArgFixedZoomSettings>::value, "CamArgFixedZoomSettings standard layout");
+static_assert(sizeof(CamArgFixedZoomSettings) == 0x50, "CamArgFixedZoomSettings size");
 
 /// Class 0x238 "space object base", parent 0x47.
-struct SpaceObjectBaseSettings {
+struct SpaceObjectBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x238;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float.
     float unk_0x60;
@@ -2342,7 +2180,6 @@ struct SpaceObjectBaseSettings {
     /// Offset 0x4AE, u16 "State flags"; written by the game (runtime).
     Luna::ReadOnly<std::uint16_t> stateFlags;
 };
-static_assert(offsetof(SpaceObjectBaseSettings, base) == 0, "SpaceObjectBaseSettings::base");
 static_assert(offsetof(SpaceObjectBaseSettings, unk_0x60) == 0x60, "SpaceObjectBaseSettings::unk_0x60");
 static_assert(offsetof(SpaceObjectBaseSettings, unk_0x64) == 0x64, "SpaceObjectBaseSettings::unk_0x64");
 static_assert(offsetof(SpaceObjectBaseSettings, unk_0x68) == 0x68, "SpaceObjectBaseSettings::unk_0x68");
@@ -2353,15 +2190,13 @@ static_assert(offsetof(SpaceObjectBaseSettings, runTimeState) == 0x4A4, "SpaceOb
 static_assert(offsetof(SpaceObjectBaseSettings, dropsReward) == 0x4AC, "SpaceObjectBaseSettings::dropsReward");
 static_assert(offsetof(SpaceObjectBaseSettings, destroyEffects) == 0x4AD, "SpaceObjectBaseSettings::destroyEffects");
 static_assert(offsetof(SpaceObjectBaseSettings, stateFlags) == 0x4AE, "SpaceObjectBaseSettings::stateFlags");
-static_assert(std::is_standard_layout<SpaceObjectBaseSettings>::value, "SpaceObjectBaseSettings standard layout");
+static_assert(sizeof(SpaceObjectBaseSettings) == 0x4B0, "SpaceObjectBaseSettings size");
 
 /// Class 0x245 "ShotTargetBase", parent 0x47.
-struct ShotTargetBaseSettings {
+struct ShotTargetBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x245;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, float "Range".
     float range;
@@ -2380,28 +2215,24 @@ struct ShotTargetBaseSettings {
     /// Offset 0x94, float.
     float unk_0x94;
 };
-static_assert(offsetof(ShotTargetBaseSettings, base) == 0, "ShotTargetBaseSettings::base");
 static_assert(offsetof(ShotTargetBaseSettings, range) == 0x70, "ShotTargetBaseSettings::range");
 static_assert(offsetof(ShotTargetBaseSettings, areaWhere) == 0x74, "ShotTargetBaseSettings::areaWhere");
 static_assert(offsetof(ShotTargetBaseSettings, unk_0x78) == 0x78, "ShotTargetBaseSettings::unk_0x78");
 static_assert(offsetof(ShotTargetBaseSettings, parentMoby) == 0x7C, "ShotTargetBaseSettings::parentMoby");
 static_assert(offsetof(ShotTargetBaseSettings, joint) == 0x80, "ShotTargetBaseSettings::joint");
 static_assert(offsetof(ShotTargetBaseSettings, unk_0x94) == 0x94, "ShotTargetBaseSettings::unk_0x94");
-static_assert(std::is_standard_layout<ShotTargetBaseSettings>::value, "ShotTargetBaseSettings standard layout");
+static_assert(sizeof(ShotTargetBaseSettings) == 0x98, "ShotTargetBaseSettings size");
 
 /// Class 0x246 "ShotTargetSwing", parent 0x245.
-struct ShotTargetSwingSettings {
+struct ShotTargetSwingSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x246;
     using Parent = ShotTargetBaseSettings;
 
-    /// Class 0x245 (inherited fields).
-    ShotTargetBaseSettings base;
 };
-static_assert(offsetof(ShotTargetSwingSettings, base) == 0, "ShotTargetSwingSettings::base");
-static_assert(std::is_standard_layout<ShotTargetSwingSettings>::value, "ShotTargetSwingSettings standard layout");
+static_assert(sizeof(ShotTargetSwingSettings) == 0x98, "ShotTargetSwingSettings size");
 
 /// Class 0x24C "PathFollower", parent 0x47.
-struct PathFollowerSettings {
+struct PathFollowerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x24C;
     using Parent = MobyBaseUpdateSettings;
 
@@ -2413,8 +2244,6 @@ struct PathFollowerSettings {
         std::uint8_t _pad_0x20[0x80];
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Offset 0x5C, u16 "State"; written by the game (runtime).
     Luna::ReadOnly<std::uint16_t> state;
     std::uint8_t _pad_0x5E[0x52];
@@ -2476,12 +2305,12 @@ struct PathFollowerSettings {
     std::uint8_t targetable;
     /// Offset 0x549, bool "Start hidden".
     std::uint8_t startHidden;
+    std::uint8_t _pad_0x54A[0x2];  // explicit tail padding
 
     // Omitted [0x54A, float] "Far draw distance": misaligned: a 4-byte field at 0x54A (.fields line 661).
 };
 static_assert(sizeof(PathFollowerSettings::Component_0xB0) == 0xA0, "PathFollowerSettings::Component_0xB0 size");
 static_assert(offsetof(PathFollowerSettings::Component_0xB0, unk_0xCC) == 0x1C, "PathFollowerSettings::Component_0xB0::unk_0xCC");
-static_assert(offsetof(PathFollowerSettings, base) == 0, "PathFollowerSettings::base");
 static_assert(offsetof(PathFollowerSettings, state) == 0x5C, "PathFollowerSettings::state");
 static_assert(offsetof(PathFollowerSettings, pathMotion) == 0xB0, "PathFollowerSettings::pathMotion");
 static_assert(offsetof(PathFollowerSettings, path) == 0x4C0, "PathFollowerSettings::path");
@@ -2506,15 +2335,13 @@ static_assert(offsetof(PathFollowerSettings, notifyAtStart) == 0x543, "PathFollo
 static_assert(offsetof(PathFollowerSettings, mobyFlag) == 0x547, "PathFollowerSettings::mobyFlag");
 static_assert(offsetof(PathFollowerSettings, targetable) == 0x548, "PathFollowerSettings::targetable");
 static_assert(offsetof(PathFollowerSettings, startHidden) == 0x549, "PathFollowerSettings::startHidden");
-static_assert(std::is_standard_layout<PathFollowerSettings>::value, "PathFollowerSettings standard layout");
+static_assert(sizeof(PathFollowerSettings) == 0x54C, "PathFollowerSettings size");
 
 /// Class 0x24D "Taxi", parent 0x24C.
-struct TaxiSettings {
+struct TaxiSettings : PathFollowerSettings {
     static constexpr std::uint32_t kClassNumber = 0x24D;
     using Parent = PathFollowerSettings;
 
-    /// Class 0x24C (inherited fields).
-    PathFollowerSettings base;
     std::uint8_t _pad_0x54C[0x70];
     /// Prompt shown when the taxi is at volume 1
     /// Offset 0x5BC, text "Stop Prompt 1".
@@ -2529,54 +2356,45 @@ struct TaxiSettings {
     /// Offset 0x5C8, text "Stop Prompt 4".
     Luna::TextId stopPrompt4;
 };
-static_assert(offsetof(TaxiSettings, base) == 0, "TaxiSettings::base");
 static_assert(offsetof(TaxiSettings, stopPrompt1) == 0x5BC, "TaxiSettings::stopPrompt1");
 static_assert(offsetof(TaxiSettings, stopPrompt2) == 0x5C0, "TaxiSettings::stopPrompt2");
 static_assert(offsetof(TaxiSettings, stopPrompt3) == 0x5C4, "TaxiSettings::stopPrompt3");
 static_assert(offsetof(TaxiSettings, stopPrompt4) == 0x5C8, "TaxiSettings::stopPrompt4");
-static_assert(std::is_standard_layout<TaxiSettings>::value, "TaxiSettings standard layout");
+static_assert(sizeof(TaxiSettings) == 0x5CC, "TaxiSettings size");
 
 /// Class 0x25A (unnamed in the .fields), parent 0x47.
-struct Class_0x25ASettings {
+struct Class_0x25ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x25A;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x18];
     /// Counts down to zero.
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x25ASettings, base) == 0, "Class_0x25ASettings::base");
 static_assert(offsetof(Class_0x25ASettings, timer) == 0x74, "Class_0x25ASettings::timer");
-static_assert(std::is_standard_layout<Class_0x25ASettings>::value, "Class_0x25ASettings standard layout");
+static_assert(sizeof(Class_0x25ASettings) == 0x78, "Class_0x25ASettings size");
 
 /// Class 0x25B "PlatformGrappleExtending", parent 0x4D.
-struct PlatformGrappleExtendingSettings {
+struct PlatformGrappleExtendingSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x25B;
     using Parent = PlatformGrappleBaseSettings;
 
-    /// Class 0x4D (inherited fields).
-    PlatformGrappleBaseSettings base;
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x468;
     /// Offset 0x46C, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x46C;
 };
-static_assert(offsetof(PlatformGrappleExtendingSettings, base) == 0, "PlatformGrappleExtendingSettings::base");
 static_assert(offsetof(PlatformGrappleExtendingSettings, unk_0x468) == 0x468, "PlatformGrappleExtendingSettings::unk_0x468");
 static_assert(offsetof(PlatformGrappleExtendingSettings, unk_0x46C) == 0x46C, "PlatformGrappleExtendingSettings::unk_0x46C");
-static_assert(std::is_standard_layout<PlatformGrappleExtendingSettings>::value, "PlatformGrappleExtendingSettings standard layout");
+static_assert(sizeof(PlatformGrappleExtendingSettings) == 0x470, "PlatformGrappleExtendingSettings size");
 
 /// Class 0x260 "CamArgIndexedPath", parent 0xD1.
-struct CamArgIndexedPathSettings {
+struct CamArgIndexedPathSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x260;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
     std::uint8_t _pad_0x50[0x10];
     /// The hero's progress along it drives the camera.
     /// Offset 0x60, Path "Index path".
@@ -2586,19 +2404,16 @@ struct CamArgIndexedPathSettings {
     /// Offset 0x68, Path "Camera path".
     Luna::Handle<Luna::Ref::Path> cameraPath;
 };
-static_assert(offsetof(CamArgIndexedPathSettings, base) == 0, "CamArgIndexedPathSettings::base");
 static_assert(offsetof(CamArgIndexedPathSettings, indexPath) == 0x60, "CamArgIndexedPathSettings::indexPath");
 static_assert(offsetof(CamArgIndexedPathSettings, lookAtPath) == 0x64, "CamArgIndexedPathSettings::lookAtPath");
 static_assert(offsetof(CamArgIndexedPathSettings, cameraPath) == 0x68, "CamArgIndexedPathSettings::cameraPath");
-static_assert(std::is_standard_layout<CamArgIndexedPathSettings>::value, "CamArgIndexedPathSettings standard layout");
+static_assert(sizeof(CamArgIndexedPathSettings) == 0x6C, "CamArgIndexedPathSettings size");
 
 /// Class 0x263 (unnamed in the .fields), parent 0x238.
-struct Class_0x263Settings {
+struct Class_0x263Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x263;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0xC8];
     /// Counts down to zero.
     /// Offset 0x578, float "Timer 1"; written by the game (runtime).
@@ -2608,18 +2423,15 @@ struct Class_0x263Settings {
     /// Offset 0x580, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x263Settings, base) == 0, "Class_0x263Settings::base");
 static_assert(offsetof(Class_0x263Settings, timer1) == 0x578, "Class_0x263Settings::timer1");
 static_assert(offsetof(Class_0x263Settings, timer2) == 0x580, "Class_0x263Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x263Settings>::value, "Class_0x263Settings standard layout");
+static_assert(sizeof(Class_0x263Settings) == 0x584, "Class_0x263Settings size");
 
 /// Class 0x264 (unnamed in the .fields), parent 0x47.
-struct Class_0x264Settings {
+struct Class_0x264Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x264;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x34];
     /// A vector it works with.
     /// Offset 0x90, component(0x10) "Vector".
@@ -2629,34 +2441,28 @@ struct Class_0x264Settings {
     /// Offset 0xB0, component(0x44) "Damage info".
     std::uint8_t damageInfo[0x44];
 };
-static_assert(offsetof(Class_0x264Settings, base) == 0, "Class_0x264Settings::base");
 static_assert(offsetof(Class_0x264Settings, vector) == 0x90, "Class_0x264Settings::vector");
 static_assert(offsetof(Class_0x264Settings, damageInfo) == 0xB0, "Class_0x264Settings::damageInfo");
-static_assert(std::is_standard_layout<Class_0x264Settings>::value, "Class_0x264Settings standard layout");
+static_assert(sizeof(Class_0x264Settings) == 0xF4, "Class_0x264Settings size");
 
 /// Class 0x269 "ArenaCrateSpawner", parent 0x47.
-struct ArenaCrateSpawnerSettings {
+struct ArenaCrateSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x269;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x3C];
     /// Counts down to zero.
     /// Offset 0x98, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(ArenaCrateSpawnerSettings, base) == 0, "ArenaCrateSpawnerSettings::base");
 static_assert(offsetof(ArenaCrateSpawnerSettings, timer) == 0x98, "ArenaCrateSpawnerSettings::timer");
-static_assert(std::is_standard_layout<ArenaCrateSpawnerSettings>::value, "ArenaCrateSpawnerSettings standard layout");
+static_assert(sizeof(ArenaCrateSpawnerSettings) == 0x9C, "ArenaCrateSpawnerSettings size");
 
 /// Class 0x26E "SimpleElevator", parent 0x47.
-struct SimpleElevatorSettings {
+struct SimpleElevatorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x26E;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script function elevator_is_moving.
     /// Offset 0x5C, u16.
     std::uint16_t unk_0x5C;
@@ -2697,7 +2503,6 @@ struct SimpleElevatorSettings {
     /// Offset 0x17C, u32.
     std::uint32_t unk_0x17C;
 };
-static_assert(offsetof(SimpleElevatorSettings, base) == 0, "SimpleElevatorSettings::base");
 static_assert(offsetof(SimpleElevatorSettings, unk_0x5C) == 0x5C, "SimpleElevatorSettings::unk_0x5C");
 static_assert(offsetof(SimpleElevatorSettings, bottomVolume) == 0x74, "SimpleElevatorSettings::bottomVolume");
 static_assert(offsetof(SimpleElevatorSettings, callElevatorDownVolume) == 0x78, "SimpleElevatorSettings::callElevatorDownVolume");
@@ -2710,31 +2515,26 @@ static_assert(offsetof(SimpleElevatorSettings, timer1) == 0x170, "SimpleElevator
 static_assert(offsetof(SimpleElevatorSettings, timer2) == 0x174, "SimpleElevatorSettings::timer2");
 static_assert(offsetof(SimpleElevatorSettings, unk_0x178) == 0x178, "SimpleElevatorSettings::unk_0x178");
 static_assert(offsetof(SimpleElevatorSettings, unk_0x17C) == 0x17C, "SimpleElevatorSettings::unk_0x17C");
-static_assert(std::is_standard_layout<SimpleElevatorSettings>::value, "SimpleElevatorSettings standard layout");
+static_assert(sizeof(SimpleElevatorSettings) == 0x180, "SimpleElevatorSettings size");
 
 /// Class 0x273 (unnamed in the .fields), parent 0x148.
-struct Class_0x273Settings {
+struct Class_0x273Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x273;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x14];
     /// A vector it works with.
     /// Offset 0xB0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x273Settings, base) == 0, "Class_0x273Settings::base");
 static_assert(offsetof(Class_0x273Settings, vector) == 0xB0, "Class_0x273Settings::vector");
-static_assert(std::is_standard_layout<Class_0x273Settings>::value, "Class_0x273Settings standard layout");
+static_assert(sizeof(Class_0x273Settings) == 0xC0, "Class_0x273Settings size");
 
 /// Class 0x287 (unnamed in the .fields), parent 0x47.
-struct Class_0x287Settings {
+struct Class_0x287Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x287;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x3A4];
     /// A vector it works with.
     /// Offset 0x400, component(0x10) "Vector".
@@ -2747,14 +2547,13 @@ struct Class_0x287Settings {
     /// Offset 0x438, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x287Settings, base) == 0, "Class_0x287Settings::base");
 static_assert(offsetof(Class_0x287Settings, vector) == 0x400, "Class_0x287Settings::vector");
 static_assert(offsetof(Class_0x287Settings, timer1) == 0x434, "Class_0x287Settings::timer1");
 static_assert(offsetof(Class_0x287Settings, timer2) == 0x438, "Class_0x287Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x287Settings>::value, "Class_0x287Settings standard layout");
+static_assert(sizeof(Class_0x287Settings) == 0x43C, "Class_0x287Settings size");
 
 /// Class 0x28F "Aphelion (ship hero)", parent 0xE5.
-struct AphelionShipHeroSettings {
+struct AphelionShipHeroSettings : HEROHeroBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x28F;
     using Parent = HEROHeroBaseSettings;
 
@@ -2787,8 +2586,6 @@ struct AphelionShipHeroSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0xE5 (inherited fields).
-    HEROHeroBaseSettings base;
     /// The prompt shown near the object.
     /// Offset 0x70, component(0x98) "Prompt".
     Component_0x70 prompt;
@@ -2903,6 +2700,7 @@ struct AphelionShipHeroSettings {
     /// Used by the script function space_land_ship.
     /// Offset 0x1A04, bool.
     std::uint8_t unk_0x1A04;
+    std::uint8_t _pad_0x1A05[0x3];  // explicit tail padding
 };
 static_assert(sizeof(AphelionShipHeroSettings::Component_0x70) == 0x98, "AphelionShipHeroSettings::Component_0x70 size");
 static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, promptText) == 0x58, "AphelionShipHeroSettings::Component_0x70::promptText");
@@ -2914,7 +2712,6 @@ static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, prompt3DDistanc
 static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, promptEnabled) == 0x95, "AphelionShipHeroSettings::Component_0x70::promptEnabled");
 static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, promptShowing) == 0x96, "AphelionShipHeroSettings::Component_0x70::promptShowing");
 static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, promptButtonState) == 0x97, "AphelionShipHeroSettings::Component_0x70::promptButtonState");
-static_assert(offsetof(AphelionShipHeroSettings, base) == 0, "AphelionShipHeroSettings::base");
 static_assert(offsetof(AphelionShipHeroSettings, prompt) == 0x70, "AphelionShipHeroSettings::prompt");
 static_assert(offsetof(AphelionShipHeroSettings, pilot) == 0x420, "AphelionShipHeroSettings::pilot");
 static_assert(offsetof(AphelionShipHeroSettings, cameraController) == 0x424, "AphelionShipHeroSettings::cameraController");
@@ -2948,15 +2745,13 @@ static_assert(offsetof(AphelionShipHeroSettings, unk_0x19BC) == 0x19BC, "Aphelio
 static_assert(offsetof(AphelionShipHeroSettings, unk_0x19FE) == 0x19FE, "AphelionShipHeroSettings::unk_0x19FE");
 static_assert(offsetof(AphelionShipHeroSettings, unk_0x1A02) == 0x1A02, "AphelionShipHeroSettings::unk_0x1A02");
 static_assert(offsetof(AphelionShipHeroSettings, unk_0x1A04) == 0x1A04, "AphelionShipHeroSettings::unk_0x1A04");
-static_assert(std::is_standard_layout<AphelionShipHeroSettings>::value, "AphelionShipHeroSettings standard layout");
+static_assert(sizeof(AphelionShipHeroSettings) == 0x1A08, "AphelionShipHeroSettings size");
 
 /// Class 0x290 "stationary laser", parent 0x47.
-struct StationaryLaserSettings {
+struct StationaryLaserSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x290;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Offset 0x5C, u16 "State"; written by the game (runtime).
     Luna::ReadOnly<std::uint16_t> state;
     std::uint8_t _pad_0x5E[0xE];
@@ -2984,7 +2779,6 @@ struct StationaryLaserSettings {
     /// Offset 0xE0, component(0x10) "Joint position".
     std::uint8_t jointPosition[0x10];
 };
-static_assert(offsetof(StationaryLaserSettings, base) == 0, "StationaryLaserSettings::base");
 static_assert(offsetof(StationaryLaserSettings, state) == 0x5C, "StationaryLaserSettings::state");
 static_assert(offsetof(StationaryLaserSettings, firstPart) == 0x6C, "StationaryLaserSettings::firstPart");
 static_assert(offsetof(StationaryLaserSettings, motion) == 0x74, "StationaryLaserSettings::motion");
@@ -2994,15 +2788,13 @@ static_assert(offsetof(StationaryLaserSettings, startVolume) == 0x88, "Stationar
 static_assert(offsetof(StationaryLaserSettings, endVolume) == 0x8C, "StationaryLaserSettings::endVolume");
 static_assert(offsetof(StationaryLaserSettings, cycleLength) == 0x94, "StationaryLaserSettings::cycleLength");
 static_assert(offsetof(StationaryLaserSettings, jointPosition) == 0xE0, "StationaryLaserSettings::jointPosition");
-static_assert(std::is_standard_layout<StationaryLaserSettings>::value, "StationaryLaserSettings standard layout");
+static_assert(sizeof(StationaryLaserSettings) == 0xF0, "StationaryLaserSettings size");
 
 /// Class 0x569 "Damageable", parent 0x47.
-struct DamageableSettings {
+struct DamageableSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x569;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Whether the object is there, given the state of its level segment.
     /// Offset 0x5C, SpawnRule "Spawn rule".
     SpawnRule spawnRule;
@@ -3023,8 +2815,8 @@ struct DamageableSettings {
     /// Used by the script functions fixable_is_fixed, fixable_is_broken.
     /// Offset 0x1FC, u16.
     std::uint16_t unk_0x1FC;
+    std::uint8_t _pad_0x1FE[0x2];  // explicit tail padding
 };
-static_assert(offsetof(DamageableSettings, base) == 0, "DamageableSettings::base");
 static_assert(offsetof(DamageableSettings, spawnRule) == 0x5C, "DamageableSettings::spawnRule");
 static_assert(offsetof(DamageableSettings, reward) == 0x60, "DamageableSettings::reward");
 static_assert(offsetof(DamageableSettings, unk_0x1B4) == 0x1B4, "DamageableSettings::unk_0x1B4");
@@ -3032,15 +2824,13 @@ static_assert(offsetof(DamageableSettings, unk_0x1B8) == 0x1B8, "DamageableSetti
 static_assert(offsetof(DamageableSettings, healthType) == 0x1E0, "DamageableSettings::healthType");
 static_assert(offsetof(DamageableSettings, health) == 0x1E4, "DamageableSettings::health");
 static_assert(offsetof(DamageableSettings, unk_0x1FC) == 0x1FC, "DamageableSettings::unk_0x1FC");
-static_assert(std::is_standard_layout<DamageableSettings>::value, "DamageableSettings standard layout");
+static_assert(sizeof(DamageableSettings) == 0x200, "DamageableSettings size");
 
 /// Class 0x56A "Breakable", parent 0x569.
-struct BreakableSettings {
+struct BreakableSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56A;
     using Parent = DamageableSettings;
 
-    /// Class 0x569 (inherited fields).
-    DamageableSettings base;
     std::uint8_t _pad_0x200[0x8];
     /// Pieces fly further on some hits.
     /// Offset 0x208, bool32 "Strong break".
@@ -3053,19 +2843,16 @@ struct BreakableSettings {
     /// Offset 0x234, float "Piece lifetime".
     float pieceLifetime;
 };
-static_assert(offsetof(BreakableSettings, base) == 0, "BreakableSettings::base");
 static_assert(offsetof(BreakableSettings, strongBreak) == 0x208, "BreakableSettings::strongBreak");
 static_assert(offsetof(BreakableSettings, breakForce) == 0x230, "BreakableSettings::breakForce");
 static_assert(offsetof(BreakableSettings, pieceLifetime) == 0x234, "BreakableSettings::pieceLifetime");
-static_assert(std::is_standard_layout<BreakableSettings>::value, "BreakableSettings standard layout");
+static_assert(sizeof(BreakableSettings) == 0x238, "BreakableSettings size");
 
 /// Class 0x291 "BreakableCrateBase", parent 0x56A.
-struct BreakableCrateBaseSettings {
+struct BreakableCrateBaseSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x291;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
     std::uint8_t _pad_0x238[0x320];
     /// Counts down to zero.
     /// Offset 0x558, float "Timer 1"; written by the game (runtime).
@@ -3078,19 +2865,16 @@ struct BreakableCrateBaseSettings {
     /// Offset 0x570, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(BreakableCrateBaseSettings, base) == 0, "BreakableCrateBaseSettings::base");
 static_assert(offsetof(BreakableCrateBaseSettings, timer1) == 0x558, "BreakableCrateBaseSettings::timer1");
 static_assert(offsetof(BreakableCrateBaseSettings, timer2) == 0x55C, "BreakableCrateBaseSettings::timer2");
 static_assert(offsetof(BreakableCrateBaseSettings, vector) == 0x570, "BreakableCrateBaseSettings::vector");
-static_assert(std::is_standard_layout<BreakableCrateBaseSettings>::value, "BreakableCrateBaseSettings standard layout");
+static_assert(sizeof(BreakableCrateBaseSettings) == 0x580, "BreakableCrateBaseSettings size");
 
 /// Class 0x292 "BreakableBombCrate", parent 0x291.
-struct BreakableBombCrateSettings {
+struct BreakableBombCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x292;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
     std::uint8_t _pad_0x580[0x20];
     /// A vector it works with.
     /// Offset 0x5A0, component(0x10) "Vector".
@@ -3099,18 +2883,15 @@ struct BreakableBombCrateSettings {
     /// Offset 0x5B0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(BreakableBombCrateSettings, base) == 0, "BreakableBombCrateSettings::base");
 static_assert(offsetof(BreakableBombCrateSettings, vector) == 0x5A0, "BreakableBombCrateSettings::vector");
 static_assert(offsetof(BreakableBombCrateSettings, timer) == 0x5B0, "BreakableBombCrateSettings::timer");
-static_assert(std::is_standard_layout<BreakableBombCrateSettings>::value, "BreakableBombCrateSettings standard layout");
+static_assert(sizeof(BreakableBombCrateSettings) == 0x5B4, "BreakableBombCrateSettings size");
 
 /// Class 0x296 "ActorBase", parent 0x47.
-struct ActorBaseSettings {
+struct ActorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x296;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Used by the script function actor_set_color.
     /// Offset 0x6C, u32 "Color".
@@ -3173,7 +2954,6 @@ struct ActorBaseSettings {
     /// Offset 0x480, u32.
     std::uint32_t unk_0x480;
 };
-static_assert(offsetof(ActorBaseSettings, base) == 0, "ActorBaseSettings::base");
 static_assert(offsetof(ActorBaseSettings, color) == 0x6C, "ActorBaseSettings::color");
 static_assert(offsetof(ActorBaseSettings, idleFaceHero) == 0x70, "ActorBaseSettings::idleFaceHero");
 static_assert(offsetof(ActorBaseSettings, unk_0x74) == 0x74, "ActorBaseSettings::unk_0x74");
@@ -3191,37 +2971,29 @@ static_assert(offsetof(ActorBaseSettings, unk_0x470) == 0x470, "ActorBaseSetting
 static_assert(offsetof(ActorBaseSettings, unk_0x474) == 0x474, "ActorBaseSettings::unk_0x474");
 static_assert(offsetof(ActorBaseSettings, unk_0x478) == 0x478, "ActorBaseSettings::unk_0x478");
 static_assert(offsetof(ActorBaseSettings, unk_0x480) == 0x480, "ActorBaseSettings::unk_0x480");
-static_assert(std::is_standard_layout<ActorBaseSettings>::value, "ActorBaseSettings standard layout");
+static_assert(sizeof(ActorBaseSettings) == 0x484, "ActorBaseSettings size");
 
 /// Class 0x2B6 "PadBase", parent 0x47.
-struct PadBaseSettings {
+struct PadBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2B6;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(PadBaseSettings, base) == 0, "PadBaseSettings::base");
-static_assert(std::is_standard_layout<PadBaseSettings>::value, "PadBaseSettings standard layout");
+static_assert(sizeof(PadBaseSettings) == 0x5C, "PadBaseSettings size");
 
 /// Class 0x2C5 "ShotTargetHook", parent 0x245.
-struct ShotTargetHookSettings {
+struct ShotTargetHookSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2C5;
     using Parent = ShotTargetBaseSettings;
 
-    /// Class 0x245 (inherited fields).
-    ShotTargetBaseSettings base;
 };
-static_assert(offsetof(ShotTargetHookSettings, base) == 0, "ShotTargetHookSettings::base");
-static_assert(std::is_standard_layout<ShotTargetHookSettings>::value, "ShotTargetHookSettings standard layout");
+static_assert(sizeof(ShotTargetHookSettings) == 0x98, "ShotTargetHookSettings size");
 
 /// Class 0x2C9 "aphelion_zoni", parent 0x47.
-struct AphelionZoniSettings {
+struct AphelionZoniSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2C9;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x5C];
     /// Offset 0xB8, text "Flyoff Prompt".
     Luna::TextId flyoffPrompt;
@@ -3307,8 +3079,8 @@ struct AphelionZoniSettings {
     /// Used by the script functions hero_ship_fly_in, hero_ship_fly_out.
     /// Offset 0x532, bool.
     std::uint8_t unk_0x532;
+    std::uint8_t _pad_0x533[0x1];  // explicit tail padding
 };
-static_assert(offsetof(AphelionZoniSettings, base) == 0, "AphelionZoniSettings::base");
 static_assert(offsetof(AphelionZoniSettings, flyoffPrompt) == 0xB8, "AphelionZoniSettings::flyoffPrompt");
 static_assert(offsetof(AphelionZoniSettings, unk_0xC4) == 0xC4, "AphelionZoniSettings::unk_0xC4");
 static_assert(offsetof(AphelionZoniSettings, unk_0xF8) == 0xF8, "AphelionZoniSettings::unk_0xF8");
@@ -3335,74 +3107,57 @@ static_assert(offsetof(AphelionZoniSettings, unk_0x50C) == 0x50C, "AphelionZoniS
 static_assert(offsetof(AphelionZoniSettings, unk_0x510) == 0x510, "AphelionZoniSettings::unk_0x510");
 static_assert(offsetof(AphelionZoniSettings, unk_0x531) == 0x531, "AphelionZoniSettings::unk_0x531");
 static_assert(offsetof(AphelionZoniSettings, unk_0x532) == 0x532, "AphelionZoniSettings::unk_0x532");
-static_assert(std::is_standard_layout<AphelionZoniSettings>::value, "AphelionZoniSettings standard layout");
+static_assert(sizeof(AphelionZoniSettings) == 0x534, "AphelionZoniSettings size");
 
 /// Class 0x2D0 "CameraSwayController", parent 0xCF.
-struct CameraSwayControllerSettings {
+struct CameraSwayControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D0;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x24];
     /// Offset 0x34, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x34;
 };
-static_assert(offsetof(CameraSwayControllerSettings, base) == 0, "CameraSwayControllerSettings::base");
 static_assert(offsetof(CameraSwayControllerSettings, unk_0x34) == 0x34, "CameraSwayControllerSettings::unk_0x34");
-static_assert(std::is_standard_layout<CameraSwayControllerSettings>::value, "CameraSwayControllerSettings standard layout");
+static_assert(sizeof(CameraSwayControllerSettings) == 0x38, "CameraSwayControllerSettings size");
 
 /// Class 0x2D3 "PlatformFloating", parent 0x201.
-struct PlatformFloatingSettings {
+struct PlatformFloatingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D3;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
 };
-static_assert(offsetof(PlatformFloatingSettings, base) == 0, "PlatformFloatingSettings::base");
-static_assert(std::is_standard_layout<PlatformFloatingSettings>::value, "PlatformFloatingSettings standard layout");
+static_assert(sizeof(PlatformFloatingSettings) == 0x120, "PlatformFloatingSettings size");
 
 /// Class 0x2D4 "BreakableMetalCrate", parent 0x291.
-struct BreakableMetalCrateSettings {
+struct BreakableMetalCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D4;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(BreakableMetalCrateSettings, base) == 0, "BreakableMetalCrateSettings::base");
-static_assert(std::is_standard_layout<BreakableMetalCrateSettings>::value, "BreakableMetalCrateSettings standard layout");
+static_assert(sizeof(BreakableMetalCrateSettings) == 0x580, "BreakableMetalCrateSettings size");
 
 /// Class 0x2E2 "camarggravtube", parent 0xD1.
-struct CamArgGravTubeSettings {
+struct CamArgGravTubeSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E2;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
 };
-static_assert(offsetof(CamArgGravTubeSettings, base) == 0, "CamArgGravTubeSettings::base");
-static_assert(std::is_standard_layout<CamArgGravTubeSettings>::value, "CamArgGravTubeSettings standard layout");
+static_assert(sizeof(CamArgGravTubeSettings) == 0x50, "CamArgGravTubeSettings size");
 
 /// Class 0x2E7 "BreakableAmmoCrate", parent 0x291.
-struct BreakableAmmoCrateSettings {
+struct BreakableAmmoCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E7;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(BreakableAmmoCrateSettings, base) == 0, "BreakableAmmoCrateSettings::base");
-static_assert(std::is_standard_layout<BreakableAmmoCrateSettings>::value, "BreakableAmmoCrateSettings standard layout");
+static_assert(sizeof(BreakableAmmoCrateSettings) == 0x580, "BreakableAmmoCrateSettings size");
 
 /// Class 0x2EC "machine burner", parent 0x47.
-struct MachineBurnerSettings {
+struct MachineBurnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2EC;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// For how long does the fire last ?
     /// Offset 0x70, float "Burn Duration".
@@ -3422,37 +3177,31 @@ struct MachineBurnerSettings {
     /// Offset 0x83, bool "Also Burner status (needs tests)".
     std::uint8_t alsoBurnerStatusNeedsTests;
 };
-static_assert(offsetof(MachineBurnerSettings, base) == 0, "MachineBurnerSettings::base");
 static_assert(offsetof(MachineBurnerSettings, burnDuration) == 0x70, "MachineBurnerSettings::burnDuration");
 static_assert(offsetof(MachineBurnerSettings, idleDuration) == 0x74, "MachineBurnerSettings::idleDuration");
 static_assert(offsetof(MachineBurnerSettings, timer) == 0x7C, "MachineBurnerSettings::timer");
 static_assert(offsetof(MachineBurnerSettings, burnStatus) == 0x82, "MachineBurnerSettings::burnStatus");
 static_assert(offsetof(MachineBurnerSettings, alsoBurnerStatusNeedsTests) == 0x83, "MachineBurnerSettings::alsoBurnerStatusNeedsTests");
-static_assert(std::is_standard_layout<MachineBurnerSettings>::value, "MachineBurnerSettings standard layout");
+static_assert(sizeof(MachineBurnerSettings) == 0x84, "MachineBurnerSettings size");
 
 /// Class 0x308 (unnamed in the .fields), parent 0x2B6.
-struct Class_0x308Settings {
+struct Class_0x308Settings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x308;
     using Parent = PadBaseSettings;
 
-    /// Class 0x2B6 (inherited fields).
-    PadBaseSettings base;
     std::uint8_t _pad_0x5C[0xCC];
     /// Counts down to zero.
     /// Offset 0x128, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x308Settings, base) == 0, "Class_0x308Settings::base");
 static_assert(offsetof(Class_0x308Settings, timer) == 0x128, "Class_0x308Settings::timer");
-static_assert(std::is_standard_layout<Class_0x308Settings>::value, "Class_0x308Settings standard layout");
+static_assert(sizeof(Class_0x308Settings) == 0x12C, "Class_0x308Settings size");
 
 /// Class 0x30C (unnamed in the .fields), parent 0x148.
-struct Class_0x30CSettings {
+struct Class_0x30CSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x30C;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x44];
     /// A vector it works with.
     /// Offset 0xE0, component(0x10) "Vector 1".
@@ -3461,34 +3210,28 @@ struct Class_0x30CSettings {
     /// Offset 0xF0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x30CSettings, base) == 0, "Class_0x30CSettings::base");
 static_assert(offsetof(Class_0x30CSettings, vector1) == 0xE0, "Class_0x30CSettings::vector1");
 static_assert(offsetof(Class_0x30CSettings, vector2) == 0xF0, "Class_0x30CSettings::vector2");
-static_assert(std::is_standard_layout<Class_0x30CSettings>::value, "Class_0x30CSettings standard layout");
+static_assert(sizeof(Class_0x30CSettings) == 0x100, "Class_0x30CSettings size");
 
 /// Class 0x30D (unnamed in the .fields), parent 0x47.
-struct Class_0x30DSettings {
+struct Class_0x30DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x30D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x2C];
     /// Counts down to zero.
     /// Offset 0x88, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x30DSettings, base) == 0, "Class_0x30DSettings::base");
 static_assert(offsetof(Class_0x30DSettings, timer) == 0x88, "Class_0x30DSettings::timer");
-static_assert(std::is_standard_layout<Class_0x30DSettings>::value, "Class_0x30DSettings standard layout");
+static_assert(sizeof(Class_0x30DSettings) == 0x8C, "Class_0x30DSettings size");
 
 /// Class 0x315 (unnamed in the .fields), parent 0x47.
-struct Class_0x315Settings {
+struct Class_0x315Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x315;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x94];
     /// Counts down to zero.
     /// Offset 0xF0, float "Timer 1"; written by the game (runtime).
@@ -3497,76 +3240,61 @@ struct Class_0x315Settings {
     /// Offset 0xF4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x315Settings, base) == 0, "Class_0x315Settings::base");
 static_assert(offsetof(Class_0x315Settings, timer1) == 0xF0, "Class_0x315Settings::timer1");
 static_assert(offsetof(Class_0x315Settings, timer2) == 0xF4, "Class_0x315Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x315Settings>::value, "Class_0x315Settings standard layout");
+static_assert(sizeof(Class_0x315Settings) == 0xF8, "Class_0x315Settings size");
 
 /// Class 0x316 "HazardFlameColumn", parent 0x47.
-struct HazardFlameColumnSettings {
+struct HazardFlameColumnSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x316;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xF4];
     /// Path the burner moves along
     /// Offset 0x150, Path "Move Path".
     Luna::Handle<Luna::Ref::Path> movePath;
 };
-static_assert(offsetof(HazardFlameColumnSettings, base) == 0, "HazardFlameColumnSettings::base");
 static_assert(offsetof(HazardFlameColumnSettings, movePath) == 0x150, "HazardFlameColumnSettings::movePath");
-static_assert(std::is_standard_layout<HazardFlameColumnSettings>::value, "HazardFlameColumnSettings standard layout");
+static_assert(sizeof(HazardFlameColumnSettings) == 0x154, "HazardFlameColumnSettings size");
 
 /// Class 0x318 (unnamed in the .fields), parent 0x201.
-struct Class_0x318Settings {
+struct Class_0x318Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x318;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     /// Joint of the Moby.
     /// Offset 0x120, u32 "Joint".
     std::uint32_t joint;
 };
-static_assert(offsetof(Class_0x318Settings, base) == 0, "Class_0x318Settings::base");
 static_assert(offsetof(Class_0x318Settings, joint) == 0x120, "Class_0x318Settings::joint");
-static_assert(std::is_standard_layout<Class_0x318Settings>::value, "Class_0x318Settings standard layout");
+static_assert(sizeof(Class_0x318Settings) == 0x124, "Class_0x318Settings size");
 
 /// Class 0x319 "GrindRailElectroRing", parent 0x47.
-struct GrindRailElectroRingSettings {
+struct GrindRailElectroRingSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x319;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(GrindRailElectroRingSettings, base) == 0, "GrindRailElectroRingSettings::base");
-static_assert(std::is_standard_layout<GrindRailElectroRingSettings>::value, "GrindRailElectroRingSettings standard layout");
+static_assert(sizeof(GrindRailElectroRingSettings) == 0x5C, "GrindRailElectroRingSettings size");
 
 /// Class 0x31C (unnamed in the .fields), parent 0x47.
-struct Class_0x31CSettings {
+struct Class_0x31CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x31C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x104];
     /// A vector it works with.
     /// Offset 0x160, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x31CSettings, base) == 0, "Class_0x31CSettings::base");
 static_assert(offsetof(Class_0x31CSettings, vector) == 0x160, "Class_0x31CSettings::vector");
-static_assert(std::is_standard_layout<Class_0x31CSettings>::value, "Class_0x31CSettings standard layout");
+static_assert(sizeof(Class_0x31CSettings) == 0x170, "Class_0x31CSettings size");
 
 /// Class 0x333 "CamArgOpeningView", parent 0xD1.
-struct CamArgOpeningViewSettings {
+struct CamArgOpeningViewSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x333;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
     std::uint8_t _pad_0x50[0x10];
     /// <=0 uses game's default FoV
     /// Offset 0x60, float "Field of view".
@@ -3575,19 +3303,17 @@ struct CamArgOpeningViewSettings {
     /// 1 on three quarters.
     /// Offset 0x64, bool "Opening Camera?".
     std::uint8_t openingCamera;
+    std::uint8_t _pad_0x65[0x3];  // explicit tail padding
 };
-static_assert(offsetof(CamArgOpeningViewSettings, base) == 0, "CamArgOpeningViewSettings::base");
 static_assert(offsetof(CamArgOpeningViewSettings, fieldOfView) == 0x60, "CamArgOpeningViewSettings::fieldOfView");
 static_assert(offsetof(CamArgOpeningViewSettings, openingCamera) == 0x64, "CamArgOpeningViewSettings::openingCamera");
-static_assert(std::is_standard_layout<CamArgOpeningViewSettings>::value, "CamArgOpeningViewSettings standard layout");
+static_assert(sizeof(CamArgOpeningViewSettings) == 0x68, "CamArgOpeningViewSettings size");
 
 /// Class 0x337 "SimplePathFollower", parent 0x47.
-struct SimplePathFollowerSettings {
+struct SimplePathFollowerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x337;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xB4];
     /// The path followed.
     /// Offset 0x110, Path "Path followed".
@@ -3603,36 +3329,30 @@ struct SimplePathFollowerSettings {
     /// Offset 0x154, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(SimplePathFollowerSettings, base) == 0, "SimplePathFollowerSettings::base");
 static_assert(offsetof(SimplePathFollowerSettings, pathFollowed) == 0x110, "SimplePathFollowerSettings::pathFollowed");
 static_assert(offsetof(SimplePathFollowerSettings, speedLikeValue) == 0x130, "SimplePathFollowerSettings::speedLikeValue");
 static_assert(offsetof(SimplePathFollowerSettings, angleLikeValue) == 0x14C, "SimplePathFollowerSettings::angleLikeValue");
 static_assert(offsetof(SimplePathFollowerSettings, timer) == 0x154, "SimplePathFollowerSettings::timer");
-static_assert(std::is_standard_layout<SimplePathFollowerSettings>::value, "SimplePathFollowerSettings standard layout");
+static_assert(sizeof(SimplePathFollowerSettings) == 0x158, "SimplePathFollowerSettings size");
 
 /// Class 0x33A (unnamed in the .fields), parent 0x47.
-struct Class_0x33ASettings {
+struct Class_0x33ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x33A;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x44];
     /// A vector it works with.
     /// Offset 0xA0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x33ASettings, base) == 0, "Class_0x33ASettings::base");
 static_assert(offsetof(Class_0x33ASettings, vector) == 0xA0, "Class_0x33ASettings::vector");
-static_assert(std::is_standard_layout<Class_0x33ASettings>::value, "Class_0x33ASettings standard layout");
+static_assert(sizeof(Class_0x33ASettings) == 0xB0, "Class_0x33ASettings size");
 
 /// Class 0x33B (unnamed in the .fields), parent 0x154.
-struct Class_0x33BSettings {
+struct Class_0x33BSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x33B;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0xB4];
     /// A vector it works with.
     /// Offset 0x220, component(0x10) "Vector 1".
@@ -3642,18 +3362,15 @@ struct Class_0x33BSettings {
     /// Offset 0x1260, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x33BSettings, base) == 0, "Class_0x33BSettings::base");
 static_assert(offsetof(Class_0x33BSettings, vector1) == 0x220, "Class_0x33BSettings::vector1");
 static_assert(offsetof(Class_0x33BSettings, vector2) == 0x1260, "Class_0x33BSettings::vector2");
-static_assert(std::is_standard_layout<Class_0x33BSettings>::value, "Class_0x33BSettings standard layout");
+static_assert(sizeof(Class_0x33BSettings) == 0x1270, "Class_0x33BSettings size");
 
 /// Class 0x33D (unnamed in the .fields), parent 0xCF.
-struct Class_0x33DSettings {
+struct Class_0x33DSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x33D;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x20];
     /// A vector it works with.
     /// Offset 0x30, component(0x10) "Vector 1".
@@ -3662,61 +3379,49 @@ struct Class_0x33DSettings {
     /// Offset 0x40, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x33DSettings, base) == 0, "Class_0x33DSettings::base");
 static_assert(offsetof(Class_0x33DSettings, vector1) == 0x30, "Class_0x33DSettings::vector1");
 static_assert(offsetof(Class_0x33DSettings, vector2) == 0x40, "Class_0x33DSettings::vector2");
-static_assert(std::is_standard_layout<Class_0x33DSettings>::value, "Class_0x33DSettings standard layout");
+static_assert(sizeof(Class_0x33DSettings) == 0x50, "Class_0x33DSettings size");
 
 /// Class 0x34E (unnamed in the .fields), parent 0x47.
-struct Class_0x34ESettings {
+struct Class_0x34ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x34E;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x8];
     /// Counts down to zero.
     /// Offset 0x64, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x34ESettings, base) == 0, "Class_0x34ESettings::base");
 static_assert(offsetof(Class_0x34ESettings, timer) == 0x64, "Class_0x34ESettings::timer");
-static_assert(std::is_standard_layout<Class_0x34ESettings>::value, "Class_0x34ESettings standard layout");
+static_assert(sizeof(Class_0x34ESettings) == 0x68, "Class_0x34ESettings size");
 
 /// Class 0x358 "tj_ago_arena_crowd", parent 0x47.
-struct TjAgoArenaCrowdSettings {
+struct TjAgoArenaCrowdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x358;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(TjAgoArenaCrowdSettings, base) == 0, "TjAgoArenaCrowdSettings::base");
-static_assert(std::is_standard_layout<TjAgoArenaCrowdSettings>::value, "TjAgoArenaCrowdSettings standard layout");
+static_assert(sizeof(TjAgoArenaCrowdSettings) == 0x5C, "TjAgoArenaCrowdSettings size");
 
 /// Class 0x35B (unnamed in the .fields), parent 0xCF.
-struct Class_0x35BSettings {
+struct Class_0x35BSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x35B;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Counts down to zero.
     /// Offset 0x14, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x35BSettings, base) == 0, "Class_0x35BSettings::base");
 static_assert(offsetof(Class_0x35BSettings, timer) == 0x14, "Class_0x35BSettings::timer");
-static_assert(std::is_standard_layout<Class_0x35BSettings>::value, "Class_0x35BSettings standard layout");
+static_assert(sizeof(Class_0x35BSettings) == 0x18, "Class_0x35BSettings size");
 
 /// Class 0x35E "CarSpawner", parent 0xCF.
-struct CarSpawnerSettings {
+struct CarSpawnerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x35E;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     /// Offset 0x10, u8 "Active"; written by the game (runtime).
     Luna::ReadOnly<std::uint8_t> active;
     std::uint8_t _pad_0x11[0x3];
@@ -3747,10 +3452,10 @@ struct CarSpawnerSettings {
     std::uint8_t extraUpdate;
     /// Offset 0x54, bool "Start active".
     std::uint8_t startActive;
+    std::uint8_t _pad_0x55[0x3];  // explicit tail padding
 
     // Omitted [0xC, float] "Range": in the parent's bytes (inherited fields belong to the parent) (.fields line 1010).
 };
-static_assert(offsetof(CarSpawnerSettings, base) == 0, "CarSpawnerSettings::base");
 static_assert(offsetof(CarSpawnerSettings, active) == 0x10, "CarSpawnerSettings::active");
 static_assert(offsetof(CarSpawnerSettings, path) == 0x14, "CarSpawnerSettings::path");
 static_assert(offsetof(CarSpawnerSettings, objects) == 0x18, "CarSpawnerSettings::objects");
@@ -3762,15 +3467,13 @@ static_assert(offsetof(CarSpawnerSettings, speed) == 0x3C, "CarSpawnerSettings::
 static_assert(offsetof(CarSpawnerSettings, startDistance) == 0x48, "CarSpawnerSettings::startDistance");
 static_assert(offsetof(CarSpawnerSettings, extraUpdate) == 0x53, "CarSpawnerSettings::extraUpdate");
 static_assert(offsetof(CarSpawnerSettings, startActive) == 0x54, "CarSpawnerSettings::startActive");
-static_assert(std::is_standard_layout<CarSpawnerSettings>::value, "CarSpawnerSettings standard layout");
+static_assert(sizeof(CarSpawnerSettings) == 0x58, "CarSpawnerSettings size");
 
 /// Class 0x360 "CamArgFixed", parent 0xD1.
-struct CamArgFixedSettings {
+struct CamArgFixedSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x360;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
     std::uint8_t _pad_0x50[0x10];
     /// <=0 use game's default FoV.
     /// (In degrees)
@@ -3779,29 +3482,23 @@ struct CamArgFixedSettings {
     /// Offset 0x64, u32.
     std::uint32_t unk_0x64;
 };
-static_assert(offsetof(CamArgFixedSettings, base) == 0, "CamArgFixedSettings::base");
 static_assert(offsetof(CamArgFixedSettings, fieldOfView) == 0x60, "CamArgFixedSettings::fieldOfView");
 static_assert(offsetof(CamArgFixedSettings, unk_0x64) == 0x64, "CamArgFixedSettings::unk_0x64");
-static_assert(std::is_standard_layout<CamArgFixedSettings>::value, "CamArgFixedSettings standard layout");
+static_assert(sizeof(CamArgFixedSettings) == 0x68, "CamArgFixedSettings size");
 
 /// Class 0x366 "TurretBase", parent 0x47.
-struct TurretBaseSettings {
+struct TurretBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x366;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(TurretBaseSettings, base) == 0, "TurretBaseSettings::base");
-static_assert(std::is_standard_layout<TurretBaseSettings>::value, "TurretBaseSettings standard layout");
+static_assert(sizeof(TurretBaseSettings) == 0x5C, "TurretBaseSettings size");
 
 /// Class 0x369 "SoundEmitter", parent 0xCF.
-struct SoundEmitterSettings {
+struct SoundEmitterSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x369;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Plays at the controller.
     /// Offset 0x14, sound "Sound".
@@ -3816,21 +3513,18 @@ struct SoundEmitterSettings {
     /// Offset 0x24, s32 "Sound handle"; written by the game (runtime).
     Luna::ReadOnly<std::int32_t> soundHandle;
 };
-static_assert(offsetof(SoundEmitterSettings, base) == 0, "SoundEmitterSettings::base");
 static_assert(offsetof(SoundEmitterSettings, sound) == 0x14, "SoundEmitterSettings::sound");
 static_assert(offsetof(SoundEmitterSettings, environments) == 0x18, "SoundEmitterSettings::environments");
 static_assert(offsetof(SoundEmitterSettings, playing) == 0x1C, "SoundEmitterSettings::playing");
 static_assert(offsetof(SoundEmitterSettings, state) == 0x20, "SoundEmitterSettings::state");
 static_assert(offsetof(SoundEmitterSettings, soundHandle) == 0x24, "SoundEmitterSettings::soundHandle");
-static_assert(std::is_standard_layout<SoundEmitterSettings>::value, "SoundEmitterSettings standard layout");
+static_assert(sizeof(SoundEmitterSettings) == 0x28, "SoundEmitterSettings size");
 
 /// Class 0x36C (unnamed in the .fields), parent 0x47.
-struct Class_0x36CSettings {
+struct Class_0x36CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x36C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
     /// Offset 0x80, component(0x10) "Vector 1".
@@ -3847,20 +3541,17 @@ struct Class_0x36CSettings {
     /// Offset 0xD4, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x36CSettings, base) == 0, "Class_0x36CSettings::base");
 static_assert(offsetof(Class_0x36CSettings, vector1) == 0x80, "Class_0x36CSettings::vector1");
 static_assert(offsetof(Class_0x36CSettings, vector2) == 0xB0, "Class_0x36CSettings::vector2");
 static_assert(offsetof(Class_0x36CSettings, timer) == 0xC0, "Class_0x36CSettings::timer");
 static_assert(offsetof(Class_0x36CSettings, damage) == 0xD4, "Class_0x36CSettings::damage");
-static_assert(std::is_standard_layout<Class_0x36CSettings>::value, "Class_0x36CSettings standard layout");
+static_assert(sizeof(Class_0x36CSettings) == 0xD8, "Class_0x36CSettings size");
 
 /// Class 0x36F "PlatformGrappleTwoAxis", parent 0x4D.
-struct PlatformGrappleTwoAxisSettings {
+struct PlatformGrappleTwoAxisSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x36F;
     using Parent = PlatformGrappleBaseSettings;
 
-    /// Class 0x4D (inherited fields).
-    PlatformGrappleBaseSettings base;
     std::uint8_t _pad_0x5C[0x464];
     /// A vector it works with.
     /// Offset 0x4C0, component(0x10) "Vector".
@@ -3871,71 +3562,56 @@ struct PlatformGrappleTwoAxisSettings {
     /// Offset 0x4E4, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x4E4;
 };
-static_assert(offsetof(PlatformGrappleTwoAxisSettings, base) == 0, "PlatformGrappleTwoAxisSettings::base");
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, vector) == 0x4C0, "PlatformGrappleTwoAxisSettings::vector");
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, unk_0x4E0) == 0x4E0, "PlatformGrappleTwoAxisSettings::unk_0x4E0");
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, unk_0x4E4) == 0x4E4, "PlatformGrappleTwoAxisSettings::unk_0x4E4");
-static_assert(std::is_standard_layout<PlatformGrappleTwoAxisSettings>::value, "PlatformGrappleTwoAxisSettings standard layout");
+static_assert(sizeof(PlatformGrappleTwoAxisSettings) == 0x4E8, "PlatformGrappleTwoAxisSettings size");
 
 /// Class 0x371 "EnemyGroupController", parent 0xCF.
-struct EnemyGroupControllerSettings {
+struct EnemyGroupControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x371;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x8C];
     /// Offset 0x9C, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x9C;
 };
-static_assert(offsetof(EnemyGroupControllerSettings, base) == 0, "EnemyGroupControllerSettings::base");
 static_assert(offsetof(EnemyGroupControllerSettings, unk_0x9C) == 0x9C, "EnemyGroupControllerSettings::unk_0x9C");
-static_assert(std::is_standard_layout<EnemyGroupControllerSettings>::value, "EnemyGroupControllerSettings standard layout");
+static_assert(sizeof(EnemyGroupControllerSettings) == 0xA0, "EnemyGroupControllerSettings size");
 
 /// Class 0x373 "TempCollisionDisable", parent 0x47.
-struct TempCollisionDisableSettings {
+struct TempCollisionDisableSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x373;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(TempCollisionDisableSettings, base) == 0, "TempCollisionDisableSettings::base");
-static_assert(std::is_standard_layout<TempCollisionDisableSettings>::value, "TempCollisionDisableSettings standard layout");
+static_assert(sizeof(TempCollisionDisableSettings) == 0x5C, "TempCollisionDisableSettings size");
 
 /// Class 0x384 "PlatformBoltCrank", parent 0x47.
-struct PlatformBoltCrankSettings {
+struct PlatformBoltCrankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x384;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// The bolt crank that drives the platform.
     /// Offset 0x5C, Moby "Bolt crank".
     Luna::Handle<Luna::Ref::Moby> boltCrank;
 };
-static_assert(offsetof(PlatformBoltCrankSettings, base) == 0, "PlatformBoltCrankSettings::base");
 static_assert(offsetof(PlatformBoltCrankSettings, boltCrank) == 0x5C, "PlatformBoltCrankSettings::boltCrank");
-static_assert(std::is_standard_layout<PlatformBoltCrankSettings>::value, "PlatformBoltCrankSettings standard layout");
+static_assert(sizeof(PlatformBoltCrankSettings) == 0x60, "PlatformBoltCrankSettings size");
 
 /// Class 0x388 "ShakingPlant", parent 0x47.
-struct ShakingPlantSettings {
+struct ShakingPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x388;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(ShakingPlantSettings, base) == 0, "ShakingPlantSettings::base");
-static_assert(std::is_standard_layout<ShakingPlantSettings>::value, "ShakingPlantSettings standard layout");
+static_assert(sizeof(ShakingPlantSettings) == 0x5C, "ShakingPlantSettings size");
 
 /// Class 0x391 "SimpleMotion", parent 0x47.
-struct SimpleMotionSettings {
+struct SimpleMotionSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x391;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Used by the script functions simplemotion_set_dest, simplemotion_set_offset.
     /// Offset 0x60, float.
@@ -3953,16 +3629,15 @@ struct SimpleMotionSettings {
     /// Offset 0x70, float "Speed".
     float speed;
 };
-static_assert(offsetof(SimpleMotionSettings, base) == 0, "SimpleMotionSettings::base");
 static_assert(offsetof(SimpleMotionSettings, unk_0x60) == 0x60, "SimpleMotionSettings::unk_0x60");
 static_assert(offsetof(SimpleMotionSettings, unk_0x64) == 0x64, "SimpleMotionSettings::unk_0x64");
 static_assert(offsetof(SimpleMotionSettings, unk_0x68) == 0x68, "SimpleMotionSettings::unk_0x68");
 static_assert(offsetof(SimpleMotionSettings, unk_0x6C) == 0x6C, "SimpleMotionSettings::unk_0x6C");
 static_assert(offsetof(SimpleMotionSettings, speed) == 0x70, "SimpleMotionSettings::speed");
-static_assert(std::is_standard_layout<SimpleMotionSettings>::value, "SimpleMotionSettings standard layout");
+static_assert(sizeof(SimpleMotionSettings) == 0x74, "SimpleMotionSettings size");
 
 /// Class 0x3A7 "PromptTeleporter", parent 0x47.
-struct PromptTeleporterSettings {
+struct PromptTeleporterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3A7;
     using Parent = MobyBaseUpdateSettings;
 
@@ -3995,8 +3670,6 @@ struct PromptTeleporterSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x1C];
     /// Offset 0x78, Volume "Destination volume".
     Luna::Handle<Luna::Ref::Volume> destinationVolume;
@@ -4025,22 +3698,19 @@ static_assert(offsetof(PromptTeleporterSettings::Component_0x80, prompt3DDistanc
 static_assert(offsetof(PromptTeleporterSettings::Component_0x80, promptEnabled) == 0x95, "PromptTeleporterSettings::Component_0x80::promptEnabled");
 static_assert(offsetof(PromptTeleporterSettings::Component_0x80, promptShowing) == 0x96, "PromptTeleporterSettings::Component_0x80::promptShowing");
 static_assert(offsetof(PromptTeleporterSettings::Component_0x80, promptButtonState) == 0x97, "PromptTeleporterSettings::Component_0x80::promptButtonState");
-static_assert(offsetof(PromptTeleporterSettings, base) == 0, "PromptTeleporterSettings::base");
 static_assert(offsetof(PromptTeleporterSettings, destinationVolume) == 0x78, "PromptTeleporterSettings::destinationVolume");
 static_assert(offsetof(PromptTeleporterSettings, prompt) == 0x80, "PromptTeleporterSettings::prompt");
 static_assert(offsetof(PromptTeleporterSettings, unk_0x138) == 0x138, "PromptTeleporterSettings::unk_0x138");
 static_assert(offsetof(PromptTeleporterSettings, unk_0x139) == 0x139, "PromptTeleporterSettings::unk_0x139");
 static_assert(offsetof(PromptTeleporterSettings, unk_0x13A) == 0x13A, "PromptTeleporterSettings::unk_0x13A");
 static_assert(offsetof(PromptTeleporterSettings, unk_0x13B) == 0x13B, "PromptTeleporterSettings::unk_0x13B");
-static_assert(std::is_standard_layout<PromptTeleporterSettings>::value, "PromptTeleporterSettings standard layout");
+static_assert(sizeof(PromptTeleporterSettings) == 0x13C, "PromptTeleporterSettings size");
 
 /// Class 0x3B0 "PadFling", parent 0x2B6.
-struct PadFlingSettings {
+struct PadFlingSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B0;
     using Parent = PadBaseSettings;
 
-    /// Class 0x2B6 (inherited fields).
-    PadBaseSettings base;
     std::uint8_t _pad_0x5C[0x60];
     /// Offset 0xBC, text "Prompt text".
     Luna::TextId promptText;
@@ -4053,47 +3723,38 @@ struct PadFlingSettings {
     /// Offset 0xCC, float "Flight tuning".
     float flightTuning;
 };
-static_assert(offsetof(PadFlingSettings, base) == 0, "PadFlingSettings::base");
 static_assert(offsetof(PadFlingSettings, promptText) == 0xBC, "PadFlingSettings::promptText");
 static_assert(offsetof(PadFlingSettings, landVolume) == 0xC0, "PadFlingSettings::landVolume");
 static_assert(offsetof(PadFlingSettings, flightPath) == 0xC4, "PadFlingSettings::flightPath");
 static_assert(offsetof(PadFlingSettings, cameraDuringTheFlight) == 0xC8, "PadFlingSettings::cameraDuringTheFlight");
 static_assert(offsetof(PadFlingSettings, flightTuning) == 0xCC, "PadFlingSettings::flightTuning");
-static_assert(std::is_standard_layout<PadFlingSettings>::value, "PadFlingSettings standard layout");
+static_assert(sizeof(PadFlingSettings) == 0xD0, "PadFlingSettings size");
 
 /// Class 0x3B1 "SpawnerBase", parent 0x47.
-struct SpawnerBaseSettings {
+struct SpawnerBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B1;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x2C];
     /// Offset 0x88, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x88;
 };
-static_assert(offsetof(SpawnerBaseSettings, base) == 0, "SpawnerBaseSettings::base");
 static_assert(offsetof(SpawnerBaseSettings, unk_0x88) == 0x88, "SpawnerBaseSettings::unk_0x88");
-static_assert(std::is_standard_layout<SpawnerBaseSettings>::value, "SpawnerBaseSettings standard layout");
+static_assert(sizeof(SpawnerBaseSettings) == 0x8C, "SpawnerBaseSettings size");
 
 /// Class 0x3B2 "VendorWeapon", parent 0x220.
-struct VendorWeaponSettings {
+struct VendorWeaponSettings : VendorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B2;
     using Parent = VendorBaseSettings;
 
-    /// Class 0x220 (inherited fields).
-    VendorBaseSettings base;
 };
-static_assert(offsetof(VendorWeaponSettings, base) == 0, "VendorWeaponSettings::base");
-static_assert(std::is_standard_layout<VendorWeaponSettings>::value, "VendorWeaponSettings standard layout");
+static_assert(sizeof(VendorWeaponSettings) == 0x2A8, "VendorWeaponSettings size");
 
 /// Class 0x3B8 (unnamed in the .fields), parent 0x47.
-struct Class_0x3B8Settings {
+struct Class_0x3B8Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B8;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Counts down to zero.
     /// Offset 0x60, float "Timer"; written by the game (runtime).
@@ -4103,18 +3764,15 @@ struct Class_0x3B8Settings {
     /// Offset 0x68, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
 };
-static_assert(offsetof(Class_0x3B8Settings, base) == 0, "Class_0x3B8Settings::base");
 static_assert(offsetof(Class_0x3B8Settings, timer) == 0x60, "Class_0x3B8Settings::timer");
 static_assert(offsetof(Class_0x3B8Settings, factor) == 0x68, "Class_0x3B8Settings::factor");
-static_assert(std::is_standard_layout<Class_0x3B8Settings>::value, "Class_0x3B8Settings standard layout");
+static_assert(sizeof(Class_0x3B8Settings) == 0x6C, "Class_0x3B8Settings size");
 
 /// Class 0x548 "Door", parent 0x47.
-struct DoorSettings {
+struct DoorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x548;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x70;
@@ -4138,7 +3796,6 @@ struct DoorSettings {
     /// Offset 0x108, float "Speed-like value".
     float speedLikeValue;
 };
-static_assert(offsetof(DoorSettings, base) == 0, "DoorSettings::base");
 static_assert(offsetof(DoorSettings, unk_0x70) == 0x70, "DoorSettings::unk_0x70");
 static_assert(offsetof(DoorSettings, openVolume) == 0xE8, "DoorSettings::openVolume");
 static_assert(offsetof(DoorSettings, closeVolume) == 0xEC, "DoorSettings::closeVolume");
@@ -4146,15 +3803,13 @@ static_assert(offsetof(DoorSettings, buttonGroupsOpen) == 0xF0, "DoorSettings::b
 static_assert(offsetof(DoorSettings, unk_0xF4) == 0xF4, "DoorSettings::unk_0xF4");
 static_assert(offsetof(DoorSettings, unk_0xFC) == 0xFC, "DoorSettings::unk_0xFC");
 static_assert(offsetof(DoorSettings, speedLikeValue) == 0x108, "DoorSettings::speedLikeValue");
-static_assert(std::is_standard_layout<DoorSettings>::value, "DoorSettings standard layout");
+static_assert(sizeof(DoorSettings) == 0x10C, "DoorSettings size");
 
 /// Class 0x3BB "DoorSlide", parent 0x548.
-struct DoorSlideSettings {
+struct DoorSlideSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x3BB;
     using Parent = DoorSettings;
 
-    /// Class 0x548 (inherited fields).
-    DoorSettings base;
     std::uint8_t _pad_0x10C[0x44];
     /// Volume that triggers the beginning of the closing animation
     /// Offset 0x150, Volume "Close Door Trigger".
@@ -4163,10 +3818,9 @@ struct DoorSlideSettings {
     /// Offset 0x158, float "Close Speed?".
     float closeSpeed;
 };
-static_assert(offsetof(DoorSlideSettings, base) == 0, "DoorSlideSettings::base");
 static_assert(offsetof(DoorSlideSettings, closeDoorTrigger) == 0x150, "DoorSlideSettings::closeDoorTrigger");
 static_assert(offsetof(DoorSlideSettings, closeSpeed) == 0x158, "DoorSlideSettings::closeSpeed");
-static_assert(std::is_standard_layout<DoorSlideSettings>::value, "DoorSlideSettings standard layout");
+static_assert(sizeof(DoorSlideSettings) == 0x15C, "DoorSlideSettings size");
 
 /// Class 0x3C0 (unnamed in the .fields), parent 0x274.
 /// Note: parent 0x274 is not in the .fields; its bytes are padding.
@@ -4184,15 +3838,13 @@ struct Class_0x3C0Settings {
 };
 static_assert(offsetof(Class_0x3C0Settings, vector) == 0x1B0, "Class_0x3C0Settings::vector");
 static_assert(offsetof(Class_0x3C0Settings, timer) == 0x1C4, "Class_0x3C0Settings::timer");
-static_assert(std::is_standard_layout<Class_0x3C0Settings>::value, "Class_0x3C0Settings standard layout");
+static_assert(sizeof(Class_0x3C0Settings) == 0x1C8, "Class_0x3C0Settings size");
 
 /// Class 0x3C8 "DropShipBase", parent 0x47.
-struct DropShipBaseSettings {
+struct DropShipBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3C8;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x44];
     /// A vector it works with.
     /// Offset 0xA0, component(0x10) "Vector 1".
@@ -4209,43 +3861,34 @@ struct DropShipBaseSettings {
     /// Offset 0x108, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x108;
 };
-static_assert(offsetof(DropShipBaseSettings, base) == 0, "DropShipBaseSettings::base");
 static_assert(offsetof(DropShipBaseSettings, vector1) == 0xA0, "DropShipBaseSettings::vector1");
 static_assert(offsetof(DropShipBaseSettings, vector2) == 0xB0, "DropShipBaseSettings::vector2");
 static_assert(offsetof(DropShipBaseSettings, unk_0xF8) == 0xF8, "DropShipBaseSettings::unk_0xF8");
 static_assert(offsetof(DropShipBaseSettings, unk_0x104) == 0x104, "DropShipBaseSettings::unk_0x104");
 static_assert(offsetof(DropShipBaseSettings, unk_0x108) == 0x108, "DropShipBaseSettings::unk_0x108");
-static_assert(std::is_standard_layout<DropShipBaseSettings>::value, "DropShipBaseSettings standard layout");
+static_assert(sizeof(DropShipBaseSettings) == 0x10C, "DropShipBaseSettings size");
 
 /// Class 0x3CC "swingcam", parent 0xD1.
-struct SwingCamSettings {
+struct SwingCamSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CC;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
 };
-static_assert(offsetof(SwingCamSettings, base) == 0, "SwingCamSettings::base");
-static_assert(std::is_standard_layout<SwingCamSettings>::value, "SwingCamSettings standard layout");
+static_assert(sizeof(SwingCamSettings) == 0x50, "SwingCamSettings size");
 
 /// Class 0x3CD "ShotTargetHang", parent 0x245.
-struct ShotTargetHangSettings {
+struct ShotTargetHangSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CD;
     using Parent = ShotTargetBaseSettings;
 
-    /// Class 0x245 (inherited fields).
-    ShotTargetBaseSettings base;
 };
-static_assert(offsetof(ShotTargetHangSettings, base) == 0, "ShotTargetHangSettings::base");
-static_assert(std::is_standard_layout<ShotTargetHangSettings>::value, "ShotTargetHangSettings standard layout");
+static_assert(sizeof(ShotTargetHangSettings) == 0x98, "ShotTargetHangSettings size");
 
 /// Class 0x3D0 "FxController", parent 0xCF.
-struct FxControllerSettings {
+struct FxControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3D0;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// The effect to play.
     /// Offset 0x14, effect "Effect".
@@ -4315,7 +3958,6 @@ struct FxControllerSettings {
     /// Offset 0x150, component(0x38) "Camera shake".
     std::uint8_t cameraShake[0x38];
 };
-static_assert(offsetof(FxControllerSettings, base) == 0, "FxControllerSettings::base");
 static_assert(offsetof(FxControllerSettings, effect) == 0x14, "FxControllerSettings::effect");
 static_assert(offsetof(FxControllerSettings, alternateEffect) == 0x18, "FxControllerSettings::alternateEffect");
 static_assert(offsetof(FxControllerSettings, startActive) == 0x1C, "FxControllerSettings::startActive");
@@ -4343,26 +3985,21 @@ static_assert(offsetof(FxControllerSettings, activatedAt) == 0xB0, "FxController
 static_assert(offsetof(FxControllerSettings, nextRetrigger) == 0xBC, "FxControllerSettings::nextRetrigger");
 static_assert(offsetof(FxControllerSettings, stopTime) == 0xC0, "FxControllerSettings::stopTime");
 static_assert(offsetof(FxControllerSettings, cameraShake) == 0x150, "FxControllerSettings::cameraShake");
-static_assert(std::is_standard_layout<FxControllerSettings>::value, "FxControllerSettings standard layout");
+static_assert(sizeof(FxControllerSettings) == 0x188, "FxControllerSettings size");
 
 /// Class 0x3E7 "PhysicsObject", parent 0x47.
-struct PhysicsObjectSettings {
+struct PhysicsObjectSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E7;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(PhysicsObjectSettings, base) == 0, "PhysicsObjectSettings::base");
-static_assert(std::is_standard_layout<PhysicsObjectSettings>::value, "PhysicsObjectSettings standard layout");
+static_assert(sizeof(PhysicsObjectSettings) == 0x5C, "PhysicsObjectSettings size");
 
 /// Class 0x3ED "PlatformMoving", parent 0x201.
-struct PlatformMovingSettings {
+struct PlatformMovingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3ED;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0x60];
     /// Offset 0x180, Volume "End volume".
     Luna::Handle<Luna::Ref::Volume> endVolume;
@@ -4381,52 +4018,43 @@ struct PlatformMovingSettings {
     /// Offset 0x19C, float "Wait-like value".
     float waitLikeValue;
 };
-static_assert(offsetof(PlatformMovingSettings, base) == 0, "PlatformMovingSettings::base");
 static_assert(offsetof(PlatformMovingSettings, endVolume) == 0x180, "PlatformMovingSettings::endVolume");
 static_assert(offsetof(PlatformMovingSettings, startVolume) == 0x184, "PlatformMovingSettings::startVolume");
 static_assert(offsetof(PlatformMovingSettings, movePath) == 0x188, "PlatformMovingSettings::movePath");
 static_assert(offsetof(PlatformMovingSettings, timer) == 0x190, "PlatformMovingSettings::timer");
 static_assert(offsetof(PlatformMovingSettings, speedLikeValue) == 0x198, "PlatformMovingSettings::speedLikeValue");
 static_assert(offsetof(PlatformMovingSettings, waitLikeValue) == 0x19C, "PlatformMovingSettings::waitLikeValue");
-static_assert(std::is_standard_layout<PlatformMovingSettings>::value, "PlatformMovingSettings standard layout");
+static_assert(sizeof(PlatformMovingSettings) == 0x1A0, "PlatformMovingSettings size");
 
 /// Class 0x3EF "WeatherController", parent 0xCF.
-struct WeatherControllerSettings {
+struct WeatherControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3EF;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x50];
     /// Offset 0x60, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x60;
 };
-static_assert(offsetof(WeatherControllerSettings, base) == 0, "WeatherControllerSettings::base");
 static_assert(offsetof(WeatherControllerSettings, unk_0x60) == 0x60, "WeatherControllerSettings::unk_0x60");
-static_assert(std::is_standard_layout<WeatherControllerSettings>::value, "WeatherControllerSettings standard layout");
+static_assert(sizeof(WeatherControllerSettings) == 0x64, "WeatherControllerSettings size");
 
 /// Class 0x400 "PlatformGrappleSliding", parent 0x4D.
-struct PlatformGrappleSlidingSettings {
+struct PlatformGrappleSlidingSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x400;
     using Parent = PlatformGrappleBaseSettings;
 
-    /// Class 0x4D (inherited fields).
-    PlatformGrappleBaseSettings base;
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x468;
 };
-static_assert(offsetof(PlatformGrappleSlidingSettings, base) == 0, "PlatformGrappleSlidingSettings::base");
 static_assert(offsetof(PlatformGrappleSlidingSettings, unk_0x468) == 0x468, "PlatformGrappleSlidingSettings::unk_0x468");
-static_assert(std::is_standard_layout<PlatformGrappleSlidingSettings>::value, "PlatformGrappleSlidingSettings standard layout");
+static_assert(sizeof(PlatformGrappleSlidingSettings) == 0x46C, "PlatformGrappleSlidingSettings size");
 
 /// Class 0x402 "CamArgFixedFollow", parent 0xD1.
-struct CamArgFixedFollowSettings {
+struct CamArgFixedFollowSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x402;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
     std::uint8_t _pad_0x50[0x14];
     /// The Moby the camera turns to follow.
     /// Offset 0x64, Moby "Target".
@@ -4437,19 +4065,16 @@ struct CamArgFixedFollowSettings {
     /// Offset 0x70, float "Value".
     float value;
 };
-static_assert(offsetof(CamArgFixedFollowSettings, base) == 0, "CamArgFixedFollowSettings::base");
 static_assert(offsetof(CamArgFixedFollowSettings, target) == 0x64, "CamArgFixedFollowSettings::target");
 static_assert(offsetof(CamArgFixedFollowSettings, turnSpeed) == 0x68, "CamArgFixedFollowSettings::turnSpeed");
 static_assert(offsetof(CamArgFixedFollowSettings, value) == 0x70, "CamArgFixedFollowSettings::value");
-static_assert(std::is_standard_layout<CamArgFixedFollowSettings>::value, "CamArgFixedFollowSettings standard layout");
+static_assert(sizeof(CamArgFixedFollowSettings) == 0x74, "CamArgFixedFollowSettings size");
 
 /// Class 0x404 "SimpleRotated", parent 0x47.
-struct SimpleRotatedSettings {
+struct SimpleRotatedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x404;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Rotates the objects around axis:
     /// Offset 0x5C, Axis "Rotation Axis".
     Axis rotationAxis;
@@ -4475,7 +4100,6 @@ struct SimpleRotatedSettings {
     /// Offset 0x78, float "Run-time state"; written by the game (runtime).
     Luna::ReadOnly<float> runTimeState;
 };
-static_assert(offsetof(SimpleRotatedSettings, base) == 0, "SimpleRotatedSettings::base");
 static_assert(offsetof(SimpleRotatedSettings, rotationAxis) == 0x5C, "SimpleRotatedSettings::rotationAxis");
 static_assert(offsetof(SimpleRotatedSettings, joint) == 0x60, "SimpleRotatedSettings::joint");
 static_assert(offsetof(SimpleRotatedSettings, speed) == 0x64, "SimpleRotatedSettings::speed");
@@ -4484,31 +4108,26 @@ static_assert(offsetof(SimpleRotatedSettings, pause) == 0x6C, "SimpleRotatedSett
 static_assert(offsetof(SimpleRotatedSettings, timeOffset) == 0x70, "SimpleRotatedSettings::timeOffset");
 static_assert(offsetof(SimpleRotatedSettings, alwaysTurn) == 0x74, "SimpleRotatedSettings::alwaysTurn");
 static_assert(offsetof(SimpleRotatedSettings, runTimeState) == 0x78, "SimpleRotatedSettings::runTimeState");
-static_assert(std::is_standard_layout<SimpleRotatedSettings>::value, "SimpleRotatedSettings standard layout");
+static_assert(sizeof(SimpleRotatedSettings) == 0x7C, "SimpleRotatedSettings size");
 
 /// Class 0x40C (unnamed in the .fields), parent 0xCF.
-struct Class_0x40CSettings {
+struct Class_0x40CSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x40C;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x30];
     /// A vector it works with.
     /// Offset 0x40, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x40CSettings, base) == 0, "Class_0x40CSettings::base");
 static_assert(offsetof(Class_0x40CSettings, vector) == 0x40, "Class_0x40CSettings::vector");
-static_assert(std::is_standard_layout<Class_0x40CSettings>::value, "Class_0x40CSettings standard layout");
+static_assert(sizeof(Class_0x40CSettings) == 0x50, "Class_0x40CSettings size");
 
 /// Class 0x412 (unnamed in the .fields), parent 0x201.
-struct Class_0x412Settings {
+struct Class_0x412Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x412;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0x80];
     /// A vector it works with.
     /// Offset 0x1A0, component(0x10) "Vector 1".
@@ -4521,19 +4140,16 @@ struct Class_0x412Settings {
     /// Offset 0x1F0, component(0x10) "Vector 3".
     std::uint8_t vector3[0x10];
 };
-static_assert(offsetof(Class_0x412Settings, base) == 0, "Class_0x412Settings::base");
 static_assert(offsetof(Class_0x412Settings, vector1) == 0x1A0, "Class_0x412Settings::vector1");
 static_assert(offsetof(Class_0x412Settings, vector2) == 0x1E0, "Class_0x412Settings::vector2");
 static_assert(offsetof(Class_0x412Settings, vector3) == 0x1F0, "Class_0x412Settings::vector3");
-static_assert(std::is_standard_layout<Class_0x412Settings>::value, "Class_0x412Settings standard layout");
+static_assert(sizeof(Class_0x412Settings) == 0x200, "Class_0x412Settings size");
 
 /// Class 0x425 "BoltCrankBase", parent 0x47.
-struct BoltCrankBaseSettings {
+struct BoltCrankBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x425;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x324];
     /// Used by the script function crank_reset.
     /// Offset 0x380, float.
@@ -4568,8 +4184,8 @@ struct BoltCrankBaseSettings {
     /// Used by the script function crank_reset.
     /// Offset 0x3CA, bool.
     std::uint8_t unk_0x3CA;
+    std::uint8_t _pad_0x3CB[0x1];  // explicit tail padding
 };
-static_assert(offsetof(BoltCrankBaseSettings, base) == 0, "BoltCrankBaseSettings::base");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x380) == 0x380, "BoltCrankBaseSettings::unk_0x380");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x384) == 0x384, "BoltCrankBaseSettings::unk_0x384");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x388) == 0x388, "BoltCrankBaseSettings::unk_0x388");
@@ -4580,15 +4196,13 @@ static_assert(offsetof(BoltCrankBaseSettings, unk_0x3A4) == 0x3A4, "BoltCrankBas
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x3C8) == 0x3C8, "BoltCrankBaseSettings::unk_0x3C8");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x3C9) == 0x3C9, "BoltCrankBaseSettings::unk_0x3C9");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x3CA) == 0x3CA, "BoltCrankBaseSettings::unk_0x3CA");
-static_assert(std::is_standard_layout<BoltCrankBaseSettings>::value, "BoltCrankBaseSettings standard layout");
+static_assert(sizeof(BoltCrankBaseSettings) == 0x3CC, "BoltCrankBaseSettings size");
 
 /// Class 0x426 (unnamed in the .fields), parent 0x47.
-struct Class_0x426Settings {
+struct Class_0x426Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x426;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x184];
     /// A vector it works with.
     /// Offset 0x1E0, component(0x10) "Vector".
@@ -4598,34 +4212,28 @@ struct Class_0x426Settings {
     /// Offset 0x208, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x426Settings, base) == 0, "Class_0x426Settings::base");
 static_assert(offsetof(Class_0x426Settings, vector) == 0x1E0, "Class_0x426Settings::vector");
 static_assert(offsetof(Class_0x426Settings, timer) == 0x208, "Class_0x426Settings::timer");
-static_assert(std::is_standard_layout<Class_0x426Settings>::value, "Class_0x426Settings standard layout");
+static_assert(sizeof(Class_0x426Settings) == 0x20C, "Class_0x426Settings size");
 
 /// Class 0x435 (unnamed in the .fields), parent 0xCF.
-struct Class_0x435Settings {
+struct Class_0x435Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x435;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x18];
     /// Counts down to zero.
     /// Offset 0x28, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x435Settings, base) == 0, "Class_0x435Settings::base");
 static_assert(offsetof(Class_0x435Settings, timer) == 0x28, "Class_0x435Settings::timer");
-static_assert(std::is_standard_layout<Class_0x435Settings>::value, "Class_0x435Settings standard layout");
+static_assert(sizeof(Class_0x435Settings) == 0x2C, "Class_0x435Settings size");
 
 /// Class 0x437 (unnamed in the .fields), parent 0x47.
-struct Class_0x437Settings {
+struct Class_0x437Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x437;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
     /// Offset 0x70, component(0x10) "Vector".
@@ -4635,37 +4243,30 @@ struct Class_0x437Settings {
     /// Offset 0x88, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x437Settings, base) == 0, "Class_0x437Settings::base");
 static_assert(offsetof(Class_0x437Settings, vector) == 0x70, "Class_0x437Settings::vector");
 static_assert(offsetof(Class_0x437Settings, damage) == 0x88, "Class_0x437Settings::damage");
-static_assert(std::is_standard_layout<Class_0x437Settings>::value, "Class_0x437Settings standard layout");
+static_assert(sizeof(Class_0x437Settings) == 0x8C, "Class_0x437Settings size");
 
 /// Class 0x43B "BreakableBoltCrate", parent 0x291.
-struct BreakableBoltCrateSettings {
+struct BreakableBoltCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x43B;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(BreakableBoltCrateSettings, base) == 0, "BreakableBoltCrateSettings::base");
-static_assert(std::is_standard_layout<BreakableBoltCrateSettings>::value, "BreakableBoltCrateSettings standard layout");
+static_assert(sizeof(BreakableBoltCrateSettings) == 0x580, "BreakableBoltCrateSettings size");
 
 /// Class 0x448 (unnamed in the .fields), parent 0x56A.
-struct Class_0x448Settings {
+struct Class_0x448Settings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x448;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
     std::uint8_t _pad_0x238[0xD8];
     /// Counts down to zero.
     /// Offset 0x310, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x448Settings, base) == 0, "Class_0x448Settings::base");
 static_assert(offsetof(Class_0x448Settings, timer) == 0x310, "Class_0x448Settings::timer");
-static_assert(std::is_standard_layout<Class_0x448Settings>::value, "Class_0x448Settings standard layout");
+static_assert(sizeof(Class_0x448Settings) == 0x314, "Class_0x448Settings size");
 
 /// Class 0x44C (unnamed in the .fields), parent 0x44B.
 /// Note: parent 0x44B is not in the .fields; its bytes are padding.
@@ -4678,15 +4279,13 @@ struct Class_0x44CSettings {
     std::uint8_t vector[0x10];
 };
 static_assert(offsetof(Class_0x44CSettings, vector) == 0x90, "Class_0x44CSettings::vector");
-static_assert(std::is_standard_layout<Class_0x44CSettings>::value, "Class_0x44CSettings standard layout");
+static_assert(sizeof(Class_0x44CSettings) == 0xA0, "Class_0x44CSettings size");
 
 /// Class 0x462 (unnamed in the .fields), parent 0x47.
-struct Class_0x462Settings {
+struct Class_0x462Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x462;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x414];
     /// A vector it works with.
     /// Offset 0x470, component(0x10) "Vector 1".
@@ -4695,44 +4294,35 @@ struct Class_0x462Settings {
     /// Offset 0x480, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x462Settings, base) == 0, "Class_0x462Settings::base");
 static_assert(offsetof(Class_0x462Settings, vector1) == 0x470, "Class_0x462Settings::vector1");
 static_assert(offsetof(Class_0x462Settings, vector2) == 0x480, "Class_0x462Settings::vector2");
-static_assert(std::is_standard_layout<Class_0x462Settings>::value, "Class_0x462Settings standard layout");
+static_assert(sizeof(Class_0x462Settings) == 0x490, "Class_0x462Settings size");
 
 /// Class 0x46B "BreakableHealthCrate", parent 0x291.
-struct BreakableHealthCrateSettings {
+struct BreakableHealthCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x46B;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(BreakableHealthCrateSettings, base) == 0, "BreakableHealthCrateSettings::base");
-static_assert(std::is_standard_layout<BreakableHealthCrateSettings>::value, "BreakableHealthCrateSettings standard layout");
+static_assert(sizeof(BreakableHealthCrateSettings) == 0x580, "BreakableHealthCrateSettings size");
 
 /// Class 0x470 "PlatformGrappleSpring", parent 0x4D.
-struct PlatformGrappleSpringSettings {
+struct PlatformGrappleSpringSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x470;
     using Parent = PlatformGrappleBaseSettings;
 
-    /// Class 0x4D (inherited fields).
-    PlatformGrappleBaseSettings base;
     std::uint8_t _pad_0x5C[0x42C];
     /// Offset 0x488, float "Launch strength".
     float launchStrength;
 };
-static_assert(offsetof(PlatformGrappleSpringSettings, base) == 0, "PlatformGrappleSpringSettings::base");
 static_assert(offsetof(PlatformGrappleSpringSettings, launchStrength) == 0x488, "PlatformGrappleSpringSettings::launchStrength");
-static_assert(std::is_standard_layout<PlatformGrappleSpringSettings>::value, "PlatformGrappleSpringSettings standard layout");
+static_assert(sizeof(PlatformGrappleSpringSettings) == 0x48C, "PlatformGrappleSpringSettings size");
 
 /// Class 0x472 "VerticalFogController", parent 0xCF.
-struct VerticalFogControllerSettings {
+struct VerticalFogControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x472;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// The box the fog fills, thickest at its bottom.
     /// Offset 0x14, Volume "Fog volume".
@@ -4753,49 +4343,40 @@ struct VerticalFogControllerSettings {
     /// Offset 0x20, float "Cull radius"; written by the game (runtime).
     Luna::ReadOnly<float> cullRadius;
 };
-static_assert(offsetof(VerticalFogControllerSettings, base) == 0, "VerticalFogControllerSettings::base");
 static_assert(offsetof(VerticalFogControllerSettings, fogVolume) == 0x14, "VerticalFogControllerSettings::fogVolume");
 static_assert(offsetof(VerticalFogControllerSettings, fogRed) == 0x18, "VerticalFogControllerSettings::fogRed");
 static_assert(offsetof(VerticalFogControllerSettings, fogGreen) == 0x19, "VerticalFogControllerSettings::fogGreen");
 static_assert(offsetof(VerticalFogControllerSettings, fogBlue) == 0x1A, "VerticalFogControllerSettings::fogBlue");
 static_assert(offsetof(VerticalFogControllerSettings, fogDensity) == 0x1C, "VerticalFogControllerSettings::fogDensity");
 static_assert(offsetof(VerticalFogControllerSettings, cullRadius) == 0x20, "VerticalFogControllerSettings::cullRadius");
-static_assert(std::is_standard_layout<VerticalFogControllerSettings>::value, "VerticalFogControllerSettings standard layout");
+static_assert(sizeof(VerticalFogControllerSettings) == 0x24, "VerticalFogControllerSettings size");
 
 /// Class 0x474 "RotaterConstant", parent 0x185.
-struct RotaterConstantSettings {
+struct RotaterConstantSettings : RotaterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x474;
     using Parent = RotaterBaseSettings;
 
-    /// Class 0x185 (inherited fields).
-    RotaterBaseSettings base;
 };
-static_assert(offsetof(RotaterConstantSettings, base) == 0, "RotaterConstantSettings::base");
-static_assert(std::is_standard_layout<RotaterConstantSettings>::value, "RotaterConstantSettings standard layout");
+static_assert(sizeof(RotaterConstantSettings) == 0x5C, "RotaterConstantSettings size");
 
 /// Class 0x477 (unnamed in the .fields), parent 0x47.
-struct Class_0x477Settings {
+struct Class_0x477Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x477;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x94];
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x477Settings, base) == 0, "Class_0x477Settings::base");
 static_assert(offsetof(Class_0x477Settings, vector) == 0xF0, "Class_0x477Settings::vector");
-static_assert(std::is_standard_layout<Class_0x477Settings>::value, "Class_0x477Settings standard layout");
+static_assert(sizeof(Class_0x477Settings) == 0x100, "Class_0x477Settings size");
 
 /// Class 0x490 (unnamed in the .fields), parent 0x148.
-struct Class_0x490Settings {
+struct Class_0x490Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x490;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
     /// Offset 0xB4, float "Timer"; written by the game (runtime).
@@ -4804,18 +4385,15 @@ struct Class_0x490Settings {
     /// Offset 0xB8, float "Damage"; written by the game (runtime).
     Luna::ReadOnly<float> damage;
 };
-static_assert(offsetof(Class_0x490Settings, base) == 0, "Class_0x490Settings::base");
 static_assert(offsetof(Class_0x490Settings, timer) == 0xB4, "Class_0x490Settings::timer");
 static_assert(offsetof(Class_0x490Settings, damage) == 0xB8, "Class_0x490Settings::damage");
-static_assert(std::is_standard_layout<Class_0x490Settings>::value, "Class_0x490Settings standard layout");
+static_assert(sizeof(Class_0x490Settings) == 0xBC, "Class_0x490Settings size");
 
 /// Class 0x493 (unnamed in the .fields), parent 0xCF.
-struct Class_0x493Settings {
+struct Class_0x493Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x493;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x50];
     /// Counts down to zero.
     /// Offset 0x60, float "Timer 1"; written by the game (runtime).
@@ -4824,18 +4402,15 @@ struct Class_0x493Settings {
     /// Offset 0x64, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x493Settings, base) == 0, "Class_0x493Settings::base");
 static_assert(offsetof(Class_0x493Settings, timer1) == 0x60, "Class_0x493Settings::timer1");
 static_assert(offsetof(Class_0x493Settings, timer2) == 0x64, "Class_0x493Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x493Settings>::value, "Class_0x493Settings standard layout");
+static_assert(sizeof(Class_0x493Settings) == 0x68, "Class_0x493Settings size");
 
 /// Class 0x498 (unnamed in the .fields), parent 0x47.
-struct Class_0x498Settings {
+struct Class_0x498Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x498;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x74];
     /// A vector it works with.
     /// Offset 0xD0, component(0x10) "Vector 1".
@@ -4850,15 +4425,14 @@ struct Class_0x498Settings {
     /// Offset 0x100, component(0x10) "Vector 4".
     std::uint8_t vector4[0x10];
 };
-static_assert(offsetof(Class_0x498Settings, base) == 0, "Class_0x498Settings::base");
 static_assert(offsetof(Class_0x498Settings, vector1) == 0xD0, "Class_0x498Settings::vector1");
 static_assert(offsetof(Class_0x498Settings, vector2) == 0xE0, "Class_0x498Settings::vector2");
 static_assert(offsetof(Class_0x498Settings, vector3) == 0xF0, "Class_0x498Settings::vector3");
 static_assert(offsetof(Class_0x498Settings, vector4) == 0x100, "Class_0x498Settings::vector4");
-static_assert(std::is_standard_layout<Class_0x498Settings>::value, "Class_0x498Settings standard layout");
+static_assert(sizeof(Class_0x498Settings) == 0x110, "Class_0x498Settings size");
 
 /// Class 0x4BC "SpaceMoon", parent 0x11E.
-struct SpaceMoonSettings {
+struct SpaceMoonSettings : ClueGravitySettings {
     static constexpr std::uint32_t kClassNumber = 0x4BC;
     using Parent = ClueGravitySettings;
 
@@ -4890,8 +4464,6 @@ struct SpaceMoonSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x11E (inherited fields).
-    ClueGravitySettings base;
     std::uint8_t _pad_0x24[0x4];
     /// The prompt shown when the ship can land.
     /// Offset 0x28, component(0x98) "Land prompt".
@@ -4937,6 +4509,7 @@ struct SpaceMoonSettings {
     /// Ticked on the junk trader stations. The game does not seem to read it.
     /// Offset 0xEE, bool "Station".
     std::uint8_t station;
+    std::uint8_t _pad_0xEF[0x1];  // explicit tail padding
 };
 static_assert(sizeof(SpaceMoonSettings::Component_0x28) == 0x98, "SpaceMoonSettings::Component_0x28 size");
 static_assert(offsetof(SpaceMoonSettings::Component_0x28, promptText) == 0x58, "SpaceMoonSettings::Component_0x28::promptText");
@@ -4948,7 +4521,6 @@ static_assert(offsetof(SpaceMoonSettings::Component_0x28, prompt3DDistance) == 0
 static_assert(offsetof(SpaceMoonSettings::Component_0x28, promptEnabled) == 0x95, "SpaceMoonSettings::Component_0x28::promptEnabled");
 static_assert(offsetof(SpaceMoonSettings::Component_0x28, promptShowing) == 0x96, "SpaceMoonSettings::Component_0x28::promptShowing");
 static_assert(offsetof(SpaceMoonSettings::Component_0x28, promptButtonState) == 0x97, "SpaceMoonSettings::Component_0x28::promptButtonState");
-static_assert(offsetof(SpaceMoonSettings, base) == 0, "SpaceMoonSettings::base");
 static_assert(offsetof(SpaceMoonSettings, landPrompt) == 0x28, "SpaceMoonSettings::landPrompt");
 static_assert(offsetof(SpaceMoonSettings, landingPadBeam) == 0xC0, "SpaceMoonSettings::landingPadBeam");
 static_assert(offsetof(SpaceMoonSettings, spareReference) == 0xC4, "SpaceMoonSettings::spareReference");
@@ -4964,21 +4536,18 @@ static_assert(offsetof(SpaceMoonSettings, layerName) == 0xE8, "SpaceMoonSettings
 static_assert(offsetof(SpaceMoonSettings, fadeState) == 0xEC, "SpaceMoonSettings::fadeState");
 static_assert(offsetof(SpaceMoonSettings, active) == 0xED, "SpaceMoonSettings::active");
 static_assert(offsetof(SpaceMoonSettings, station) == 0xEE, "SpaceMoonSettings::station");
-static_assert(std::is_standard_layout<SpaceMoonSettings>::value, "SpaceMoonSettings standard layout");
+static_assert(sizeof(SpaceMoonSettings) == 0xF0, "SpaceMoonSettings size");
 
 /// Class 0x4BF "spinner bot", parent 0x181.
-struct SpinnerBotSettings {
+struct SpinnerBotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4BF;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(SpinnerBotSettings, base) == 0, "SpinnerBotSettings::base");
-static_assert(std::is_standard_layout<SpinnerBotSettings>::value, "SpinnerBotSettings standard layout");
+static_assert(sizeof(SpinnerBotSettings) == 0x920, "SpinnerBotSettings size");
 
 /// Class 0x4C2 "SpacePlanet", parent 0x11D.
-struct SpacePlanetSettings {
+struct SpacePlanetSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4C2;
     using Parent = ClueBaseSettings;
 
@@ -5009,8 +4578,6 @@ struct SpacePlanetSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x1C];
     /// The prompt shown when the ship can land.
     /// Offset 0x30, component(0x98) "Land prompt".
@@ -5058,7 +4625,6 @@ static_assert(offsetof(SpacePlanetSettings::Component_0x30, prompt3DDistance) ==
 static_assert(offsetof(SpacePlanetSettings::Component_0x30, promptEnabled) == 0x95, "SpacePlanetSettings::Component_0x30::promptEnabled");
 static_assert(offsetof(SpacePlanetSettings::Component_0x30, promptShowing) == 0x96, "SpacePlanetSettings::Component_0x30::promptShowing");
 static_assert(offsetof(SpacePlanetSettings::Component_0x30, promptButtonState) == 0x97, "SpacePlanetSettings::Component_0x30::promptButtonState");
-static_assert(offsetof(SpacePlanetSettings, base) == 0, "SpacePlanetSettings::base");
 static_assert(offsetof(SpacePlanetSettings, landPrompt) == 0x30, "SpacePlanetSettings::landPrompt");
 static_assert(offsetof(SpacePlanetSettings, destinationLevel) == 0xC8, "SpacePlanetSettings::destinationLevel");
 static_assert(offsetof(SpacePlanetSettings, planetName) == 0xCC, "SpacePlanetSettings::planetName");
@@ -5072,10 +4638,10 @@ static_assert(offsetof(SpacePlanetSettings, barrierType) == 0xF0, "SpacePlanetSe
 static_assert(offsetof(SpacePlanetSettings, flagA) == 0xF2, "SpacePlanetSettings::flagA");
 static_assert(offsetof(SpacePlanetSettings, notAPlanet) == 0xF3, "SpacePlanetSettings::notAPlanet");
 static_assert(offsetof(SpacePlanetSettings, barrierState) == 0xF4, "SpacePlanetSettings::barrierState");
-static_assert(std::is_standard_layout<SpacePlanetSettings>::value, "SpacePlanetSettings standard layout");
+static_assert(sizeof(SpacePlanetSettings) == 0xF8, "SpacePlanetSettings size");
 
 /// Class 0x4C4 "space NPC", parent 0x47.
-struct SpaceNPCSettings {
+struct SpaceNPCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4C4;
     using Parent = MobyBaseUpdateSettings;
 
@@ -5108,8 +4674,6 @@ struct SpaceNPCSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// The prompt shown near the object.
     /// Offset 0x70, component(0x98) "Prompt".
@@ -5140,22 +4704,19 @@ static_assert(offsetof(SpaceNPCSettings::Component_0x70, prompt3DDistance) == 0x
 static_assert(offsetof(SpaceNPCSettings::Component_0x70, promptEnabled) == 0x95, "SpaceNPCSettings::Component_0x70::promptEnabled");
 static_assert(offsetof(SpaceNPCSettings::Component_0x70, promptShowing) == 0x96, "SpaceNPCSettings::Component_0x70::promptShowing");
 static_assert(offsetof(SpaceNPCSettings::Component_0x70, promptButtonState) == 0x97, "SpaceNPCSettings::Component_0x70::promptButtonState");
-static_assert(offsetof(SpaceNPCSettings, base) == 0, "SpaceNPCSettings::base");
 static_assert(offsetof(SpaceNPCSettings, prompt) == 0x70, "SpaceNPCSettings::prompt");
 static_assert(offsetof(SpaceNPCSettings, isACharacter) == 0x108, "SpaceNPCSettings::isACharacter");
 static_assert(offsetof(SpaceNPCSettings, characterIndex) == 0x10C, "SpaceNPCSettings::characterIndex");
 static_assert(offsetof(SpaceNPCSettings, cameraVolume) == 0x114, "SpaceNPCSettings::cameraVolume");
 static_assert(offsetof(SpaceNPCSettings, lightLinkVolume) == 0x118, "SpaceNPCSettings::lightLinkVolume");
 static_assert(offsetof(SpaceNPCSettings, unk_0x124) == 0x124, "SpaceNPCSettings::unk_0x124");
-static_assert(std::is_standard_layout<SpaceNPCSettings>::value, "SpaceNPCSettings standard layout");
+static_assert(sizeof(SpaceNPCSettings) == 0x128, "SpaceNPCSettings size");
 
 /// Class 0x4C7 "azimuth", parent 0x141.
-struct AzimuthSettings {
+struct AzimuthSettings : Class_0x141Settings {
     static constexpr std::uint32_t kClassNumber = 0x4C7;
     using Parent = Class_0x141Settings;
 
-    /// Class 0x141 (inherited fields).
-    Class_0x141Settings base;
     std::uint8_t _pad_0x114C[0x2E0];
     /// Used by the script function azimuth_set_chase_distance.
     /// Offset 0x142C, float "Chase distance".
@@ -5188,7 +4749,6 @@ struct AzimuthSettings {
     /// Offset 0x1498, float.
     float unk_0x1498;
 };
-static_assert(offsetof(AzimuthSettings, base) == 0, "AzimuthSettings::base");
 static_assert(offsetof(AzimuthSettings, chaseDistance) == 0x142C, "AzimuthSettings::chaseDistance");
 static_assert(offsetof(AzimuthSettings, chaseDistance_0x1430) == 0x1430, "AzimuthSettings::chaseDistance_0x1430");
 static_assert(offsetof(AzimuthSettings, unk_0x1474) == 0x1474, "AzimuthSettings::unk_0x1474");
@@ -5198,62 +4758,50 @@ static_assert(offsetof(AzimuthSettings, unk_0x148C) == 0x148C, "AzimuthSettings:
 static_assert(offsetof(AzimuthSettings, unk_0x1490) == 0x1490, "AzimuthSettings::unk_0x1490");
 static_assert(offsetof(AzimuthSettings, unk_0x1494) == 0x1494, "AzimuthSettings::unk_0x1494");
 static_assert(offsetof(AzimuthSettings, unk_0x1498) == 0x1498, "AzimuthSettings::unk_0x1498");
-static_assert(std::is_standard_layout<AzimuthSettings>::value, "AzimuthSettings standard layout");
+static_assert(sizeof(AzimuthSettings) == 0x149C, "AzimuthSettings size");
 
 /// Class 0x4D3 "NavClue_NavPoint", parent 0x11D.
-struct NavClueNavPointSettings {
+struct NavClueNavPointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D3;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(NavClueNavPointSettings, base) == 0, "NavClueNavPointSettings::base");
-static_assert(std::is_standard_layout<NavClueNavPointSettings>::value, "NavClueNavPointSettings standard layout");
+static_assert(sizeof(NavClueNavPointSettings) == 0x14, "NavClueNavPointSettings size");
 
 /// Class 0x4D4 "NavClue_NavNetwork", parent 0x11D.
-struct NavClueNavNetworkSettings {
+struct NavClueNavNetworkSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D4;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, Scent.
     Luna::Handle<Luna::Ref::Scent> unk_0x14;
     /// Offset 0x18, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x18;
 };
-static_assert(offsetof(NavClueNavNetworkSettings, base) == 0, "NavClueNavNetworkSettings::base");
 static_assert(offsetof(NavClueNavNetworkSettings, unk_0x14) == 0x14, "NavClueNavNetworkSettings::unk_0x14");
 static_assert(offsetof(NavClueNavNetworkSettings, unk_0x18) == 0x18, "NavClueNavNetworkSettings::unk_0x18");
-static_assert(std::is_standard_layout<NavClueNavNetworkSettings>::value, "NavClueNavNetworkSettings standard layout");
+static_assert(sizeof(NavClueNavNetworkSettings) == 0x1C, "NavClueNavNetworkSettings size");
 
 /// Class 0x4D6 "cluesupersoakerfillup", parent 0x11D.
-struct ClueSuperSoakerFillupSettings {
+struct ClueSuperSoakerFillupSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D6;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x4];
     /// Seems to be used to define specific areas (very specific) as omnisoaker fillers
     /// Offset 0x18, Path "Mask path".
     Luna::Handle<Luna::Ref::Path> maskPath;
 };
-static_assert(offsetof(ClueSuperSoakerFillupSettings, base) == 0, "ClueSuperSoakerFillupSettings::base");
 static_assert(offsetof(ClueSuperSoakerFillupSettings, maskPath) == 0x18, "ClueSuperSoakerFillupSettings::maskPath");
-static_assert(std::is_standard_layout<ClueSuperSoakerFillupSettings>::value, "ClueSuperSoakerFillupSettings standard layout");
+static_assert(sizeof(ClueSuperSoakerFillupSettings) == 0x1C, "ClueSuperSoakerFillupSettings size");
 
 /// Class 0x4D9 "ClueFirePoint", parent 0x11D.
-struct ClueFirePointSettings {
+struct ClueFirePointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D9;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueFirePointSettings, base) == 0, "ClueFirePointSettings::base");
-static_assert(std::is_standard_layout<ClueFirePointSettings>::value, "ClueFirePointSettings standard layout");
+static_assert(sizeof(ClueFirePointSettings) == 0x14, "ClueFirePointSettings size");
 
 /// Class 0x4DB (unnamed in the .fields), parent 0x274.
 /// Note: parent 0x274 is not in the .fields; its bytes are padding.
@@ -5271,7 +4819,7 @@ struct Class_0x4DBSettings {
 };
 static_assert(offsetof(Class_0x4DBSettings, factor) == 0x1F4, "Class_0x4DBSettings::factor");
 static_assert(offsetof(Class_0x4DBSettings, mobyLink) == 0x228, "Class_0x4DBSettings::mobyLink");
-static_assert(std::is_standard_layout<Class_0x4DBSettings>::value, "Class_0x4DBSettings standard layout");
+static_assert(sizeof(Class_0x4DBSettings) == 0x234, "Class_0x4DBSettings size");
 
 /// Class 0x4E0 (unnamed in the .fields), parent 0x522.
 /// Note: parent 0x522 is not in the .fields; its bytes are padding.
@@ -5284,15 +4832,13 @@ struct Class_0x4E0Settings {
     Luna::ReadOnly<float> timer;
 };
 static_assert(offsetof(Class_0x4E0Settings, timer) == 0x1A0, "Class_0x4E0Settings::timer");
-static_assert(std::is_standard_layout<Class_0x4E0Settings>::value, "Class_0x4E0Settings standard layout");
+static_assert(sizeof(Class_0x4E0Settings) == 0x1A4, "Class_0x4E0Settings size");
 
 /// Class 0x4E1 "Agorian warrior", parent 0x181.
-struct AgorianWarriorSettings {
+struct AgorianWarriorSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4E1;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x3D4];
     /// Used by the script function agorian_set_rush_dists.
     /// Offset 0xCF4, float "Rush dists".
@@ -5308,20 +4854,17 @@ struct AgorianWarriorSettings {
     /// Offset 0xD0C, u32 "Shots per volley".
     std::uint32_t shotsPerVolley;
 };
-static_assert(offsetof(AgorianWarriorSettings, base) == 0, "AgorianWarriorSettings::base");
 static_assert(offsetof(AgorianWarriorSettings, rushDists) == 0xCF4, "AgorianWarriorSettings::rushDists");
 static_assert(offsetof(AgorianWarriorSettings, rushDists_0xCF8) == 0xCF8, "AgorianWarriorSettings::rushDists_0xCF8");
 static_assert(offsetof(AgorianWarriorSettings, timer) == 0xD08, "AgorianWarriorSettings::timer");
 static_assert(offsetof(AgorianWarriorSettings, shotsPerVolley) == 0xD0C, "AgorianWarriorSettings::shotsPerVolley");
-static_assert(std::is_standard_layout<AgorianWarriorSettings>::value, "AgorianWarriorSettings standard layout");
+static_assert(sizeof(AgorianWarriorSettings) == 0xD10, "AgorianWarriorSettings size");
 
 /// Class 0x4EF (unnamed in the .fields), parent 0x148.
-struct Class_0x4EFSettings {
+struct Class_0x4EFSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x4EF;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
     /// Offset 0xB4, float "Timer 1"; written by the game (runtime).
@@ -5339,36 +4882,30 @@ struct Class_0x4EFSettings {
     /// Offset 0x168, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x4EFSettings, base) == 0, "Class_0x4EFSettings::base");
 static_assert(offsetof(Class_0x4EFSettings, timer1) == 0xB4, "Class_0x4EFSettings::timer1");
 static_assert(offsetof(Class_0x4EFSettings, vector1) == 0xC0, "Class_0x4EFSettings::vector1");
 static_assert(offsetof(Class_0x4EFSettings, vector2) == 0xF0, "Class_0x4EFSettings::vector2");
 static_assert(offsetof(Class_0x4EFSettings, timer2) == 0x168, "Class_0x4EFSettings::timer2");
-static_assert(std::is_standard_layout<Class_0x4EFSettings>::value, "Class_0x4EFSettings standard layout");
+static_assert(sizeof(Class_0x4EFSettings) == 0x16C, "Class_0x4EFSettings size");
 
 /// Class 0x51C (unnamed in the .fields), parent 0x47.
-struct Class_0x51CSettings {
+struct Class_0x51CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x51C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x1F4];
     /// A vector it works with.
     /// Offset 0x250, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x51CSettings, base) == 0, "Class_0x51CSettings::base");
 static_assert(offsetof(Class_0x51CSettings, vector) == 0x250, "Class_0x51CSettings::vector");
-static_assert(std::is_standard_layout<Class_0x51CSettings>::value, "Class_0x51CSettings standard layout");
+static_assert(sizeof(Class_0x51CSettings) == 0x260, "Class_0x51CSettings size");
 
 /// Class 0x51E "kb_great_clock_time_record_pad", parent 0x47.
-struct KbGreatClockTimeRecordPadSettings {
+struct KbGreatClockTimeRecordPadSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x51E;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x30];
     /// Used by the script function clone_pad_delete_all.
     /// Offset 0x8C, u32.
@@ -5409,7 +4946,6 @@ struct KbGreatClockTimeRecordPadSettings {
     /// Offset 0xFC, u32 "Sigmund path".
     std::uint32_t sigmundPath;
 };
-static_assert(offsetof(KbGreatClockTimeRecordPadSettings, base) == 0, "KbGreatClockTimeRecordPadSettings::base");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0x8C) == 0x8C, "KbGreatClockTimeRecordPadSettings::unk_0x8C");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0x90) == 0x90, "KbGreatClockTimeRecordPadSettings::unk_0x90");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0x94) == 0x94, "KbGreatClockTimeRecordPadSettings::unk_0x94");
@@ -5423,64 +4959,50 @@ static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0xE4) == 0xE4, "Kb
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0xEC) == 0xEC, "KbGreatClockTimeRecordPadSettings::unk_0xEC");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0xF8) == 0xF8, "KbGreatClockTimeRecordPadSettings::unk_0xF8");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, sigmundPath) == 0xFC, "KbGreatClockTimeRecordPadSettings::sigmundPath");
-static_assert(std::is_standard_layout<KbGreatClockTimeRecordPadSettings>::value, "KbGreatClockTimeRecordPadSettings standard layout");
+static_assert(sizeof(KbGreatClockTimeRecordPadSettings) == 0x100, "KbGreatClockTimeRecordPadSettings size");
 
 /// Class 0x521 (unnamed in the .fields), parent 0x148.
-struct Class_0x521Settings {
+struct Class_0x521Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x521;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// Counts down to zero.
     /// Offset 0xC0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x521Settings, base) == 0, "Class_0x521Settings::base");
 static_assert(offsetof(Class_0x521Settings, timer) == 0xC0, "Class_0x521Settings::timer");
-static_assert(std::is_standard_layout<Class_0x521Settings>::value, "Class_0x521Settings standard layout");
+static_assert(sizeof(Class_0x521Settings) == 0xC4, "Class_0x521Settings size");
 
 /// Class 0x544 "BurningTorch", parent 0x47.
-struct BurningTorchSettings {
+struct BurningTorchSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x544;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(BurningTorchSettings, base) == 0, "BurningTorchSettings::base");
-static_assert(std::is_standard_layout<BurningTorchSettings>::value, "BurningTorchSettings standard layout");
+static_assert(sizeof(BurningTorchSettings) == 0x5C, "BurningTorchSettings size");
 
 /// Class 0x545 "ConveyorBelt", parent 0x47.
-struct ConveyorBeltSettings {
+struct ConveyorBeltSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x545;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(ConveyorBeltSettings, base) == 0, "ConveyorBeltSettings::base");
-static_assert(std::is_standard_layout<ConveyorBeltSettings>::value, "ConveyorBeltSettings standard layout");
+static_assert(sizeof(ConveyorBeltSettings) == 0x5C, "ConveyorBeltSettings size");
 
 /// Class 0x54A "DoorAnimated", parent 0x548.
-struct DoorAnimatedSettings {
+struct DoorAnimatedSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x54A;
     using Parent = DoorSettings;
 
-    /// Class 0x548 (inherited fields).
-    DoorSettings base;
 };
-static_assert(offsetof(DoorAnimatedSettings, base) == 0, "DoorAnimatedSettings::base");
-static_assert(std::is_standard_layout<DoorAnimatedSettings>::value, "DoorAnimatedSettings standard layout");
+static_assert(sizeof(DoorAnimatedSettings) == 0x10C, "DoorAnimatedSettings size");
 
 /// Class 0x54D "PlatformRotating", parent 0x201.
-struct PlatformRotatingSettings {
+struct PlatformRotatingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54D;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     /// Offset 0x120, bool32 "Unk".
     std::uint32_t unk;
     /// (4 bytes)
@@ -5493,21 +5015,18 @@ struct PlatformRotatingSettings {
     /// Offset 0x127, bool "b4 Rotation Direction?".
     std::uint8_t b4RotationDirection;
 };
-static_assert(offsetof(PlatformRotatingSettings, base) == 0, "PlatformRotatingSettings::base");
 static_assert(offsetof(PlatformRotatingSettings, unk) == 0x120, "PlatformRotatingSettings::unk");
 static_assert(offsetof(PlatformRotatingSettings, b1RotationDirection) == 0x124, "PlatformRotatingSettings::b1RotationDirection");
 static_assert(offsetof(PlatformRotatingSettings, b2RotationDirection) == 0x125, "PlatformRotatingSettings::b2RotationDirection");
 static_assert(offsetof(PlatformRotatingSettings, b3RotationDirection) == 0x126, "PlatformRotatingSettings::b3RotationDirection");
 static_assert(offsetof(PlatformRotatingSettings, b4RotationDirection) == 0x127, "PlatformRotatingSettings::b4RotationDirection");
-static_assert(std::is_standard_layout<PlatformRotatingSettings>::value, "PlatformRotatingSettings standard layout");
+static_assert(sizeof(PlatformRotatingSettings) == 0x128, "PlatformRotatingSettings size");
 
 /// Class 0x54E "battery bot", parent 0x181.
-struct BatteryBotSettings {
+struct BatteryBotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54E;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x20];
     /// Offset 0x940, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x940;
@@ -5518,19 +5037,16 @@ struct BatteryBotSettings {
     /// Offset 0xC84, Volume "No-lock volume".
     Luna::Handle<Luna::Ref::Volume> noLockVolume;
 };
-static_assert(offsetof(BatteryBotSettings, base) == 0, "BatteryBotSettings::base");
 static_assert(offsetof(BatteryBotSettings, unk_0x940) == 0x940, "BatteryBotSettings::unk_0x940");
 static_assert(offsetof(BatteryBotSettings, areaOfFleePaths) == 0xC80, "BatteryBotSettings::areaOfFleePaths");
 static_assert(offsetof(BatteryBotSettings, noLockVolume) == 0xC84, "BatteryBotSettings::noLockVolume");
-static_assert(std::is_standard_layout<BatteryBotSettings>::value, "BatteryBotSettings standard layout");
+static_assert(sizeof(BatteryBotSettings) == 0xC88, "BatteryBotSettings size");
 
 /// Class 0x54F (unnamed in the .fields), parent 0x154.
-struct Class_0x54FSettings {
+struct Class_0x54FSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54F;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x4];
     /// A vector it works with.
     /// Offset 0x170, component(0x10) "Vector".
@@ -5540,50 +5056,41 @@ struct Class_0x54FSettings {
     /// Offset 0x184, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x54FSettings, base) == 0, "Class_0x54FSettings::base");
 static_assert(offsetof(Class_0x54FSettings, vector) == 0x170, "Class_0x54FSettings::vector");
 static_assert(offsetof(Class_0x54FSettings, timer) == 0x184, "Class_0x54FSettings::timer");
-static_assert(std::is_standard_layout<Class_0x54FSettings>::value, "Class_0x54FSettings standard layout");
+static_assert(sizeof(Class_0x54FSettings) == 0x188, "Class_0x54FSettings size");
 
 /// Class 0x550 (unnamed in the .fields), parent 0x148.
-struct Class_0x550Settings {
+struct Class_0x550Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x550;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x550Settings, base) == 0, "Class_0x550Settings::base");
 static_assert(offsetof(Class_0x550Settings, vector) == 0xC0, "Class_0x550Settings::vector");
-static_assert(std::is_standard_layout<Class_0x550Settings>::value, "Class_0x550Settings standard layout");
+static_assert(sizeof(Class_0x550Settings) == 0xD0, "Class_0x550Settings size");
 
 /// Class 0x552 (unnamed in the .fields), parent 0x201.
-struct Class_0x552Settings {
+struct Class_0x552Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x552;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0x1C];
     /// Counts down to zero.
     /// Offset 0x13C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x552Settings, base) == 0, "Class_0x552Settings::base");
 static_assert(offsetof(Class_0x552Settings, timer) == 0x13C, "Class_0x552Settings::timer");
-static_assert(std::is_standard_layout<Class_0x552Settings>::value, "Class_0x552Settings standard layout");
+static_assert(sizeof(Class_0x552Settings) == 0x140, "Class_0x552Settings size");
 
 /// Class 0x553 "PlatformProcedural", parent 0x201.
-struct PlatformProceduralSettings {
+struct PlatformProceduralSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x553;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     /// Offset 0x120, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x120;
     /// Offset 0x124, Moby.
@@ -5591,18 +5098,15 @@ struct PlatformProceduralSettings {
 
     // Omitted [0x11C, Volume]: in the parent's bytes (inherited fields belong to the parent) (.fields line 1602).
 };
-static_assert(offsetof(PlatformProceduralSettings, base) == 0, "PlatformProceduralSettings::base");
 static_assert(offsetof(PlatformProceduralSettings, unk_0x120) == 0x120, "PlatformProceduralSettings::unk_0x120");
 static_assert(offsetof(PlatformProceduralSettings, unk_0x124) == 0x124, "PlatformProceduralSettings::unk_0x124");
-static_assert(std::is_standard_layout<PlatformProceduralSettings>::value, "PlatformProceduralSettings standard layout");
+static_assert(sizeof(PlatformProceduralSettings) == 0x128, "PlatformProceduralSettings size");
 
 /// Class 0x67D "space drifting object base", parent 0x238.
-struct SpaceDriftingObjectBaseSettings {
+struct SpaceDriftingObjectBaseSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x67D;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x20];
     /// A vector it works with.
     /// Offset 0x4D0, component(0x10) "Vector 1".
@@ -5618,37 +5122,33 @@ struct SpaceDriftingObjectBaseSettings {
     /// Ticked on space flotsam.
     /// Offset 0x50E, bool "Flotsam".
     std::uint8_t flotsam;
+    std::uint8_t _pad_0x50F[0x1];  // explicit tail padding
 };
-static_assert(offsetof(SpaceDriftingObjectBaseSettings, base) == 0, "SpaceDriftingObjectBaseSettings::base");
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, vector1) == 0x4D0, "SpaceDriftingObjectBaseSettings::vector1");
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, unk_0x4E0) == 0x4E0, "SpaceDriftingObjectBaseSettings::unk_0x4E0");
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, vector2) == 0x4F0, "SpaceDriftingObjectBaseSettings::vector2");
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, flotsam) == 0x50E, "SpaceDriftingObjectBaseSettings::flotsam");
-static_assert(std::is_standard_layout<SpaceDriftingObjectBaseSettings>::value, "SpaceDriftingObjectBaseSettings standard layout");
+static_assert(sizeof(SpaceDriftingObjectBaseSettings) == 0x510, "SpaceDriftingObjectBaseSettings size");
 
 /// Class 0x556 "SpaceAsteroid", parent 0x67D.
-struct SpaceAsteroidSettings {
+struct SpaceAsteroidSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x556;
     using Parent = SpaceDriftingObjectBaseSettings;
 
-    /// Class 0x67D (inherited fields).
-    SpaceDriftingObjectBaseSettings base;
     std::uint8_t _pad_0x510[0x18];
     /// A radioactive asteroid: it damages the ship nearby.
     /// Offset 0x528, bool "Irradiated".
     std::uint8_t irradiated;
+    std::uint8_t _pad_0x529[0x3];  // explicit tail padding
 };
-static_assert(offsetof(SpaceAsteroidSettings, base) == 0, "SpaceAsteroidSettings::base");
 static_assert(offsetof(SpaceAsteroidSettings, irradiated) == 0x528, "SpaceAsteroidSettings::irradiated");
-static_assert(std::is_standard_layout<SpaceAsteroidSettings>::value, "SpaceAsteroidSettings standard layout");
+static_assert(sizeof(SpaceAsteroidSettings) == 0x52C, "SpaceAsteroidSettings size");
 
 /// Class 0x55B "ant_swarm", parent 0x47.
-struct AntSwarmSettings {
+struct AntSwarmSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
     /// Offset 0x80, component(0x10) "Vector".
@@ -5695,7 +5195,6 @@ struct AntSwarmSettings {
     /// Offset 0x27C, float.
     float unk_0x27C;
 };
-static_assert(offsetof(AntSwarmSettings, base) == 0, "AntSwarmSettings::base");
 static_assert(offsetof(AntSwarmSettings, vector) == 0x80, "AntSwarmSettings::vector");
 static_assert(offsetof(AntSwarmSettings, unk_0x190) == 0x190, "AntSwarmSettings::unk_0x190");
 static_assert(offsetof(AntSwarmSettings, overrideTarget) == 0x198, "AntSwarmSettings::overrideTarget");
@@ -5711,15 +5210,13 @@ static_assert(offsetof(AntSwarmSettings, unk_0x1BC) == 0x1BC, "AntSwarmSettings:
 static_assert(offsetof(AntSwarmSettings, unk_0x1C0) == 0x1C0, "AntSwarmSettings::unk_0x1C0");
 static_assert(offsetof(AntSwarmSettings, unk_0x1D7) == 0x1D7, "AntSwarmSettings::unk_0x1D7");
 static_assert(offsetof(AntSwarmSettings, unk_0x27C) == 0x27C, "AntSwarmSettings::unk_0x27C");
-static_assert(std::is_standard_layout<AntSwarmSettings>::value, "AntSwarmSettings standard layout");
+static_assert(sizeof(AntSwarmSettings) == 0x280, "AntSwarmSettings size");
 
 /// Class 0x55F "ConveyorJunk", parent 0x47.
-struct ConveyorJunkSettings {
+struct ConveyorJunkSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x80];
     /// Offset 0xDC, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0xDC;
@@ -5730,19 +5227,16 @@ struct ConveyorJunkSettings {
     /// Offset 0xE4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(ConveyorJunkSettings, base) == 0, "ConveyorJunkSettings::base");
 static_assert(offsetof(ConveyorJunkSettings, unk_0xDC) == 0xDC, "ConveyorJunkSettings::unk_0xDC");
 static_assert(offsetof(ConveyorJunkSettings, timer1) == 0xE0, "ConveyorJunkSettings::timer1");
 static_assert(offsetof(ConveyorJunkSettings, timer2) == 0xE4, "ConveyorJunkSettings::timer2");
-static_assert(std::is_standard_layout<ConveyorJunkSettings>::value, "ConveyorJunkSettings standard layout");
+static_assert(sizeof(ConveyorJunkSettings) == 0xE8, "ConveyorJunkSettings size");
 
 /// Class 0x564 (unnamed in the .fields), parent 0x47.
-struct Class_0x564Settings {
+struct Class_0x564Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x564;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
     /// Offset 0x70, component(0x10) "Vector 1".
@@ -5759,20 +5253,17 @@ struct Class_0x564Settings {
     /// Offset 0xBC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x564Settings, base) == 0, "Class_0x564Settings::base");
 static_assert(offsetof(Class_0x564Settings, vector1) == 0x70, "Class_0x564Settings::vector1");
 static_assert(offsetof(Class_0x564Settings, vector2) == 0x80, "Class_0x564Settings::vector2");
 static_assert(offsetof(Class_0x564Settings, timer1) == 0xB4, "Class_0x564Settings::timer1");
 static_assert(offsetof(Class_0x564Settings, timer2) == 0xBC, "Class_0x564Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x564Settings>::value, "Class_0x564Settings standard layout");
+static_assert(sizeof(Class_0x564Settings) == 0xC0, "Class_0x564Settings size");
 
 /// Class 0x566 (unnamed in the .fields), parent 0x564.
-struct Class_0x566Settings {
+struct Class_0x566Settings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x566;
     using Parent = Class_0x564Settings;
 
-    /// Class 0x564 (inherited fields).
-    Class_0x564Settings base;
     std::uint8_t _pad_0xC0[0x10];
     /// A vector it works with.
     /// Offset 0xD0, component(0x10) "Vector 1".
@@ -5781,18 +5272,15 @@ struct Class_0x566Settings {
     /// Offset 0xE0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x566Settings, base) == 0, "Class_0x566Settings::base");
 static_assert(offsetof(Class_0x566Settings, vector1) == 0xD0, "Class_0x566Settings::vector1");
 static_assert(offsetof(Class_0x566Settings, vector2) == 0xE0, "Class_0x566Settings::vector2");
-static_assert(std::is_standard_layout<Class_0x566Settings>::value, "Class_0x566Settings standard layout");
+static_assert(sizeof(Class_0x566Settings) == 0xF0, "Class_0x566Settings size");
 
 /// Class 0x56C (unnamed in the .fields), parent 0x564.
-struct Class_0x56CSettings {
+struct Class_0x56CSettings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x56C;
     using Parent = Class_0x564Settings;
 
-    /// Class 0x564 (inherited fields).
-    Class_0x564Settings base;
     std::uint8_t _pad_0xC0[0x20];
     /// A vector it works with.
     /// Offset 0xE0, component(0x10) "Vector 1".
@@ -5801,67 +5289,52 @@ struct Class_0x56CSettings {
     /// Offset 0xF0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
 };
-static_assert(offsetof(Class_0x56CSettings, base) == 0, "Class_0x56CSettings::base");
 static_assert(offsetof(Class_0x56CSettings, vector1) == 0xE0, "Class_0x56CSettings::vector1");
 static_assert(offsetof(Class_0x56CSettings, vector2) == 0xF0, "Class_0x56CSettings::vector2");
-static_assert(std::is_standard_layout<Class_0x56CSettings>::value, "Class_0x56CSettings standard layout");
+static_assert(sizeof(Class_0x56CSettings) == 0x100, "Class_0x56CSettings size");
 
 /// Class 0x56E "Destructible", parent 0x56A.
-struct DestructibleSettings {
+struct DestructibleSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56E;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
 };
-static_assert(offsetof(DestructibleSettings, base) == 0, "DestructibleSettings::base");
-static_assert(std::is_standard_layout<DestructibleSettings>::value, "DestructibleSettings standard layout");
+static_assert(sizeof(DestructibleSettings) == 0x238, "DestructibleSettings size");
 
 /// Class 0x570 "hydro plant", parent 0x47.
-struct HydroPlantSettings {
+struct HydroPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x570;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(HydroPlantSettings, base) == 0, "HydroPlantSettings::base");
-static_assert(std::is_standard_layout<HydroPlantSettings>::value, "HydroPlantSettings standard layout");
+static_assert(sizeof(HydroPlantSettings) == 0x5C, "HydroPlantSettings size");
 
 /// Class 0x571 (unnamed in the .fields), parent 0x521.
-struct Class_0x571Settings {
+struct Class_0x571Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x571;
     using Parent = Class_0x521Settings;
 
-    /// Class 0x521 (inherited fields).
-    Class_0x521Settings base;
     std::uint8_t _pad_0xC4[0x40];
     /// Counts down to zero.
     /// Offset 0x104, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x571Settings, base) == 0, "Class_0x571Settings::base");
 static_assert(offsetof(Class_0x571Settings, timer) == 0x104, "Class_0x571Settings::timer");
-static_assert(std::is_standard_layout<Class_0x571Settings>::value, "Class_0x571Settings standard layout");
+static_assert(sizeof(Class_0x571Settings) == 0x108, "Class_0x571Settings size");
 
 /// Class 0x573 "ambrosia_plant", parent 0x47.
-struct AmbrosiaPlantSettings {
+struct AmbrosiaPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x573;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(AmbrosiaPlantSettings, base) == 0, "AmbrosiaPlantSettings::base");
-static_assert(std::is_standard_layout<AmbrosiaPlantSettings>::value, "AmbrosiaPlantSettings standard layout");
+static_assert(sizeof(AmbrosiaPlantSettings) == 0x5C, "AmbrosiaPlantSettings size");
 
 /// Class 0x577 "hoverboot ramp / kick pad", parent 0x2B6.
-struct HoverbootRampKickPadSettings {
+struct HoverbootRampKickPadSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x577;
     using Parent = PadBaseSettings;
 
-    /// Class 0x2B6 (inherited fields).
-    PadBaseSettings base;
     std::uint8_t _pad_0x5C[0x6C];
     /// Its ends are moved onto the two pads by the game.
     /// Offset 0xC8, Path "Flight path".
@@ -5911,8 +5384,8 @@ struct HoverbootRampKickPadSettings {
     std::uint8_t oneWay;
     /// Offset 0x114, bool "Mode flag B".
     std::uint8_t modeFlagB;
+    std::uint8_t _pad_0x115[0x3];  // explicit tail padding
 };
-static_assert(offsetof(HoverbootRampKickPadSettings, base) == 0, "HoverbootRampKickPadSettings::base");
 static_assert(offsetof(HoverbootRampKickPadSettings, flightPath) == 0xC8, "HoverbootRampKickPadSettings::flightPath");
 static_assert(offsetof(HoverbootRampKickPadSettings, triggerVolume) == 0xCC, "HoverbootRampKickPadSettings::triggerVolume");
 static_assert(offsetof(HoverbootRampKickPadSettings, camera) == 0xD0, "HoverbootRampKickPadSettings::camera");
@@ -5932,15 +5405,13 @@ static_assert(offsetof(HoverbootRampKickPadSettings, useModeFlags) == 0x111, "Ho
 static_assert(offsetof(HoverbootRampKickPadSettings, modeFlagA) == 0x112, "HoverbootRampKickPadSettings::modeFlagA");
 static_assert(offsetof(HoverbootRampKickPadSettings, oneWay) == 0x113, "HoverbootRampKickPadSettings::oneWay");
 static_assert(offsetof(HoverbootRampKickPadSettings, modeFlagB) == 0x114, "HoverbootRampKickPadSettings::modeFlagB");
-static_assert(std::is_standard_layout<HoverbootRampKickPadSettings>::value, "HoverbootRampKickPadSettings standard layout");
+static_assert(sizeof(HoverbootRampKickPadSettings) == 0x118, "HoverbootRampKickPadSettings size");
 
 /// Class 0x586 (unnamed in the .fields), parent 0x148.
-struct Class_0x586Settings {
+struct Class_0x586Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x586;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x4F4];
     /// Counts down to zero.
     /// Offset 0x590, float "Timer 1"; written by the game (runtime).
@@ -5952,11 +5423,10 @@ struct Class_0x586Settings {
     /// Offset 0x598, float "Timer 3"; written by the game (runtime).
     Luna::ReadOnly<float> timer3;
 };
-static_assert(offsetof(Class_0x586Settings, base) == 0, "Class_0x586Settings::base");
 static_assert(offsetof(Class_0x586Settings, timer1) == 0x590, "Class_0x586Settings::timer1");
 static_assert(offsetof(Class_0x586Settings, timer2) == 0x594, "Class_0x586Settings::timer2");
 static_assert(offsetof(Class_0x586Settings, timer3) == 0x598, "Class_0x586Settings::timer3");
-static_assert(std::is_standard_layout<Class_0x586Settings>::value, "Class_0x586Settings standard layout");
+static_assert(sizeof(Class_0x586Settings) == 0x59C, "Class_0x586Settings size");
 
 /// Class 0x589 "PlatformGrappleWinding", no parent.
 struct PlatformGrappleWindingSettings {
@@ -5964,21 +5434,18 @@ struct PlatformGrappleWindingSettings {
 
     std::uint8_t _empty[1];  // no field known yet
 };
-static_assert(std::is_standard_layout<PlatformGrappleWindingSettings>::value, "PlatformGrappleWindingSettings standard layout");
+static_assert(sizeof(PlatformGrappleWindingSettings) == 0x1, "PlatformGrappleWindingSettings size");
 
 /// Class 0x590 "Agorian battlebot", parent 0x181.
-struct AgorianBattlebotSettings {
+struct AgorianBattlebotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x590;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(AgorianBattlebotSettings, base) == 0, "AgorianBattlebotSettings::base");
-static_assert(std::is_standard_layout<AgorianBattlebotSettings>::value, "AgorianBattlebotSettings standard layout");
+static_assert(sizeof(AgorianBattlebotSettings) == 0x920, "AgorianBattlebotSettings size");
 
 /// Class 0x591 "GenericPrompt", parent 0x47.
-struct GenericPromptSettings {
+struct GenericPromptSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x591;
     using Parent = MobyBaseUpdateSettings;
 
@@ -6013,8 +5480,6 @@ struct GenericPromptSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// The prompt shown near the object.
     /// Offset 0x60, component(0x98) "Prompt".
@@ -6026,6 +5491,7 @@ struct GenericPromptSettings {
     std::uint8_t _pad_0x14C[0x10];
     /// Offset 0x15C, bool.
     std::uint8_t unk_0x15C;
+    std::uint8_t _pad_0x15D[0x3];  // explicit tail padding
 };
 static_assert(sizeof(GenericPromptSettings::Component_0x60) == 0x98, "GenericPromptSettings::Component_0x60 size");
 static_assert(offsetof(GenericPromptSettings::Component_0x60, promptText) == 0x58, "GenericPromptSettings::Component_0x60::promptText");
@@ -6037,44 +5503,37 @@ static_assert(offsetof(GenericPromptSettings::Component_0x60, prompt3DDistance) 
 static_assert(offsetof(GenericPromptSettings::Component_0x60, promptEnabled) == 0x95, "GenericPromptSettings::Component_0x60::promptEnabled");
 static_assert(offsetof(GenericPromptSettings::Component_0x60, promptShowing) == 0x96, "GenericPromptSettings::Component_0x60::promptShowing");
 static_assert(offsetof(GenericPromptSettings::Component_0x60, promptButtonState) == 0x97, "GenericPromptSettings::Component_0x60::promptButtonState");
-static_assert(offsetof(GenericPromptSettings, base) == 0, "GenericPromptSettings::base");
 static_assert(offsetof(GenericPromptSettings, prompt) == 0x60, "GenericPromptSettings::prompt");
 static_assert(offsetof(GenericPromptSettings, unk_0x148) == 0x148, "GenericPromptSettings::unk_0x148");
 static_assert(offsetof(GenericPromptSettings, unk_0x15C) == 0x15C, "GenericPromptSettings::unk_0x15C");
-static_assert(std::is_standard_layout<GenericPromptSettings>::value, "GenericPromptSettings standard layout");
+static_assert(sizeof(GenericPromptSettings) == 0x160, "GenericPromptSettings size");
 
 /// Class 0x598 "lv_ant_swarm_spawner", parent 0x47.
-struct LvAntSwarmSpawnerSettings {
+struct LvAntSwarmSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x598;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x18];
     /// Counts down to zero.
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(LvAntSwarmSpawnerSettings, base) == 0, "LvAntSwarmSpawnerSettings::base");
 static_assert(offsetof(LvAntSwarmSpawnerSettings, timer) == 0x74, "LvAntSwarmSpawnerSettings::timer");
-static_assert(std::is_standard_layout<LvAntSwarmSpawnerSettings>::value, "LvAntSwarmSpawnerSettings standard layout");
+static_assert(sizeof(LvAntSwarmSpawnerSettings) == 0x78, "LvAntSwarmSpawnerSettings size");
 
 /// Class 0x59D "ClueSwarmBridge", parent 0x11D.
-struct ClueSwarmBridgeSettings {
+struct ClueSwarmBridgeSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x59D;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x14;
     /// Offset 0x18, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x18;
 };
-static_assert(offsetof(ClueSwarmBridgeSettings, base) == 0, "ClueSwarmBridgeSettings::base");
 static_assert(offsetof(ClueSwarmBridgeSettings, unk_0x14) == 0x14, "ClueSwarmBridgeSettings::unk_0x14");
 static_assert(offsetof(ClueSwarmBridgeSettings, unk_0x18) == 0x18, "ClueSwarmBridgeSettings::unk_0x18");
-static_assert(std::is_standard_layout<ClueSwarmBridgeSettings>::value, "ClueSwarmBridgeSettings standard layout");
+static_assert(sizeof(ClueSwarmBridgeSettings) == 0x1C, "ClueSwarmBridgeSettings size");
 
 /// Class 0x5A0 "PlatformGrappleAutoSpring", no parent.
 struct PlatformGrappleAutoSpringSettings {
@@ -6090,15 +5549,13 @@ struct PlatformGrappleAutoSpringSettings {
 };
 static_assert(offsetof(PlatformGrappleAutoSpringSettings, boltCrank) == 0x468, "PlatformGrappleAutoSpringSettings::boltCrank");
 static_assert(offsetof(PlatformGrappleAutoSpringSettings, launchStrength) == 0x488, "PlatformGrappleAutoSpringSettings::launchStrength");
-static_assert(std::is_standard_layout<PlatformGrappleAutoSpringSettings>::value, "PlatformGrappleAutoSpringSettings standard layout");
+static_assert(sizeof(PlatformGrappleAutoSpringSettings) == 0x48C, "PlatformGrappleAutoSpringSettings size");
 
 /// Class 0x5A2 (unnamed in the .fields), parent 0x154.
-struct Class_0x5A2Settings {
+struct Class_0x5A2Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A2;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x24];
     /// A vector it works with.
     /// Offset 0x190, component(0x10) "Vector".
@@ -6108,45 +5565,36 @@ struct Class_0x5A2Settings {
     /// Offset 0x1B4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x5A2Settings, base) == 0, "Class_0x5A2Settings::base");
 static_assert(offsetof(Class_0x5A2Settings, vector) == 0x190, "Class_0x5A2Settings::vector");
 static_assert(offsetof(Class_0x5A2Settings, timer) == 0x1B4, "Class_0x5A2Settings::timer");
-static_assert(std::is_standard_layout<Class_0x5A2Settings>::value, "Class_0x5A2Settings standard layout");
+static_assert(sizeof(Class_0x5A2Settings) == 0x1B8, "Class_0x5A2Settings size");
 
 /// Class 0x5A3 "custom_pistol", parent 0x154.
-struct CustomPistolSettings {
+struct CustomPistolSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A3;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x8];
     /// Counts down to zero.
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(CustomPistolSettings, base) == 0, "CustomPistolSettings::base");
 static_assert(offsetof(CustomPistolSettings, timer) == 0x174, "CustomPistolSettings::timer");
-static_assert(std::is_standard_layout<CustomPistolSettings>::value, "CustomPistolSettings standard layout");
+static_assert(sizeof(CustomPistolSettings) == 0x178, "CustomPistolSettings size");
 
 /// Class 0x5A4 "custom_shotgun", parent 0x154.
-struct CustomShotgunSettings {
+struct CustomShotgunSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A4;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
 };
-static_assert(offsetof(CustomShotgunSettings, base) == 0, "CustomShotgunSettings::base");
-static_assert(std::is_standard_layout<CustomShotgunSettings>::value, "CustomShotgunSettings standard layout");
+static_assert(sizeof(CustomShotgunSettings) == 0x16C, "CustomShotgunSettings size");
 
 /// Class 0x5A5 (unnamed in the .fields), parent 0x148.
-struct Class_0x5A5Settings {
+struct Class_0x5A5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5A5;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x54];
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector".
@@ -6156,33 +5604,27 @@ struct Class_0x5A5Settings {
     /// Offset 0x12C, float "Damage"; written by the game (runtime).
     Luna::ReadOnly<float> damage;
 };
-static_assert(offsetof(Class_0x5A5Settings, base) == 0, "Class_0x5A5Settings::base");
 static_assert(offsetof(Class_0x5A5Settings, vector) == 0xF0, "Class_0x5A5Settings::vector");
 static_assert(offsetof(Class_0x5A5Settings, damage) == 0x12C, "Class_0x5A5Settings::damage");
-static_assert(std::is_standard_layout<Class_0x5A5Settings>::value, "Class_0x5A5Settings standard layout");
+static_assert(sizeof(Class_0x5A5Settings) == 0x130, "Class_0x5A5Settings size");
 
 /// Class 0x5AC "battery bot socket", parent 0x47.
-struct BatteryBotSocketSettings {
+struct BatteryBotSocketSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AC;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script function get_attached_battery_bot.
     /// Offset 0x5C, Moby "Attached Socket Bot"; written by the game (runtime).
     Luna::ReadOnly<Luna::Handle<Luna::Ref::Moby>> attachedSocketBot;
 };
-static_assert(offsetof(BatteryBotSocketSettings, base) == 0, "BatteryBotSocketSettings::base");
 static_assert(offsetof(BatteryBotSocketSettings, attachedSocketBot) == 0x5C, "BatteryBotSocketSettings::attachedSocketBot");
-static_assert(std::is_standard_layout<BatteryBotSocketSettings>::value, "BatteryBotSocketSettings standard layout");
+static_assert(sizeof(BatteryBotSocketSettings) == 0x60, "BatteryBotSocketSettings size");
 
 /// Class 0x5AF "ConveyorSmasher", parent 0x47.
-struct ConveyorSmasherSettings {
+struct ConveyorSmasherSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AF;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float "Idle Time".
     float idleTime;
@@ -6203,7 +5645,6 @@ struct ConveyorSmasherSettings {
     /// Offset 0x76, u16.
     std::uint16_t unk_0x76;
 };
-static_assert(offsetof(ConveyorSmasherSettings, base) == 0, "ConveyorSmasherSettings::base");
 static_assert(offsetof(ConveyorSmasherSettings, idleTime) == 0x60, "ConveyorSmasherSettings::idleTime");
 static_assert(offsetof(ConveyorSmasherSettings, speed) == 0x64, "ConveyorSmasherSettings::speed");
 static_assert(offsetof(ConveyorSmasherSettings, timeOffset) == 0x68, "ConveyorSmasherSettings::timeOffset");
@@ -6211,26 +5652,21 @@ static_assert(offsetof(ConveyorSmasherSettings, timer) == 0x6C, "ConveyorSmasher
 static_assert(offsetof(ConveyorSmasherSettings, unk_0x70) == 0x70, "ConveyorSmasherSettings::unk_0x70");
 static_assert(offsetof(ConveyorSmasherSettings, unk_0x74) == 0x74, "ConveyorSmasherSettings::unk_0x74");
 static_assert(offsetof(ConveyorSmasherSettings, unk_0x76) == 0x76, "ConveyorSmasherSettings::unk_0x76");
-static_assert(std::is_standard_layout<ConveyorSmasherSettings>::value, "ConveyorSmasherSettings standard layout");
+static_assert(sizeof(ConveyorSmasherSettings) == 0x78, "ConveyorSmasherSettings size");
 
 /// Class 0x5B0 "junk trader", parent 0x187.
-struct JunkTraderSettings {
+struct JunkTraderSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B0;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 };
-static_assert(offsetof(JunkTraderSettings, base) == 0, "JunkTraderSettings::base");
-static_assert(std::is_standard_layout<JunkTraderSettings>::value, "JunkTraderSettings standard layout");
+static_assert(sizeof(JunkTraderSettings) == 0xD2C, "JunkTraderSettings size");
 
 /// Class 0x5B7 "webtacle_wall", parent 0x54A.
-struct WebtacleWallSettings {
+struct WebtacleWallSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B7;
     using Parent = DoorAnimatedSettings;
 
-    /// Class 0x54A (inherited fields).
-    DoorAnimatedSettings base;
     /// Offset 0x10C, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x10C;
     std::uint8_t _pad_0x110[0xC];
@@ -6238,18 +5674,15 @@ struct WebtacleWallSettings {
     /// Offset 0x11C, float.
     float unk_0x11C;
 };
-static_assert(offsetof(WebtacleWallSettings, base) == 0, "WebtacleWallSettings::base");
 static_assert(offsetof(WebtacleWallSettings, unk_0x10C) == 0x10C, "WebtacleWallSettings::unk_0x10C");
 static_assert(offsetof(WebtacleWallSettings, unk_0x11C) == 0x11C, "WebtacleWallSettings::unk_0x11C");
-static_assert(std::is_standard_layout<WebtacleWallSettings>::value, "WebtacleWallSettings standard layout");
+static_assert(sizeof(WebtacleWallSettings) == 0x120, "WebtacleWallSettings size");
 
 /// Class 0x5BE "hydra", parent 0x181.
-struct HydraSettings {
+struct HydraSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5BE;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x320];
     /// Used by the script function hydra_tank_kill.
     /// Offset 0xC40, u32.
@@ -6286,8 +5719,8 @@ struct HydraSettings {
     /// Used by the script function arena_hydra_tag_out.
     /// Offset 0x1159, bool.
     std::uint8_t unk_0x1159;
+    std::uint8_t _pad_0x115A[0x2];  // explicit tail padding
 };
-static_assert(offsetof(HydraSettings, base) == 0, "HydraSettings::base");
 static_assert(offsetof(HydraSettings, unk_0xC40) == 0xC40, "HydraSettings::unk_0xC40");
 static_assert(offsetof(HydraSettings, unk_0xDB0) == 0xDB0, "HydraSettings::unk_0xDB0");
 static_assert(offsetof(HydraSettings, unk_0xE48) == 0xE48, "HydraSettings::unk_0xE48");
@@ -6297,31 +5730,26 @@ static_assert(offsetof(HydraSettings, unk_0x1090) == 0x1090, "HydraSettings::unk
 static_assert(offsetof(HydraSettings, timer) == 0x113C, "HydraSettings::timer");
 static_assert(offsetof(HydraSettings, unk_0x1154) == 0x1154, "HydraSettings::unk_0x1154");
 static_assert(offsetof(HydraSettings, unk_0x1159) == 0x1159, "HydraSettings::unk_0x1159");
-static_assert(std::is_standard_layout<HydraSettings>::value, "HydraSettings standard layout");
+static_assert(sizeof(HydraSettings) == 0x115C, "HydraSettings size");
 
 /// Class 0x5BF (unnamed in the .fields), parent 0x47.
-struct Class_0x5BFSettings {
+struct Class_0x5BFSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5BF;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x2424];
     /// A vector it works with.
     /// Offset 0x2480, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x5BFSettings, base) == 0, "Class_0x5BFSettings::base");
 static_assert(offsetof(Class_0x5BFSettings, vector) == 0x2480, "Class_0x5BFSettings::vector");
-static_assert(std::is_standard_layout<Class_0x5BFSettings>::value, "Class_0x5BFSettings standard layout");
+static_assert(sizeof(Class_0x5BFSettings) == 0x2490, "Class_0x5BFSettings size");
 
 /// Class 0x5C0 (unnamed in the .fields), parent 0x148.
-struct Class_0x5C0Settings {
+struct Class_0x5C0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C0;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
@@ -6331,10 +5759,9 @@ struct Class_0x5C0Settings {
     /// Offset 0x110, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x5C0Settings, base) == 0, "Class_0x5C0Settings::base");
 static_assert(offsetof(Class_0x5C0Settings, vector) == 0xC0, "Class_0x5C0Settings::vector");
 static_assert(offsetof(Class_0x5C0Settings, timer) == 0x110, "Class_0x5C0Settings::timer");
-static_assert(std::is_standard_layout<Class_0x5C0Settings>::value, "Class_0x5C0Settings standard layout");
+static_assert(sizeof(Class_0x5C0Settings) == 0x114, "Class_0x5C0Settings size");
 
 /// Class 0x5C6 "PlatformGrappleJunkDoor", no parent.
 struct PlatformGrappleJunkDoorSettings {
@@ -6342,15 +5769,13 @@ struct PlatformGrappleJunkDoorSettings {
 
     std::uint8_t _empty[1];  // no field known yet
 };
-static_assert(std::is_standard_layout<PlatformGrappleJunkDoorSettings>::value, "PlatformGrappleJunkDoorSettings standard layout");
+static_assert(sizeof(PlatformGrappleJunkDoorSettings) == 0x1, "PlatformGrappleJunkDoorSettings size");
 
 /// Class 0x5D2 "hoverboot_bolt_crank", parent 0x425.
-struct HoverbootBoltCrankSettings {
+struct HoverbootBoltCrankSettings : BoltCrankBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D2;
     using Parent = BoltCrankBaseSettings;
 
-    /// Class 0x425 (inherited fields).
-    BoltCrankBaseSettings base;
     std::uint8_t _pad_0x3CC[0x4];
     /// Offset 0x3D0, Controller "Crank Camera".
     Luna::Handle<Luna::Ref::Controller> crankCamera;
@@ -6367,21 +5792,18 @@ struct HoverbootBoltCrankSettings {
     /// Offset 0x410, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(HoverbootBoltCrankSettings, base) == 0, "HoverbootBoltCrankSettings::base");
 static_assert(offsetof(HoverbootBoltCrankSettings, crankCamera) == 0x3D0, "HoverbootBoltCrankSettings::crankCamera");
 static_assert(offsetof(HoverbootBoltCrankSettings, unk_0x3D4) == 0x3D4, "HoverbootBoltCrankSettings::unk_0x3D4");
 static_assert(offsetof(HoverbootBoltCrankSettings, unk_0x3D8) == 0x3D8, "HoverbootBoltCrankSettings::unk_0x3D8");
 static_assert(offsetof(HoverbootBoltCrankSettings, timer1) == 0x404, "HoverbootBoltCrankSettings::timer1");
 static_assert(offsetof(HoverbootBoltCrankSettings, timer2) == 0x410, "HoverbootBoltCrankSettings::timer2");
-static_assert(std::is_standard_layout<HoverbootBoltCrankSettings>::value, "HoverbootBoltCrankSettings standard layout");
+static_assert(sizeof(HoverbootBoltCrankSettings) == 0x414, "HoverbootBoltCrankSettings size");
 
 /// Class 0x5D3 "Zoni", parent 0x181.
-struct ZoniSettings {
+struct ZoniSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D3;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     /// 409 on all zonis. Used by script functions related to zoni.
     /// Offset 0x920, u32 "409".
     std::uint32_t f409;
@@ -6417,7 +5839,6 @@ struct ZoniSettings {
     /// Offset 0xCC0, u32.
     std::uint32_t unk_0xCC0;
 };
-static_assert(offsetof(ZoniSettings, base) == 0, "ZoniSettings::base");
 static_assert(offsetof(ZoniSettings, f409) == 0x920, "ZoniSettings::f409");
 static_assert(offsetof(ZoniSettings, forcedIdle) == 0xB90, "ZoniSettings::forcedIdle");
 static_assert(offsetof(ZoniSettings, forcedIdle_0xB94) == 0xB94, "ZoniSettings::forcedIdle_0xB94");
@@ -6428,15 +5849,13 @@ static_assert(offsetof(ZoniSettings, chaseEndVolume) == 0xC98, "ZoniSettings::ch
 static_assert(offsetof(ZoniSettings, stop) == 0xCA0, "ZoniSettings::stop");
 static_assert(offsetof(ZoniSettings, forcedIdle_0xCBD) == 0xCBD, "ZoniSettings::forcedIdle_0xCBD");
 static_assert(offsetof(ZoniSettings, unk_0xCC0) == 0xCC0, "ZoniSettings::unk_0xCC0");
-static_assert(std::is_standard_layout<ZoniSettings>::value, "ZoniSettings standard layout");
+static_assert(sizeof(ZoniSettings) == 0xCC4, "ZoniSettings size");
 
 /// Class 0x5D6 "panel_hydroid", parent 0x47.
-struct PanelHydroidSettings {
+struct PanelHydroidSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D6;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x680];
     /// Counts down to zero.
     /// Offset 0x6DC, float "Timer 1"; written by the game (runtime).
@@ -6445,71 +5864,56 @@ struct PanelHydroidSettings {
     /// Offset 0x6E0, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(PanelHydroidSettings, base) == 0, "PanelHydroidSettings::base");
 static_assert(offsetof(PanelHydroidSettings, timer1) == 0x6DC, "PanelHydroidSettings::timer1");
 static_assert(offsetof(PanelHydroidSettings, timer2) == 0x6E0, "PanelHydroidSettings::timer2");
-static_assert(std::is_standard_layout<PanelHydroidSettings>::value, "PanelHydroidSettings standard layout");
+static_assert(sizeof(PanelHydroidSettings) == 0x6E4, "PanelHydroidSettings size");
 
 /// Class 0x5D7 (unnamed in the .fields), parent 0x181.
-struct Class_0x5D7Settings {
+struct Class_0x5D7Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D7;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x2E4];
     /// Counts down to zero.
     /// Offset 0xC04, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x5D7Settings, base) == 0, "Class_0x5D7Settings::base");
 static_assert(offsetof(Class_0x5D7Settings, timer) == 0xC04, "Class_0x5D7Settings::timer");
-static_assert(std::is_standard_layout<Class_0x5D7Settings>::value, "Class_0x5D7Settings standard layout");
+static_assert(sizeof(Class_0x5D7Settings) == 0xC08, "Class_0x5D7Settings size");
 
 /// Class 0x5DA "grind_vine_seed", parent 0x47.
-struct GrindVineSeedSettings {
+struct GrindVineSeedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DA;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(GrindVineSeedSettings, base) == 0, "GrindVineSeedSettings::base");
-static_assert(std::is_standard_layout<GrindVineSeedSettings>::value, "GrindVineSeedSettings standard layout");
+static_assert(sizeof(GrindVineSeedSettings) == 0x5C, "GrindVineSeedSettings size");
 
 /// Class 0x5DC "clue_grindvine_patch", parent 0x11D.
-struct ClueGrindvinePatchSettings {
+struct ClueGrindvinePatchSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DC;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueGrindvinePatchSettings, base) == 0, "ClueGrindvinePatchSettings::base");
-static_assert(std::is_standard_layout<ClueGrindvinePatchSettings>::value, "ClueGrindvinePatchSettings standard layout");
+static_assert(sizeof(ClueGrindvinePatchSettings) == 0x14, "ClueGrindvinePatchSettings size");
 
 /// Class 0x5E0 "Fongoid", parent 0x187.
-struct FongoidSettings {
+struct FongoidSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E0;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
     std::uint8_t _pad_0xD2C[0x18];
     /// Offset 0xD44, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0xD44;
 };
-static_assert(offsetof(FongoidSettings, base) == 0, "FongoidSettings::base");
 static_assert(offsetof(FongoidSettings, unk_0xD44) == 0xD44, "FongoidSettings::unk_0xD44");
-static_assert(std::is_standard_layout<FongoidSettings>::value, "FongoidSettings standard layout");
+static_assert(sizeof(FongoidSettings) == 0xD48, "FongoidSettings size");
 
 /// Class 0x5E4 "dropship_a_agorian", parent 0x3C8.
-struct DropshipAAgorianSettings {
+struct DropshipAAgorianSettings : DropShipBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E4;
     using Parent = DropShipBaseSettings;
 
-    /// Class 0x3C8 (inherited fields).
-    DropShipBaseSettings base;
     std::uint8_t _pad_0x10C[0x46C];
     /// Offset 0x578, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x578;
@@ -6526,38 +5930,32 @@ struct DropshipAAgorianSettings {
     /// Offset 0x598, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(DropshipAAgorianSettings, base) == 0, "DropshipAAgorianSettings::base");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x578) == 0x578, "DropshipAAgorianSettings::unk_0x578");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x57C) == 0x57C, "DropshipAAgorianSettings::unk_0x57C");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x580) == 0x580, "DropshipAAgorianSettings::unk_0x580");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x584) == 0x584, "DropshipAAgorianSettings::unk_0x584");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x588) == 0x588, "DropshipAAgorianSettings::unk_0x588");
 static_assert(offsetof(DropshipAAgorianSettings, timer) == 0x598, "DropshipAAgorianSettings::timer");
-static_assert(std::is_standard_layout<DropshipAAgorianSettings>::value, "DropshipAAgorianSettings standard layout");
+static_assert(sizeof(DropshipAAgorianSettings) == 0x59C, "DropshipAAgorianSettings size");
 
 /// Class 0x5E5 (unnamed in the .fields), parent 0x148.
-struct Class_0x5E5Settings {
+struct Class_0x5E5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E5;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x48];
     /// Damage it deals.
     /// Offset 0xE4, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x5E5Settings, base) == 0, "Class_0x5E5Settings::base");
 static_assert(offsetof(Class_0x5E5Settings, damage) == 0xE4, "Class_0x5E5Settings::damage");
-static_assert(std::is_standard_layout<Class_0x5E5Settings>::value, "Class_0x5E5Settings standard layout");
+static_assert(sizeof(Class_0x5E5Settings) == 0xE8, "Class_0x5E5Settings size");
 
 /// Class 0x5E8 "spawner_cannon", parent 0x47.
-struct SpawnerCannonSettings {
+struct SpawnerCannonSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E8;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x6C;
@@ -6570,47 +5968,38 @@ struct SpawnerCannonSettings {
     /// Offset 0x154, u32 "Joint"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> joint;
 };
-static_assert(offsetof(SpawnerCannonSettings, base) == 0, "SpawnerCannonSettings::base");
 static_assert(offsetof(SpawnerCannonSettings, unk_0x6C) == 0x6C, "SpawnerCannonSettings::unk_0x6C");
 static_assert(offsetof(SpawnerCannonSettings, unk_0x70) == 0x70, "SpawnerCannonSettings::unk_0x70");
 static_assert(offsetof(SpawnerCannonSettings, unk_0x74) == 0x74, "SpawnerCannonSettings::unk_0x74");
 static_assert(offsetof(SpawnerCannonSettings, joint) == 0x154, "SpawnerCannonSettings::joint");
-static_assert(std::is_standard_layout<SpawnerCannonSettings>::value, "SpawnerCannonSettings standard layout");
+static_assert(sizeof(SpawnerCannonSettings) == 0x158, "SpawnerCannonSettings size");
 
 /// Class 0x5EC (unnamed in the .fields), parent 0x18E.
-struct Class_0x5ECSettings {
+struct Class_0x5ECSettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x5EC;
     using Parent = Class_0x18ESettings;
 
-    /// Class 0x18E (inherited fields).
-    Class_0x18ESettings base;
     std::uint8_t _pad_0xE4[0x20];
     /// Counts down to zero.
     /// Offset 0x104, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x5ECSettings, base) == 0, "Class_0x5ECSettings::base");
 static_assert(offsetof(Class_0x5ECSettings, timer) == 0x104, "Class_0x5ECSettings::timer");
-static_assert(std::is_standard_layout<Class_0x5ECSettings>::value, "Class_0x5ECSettings standard layout");
+static_assert(sizeof(Class_0x5ECSettings) == 0x108, "Class_0x5ECSettings size");
 
 /// Class 0x5EE "zoni_vessel", parent 0xD8.
-struct ZoniVesselSettings {
+struct ZoniVesselSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5EE;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
 };
-static_assert(offsetof(ZoniVesselSettings, base) == 0, "ZoniVesselSettings::base");
-static_assert(std::is_standard_layout<ZoniVesselSettings>::value, "ZoniVesselSettings standard layout");
+static_assert(sizeof(ZoniVesselSettings) == 0xE8, "ZoniVesselSettings size");
 
 /// Class 0x5F1 (unnamed in the .fields), parent 0x154.
-struct Class_0x5F1Settings {
+struct Class_0x5F1Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F1;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x84];
     /// Counts down to zero.
     /// Offset 0x1F0, float "Timer 1"; written by the game (runtime).
@@ -6619,18 +6008,15 @@ struct Class_0x5F1Settings {
     /// Offset 0x1F4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x5F1Settings, base) == 0, "Class_0x5F1Settings::base");
 static_assert(offsetof(Class_0x5F1Settings, timer1) == 0x1F0, "Class_0x5F1Settings::timer1");
 static_assert(offsetof(Class_0x5F1Settings, timer2) == 0x1F4, "Class_0x5F1Settings::timer2");
-static_assert(std::is_standard_layout<Class_0x5F1Settings>::value, "Class_0x5F1Settings standard layout");
+static_assert(sizeof(Class_0x5F1Settings) == 0x1F8, "Class_0x5F1Settings size");
 
 /// Class 0x5F5 "general_ship", parent 0x47.
-struct GeneralShipSettings {
+struct GeneralShipSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F5;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x570];
     /// Offset 0x5CC, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x5CC;
@@ -6659,7 +6045,6 @@ struct GeneralShipSettings {
     /// Offset 0x66C, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x66C;
 };
-static_assert(offsetof(GeneralShipSettings, base) == 0, "GeneralShipSettings::base");
 static_assert(offsetof(GeneralShipSettings, unk_0x5CC) == 0x5CC, "GeneralShipSettings::unk_0x5CC");
 static_assert(offsetof(GeneralShipSettings, unk_0x5D8) == 0x5D8, "GeneralShipSettings::unk_0x5D8");
 static_assert(offsetof(GeneralShipSettings, unk_0x5E0) == 0x5E0, "GeneralShipSettings::unk_0x5E0");
@@ -6671,156 +6056,127 @@ static_assert(offsetof(GeneralShipSettings, unk_0x65C) == 0x65C, "GeneralShipSet
 static_assert(offsetof(GeneralShipSettings, unk_0x660) == 0x660, "GeneralShipSettings::unk_0x660");
 static_assert(offsetof(GeneralShipSettings, unk_0x664) == 0x664, "GeneralShipSettings::unk_0x664");
 static_assert(offsetof(GeneralShipSettings, unk_0x66C) == 0x66C, "GeneralShipSettings::unk_0x66C");
-static_assert(std::is_standard_layout<GeneralShipSettings>::value, "GeneralShipSettings standard layout");
+static_assert(sizeof(GeneralShipSettings) == 0x670, "GeneralShipSettings size");
 
 /// Class 0x604 (unnamed in the .fields), parent 0x47.
-struct Class_0x604Settings {
+struct Class_0x604Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x604;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
     /// Offset 0x70, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x604Settings, base) == 0, "Class_0x604Settings::base");
 static_assert(offsetof(Class_0x604Settings, vector) == 0x70, "Class_0x604Settings::vector");
-static_assert(std::is_standard_layout<Class_0x604Settings>::value, "Class_0x604Settings standard layout");
+static_assert(sizeof(Class_0x604Settings) == 0x80, "Class_0x604Settings size");
 
 /// Class 0x607 (unnamed in the .fields), parent 0x47.
-struct Class_0x607Settings {
+struct Class_0x607Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x607;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x8D4];
     /// A vector it works with.
     /// Offset 0x930, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x607Settings, base) == 0, "Class_0x607Settings::base");
 static_assert(offsetof(Class_0x607Settings, vector) == 0x930, "Class_0x607Settings::vector");
-static_assert(std::is_standard_layout<Class_0x607Settings>::value, "Class_0x607Settings standard layout");
+static_assert(sizeof(Class_0x607Settings) == 0x940, "Class_0x607Settings size");
 
 /// Class 0x60A "first_t_bridge", parent 0x553.
-struct FirstTBridgeSettings {
+struct FirstTBridgeSettings : PlatformProceduralSettings {
     static constexpr std::uint32_t kClassNumber = 0x60A;
     using Parent = PlatformProceduralSettings;
 
-    /// Class 0x553 (inherited fields).
-    PlatformProceduralSettings base;
     std::uint8_t _pad_0x128[0x10];
     /// Counts down to zero.
     /// Offset 0x138, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(FirstTBridgeSettings, base) == 0, "FirstTBridgeSettings::base");
 static_assert(offsetof(FirstTBridgeSettings, timer) == 0x138, "FirstTBridgeSettings::timer");
-static_assert(std::is_standard_layout<FirstTBridgeSettings>::value, "FirstTBridgeSettings standard layout");
+static_assert(sizeof(FirstTBridgeSettings) == 0x13C, "FirstTBridgeSettings size");
 
 /// Class 0x60B "CollisionSticker", parent 0x47.
-struct CollisionStickerSettings {
+struct CollisionStickerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x60B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(CollisionStickerSettings, base) == 0, "CollisionStickerSettings::base");
-static_assert(std::is_standard_layout<CollisionStickerSettings>::value, "CollisionStickerSettings standard layout");
+static_assert(sizeof(CollisionStickerSettings) == 0x5C, "CollisionStickerSettings size");
 
 /// Class 0x60E "hangar_turret", parent 0x366.
-struct HangarTurretSettings {
+struct HangarTurretSettings : TurretBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x60E;
     using Parent = TurretBaseSettings;
 
-    /// Class 0x366 (inherited fields).
-    TurretBaseSettings base;
     std::uint8_t _pad_0x5C[0x5D4];
     /// Counts down to zero.
     /// Offset 0x630, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(HangarTurretSettings, base) == 0, "HangarTurretSettings::base");
 static_assert(offsetof(HangarTurretSettings, timer) == 0x630, "HangarTurretSettings::timer");
-static_assert(std::is_standard_layout<HangarTurretSettings>::value, "HangarTurretSettings standard layout");
+static_assert(sizeof(HangarTurretSettings) == 0x634, "HangarTurretSettings size");
 
 /// Class 0x611 (unnamed in the .fields), parent 0x148.
-struct Class_0x611Settings {
+struct Class_0x611Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x611;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x48];
     /// Counts down to zero.
     /// Offset 0xE4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x611Settings, base) == 0, "Class_0x611Settings::base");
 static_assert(offsetof(Class_0x611Settings, timer) == 0xE4, "Class_0x611Settings::timer");
-static_assert(std::is_standard_layout<Class_0x611Settings>::value, "Class_0x611Settings standard layout");
+static_assert(sizeof(Class_0x611Settings) == 0xE8, "Class_0x611Settings size");
 
 /// Class 0x613 "agorian_strafer", parent 0x47.
-struct AgorianStraferSettings {
+struct AgorianStraferSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x613;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x514];
     /// Offset 0x570, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x570;
     /// Offset 0x574, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x574;
 };
-static_assert(offsetof(AgorianStraferSettings, base) == 0, "AgorianStraferSettings::base");
 static_assert(offsetof(AgorianStraferSettings, unk_0x570) == 0x570, "AgorianStraferSettings::unk_0x570");
 static_assert(offsetof(AgorianStraferSettings, unk_0x574) == 0x574, "AgorianStraferSettings::unk_0x574");
-static_assert(std::is_standard_layout<AgorianStraferSettings>::value, "AgorianStraferSettings standard layout");
+static_assert(sizeof(AgorianStraferSettings) == 0x578, "AgorianStraferSettings size");
 
 /// Class 0x614 (unnamed in the .fields), parent 0x154.
-struct Class_0x614Settings {
+struct Class_0x614Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x614;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x4];
     /// Counts down to zero.
     /// Offset 0x170, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x614Settings, base) == 0, "Class_0x614Settings::base");
 static_assert(offsetof(Class_0x614Settings, timer) == 0x170, "Class_0x614Settings::timer");
-static_assert(std::is_standard_layout<Class_0x614Settings>::value, "Class_0x614Settings standard layout");
+static_assert(sizeof(Class_0x614Settings) == 0x174, "Class_0x614Settings size");
 
 /// Class 0x615 (unnamed in the .fields), parent 0x148.
-struct Class_0x615Settings {
+struct Class_0x615Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x615;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x28];
     /// Counts down to zero.
     /// Offset 0xC4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x615Settings, base) == 0, "Class_0x615Settings::base");
 static_assert(offsetof(Class_0x615Settings, timer) == 0xC4, "Class_0x615Settings::timer");
-static_assert(std::is_standard_layout<Class_0x615Settings>::value, "Class_0x615Settings standard layout");
+static_assert(sizeof(Class_0x615Settings) == 0xC8, "Class_0x615Settings size");
 
 /// Class 0x616 "parking_arm", parent 0x47.
-struct ParkingArmSettings {
+struct ParkingArmSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x616;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x6C;
@@ -6833,32 +6189,26 @@ struct ParkingArmSettings {
     /// Offset 0x7C, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x7C;
 };
-static_assert(offsetof(ParkingArmSettings, base) == 0, "ParkingArmSettings::base");
 static_assert(offsetof(ParkingArmSettings, unk_0x6C) == 0x6C, "ParkingArmSettings::unk_0x6C");
 static_assert(offsetof(ParkingArmSettings, unk_0x70) == 0x70, "ParkingArmSettings::unk_0x70");
 static_assert(offsetof(ParkingArmSettings, unk_0x74) == 0x74, "ParkingArmSettings::unk_0x74");
 static_assert(offsetof(ParkingArmSettings, unk_0x78) == 0x78, "ParkingArmSettings::unk_0x78");
 static_assert(offsetof(ParkingArmSettings, unk_0x7C) == 0x7C, "ParkingArmSettings::unk_0x7C");
-static_assert(std::is_standard_layout<ParkingArmSettings>::value, "ParkingArmSettings standard layout");
+static_assert(sizeof(ParkingArmSettings) == 0x80, "ParkingArmSettings size");
 
 /// Class 0x61C "destructible junk pile", parent 0x56E.
-struct DestructibleJunkPileSettings {
+struct DestructibleJunkPileSettings : DestructibleSettings {
     static constexpr std::uint32_t kClassNumber = 0x61C;
     using Parent = DestructibleSettings;
 
-    /// Class 0x56E (inherited fields).
-    DestructibleSettings base;
 };
-static_assert(offsetof(DestructibleJunkPileSettings, base) == 0, "DestructibleJunkPileSettings::base");
-static_assert(std::is_standard_layout<DestructibleJunkPileSettings>::value, "DestructibleJunkPileSettings standard layout");
+static_assert(sizeof(DestructibleJunkPileSettings) == 0x238, "DestructibleJunkPileSettings size");
 
 /// Class 0x61D (unnamed in the .fields), parent 0x47.
-struct Class_0x61DSettings {
+struct Class_0x61DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x61D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x39C];
     /// Counts down to zero.
     /// Offset 0x3F8, float "Timer 1"; written by the game (runtime).
@@ -6867,18 +6217,15 @@ struct Class_0x61DSettings {
     /// Offset 0x3FC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x61DSettings, base) == 0, "Class_0x61DSettings::base");
 static_assert(offsetof(Class_0x61DSettings, timer1) == 0x3F8, "Class_0x61DSettings::timer1");
 static_assert(offsetof(Class_0x61DSettings, timer2) == 0x3FC, "Class_0x61DSettings::timer2");
-static_assert(std::is_standard_layout<Class_0x61DSettings>::value, "Class_0x61DSettings standard layout");
+static_assert(sizeof(Class_0x61DSettings) == 0x400, "Class_0x61DSettings size");
 
 /// Class 0x622 "DamageDistributerVolleyInfo", parent 0x11D.
-struct DamageDistributerVolleyInfoSettings {
+struct DamageDistributerVolleyInfoSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x622;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x10];
     /// Offset 0x24, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x24;
@@ -6889,20 +6236,17 @@ struct DamageDistributerVolleyInfoSettings {
     /// Offset 0x30, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x30;
 };
-static_assert(offsetof(DamageDistributerVolleyInfoSettings, base) == 0, "DamageDistributerVolleyInfoSettings::base");
 static_assert(offsetof(DamageDistributerVolleyInfoSettings, unk_0x24) == 0x24, "DamageDistributerVolleyInfoSettings::unk_0x24");
 static_assert(offsetof(DamageDistributerVolleyInfoSettings, unk_0x28) == 0x28, "DamageDistributerVolleyInfoSettings::unk_0x28");
 static_assert(offsetof(DamageDistributerVolleyInfoSettings, unk_0x2C) == 0x2C, "DamageDistributerVolleyInfoSettings::unk_0x2C");
 static_assert(offsetof(DamageDistributerVolleyInfoSettings, unk_0x30) == 0x30, "DamageDistributerVolleyInfoSettings::unk_0x30");
-static_assert(std::is_standard_layout<DamageDistributerVolleyInfoSettings>::value, "DamageDistributerVolleyInfoSettings standard layout");
+static_assert(sizeof(DamageDistributerVolleyInfoSettings) == 0x34, "DamageDistributerVolleyInfoSettings size");
 
 /// Class 0x623 "DamageDistributer", parent 0x47.
-struct DamageDistributerSettings {
+struct DamageDistributerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x623;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, bool.
     std::uint8_t unk_0x60;
@@ -6913,35 +6257,29 @@ struct DamageDistributerSettings {
     /// Offset 0x63, bool.
     std::uint8_t unk_0x63;
 };
-static_assert(offsetof(DamageDistributerSettings, base) == 0, "DamageDistributerSettings::base");
 static_assert(offsetof(DamageDistributerSettings, unk_0x60) == 0x60, "DamageDistributerSettings::unk_0x60");
 static_assert(offsetof(DamageDistributerSettings, unk_0x61) == 0x61, "DamageDistributerSettings::unk_0x61");
 static_assert(offsetof(DamageDistributerSettings, unk_0x62) == 0x62, "DamageDistributerSettings::unk_0x62");
 static_assert(offsetof(DamageDistributerSettings, unk_0x63) == 0x63, "DamageDistributerSettings::unk_0x63");
-static_assert(std::is_standard_layout<DamageDistributerSettings>::value, "DamageDistributerSettings standard layout");
+static_assert(sizeof(DamageDistributerSettings) == 0x64, "DamageDistributerSettings size");
 
 /// Class 0x626 "HazardSwampGasJet", parent 0xCF.
-struct HazardSwampGasJetSettings {
+struct HazardSwampGasJetSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x626;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, float.
     float unk_0x14;
 };
-static_assert(offsetof(HazardSwampGasJetSettings, base) == 0, "HazardSwampGasJetSettings::base");
 static_assert(offsetof(HazardSwampGasJetSettings, unk_0x14) == 0x14, "HazardSwampGasJetSettings::unk_0x14");
-static_assert(std::is_standard_layout<HazardSwampGasJetSettings>::value, "HazardSwampGasJetSettings standard layout");
+static_assert(sizeof(HazardSwampGasJetSettings) == 0x18, "HazardSwampGasJetSettings size");
 
 /// Class 0x627 (unnamed in the .fields), parent 0x148.
-struct Class_0x627Settings {
+struct Class_0x627Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x627;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
@@ -6950,71 +6288,56 @@ struct Class_0x627Settings {
     /// Offset 0xD0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x627Settings, base) == 0, "Class_0x627Settings::base");
 static_assert(offsetof(Class_0x627Settings, vector) == 0xC0, "Class_0x627Settings::vector");
 static_assert(offsetof(Class_0x627Settings, timer) == 0xD0, "Class_0x627Settings::timer");
-static_assert(std::is_standard_layout<Class_0x627Settings>::value, "Class_0x627Settings standard layout");
+static_assert(sizeof(Class_0x627Settings) == 0xD4, "Class_0x627Settings size");
 
 /// Class 0x62D "CamArgPathTraveler", parent 0x47.
-struct CamArgPathTravelerSettings {
+struct CamArgPathTravelerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x62D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(CamArgPathTravelerSettings, base) == 0, "CamArgPathTravelerSettings::base");
-static_assert(std::is_standard_layout<CamArgPathTravelerSettings>::value, "CamArgPathTravelerSettings standard layout");
+static_assert(sizeof(CamArgPathTravelerSettings) == 0x5C, "CamArgPathTravelerSettings size");
 
 /// Class 0x630 "tb_gc_clanksub_tile_platform", parent 0x201.
-struct TbGcClankSubTilePlatformSettings {
+struct TbGcClankSubTilePlatformSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x630;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0x190];
     /// Offset 0x2B0, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x2B0;
 };
-static_assert(offsetof(TbGcClankSubTilePlatformSettings, base) == 0, "TbGcClankSubTilePlatformSettings::base");
 static_assert(offsetof(TbGcClankSubTilePlatformSettings, unk_0x2B0) == 0x2B0, "TbGcClankSubTilePlatformSettings::unk_0x2B0");
-static_assert(std::is_standard_layout<TbGcClankSubTilePlatformSettings>::value, "TbGcClankSubTilePlatformSettings standard layout");
+static_assert(sizeof(TbGcClankSubTilePlatformSettings) == 0x2B4, "TbGcClankSubTilePlatformSettings size");
 
 /// Class 0x631 (unnamed in the .fields), parent 0x47.
-struct Class_0x631Settings {
+struct Class_0x631Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x631;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x34];
     /// A vector it works with.
     /// Offset 0x90, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x631Settings, base) == 0, "Class_0x631Settings::base");
 static_assert(offsetof(Class_0x631Settings, vector) == 0x90, "Class_0x631Settings::vector");
-static_assert(std::is_standard_layout<Class_0x631Settings>::value, "Class_0x631Settings standard layout");
+static_assert(sizeof(Class_0x631Settings) == 0xA0, "Class_0x631Settings size");
 
 /// Class 0x63D "prized junk pickup", parent 0xD8.
-struct PrizedJunkPickupSettings {
+struct PrizedJunkPickupSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x63D;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
 };
-static_assert(offsetof(PrizedJunkPickupSettings, base) == 0, "PrizedJunkPickupSettings::base");
-static_assert(std::is_standard_layout<PrizedJunkPickupSettings>::value, "PrizedJunkPickupSettings standard layout");
+static_assert(sizeof(PrizedJunkPickupSettings) == 0xE8, "PrizedJunkPickupSettings size");
 
 /// Class 0x63F "machine_sawblade_hazard", parent 0x47.
-struct MachineSawbladeHazardSettings {
+struct MachineSawbladeHazardSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x63F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x20];
     /// Used by the script functions open_saw, close_saw, restart_saw.
     /// Offset 0x7C, u16.
@@ -7023,18 +6346,15 @@ struct MachineSawbladeHazardSettings {
     /// Offset 0x7E, u16.
     std::uint16_t unk_0x7E;
 };
-static_assert(offsetof(MachineSawbladeHazardSettings, base) == 0, "MachineSawbladeHazardSettings::base");
 static_assert(offsetof(MachineSawbladeHazardSettings, unk_0x7C) == 0x7C, "MachineSawbladeHazardSettings::unk_0x7C");
 static_assert(offsetof(MachineSawbladeHazardSettings, unk_0x7E) == 0x7E, "MachineSawbladeHazardSettings::unk_0x7E");
-static_assert(std::is_standard_layout<MachineSawbladeHazardSettings>::value, "MachineSawbladeHazardSettings standard layout");
+static_assert(sizeof(MachineSawbladeHazardSettings) == 0x80, "MachineSawbladeHazardSettings size");
 
 /// Class 0x643 "flare", parent 0xD7.
-struct FlareSettings {
+struct FlareSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x643;
     using Parent = PickupBaseSettings;
 
-    /// Class 0xD7 (inherited fields).
-    PickupBaseSettings base;
     std::uint8_t _pad_0xD0[0x40];
     /// Used by the script function reset_flares.
     /// Offset 0x110, u32.
@@ -7044,33 +6364,27 @@ struct FlareSettings {
     /// Offset 0x120, u32.
     std::uint32_t unk_0x120;
 };
-static_assert(offsetof(FlareSettings, base) == 0, "FlareSettings::base");
 static_assert(offsetof(FlareSettings, unk_0x110) == 0x110, "FlareSettings::unk_0x110");
 static_assert(offsetof(FlareSettings, unk_0x120) == 0x120, "FlareSettings::unk_0x120");
-static_assert(std::is_standard_layout<FlareSettings>::value, "FlareSettings standard layout");
+static_assert(sizeof(FlareSettings) == 0x124, "FlareSettings size");
 
 /// Class 0x645 "ConfirmPrompt", parent 0x47.
-struct ConfirmPromptSettings {
+struct ConfirmPromptSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x645;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10C];
     /// Offset 0x168, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x168;
 };
-static_assert(offsetof(ConfirmPromptSettings, base) == 0, "ConfirmPromptSettings::base");
 static_assert(offsetof(ConfirmPromptSettings, unk_0x168) == 0x168, "ConfirmPromptSettings::unk_0x168");
-static_assert(std::is_standard_layout<ConfirmPromptSettings>::value, "ConfirmPromptSettings standard layout");
+static_assert(sizeof(ConfirmPromptSettings) == 0x16C, "ConfirmPromptSettings size");
 
 /// Class 0x646 "qwark", parent 0x141.
-struct QwarkSettings {
+struct QwarkSettings : Class_0x141Settings {
     static constexpr std::uint32_t kClassNumber = 0x646;
     using Parent = Class_0x141Settings;
 
-    /// Class 0x141 (inherited fields).
-    Class_0x141Settings base;
     std::uint8_t _pad_0x114C[0x314];
     /// Counts down to zero.
     /// Offset 0x1460, float "Timer 1"; written by the game (runtime).
@@ -7096,7 +6410,6 @@ struct QwarkSettings {
     /// Offset 0x149C, float.
     float unk_0x149C;
 };
-static_assert(offsetof(QwarkSettings, base) == 0, "QwarkSettings::base");
 static_assert(offsetof(QwarkSettings, timer1) == 0x1460, "QwarkSettings::timer1");
 static_assert(offsetof(QwarkSettings, timer2) == 0x1468, "QwarkSettings::timer2");
 static_assert(offsetof(QwarkSettings, roamRadius) == 0x146C, "QwarkSettings::roamRadius");
@@ -7104,15 +6417,13 @@ static_assert(offsetof(QwarkSettings, unk_0x1490) == 0x1490, "QwarkSettings::unk
 static_assert(offsetof(QwarkSettings, unk_0x1494) == 0x1494, "QwarkSettings::unk_0x1494");
 static_assert(offsetof(QwarkSettings, unk_0x1498) == 0x1498, "QwarkSettings::unk_0x1498");
 static_assert(offsetof(QwarkSettings, unk_0x149C) == 0x149C, "QwarkSettings::unk_0x149C");
-static_assert(std::is_standard_layout<QwarkSettings>::value, "QwarkSettings standard layout");
+static_assert(sizeof(QwarkSettings) == 0x14A0, "QwarkSettings size");
 
 /// Class 0x647 "death_beam_asteroid", parent 0x56A.
-struct DeathBeamAsteroidSettings {
+struct DeathBeamAsteroidSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x647;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
     std::uint8_t _pad_0x238[0x3B8];
     /// Offset 0x5F0, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x5F0;
@@ -7121,49 +6432,40 @@ struct DeathBeamAsteroidSettings {
     /// Offset 0x630, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(DeathBeamAsteroidSettings, base) == 0, "DeathBeamAsteroidSettings::base");
 static_assert(offsetof(DeathBeamAsteroidSettings, unk_0x5F0) == 0x5F0, "DeathBeamAsteroidSettings::unk_0x5F0");
 static_assert(offsetof(DeathBeamAsteroidSettings, timer) == 0x630, "DeathBeamAsteroidSettings::timer");
-static_assert(std::is_standard_layout<DeathBeamAsteroidSettings>::value, "DeathBeamAsteroidSettings standard layout");
+static_assert(sizeof(DeathBeamAsteroidSettings) == 0x634, "DeathBeamAsteroidSettings size");
 
 /// Class 0x648 "PlatformAnimated", parent 0x201.
-struct PlatformAnimatedSettings {
+struct PlatformAnimatedSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x648;
     using Parent = PlatformBaseSettings;
 
-    /// Class 0x201 (inherited fields).
-    PlatformBaseSettings base;
     std::uint8_t _pad_0x120[0xC];
     /// Offset 0x12C, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x12C;
 };
-static_assert(offsetof(PlatformAnimatedSettings, base) == 0, "PlatformAnimatedSettings::base");
 static_assert(offsetof(PlatformAnimatedSettings, unk_0x12C) == 0x12C, "PlatformAnimatedSettings::unk_0x12C");
-static_assert(std::is_standard_layout<PlatformAnimatedSettings>::value, "PlatformAnimatedSettings standard layout");
+static_assert(sizeof(PlatformAnimatedSettings) == 0x130, "PlatformAnimatedSettings size");
 
 /// Class 0x64B (unnamed in the .fields), parent 0x154.
-struct Class_0x64BSettings {
+struct Class_0x64BSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64B;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0xC];
     /// Counts down to zero.
     /// Offset 0x178, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x64BSettings, base) == 0, "Class_0x64BSettings::base");
 static_assert(offsetof(Class_0x64BSettings, timer) == 0x178, "Class_0x64BSettings::timer");
-static_assert(std::is_standard_layout<Class_0x64BSettings>::value, "Class_0x64BSettings standard layout");
+static_assert(sizeof(Class_0x64BSettings) == 0x17C, "Class_0x64BSettings size");
 
 /// Class 0x64D (unnamed in the .fields), parent 0x154.
-struct Class_0x64DSettings {
+struct Class_0x64DSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64D;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x54];
     /// Counts down to zero.
     /// Offset 0x1C0, float "Timer 1"; written by the game (runtime).
@@ -7172,34 +6474,28 @@ struct Class_0x64DSettings {
     /// Offset 0x1C4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(Class_0x64DSettings, base) == 0, "Class_0x64DSettings::base");
 static_assert(offsetof(Class_0x64DSettings, timer1) == 0x1C0, "Class_0x64DSettings::timer1");
 static_assert(offsetof(Class_0x64DSettings, timer2) == 0x1C4, "Class_0x64DSettings::timer2");
-static_assert(std::is_standard_layout<Class_0x64DSettings>::value, "Class_0x64DSettings standard layout");
+static_assert(sizeof(Class_0x64DSettings) == 0x1C8, "Class_0x64DSettings size");
 
 /// Class 0x653 (unnamed in the .fields), parent 0x154.
-struct Class_0x653Settings {
+struct Class_0x653Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x653;
     using Parent = WeaponBaseSettings;
 
-    /// Class 0x154 (inherited fields).
-    WeaponBaseSettings base;
     std::uint8_t _pad_0x16C[0x10];
     /// Counts down to zero.
     /// Offset 0x17C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x653Settings, base) == 0, "Class_0x653Settings::base");
 static_assert(offsetof(Class_0x653Settings, timer) == 0x17C, "Class_0x653Settings::timer");
-static_assert(std::is_standard_layout<Class_0x653Settings>::value, "Class_0x653Settings standard layout");
+static_assert(sizeof(Class_0x653Settings) == 0x180, "Class_0x653Settings size");
 
 /// Class 0x65B "crank-driven platform", parent 0x47.
-struct CrankDrivenPlatformSettings {
+struct CrankDrivenPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x65B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x28];
     /// Offset 0x84, Volume "Start volume".
     Luna::Handle<Luna::Ref::Volume> startVolume;
@@ -7211,20 +6507,17 @@ struct CrankDrivenPlatformSettings {
     /// Offset 0x90, Moby "Swingshot target".
     Luna::Handle<Luna::Ref::Moby> swingshotTarget;
 };
-static_assert(offsetof(CrankDrivenPlatformSettings, base) == 0, "CrankDrivenPlatformSettings::base");
 static_assert(offsetof(CrankDrivenPlatformSettings, startVolume) == 0x84, "CrankDrivenPlatformSettings::startVolume");
 static_assert(offsetof(CrankDrivenPlatformSettings, endVolume) == 0x88, "CrankDrivenPlatformSettings::endVolume");
 static_assert(offsetof(CrankDrivenPlatformSettings, winchCrank) == 0x8C, "CrankDrivenPlatformSettings::winchCrank");
 static_assert(offsetof(CrankDrivenPlatformSettings, swingshotTarget) == 0x90, "CrankDrivenPlatformSettings::swingshotTarget");
-static_assert(std::is_standard_layout<CrankDrivenPlatformSettings>::value, "CrankDrivenPlatformSettings standard layout");
+static_assert(sizeof(CrankDrivenPlatformSettings) == 0x94, "CrankDrivenPlatformSettings size");
 
 /// Class 0x65C "planetgamec", parent 0x47.
-struct PlanetGameCSettings {
+struct PlanetGameCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x65C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script function ftg_set_incomplete.
     /// Offset 0x5C, u32 "Incomplete".
     std::uint32_t incomplete;
@@ -7250,7 +6543,6 @@ struct PlanetGameCSettings {
     /// Offset 0x190, Controller.
     Luna::Handle<Luna::Ref::Controller> unk_0x190;
 };
-static_assert(offsetof(PlanetGameCSettings, base) == 0, "PlanetGameCSettings::base");
 static_assert(offsetof(PlanetGameCSettings, incomplete) == 0x5C, "PlanetGameCSettings::incomplete");
 static_assert(offsetof(PlanetGameCSettings, unk_0x80) == 0x80, "PlanetGameCSettings::unk_0x80");
 static_assert(offsetof(PlanetGameCSettings, unk_0x88) == 0x88, "PlanetGameCSettings::unk_0x88");
@@ -7259,26 +6551,21 @@ static_assert(offsetof(PlanetGameCSettings, unk_0x90) == 0x90, "PlanetGameCSetti
 static_assert(offsetof(PlanetGameCSettings, unk_0x94) == 0x94, "PlanetGameCSettings::unk_0x94");
 static_assert(offsetof(PlanetGameCSettings, incomplete_0xA0) == 0xA0, "PlanetGameCSettings::incomplete_0xA0");
 static_assert(offsetof(PlanetGameCSettings, unk_0x190) == 0x190, "PlanetGameCSettings::unk_0x190");
-static_assert(std::is_standard_layout<PlanetGameCSettings>::value, "PlanetGameCSettings standard layout");
+static_assert(sizeof(PlanetGameCSettings) == 0x194, "PlanetGameCSettings size");
 
 /// Class 0x665 "winch crank", parent 0x425.
-struct WinchCrankSettings {
+struct WinchCrankSettings : BoltCrankBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x665;
     using Parent = BoltCrankBaseSettings;
 
-    /// Class 0x425 (inherited fields).
-    BoltCrankBaseSettings base;
 };
-static_assert(offsetof(WinchCrankSettings, base) == 0, "WinchCrankSettings::base");
-static_assert(std::is_standard_layout<WinchCrankSettings>::value, "WinchCrankSettings standard layout");
+static_assert(sizeof(WinchCrankSettings) == 0x3CC, "WinchCrankSettings size");
 
 /// Class 0x667 (unnamed in the .fields), parent 0x148.
-struct Class_0x667Settings {
+struct Class_0x667Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x667;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
     /// Offset 0xB4, float "Timer 1"; written by the game (runtime).
@@ -7292,19 +6579,16 @@ struct Class_0x667Settings {
     /// Offset 0xF0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x667Settings, base) == 0, "Class_0x667Settings::base");
 static_assert(offsetof(Class_0x667Settings, timer1) == 0xB4, "Class_0x667Settings::timer1");
 static_assert(offsetof(Class_0x667Settings, timer2) == 0xE0, "Class_0x667Settings::timer2");
 static_assert(offsetof(Class_0x667Settings, vector) == 0xF0, "Class_0x667Settings::vector");
-static_assert(std::is_standard_layout<Class_0x667Settings>::value, "Class_0x667Settings standard layout");
+static_assert(sizeof(Class_0x667Settings) == 0x100, "Class_0x667Settings size");
 
 /// Class 0x668 "blaster_game", parent 0x47.
-struct BlasterGameSettings {
+struct BlasterGameSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x668;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x7C];
     /// MBRH prompt text !
     /// Offset 0xD8, text "Prompt Text".
@@ -7322,20 +6606,17 @@ struct BlasterGameSettings {
     /// Offset 0x157, bool "Arcade game".
     std::uint8_t arcadeGame;
 };
-static_assert(offsetof(BlasterGameSettings, base) == 0, "BlasterGameSettings::base");
 static_assert(offsetof(BlasterGameSettings, promptText) == 0xD8, "BlasterGameSettings::promptText");
 static_assert(offsetof(BlasterGameSettings, promptVolume) == 0xDC, "BlasterGameSettings::promptVolume");
 static_assert(offsetof(BlasterGameSettings, unk_0x118) == 0x118, "BlasterGameSettings::unk_0x118");
 static_assert(offsetof(BlasterGameSettings, arcadeGame) == 0x157, "BlasterGameSettings::arcadeGame");
-static_assert(std::is_standard_layout<BlasterGameSettings>::value, "BlasterGameSettings standard layout");
+static_assert(sizeof(BlasterGameSettings) == 0x158, "BlasterGameSettings size");
 
 /// Class 0x669 "qwark_door", parent 0x47.
-struct QwarkDoorSettings {
+struct QwarkDoorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x669;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xC];
     /// Used by the script functions qwark_door_set_broken, qwark_door_manual_break.
     /// Offset 0x68, u32 "Broken".
@@ -7348,19 +6629,16 @@ struct QwarkDoorSettings {
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(QwarkDoorSettings, base) == 0, "QwarkDoorSettings::base");
 static_assert(offsetof(QwarkDoorSettings, broken) == 0x68, "QwarkDoorSettings::broken");
 static_assert(offsetof(QwarkDoorSettings, unk_0x6C) == 0x6C, "QwarkDoorSettings::unk_0x6C");
 static_assert(offsetof(QwarkDoorSettings, timer) == 0x74, "QwarkDoorSettings::timer");
-static_assert(std::is_standard_layout<QwarkDoorSettings>::value, "QwarkDoorSettings standard layout");
+static_assert(sizeof(QwarkDoorSettings) == 0x78, "QwarkDoorSettings size");
 
 /// Class 0x66A "blob", parent 0x181.
-struct BlobSettings {
+struct BlobSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x66A;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     /// Offset 0x920, u32 "322".
     std::uint32_t f322;
     std::uint8_t _pad_0x924[0x250];
@@ -7430,8 +6708,8 @@ struct BlobSettings {
     /// Used by the script function blob_scripted_combine.
     /// Offset 0xC78, bool.
     std::uint8_t unk_0xC78;
+    std::uint8_t _pad_0xC79[0x3];  // explicit tail padding
 };
-static_assert(offsetof(BlobSettings, base) == 0, "BlobSettings::base");
 static_assert(offsetof(BlobSettings, f322) == 0x920, "BlobSettings::f322");
 static_assert(offsetof(BlobSettings, unk_0xB74) == 0xB74, "BlobSettings::unk_0xB74");
 static_assert(offsetof(BlobSettings, unk_0xB78) == 0xB78, "BlobSettings::unk_0xB78");
@@ -7456,7 +6734,7 @@ static_assert(offsetof(BlobSettings, unk_0xC37) == 0xC37, "BlobSettings::unk_0xC
 static_assert(offsetof(BlobSettings, unk_0xC70) == 0xC70, "BlobSettings::unk_0xC70");
 static_assert(offsetof(BlobSettings, unk_0xC74) == 0xC74, "BlobSettings::unk_0xC74");
 static_assert(offsetof(BlobSettings, unk_0xC78) == 0xC78, "BlobSettings::unk_0xC78");
-static_assert(std::is_standard_layout<BlobSettings>::value, "BlobSettings standard layout");
+static_assert(sizeof(BlobSettings) == 0xC7C, "BlobSettings size");
 
 /// Class 0x671 (unnamed in the .fields), parent 0x66C.
 /// Note: parent 0x66C is not in the .fields; its bytes are padding.
@@ -7473,34 +6751,28 @@ struct Class_0x671Settings {
 };
 static_assert(offsetof(Class_0x671Settings, damageRadius) == 0xF0, "Class_0x671Settings::damageRadius");
 static_assert(offsetof(Class_0x671Settings, timer) == 0xF4, "Class_0x671Settings::timer");
-static_assert(std::is_standard_layout<Class_0x671Settings>::value, "Class_0x671Settings standard layout");
+static_assert(sizeof(Class_0x671Settings) == 0xF8, "Class_0x671Settings size");
 
 /// Class 0x674 (unnamed in the .fields), parent 0x148.
-struct Class_0x674Settings {
+struct Class_0x674Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x674;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x14];
     /// Counts down to zero.
     /// Offset 0xB0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x674Settings, base) == 0, "Class_0x674Settings::base");
 static_assert(offsetof(Class_0x674Settings, timer) == 0xB0, "Class_0x674Settings::timer");
-static_assert(std::is_standard_layout<Class_0x674Settings>::value, "Class_0x674Settings standard layout");
+static_assert(sizeof(Class_0x674Settings) == 0xB4, "Class_0x674Settings size");
 
 /// Class 0x678 "kb_great_clock_pressure_pad", parent 0x213.
-struct KbGreatClockPressurePadSettings {
+struct KbGreatClockPressurePadSettings : ButtonPressureSettings {
     static constexpr std::uint32_t kClassNumber = 0x678;
     using Parent = ButtonPressureSettings;
 
-    /// Class 0x213 (inherited fields).
-    ButtonPressureSettings base;
 };
-static_assert(offsetof(KbGreatClockPressurePadSettings, base) == 0, "KbGreatClockPressurePadSettings::base");
-static_assert(std::is_standard_layout<KbGreatClockPressurePadSettings>::value, "KbGreatClockPressurePadSettings standard layout");
+static_assert(sizeof(KbGreatClockPressurePadSettings) == 0x178, "KbGreatClockPressurePadSettings size");
 
 /// Class 0x67B (unnamed in the .fields), parent 0x66C.
 /// Note: parent 0x66C is not in the .fields; its bytes are padding.
@@ -7513,31 +6785,26 @@ struct Class_0x67BSettings {
     Luna::ReadOnly<float> timer;
 };
 static_assert(offsetof(Class_0x67BSettings, timer) == 0xF4, "Class_0x67BSettings::timer");
-static_assert(std::is_standard_layout<Class_0x67BSettings>::value, "Class_0x67BSettings standard layout");
+static_assert(sizeof(Class_0x67BSettings) == 0xF8, "Class_0x67BSettings size");
 
 /// Class 0x681 (unnamed in the .fields), parent 0x47.
-struct Class_0x681Settings {
+struct Class_0x681Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x681;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x1C8];
     /// Joint of the Moby.
     /// Offset 0x224, u32 "Joint".
     std::uint32_t joint;
 };
-static_assert(offsetof(Class_0x681Settings, base) == 0, "Class_0x681Settings::base");
 static_assert(offsetof(Class_0x681Settings, joint) == 0x224, "Class_0x681Settings::joint");
-static_assert(std::is_standard_layout<Class_0x681Settings>::value, "Class_0x681Settings standard layout");
+static_assert(sizeof(Class_0x681Settings) == 0x228, "Class_0x681Settings size");
 
 /// Class 0x683 "NPCStateGotoPoint", parent 0x47.
-struct NPCStateGotoPointSettings {
+struct NPCStateGotoPointSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x683;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script functions vx99_open_flaps, vx99_start_top_attack.
     /// Offset 0x5C, u32.
     std::uint32_t unk_0x5C;
@@ -7584,8 +6851,8 @@ struct NPCStateGotoPointSettings {
     /// Used by the script function vx99_set_bob_active.
     /// Offset 0x43E, bool "Bob active".
     std::uint8_t bobActive;
+    std::uint8_t _pad_0x43F[0x1];  // explicit tail padding
 };
-static_assert(offsetof(NPCStateGotoPointSettings, base) == 0, "NPCStateGotoPointSettings::base");
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x5C) == 0x5C, "NPCStateGotoPointSettings::unk_0x5C");
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x98) == 0x98, "NPCStateGotoPointSettings::unk_0x98");
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x9C) == 0x9C, "NPCStateGotoPointSettings::unk_0x9C");
@@ -7600,42 +6867,34 @@ static_assert(offsetof(NPCStateGotoPointSettings, flingData_0x420) == 0x420, "NP
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x424) == 0x424, "NPCStateGotoPointSettings::unk_0x424");
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x428) == 0x428, "NPCStateGotoPointSettings::unk_0x428");
 static_assert(offsetof(NPCStateGotoPointSettings, bobActive) == 0x43E, "NPCStateGotoPointSettings::bobActive");
-static_assert(std::is_standard_layout<NPCStateGotoPointSettings>::value, "NPCStateGotoPointSettings standard layout");
+static_assert(sizeof(NPCStateGotoPointSettings) == 0x440, "NPCStateGotoPointSettings size");
 
 /// Class 0x694 (unnamed in the .fields), parent 0x238.
-struct Class_0x694Settings {
+struct Class_0x694Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x694;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x50];
     /// Counts down to zero.
     /// Offset 0x500, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x694Settings, base) == 0, "Class_0x694Settings::base");
 static_assert(offsetof(Class_0x694Settings, timer) == 0x500, "Class_0x694Settings::timer");
-static_assert(std::is_standard_layout<Class_0x694Settings>::value, "Class_0x694Settings standard layout");
+static_assert(sizeof(Class_0x694Settings) == 0x504, "Class_0x694Settings size");
 
 /// Class 0x699 "Nefarious swarmer", parent 0x181.
-struct NefariousSwarmerSettings {
+struct NefariousSwarmerSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x699;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(NefariousSwarmerSettings, base) == 0, "NefariousSwarmerSettings::base");
-static_assert(std::is_standard_layout<NefariousSwarmerSettings>::value, "NefariousSwarmerSettings standard layout");
+static_assert(sizeof(NefariousSwarmerSettings) == 0x920, "NefariousSwarmerSettings size");
 
 /// Class 0x69A "Nefarious trooper", parent 0x181.
-struct NefariousTrooperSettings {
+struct NefariousTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x69A;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     /// 409 on all enemies it seems
     /// Offset 0x920, u32 "409".
     std::uint32_t f409;
@@ -7688,7 +6947,6 @@ struct NefariousTrooperSettings {
     /// Offset 0xEDC, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(NefariousTrooperSettings, base) == 0, "NefariousTrooperSettings::base");
 static_assert(offsetof(NefariousTrooperSettings, f409) == 0x920, "NefariousTrooperSettings::f409");
 static_assert(offsetof(NefariousTrooperSettings, unk_0xB74) == 0xB74, "NefariousTrooperSettings::unk_0xB74");
 static_assert(offsetof(NefariousTrooperSettings, unk_0xB78) == 0xB78, "NefariousTrooperSettings::unk_0xB78");
@@ -7710,15 +6968,13 @@ static_assert(offsetof(NefariousTrooperSettings, unk_0xE5C) == 0xE5C, "Nefarious
 static_assert(offsetof(NefariousTrooperSettings, unk_0xE64) == 0xE64, "NefariousTrooperSettings::unk_0xE64");
 static_assert(offsetof(NefariousTrooperSettings, unk_0xE68) == 0xE68, "NefariousTrooperSettings::unk_0xE68");
 static_assert(offsetof(NefariousTrooperSettings, timer) == 0xEDC, "NefariousTrooperSettings::timer");
-static_assert(std::is_standard_layout<NefariousTrooperSettings>::value, "NefariousTrooperSettings standard layout");
+static_assert(sizeof(NefariousTrooperSettings) == 0xEE0, "NefariousTrooperSettings size");
 
 /// Class 0x69D "EnemyStateFollowTarget_DebugData", parent 0x3ED.
-struct EnemyStateFollowTargetDebugDataSettings {
+struct EnemyStateFollowTargetDebugDataSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x69D;
     using Parent = PlatformMovingSettings;
 
-    /// Class 0x3ED (inherited fields).
-    PlatformMovingSettings base;
     std::uint8_t _pad_0x1A0[0x20];
     /// Offset 0x1C0, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x1C0;
@@ -7729,86 +6985,68 @@ struct EnemyStateFollowTargetDebugDataSettings {
     /// Offset 0x1CC, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x1CC;
 };
-static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, base) == 0, "EnemyStateFollowTargetDebugDataSettings::base");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C0) == 0x1C0, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C0");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C4) == 0x1C4, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C4");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C8) == 0x1C8, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C8");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1CC) == 0x1CC, "EnemyStateFollowTargetDebugDataSettings::unk_0x1CC");
-static_assert(std::is_standard_layout<EnemyStateFollowTargetDebugDataSettings>::value, "EnemyStateFollowTargetDebugDataSettings standard layout");
+static_assert(sizeof(EnemyStateFollowTargetDebugDataSettings) == 0x1D0, "EnemyStateFollowTargetDebugDataSettings size");
 
 /// Class 0x69F "clueazimuthship", parent 0x11D.
-struct ClueAzimuthShipSettings {
+struct ClueAzimuthShipSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x69F;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     std::uint8_t _pad_0x14[0x10];
     /// Offset 0x24, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x24;
     /// Offset 0x28, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x28;
 };
-static_assert(offsetof(ClueAzimuthShipSettings, base) == 0, "ClueAzimuthShipSettings::base");
 static_assert(offsetof(ClueAzimuthShipSettings, unk_0x24) == 0x24, "ClueAzimuthShipSettings::unk_0x24");
 static_assert(offsetof(ClueAzimuthShipSettings, unk_0x28) == 0x28, "ClueAzimuthShipSettings::unk_0x28");
-static_assert(std::is_standard_layout<ClueAzimuthShipSettings>::value, "ClueAzimuthShipSettings standard layout");
+static_assert(sizeof(ClueAzimuthShipSettings) == 0x2C, "ClueAzimuthShipSettings size");
 
 /// Class 0x6A0 "azimuth_tankbstrafe", parent 0x47.
-struct AzimuthTankBStrafeSettings {
+struct AzimuthTankBStrafeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A0;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xB4];
     /// Offset 0x110, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x110;
 };
-static_assert(offsetof(AzimuthTankBStrafeSettings, base) == 0, "AzimuthTankBStrafeSettings::base");
 static_assert(offsetof(AzimuthTankBStrafeSettings, unk_0x110) == 0x110, "AzimuthTankBStrafeSettings::unk_0x110");
-static_assert(std::is_standard_layout<AzimuthTankBStrafeSettings>::value, "AzimuthTankBStrafeSettings standard layout");
+static_assert(sizeof(AzimuthTankBStrafeSettings) == 0x114, "AzimuthTankBStrafeSettings size");
 
 /// Class 0x6A3 "dice_crate", parent 0x47.
-struct DiceCrateSettings {
+struct DiceCrateSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A3;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(DiceCrateSettings, base) == 0, "DiceCrateSettings::base");
-static_assert(std::is_standard_layout<DiceCrateSettings>::value, "DiceCrateSettings standard layout");
+static_assert(sizeof(DiceCrateSettings) == 0x5C, "DiceCrateSettings size");
 
 /// Class 0x6A4 "camo crate", parent 0x291.
-struct CamoCrateSettings {
+struct CamoCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A4;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(CamoCrateSettings, base) == 0, "CamoCrateSettings::base");
-static_assert(std::is_standard_layout<CamoCrateSettings>::value, "CamoCrateSettings standard layout");
+static_assert(sizeof(CamoCrateSettings) == 0x580, "CamoCrateSettings size");
 
 /// Class 0x6A9 "orvus", parent 0x187.
-struct OrvusSettings {
+struct OrvusSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A9;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 };
-static_assert(offsetof(OrvusSettings, base) == 0, "OrvusSettings::base");
-static_assert(std::is_standard_layout<OrvusSettings>::value, "OrvusSettings standard layout");
+static_assert(sizeof(OrvusSettings) == 0xD2C, "OrvusSettings size");
 
 /// Class 0x6AF "gas_room_pad", parent 0x2B6.
-struct GasRoomPadSettings {
+struct GasRoomPadSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6AF;
     using Parent = PadBaseSettings;
 
-    /// Class 0x2B6 (inherited fields).
-    PadBaseSettings base;
     std::uint8_t _pad_0x5C[0xBC];
     /// Used by the script function multipad_set.
     /// Offset 0x118, u32.
@@ -7818,49 +7056,40 @@ struct GasRoomPadSettings {
     /// Offset 0x124, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(GasRoomPadSettings, base) == 0, "GasRoomPadSettings::base");
 static_assert(offsetof(GasRoomPadSettings, unk_0x118) == 0x118, "GasRoomPadSettings::unk_0x118");
 static_assert(offsetof(GasRoomPadSettings, timer) == 0x124, "GasRoomPadSettings::timer");
-static_assert(std::is_standard_layout<GasRoomPadSettings>::value, "GasRoomPadSettings standard layout");
+static_assert(sizeof(GasRoomPadSettings) == 0x128, "GasRoomPadSettings size");
 
 /// Class 0x6B2 "Terachnoid", parent 0x187.
-struct TerachnoidSettings {
+struct TerachnoidSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6B2;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 
     // Omitted [0xD24, Area]: in the parent's bytes (inherited fields belong to the parent) (.fields line 2351).
 };
-static_assert(offsetof(TerachnoidSettings, base) == 0, "TerachnoidSettings::base");
-static_assert(std::is_standard_layout<TerachnoidSettings>::value, "TerachnoidSettings standard layout");
+static_assert(sizeof(TerachnoidSettings) == 0xD2C, "TerachnoidSettings size");
 
 /// Class 0x6BD "blob_spawner", parent 0x47.
-struct BlobSpawnerSettings {
+struct BlobSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6BD;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4B0];
     /// Offset 0x50C, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x50C;
     /// Offset 0x510, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x510;
 };
-static_assert(offsetof(BlobSpawnerSettings, base) == 0, "BlobSpawnerSettings::base");
 static_assert(offsetof(BlobSpawnerSettings, unk_0x50C) == 0x50C, "BlobSpawnerSettings::unk_0x50C");
 static_assert(offsetof(BlobSpawnerSettings, unk_0x510) == 0x510, "BlobSpawnerSettings::unk_0x510");
-static_assert(std::is_standard_layout<BlobSpawnerSettings>::value, "BlobSpawnerSettings standard layout");
+static_assert(sizeof(BlobSpawnerSettings) == 0x514, "BlobSpawnerSettings size");
 
 /// Class 0x6C0 (unnamed in the .fields), parent 0x47.
-struct Class_0x6C0Settings {
+struct Class_0x6C0Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6C0;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
     /// Offset 0x80, component(0x10) "Vector".
@@ -7870,43 +7099,34 @@ struct Class_0x6C0Settings {
     /// Offset 0x94, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x6C0Settings, base) == 0, "Class_0x6C0Settings::base");
 static_assert(offsetof(Class_0x6C0Settings, vector) == 0x80, "Class_0x6C0Settings::vector");
 static_assert(offsetof(Class_0x6C0Settings, damage) == 0x94, "Class_0x6C0Settings::damage");
-static_assert(std::is_standard_layout<Class_0x6C0Settings>::value, "Class_0x6C0Settings standard layout");
+static_assert(sizeof(Class_0x6C0Settings) == 0x98, "Class_0x6C0Settings size");
 
 /// Class 0x6C7 "subcon_mini_qwark", parent 0x181.
-struct SubconMiniQwarkSettings {
+struct SubconMiniQwarkSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6C7;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
 };
-static_assert(offsetof(SubconMiniQwarkSettings, base) == 0, "SubconMiniQwarkSettings::base");
-static_assert(std::is_standard_layout<SubconMiniQwarkSettings>::value, "SubconMiniQwarkSettings standard layout");
+static_assert(sizeof(SubconMiniQwarkSettings) == 0x920, "SubconMiniQwarkSettings size");
 
 /// Class 0x6CA "clueallyjumpspot", parent 0x11D.
-struct ClueAllyJumpspotSettings {
+struct ClueAllyJumpspotSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CA;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
     /// Offset 0x14, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x14;
 };
-static_assert(offsetof(ClueAllyJumpspotSettings, base) == 0, "ClueAllyJumpspotSettings::base");
 static_assert(offsetof(ClueAllyJumpspotSettings, unk_0x14) == 0x14, "ClueAllyJumpspotSettings::unk_0x14");
-static_assert(std::is_standard_layout<ClueAllyJumpspotSettings>::value, "ClueAllyJumpspotSettings standard layout");
+static_assert(sizeof(ClueAllyJumpspotSettings) == 0x18, "ClueAllyJumpspotSettings size");
 
 /// Class 0x6CD "nefarious_large_trooper", parent 0x181.
-struct NefariousLargeTrooperSettings {
+struct NefariousLargeTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CD;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x2D4];
     /// Offset 0xBF4, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0xBF4;
@@ -7940,7 +7160,6 @@ struct NefariousLargeTrooperSettings {
     /// Offset 0xC40, float "Timer 3"; written by the game (runtime).
     Luna::ReadOnly<float> timer3;
 };
-static_assert(offsetof(NefariousLargeTrooperSettings, base) == 0, "NefariousLargeTrooperSettings::base");
 static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xBF4) == 0xBF4, "NefariousLargeTrooperSettings::unk_0xBF4");
 static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xBF8) == 0xBF8, "NefariousLargeTrooperSettings::unk_0xBF8");
 static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xC0C) == 0xC0C, "NefariousLargeTrooperSettings::unk_0xC0C");
@@ -7951,26 +7170,21 @@ static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xC1C) == 0xC1C, "Nefa
 static_assert(offsetof(NefariousLargeTrooperSettings, timer1) == 0xC20, "NefariousLargeTrooperSettings::timer1");
 static_assert(offsetof(NefariousLargeTrooperSettings, timer2) == 0xC2C, "NefariousLargeTrooperSettings::timer2");
 static_assert(offsetof(NefariousLargeTrooperSettings, timer3) == 0xC40, "NefariousLargeTrooperSettings::timer3");
-static_assert(std::is_standard_layout<NefariousLargeTrooperSettings>::value, "NefariousLargeTrooperSettings standard layout");
+static_assert(sizeof(NefariousLargeTrooperSettings) == 0xC44, "NefariousLargeTrooperSettings size");
 
 /// Class 0x6CE "fongoid_staff_panel", parent 0x47.
-struct FongoidStaffPanelSettings {
+struct FongoidStaffPanelSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CE;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(FongoidStaffPanelSettings, base) == 0, "FongoidStaffPanelSettings::base");
-static_assert(std::is_standard_layout<FongoidStaffPanelSettings>::value, "FongoidStaffPanelSettings standard layout");
+static_assert(sizeof(FongoidStaffPanelSettings) == 0x5C, "FongoidStaffPanelSettings size");
 
 /// Class 0x6D0 "stellar_leviathan", parent 0x181.
-struct StellarLeviathanSettings {
+struct StellarLeviathanSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D0;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x160];
     /// A vector it works with.
     /// Offset 0xA80, component(0x10) "Vector".
@@ -7978,39 +7192,32 @@ struct StellarLeviathanSettings {
     /// Offset 0xA90, Path.
     Luna::Handle<Luna::Ref::Path> unk_0xA90;
 };
-static_assert(offsetof(StellarLeviathanSettings, base) == 0, "StellarLeviathanSettings::base");
 static_assert(offsetof(StellarLeviathanSettings, vector) == 0xA80, "StellarLeviathanSettings::vector");
 static_assert(offsetof(StellarLeviathanSettings, unk_0xA90) == 0xA90, "StellarLeviathanSettings::unk_0xA90");
-static_assert(std::is_standard_layout<StellarLeviathanSettings>::value, "StellarLeviathanSettings standard layout");
+static_assert(sizeof(StellarLeviathanSettings) == 0xA94, "StellarLeviathanSettings size");
 
 /// Class 0x6D4 "timed floating platform", parent 0x47.
-struct TimedFloatingPlatformSettings {
+struct TimedFloatingPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D4;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, float "Per-instance time".
     float perInstanceTime;
 };
-static_assert(offsetof(TimedFloatingPlatformSettings, base) == 0, "TimedFloatingPlatformSettings::base");
 static_assert(offsetof(TimedFloatingPlatformSettings, perInstanceTime) == 0x6C, "TimedFloatingPlatformSettings::perInstanceTime");
-static_assert(std::is_standard_layout<TimedFloatingPlatformSettings>::value, "TimedFloatingPlatformSettings standard layout");
+static_assert(sizeof(TimedFloatingPlatformSettings) == 0x70, "TimedFloatingPlatformSettings size");
 
 /// Class 0x6D5 "soaker refill tank", parent 0x47.
-struct SoakerRefillTankSettings {
+struct SoakerRefillTankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D5;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(SoakerRefillTankSettings, base) == 0, "SoakerRefillTankSettings::base");
-static_assert(std::is_standard_layout<SoakerRefillTankSettings>::value, "SoakerRefillTankSettings standard layout");
+static_assert(sizeof(SoakerRefillTankSettings) == 0x5C, "SoakerRefillTankSettings size");
 
 /// Class 0x6D7 "vacuum pad / transport tube", parent 0x47.
-struct VacuumPadTransportTubeSettings {
+struct VacuumPadTransportTubeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D7;
     using Parent = MobyBaseUpdateSettings;
 
@@ -8043,8 +7250,6 @@ struct VacuumPadTransportTubeSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// The pad at the other end.
     /// (None if not an actual TP pad)
     /// Offset 0x5C, Moby "Destination Pad".
@@ -8066,30 +7271,24 @@ static_assert(offsetof(VacuumPadTransportTubeSettings::Component_0x68, prompt3DD
 static_assert(offsetof(VacuumPadTransportTubeSettings::Component_0x68, promptEnabled) == 0x95, "VacuumPadTransportTubeSettings::Component_0x68::promptEnabled");
 static_assert(offsetof(VacuumPadTransportTubeSettings::Component_0x68, promptShowing) == 0x96, "VacuumPadTransportTubeSettings::Component_0x68::promptShowing");
 static_assert(offsetof(VacuumPadTransportTubeSettings::Component_0x68, promptButtonState) == 0x97, "VacuumPadTransportTubeSettings::Component_0x68::promptButtonState");
-static_assert(offsetof(VacuumPadTransportTubeSettings, base) == 0, "VacuumPadTransportTubeSettings::base");
 static_assert(offsetof(VacuumPadTransportTubeSettings, destinationPad) == 0x5C, "VacuumPadTransportTubeSettings::destinationPad");
 static_assert(offsetof(VacuumPadTransportTubeSettings, camera) == 0x60, "VacuumPadTransportTubeSettings::camera");
 static_assert(offsetof(VacuumPadTransportTubeSettings, prompt) == 0x68, "VacuumPadTransportTubeSettings::prompt");
-static_assert(std::is_standard_layout<VacuumPadTransportTubeSettings>::value, "VacuumPadTransportTubeSettings standard layout");
+static_assert(sizeof(VacuumPadTransportTubeSettings) == 0x100, "VacuumPadTransportTubeSettings size");
 
 /// Class 0x6DC "zolar_bridge_chunks", parent 0x47.
-struct ZolarBridgeChunksSettings {
+struct ZolarBridgeChunksSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6DC;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(ZolarBridgeChunksSettings, base) == 0, "ZolarBridgeChunksSettings::base");
-static_assert(std::is_standard_layout<ZolarBridgeChunksSettings>::value, "ZolarBridgeChunksSettings standard layout");
+static_assert(sizeof(ZolarBridgeChunksSettings) == 0x5C, "ZolarBridgeChunksSettings size");
 
 /// Class 0x6E0 "nefarious_dropship", parent 0x181.
-struct NefariousDropshipSettings {
+struct NefariousDropshipSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E0;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x8F8];
     /// Its flight and drop steps.
     /// Offset 0x1218, ref list "Actions".
@@ -8099,35 +7298,29 @@ struct NefariousDropshipSettings {
     /// Offset 0x1220, u32 "Action list"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> actionList;
 };
-static_assert(offsetof(NefariousDropshipSettings, base) == 0, "NefariousDropshipSettings::base");
 static_assert(offsetof(NefariousDropshipSettings, actions) == 0x1218, "NefariousDropshipSettings::actions");
 static_assert(offsetof(NefariousDropshipSettings, actionCount) == 0x121C, "NefariousDropshipSettings::actionCount");
 static_assert(offsetof(NefariousDropshipSettings, actionList) == 0x1220, "NefariousDropshipSettings::actionList");
-static_assert(std::is_standard_layout<NefariousDropshipSettings>::value, "NefariousDropshipSettings standard layout");
+static_assert(sizeof(NefariousDropshipSettings) == 0x1224, "NefariousDropshipSettings size");
 
 /// Class 0x6E3 "SpaceAsteroidField", parent 0xCF.
-struct SpaceAsteroidFieldSettings {
+struct SpaceAsteroidFieldSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E3;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x20];
     /// Pod of the field's asteroids.
     /// Offset 0x30, Pod "Asteroids".
     Luna::Handle<Luna::Ref::Pod> asteroids;
 };
-static_assert(offsetof(SpaceAsteroidFieldSettings, base) == 0, "SpaceAsteroidFieldSettings::base");
 static_assert(offsetof(SpaceAsteroidFieldSettings, asteroids) == 0x30, "SpaceAsteroidFieldSettings::asteroids");
-static_assert(std::is_standard_layout<SpaceAsteroidFieldSettings>::value, "SpaceAsteroidFieldSettings standard layout");
+static_assert(sizeof(SpaceAsteroidFieldSettings) == 0x34, "SpaceAsteroidFieldSettings size");
 
 /// Class 0x6E7 "sigmund", parent 0x187.
-struct SigmundSettings {
+struct SigmundSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E7;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
     std::uint8_t _pad_0xD2C[0x4];
     /// Offset 0xD30, u32.
     std::uint32_t unk_0xD30;
@@ -8158,7 +7351,6 @@ struct SigmundSettings {
     /// Offset 0x101F, bool.
     std::uint8_t unk_0x101F;
 };
-static_assert(offsetof(SigmundSettings, base) == 0, "SigmundSettings::base");
 static_assert(offsetof(SigmundSettings, unk_0xD30) == 0xD30, "SigmundSettings::unk_0xD30");
 static_assert(offsetof(SigmundSettings, unk_0x1000) == 0x1000, "SigmundSettings::unk_0x1000");
 static_assert(offsetof(SigmundSettings, unk_0x1004) == 0x1004, "SigmundSettings::unk_0x1004");
@@ -8168,15 +7360,13 @@ static_assert(offsetof(SigmundSettings, unk_0x1010) == 0x1010, "SigmundSettings:
 static_assert(offsetof(SigmundSettings, unk_0x1014) == 0x1014, "SigmundSettings::unk_0x1014");
 static_assert(offsetof(SigmundSettings, grounded) == 0x101C, "SigmundSettings::grounded");
 static_assert(offsetof(SigmundSettings, unk_0x101F) == 0x101F, "SigmundSettings::unk_0x101F");
-static_assert(std::is_standard_layout<SigmundSettings>::value, "SigmundSettings standard layout");
+static_assert(sizeof(SigmundSettings) == 0x1020, "SigmundSettings size");
 
 /// Class 0x6E8 "hbs_boss", parent 0x181.
-struct HbsBossSettings {
+struct HbsBossSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E8;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x2D0];
     /// Offset 0xBF0, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0xBF0;
@@ -8185,19 +7375,16 @@ struct HbsBossSettings {
     /// Offset 0xBF8, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0xBF8;
 };
-static_assert(offsetof(HbsBossSettings, base) == 0, "HbsBossSettings::base");
 static_assert(offsetof(HbsBossSettings, unk_0xBF0) == 0xBF0, "HbsBossSettings::unk_0xBF0");
 static_assert(offsetof(HbsBossSettings, unk_0xBF4) == 0xBF4, "HbsBossSettings::unk_0xBF4");
 static_assert(offsetof(HbsBossSettings, unk_0xBF8) == 0xBF8, "HbsBossSettings::unk_0xBF8");
-static_assert(std::is_standard_layout<HbsBossSettings>::value, "HbsBossSettings standard layout");
+static_assert(sizeof(HbsBossSettings) == 0xBFC, "HbsBossSettings size");
 
 /// Class 0x6ED "galacton_first", parent 0x181.
-struct GalactonFirstSettings {
+struct GalactonFirstSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6ED;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     /// A vector it works with.
     /// Offset 0x920, component(0x10) "Vector".
     std::uint8_t vector[0x10];
@@ -8213,118 +7400,94 @@ struct GalactonFirstSettings {
     /// Offset 0xD64, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(GalactonFirstSettings, base) == 0, "GalactonFirstSettings::base");
 static_assert(offsetof(GalactonFirstSettings, vector) == 0x920, "GalactonFirstSettings::vector");
 static_assert(offsetof(GalactonFirstSettings, unk_0xD38) == 0xD38, "GalactonFirstSettings::unk_0xD38");
 static_assert(offsetof(GalactonFirstSettings, timer1) == 0xD5C, "GalactonFirstSettings::timer1");
 static_assert(offsetof(GalactonFirstSettings, timer2) == 0xD64, "GalactonFirstSettings::timer2");
-static_assert(std::is_standard_layout<GalactonFirstSettings>::value, "GalactonFirstSettings standard layout");
+static_assert(sizeof(GalactonFirstSettings) == 0xD68, "GalactonFirstSettings size");
 
 /// Class 0x6F6 (unnamed in the .fields), parent 0x148.
-struct Class_0x6F6Settings {
+struct Class_0x6F6Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x6F6;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x6F6Settings, base) == 0, "Class_0x6F6Settings::base");
 static_assert(offsetof(Class_0x6F6Settings, vector) == 0xC0, "Class_0x6F6Settings::vector");
-static_assert(std::is_standard_layout<Class_0x6F6Settings>::value, "Class_0x6F6Settings standard layout");
+static_assert(sizeof(Class_0x6F6Settings) == 0xD0, "Class_0x6F6Settings size");
 
 /// Class 0x6FC "versa bolt", parent 0x47.
-struct VersaBoltSettings {
+struct VersaBoltSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6FC;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(VersaBoltSettings, base) == 0, "VersaBoltSettings::base");
-static_assert(std::is_standard_layout<VersaBoltSettings>::value, "VersaBoltSettings standard layout");
+static_assert(sizeof(VersaBoltSettings) == 0x5C, "VersaBoltSettings size");
 
 /// Class 0x706 "armor pad", parent 0x47.
-struct ArmorPadSettings {
+struct ArmorPadSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x706;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(ArmorPadSettings, base) == 0, "ArmorPadSettings::base");
-static_assert(std::is_standard_layout<ArmorPadSettings>::value, "ArmorPadSettings standard layout");
+static_assert(sizeof(ArmorPadSettings) == 0x5C, "ArmorPadSettings size");
 
 /// Class 0x708 "tb_gc_ringa", parent 0x54D.
-struct TbGCRingASettings {
+struct TbGCRingASettings : PlatformRotatingSettings {
     static constexpr std::uint32_t kClassNumber = 0x708;
     using Parent = PlatformRotatingSettings;
 
-    /// Class 0x54D (inherited fields).
-    PlatformRotatingSettings base;
 };
-static_assert(offsetof(TbGCRingASettings, base) == 0, "TbGCRingASettings::base");
-static_assert(std::is_standard_layout<TbGCRingASettings>::value, "TbGCRingASettings standard layout");
+static_assert(sizeof(TbGCRingASettings) == 0x128, "TbGCRingASettings size");
 
 /// Class 0x70D "axiom_cargo", parent 0x47.
-struct AxiomCargoSettings {
+struct AxiomCargoSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x60;
     /// Offset 0x64, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x64;
 };
-static_assert(offsetof(AxiomCargoSettings, base) == 0, "AxiomCargoSettings::base");
 static_assert(offsetof(AxiomCargoSettings, unk_0x60) == 0x60, "AxiomCargoSettings::unk_0x60");
 static_assert(offsetof(AxiomCargoSettings, unk_0x64) == 0x64, "AxiomCargoSettings::unk_0x64");
-static_assert(std::is_standard_layout<AxiomCargoSettings>::value, "AxiomCargoSettings standard layout");
+static_assert(sizeof(AxiomCargoSettings) == 0x68, "AxiomCargoSettings size");
 
 /// Class 0x70F (unnamed in the .fields), parent 0x47.
-struct Class_0x70FSettings {
+struct Class_0x70FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xC4];
     /// Counts down to zero.
     /// Offset 0x120, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x70FSettings, base) == 0, "Class_0x70FSettings::base");
 static_assert(offsetof(Class_0x70FSettings, timer) == 0x120, "Class_0x70FSettings::timer");
-static_assert(std::is_standard_layout<Class_0x70FSettings>::value, "Class_0x70FSettings standard layout");
+static_assert(sizeof(Class_0x70FSettings) == 0x124, "Class_0x70FSettings size");
 
 /// Class 0x713 "zapper", parent 0xCF.
-struct ZapperSettings {
+struct ZapperSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x713;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x14;
 };
-static_assert(offsetof(ZapperSettings, base) == 0, "ZapperSettings::base");
 static_assert(offsetof(ZapperSettings, unk_0x14) == 0x14, "ZapperSettings::unk_0x14");
-static_assert(std::is_standard_layout<ZapperSettings>::value, "ZapperSettings standard layout");
+static_assert(sizeof(ZapperSettings) == 0x18, "ZapperSettings size");
 
 /// Class 0x714 "SpaceAttackController", parent 0xCF.
-struct SpaceAttackControllerSettings {
+struct SpaceAttackControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x714;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x28];
     /// Offset 0x38, u32 "Ships alive, minimum".
     std::uint32_t shipsAliveMinimum;
@@ -8349,7 +7512,6 @@ struct SpaceAttackControllerSettings {
     /// Offset 0x58, u32 "Bombers per wave, maximum".
     std::uint32_t bombersPerWaveMaximum;
 };
-static_assert(offsetof(SpaceAttackControllerSettings, base) == 0, "SpaceAttackControllerSettings::base");
 static_assert(offsetof(SpaceAttackControllerSettings, shipsAliveMinimum) == 0x38, "SpaceAttackControllerSettings::shipsAliveMinimum");
 static_assert(offsetof(SpaceAttackControllerSettings, shipsAliveMaximum) == 0x3C, "SpaceAttackControllerSettings::shipsAliveMaximum");
 static_assert(offsetof(SpaceAttackControllerSettings, waveSizeMinimum) == 0x40, "SpaceAttackControllerSettings::waveSizeMinimum");
@@ -8359,88 +7521,71 @@ static_assert(offsetof(SpaceAttackControllerSettings, shipBudget) == 0x4C, "Spac
 static_assert(offsetof(SpaceAttackControllerSettings, bombersAliveMaximum) == 0x50, "SpaceAttackControllerSettings::bombersAliveMaximum");
 static_assert(offsetof(SpaceAttackControllerSettings, bomberChance) == 0x54, "SpaceAttackControllerSettings::bomberChance");
 static_assert(offsetof(SpaceAttackControllerSettings, bombersPerWaveMaximum) == 0x58, "SpaceAttackControllerSettings::bombersPerWaveMaximum");
-static_assert(std::is_standard_layout<SpaceAttackControllerSettings>::value, "SpaceAttackControllerSettings standard layout");
+static_assert(sizeof(SpaceAttackControllerSettings) == 0x5C, "SpaceAttackControllerSettings size");
 
 /// Class 0x719 "custom weapon part pickup", parent 0xD8.
-struct CustomWeaponPartPickupSettings {
+struct CustomWeaponPartPickupSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x719;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
     std::uint8_t _pad_0xE8[0x4];
     /// Different on each of the 17 instances.
     /// Offset 0xEC, ConstructoParts "Constructo Part".
     ConstructoParts constructoPart;
 };
-static_assert(offsetof(CustomWeaponPartPickupSettings, base) == 0, "CustomWeaponPartPickupSettings::base");
 static_assert(offsetof(CustomWeaponPartPickupSettings, constructoPart) == 0xEC, "CustomWeaponPartPickupSettings::constructoPart");
-static_assert(std::is_standard_layout<CustomWeaponPartPickupSettings>::value, "CustomWeaponPartPickupSettings standard layout");
+static_assert(sizeof(CustomWeaponPartPickupSettings) == 0xF0, "CustomWeaponPartPickupSettings size");
 
 /// Class 0x71A "rotating_magboot_laser_emitters", parent 0x47.
-struct RotatingMagbootLaserEmittersSettings {
+struct RotatingMagbootLaserEmittersSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x71A;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x60;
 };
-static_assert(offsetof(RotatingMagbootLaserEmittersSettings, base) == 0, "RotatingMagbootLaserEmittersSettings::base");
 static_assert(offsetof(RotatingMagbootLaserEmittersSettings, unk_0x60) == 0x60, "RotatingMagbootLaserEmittersSettings::unk_0x60");
-static_assert(std::is_standard_layout<RotatingMagbootLaserEmittersSettings>::value, "RotatingMagbootLaserEmittersSettings standard layout");
+static_assert(sizeof(RotatingMagbootLaserEmittersSettings) == 0x64, "RotatingMagbootLaserEmittersSettings size");
 
 /// Class 0x720 "sr_great_clock_elevator_standard", parent 0x26E.
-struct SrGreatClockElevatorStandardSettings {
+struct SrGreatClockElevatorStandardSettings : SimpleElevatorSettings {
     static constexpr std::uint32_t kClassNumber = 0x720;
     using Parent = SimpleElevatorSettings;
 
-    /// Class 0x26E (inherited fields).
-    SimpleElevatorSettings base;
     std::uint8_t _pad_0x180[0x4];
     /// Offset 0x184, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x184;
 };
-static_assert(offsetof(SrGreatClockElevatorStandardSettings, base) == 0, "SrGreatClockElevatorStandardSettings::base");
 static_assert(offsetof(SrGreatClockElevatorStandardSettings, unk_0x184) == 0x184, "SrGreatClockElevatorStandardSettings::unk_0x184");
-static_assert(std::is_standard_layout<SrGreatClockElevatorStandardSettings>::value, "SrGreatClockElevatorStandardSettings standard layout");
+static_assert(sizeof(SrGreatClockElevatorStandardSettings) == 0x188, "SrGreatClockElevatorStandardSettings size");
 
 /// Class 0x722 (unnamed in the .fields), parent 0xCF.
-struct Class_0x722Settings {
+struct Class_0x722Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x722;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0xA3C];
     /// Counts down to zero.
     /// Offset 0xA4C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x722Settings, base) == 0, "Class_0x722Settings::base");
 static_assert(offsetof(Class_0x722Settings, timer) == 0xA4C, "Class_0x722Settings::timer");
-static_assert(std::is_standard_layout<Class_0x722Settings>::value, "Class_0x722Settings standard layout");
+static_assert(sizeof(Class_0x722Settings) == 0xA50, "Class_0x722Settings size");
 
 /// Class 0x72B "poison_fog", parent 0xCF.
-struct PoisonFogSettings {
+struct PoisonFogSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x72B;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(PoisonFogSettings, base) == 0, "PoisonFogSettings::base");
-static_assert(std::is_standard_layout<PoisonFogSettings>::value, "PoisonFogSettings standard layout");
+static_assert(sizeof(PoisonFogSettings) == 0x10, "PoisonFogSettings size");
 
 /// Class 0x72C "landing pad beam", parent 0x47.
-struct LandingPadBeamSettings {
+struct LandingPadBeamSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x72C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// No reward: cleared by the game.
     /// Offset 0x5C, component(0x24) "Reward".
     std::uint8_t reward[0x24];
@@ -8451,41 +7596,32 @@ struct LandingPadBeamSettings {
     /// Offset 0x84, Volume "Respawn volume".
     Luna::Handle<Luna::Ref::Volume> respawnVolume;
 };
-static_assert(offsetof(LandingPadBeamSettings, base) == 0, "LandingPadBeamSettings::base");
 static_assert(offsetof(LandingPadBeamSettings, reward) == 0x5C, "LandingPadBeamSettings::reward");
 static_assert(offsetof(LandingPadBeamSettings, takeOffVolume) == 0x80, "LandingPadBeamSettings::takeOffVolume");
 static_assert(offsetof(LandingPadBeamSettings, respawnVolume) == 0x84, "LandingPadBeamSettings::respawnVolume");
-static_assert(std::is_standard_layout<LandingPadBeamSettings>::value, "LandingPadBeamSettings standard layout");
+static_assert(sizeof(LandingPadBeamSettings) == 0x88, "LandingPadBeamSettings size");
 
 /// Class 0x730 "a_target", parent 0x11D.
-struct ATargetSettings {
+struct ATargetSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x730;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ATargetSettings, base) == 0, "ATargetSettings::base");
-static_assert(std::is_standard_layout<ATargetSettings>::value, "ATargetSettings standard layout");
+static_assert(sizeof(ATargetSettings) == 0x14, "ATargetSettings size");
 
 /// Class 0x739 "occular_scanner", parent 0x47.
-struct OccularScannerSettings {
+struct OccularScannerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x739;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(OccularScannerSettings, base) == 0, "OccularScannerSettings::base");
-static_assert(std::is_standard_layout<OccularScannerSettings>::value, "OccularScannerSettings standard layout");
+static_assert(sizeof(OccularScannerSettings) == 0x5C, "OccularScannerSettings size");
 
 /// Class 0x73B "electric_arc_master", parent 0xCF.
-struct ElectricArcMasterSettings {
+struct ElectricArcMasterSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x73B;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, float.
     float unk_0x14;
@@ -8503,7 +7639,6 @@ struct ElectricArcMasterSettings {
     /// Offset 0x40, float.
     float unk_0x40;
 };
-static_assert(offsetof(ElectricArcMasterSettings, base) == 0, "ElectricArcMasterSettings::base");
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x14) == 0x14, "ElectricArcMasterSettings::unk_0x14");
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x18) == 0x18, "ElectricArcMasterSettings::unk_0x18");
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x1C) == 0x1C, "ElectricArcMasterSettings::unk_0x1C");
@@ -8511,26 +7646,21 @@ static_assert(offsetof(ElectricArcMasterSettings, unk_0x20) == 0x20, "ElectricAr
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x24) == 0x24, "ElectricArcMasterSettings::unk_0x24");
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x3C) == 0x3C, "ElectricArcMasterSettings::unk_0x3C");
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x40) == 0x40, "ElectricArcMasterSettings::unk_0x40");
-static_assert(std::is_standard_layout<ElectricArcMasterSettings>::value, "ElectricArcMasterSettings standard layout");
+static_assert(sizeof(ElectricArcMasterSettings) == 0x44, "ElectricArcMasterSettings size");
 
 /// Class 0x73D "water_tower_a", parent 0x56A.
-struct WaterTowerASettings {
+struct WaterTowerASettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x73D;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
 };
-static_assert(offsetof(WaterTowerASettings, base) == 0, "WaterTowerASettings::base");
-static_assert(std::is_standard_layout<WaterTowerASettings>::value, "WaterTowerASettings standard layout");
+static_assert(sizeof(WaterTowerASettings) == 0x238, "WaterTowerASettings size");
 
 /// Class 0x74B (unnamed in the .fields), parent 0x148.
-struct Class_0x74BSettings {
+struct Class_0x74BSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x74B;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
@@ -8540,26 +7670,22 @@ struct Class_0x74BSettings {
     /// Offset 0x110, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x74BSettings, base) == 0, "Class_0x74BSettings::base");
 static_assert(offsetof(Class_0x74BSettings, vector) == 0xC0, "Class_0x74BSettings::vector");
 static_assert(offsetof(Class_0x74BSettings, timer) == 0x110, "Class_0x74BSettings::timer");
-static_assert(std::is_standard_layout<Class_0x74BSettings>::value, "Class_0x74BSettings standard layout");
+static_assert(sizeof(Class_0x74BSettings) == 0x114, "Class_0x74BSettings size");
 
 /// Class 0x73F (unnamed in the .fields), parent 0x74B.
-struct Class_0x73FSettings {
+struct Class_0x73FSettings : Class_0x74BSettings {
     static constexpr std::uint32_t kClassNumber = 0x73F;
     using Parent = Class_0x74BSettings;
 
-    /// Class 0x74B (inherited fields).
-    Class_0x74BSettings base;
     std::uint8_t _pad_0x114[0xA0];
     /// Counts down to zero.
     /// Offset 0x1B4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x73FSettings, base) == 0, "Class_0x73FSettings::base");
 static_assert(offsetof(Class_0x73FSettings, timer) == 0x1B4, "Class_0x73FSettings::timer");
-static_assert(std::is_standard_layout<Class_0x73FSettings>::value, "Class_0x73FSettings standard layout");
+static_assert(sizeof(Class_0x73FSettings) == 0x1B8, "Class_0x73FSettings size");
 
 /// Class 0x740 "ping_pong_gears_machine", no parent.
 struct PingPongGearsMachineSettings {
@@ -8567,51 +7693,40 @@ struct PingPongGearsMachineSettings {
 
     std::uint8_t _empty[1];  // no field known yet
 };
-static_assert(std::is_standard_layout<PingPongGearsMachineSettings>::value, "PingPongGearsMachineSettings standard layout");
+static_assert(sizeof(PingPongGearsMachineSettings) == 0x1, "PingPongGearsMachineSettings size");
 
 /// Class 0x741 "kb_gc_power_cord_straight_m", parent 0x47.
-struct KbGcPowerCordStraightMSettings {
+struct KbGcPowerCordStraightMSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x741;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Offset 0x5C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x5C;
 };
-static_assert(offsetof(KbGcPowerCordStraightMSettings, base) == 0, "KbGcPowerCordStraightMSettings::base");
 static_assert(offsetof(KbGcPowerCordStraightMSettings, unk_0x5C) == 0x5C, "KbGcPowerCordStraightMSettings::unk_0x5C");
-static_assert(std::is_standard_layout<KbGcPowerCordStraightMSettings>::value, "KbGcPowerCordStraightMSettings standard layout");
+static_assert(sizeof(KbGcPowerCordStraightMSettings) == 0x60, "KbGcPowerCordStraightMSettings size");
 
 /// Class 0x744 "puzzle_fancydoor", parent 0x54A.
-struct PuzzleFancyDoorSettings {
+struct PuzzleFancyDoorSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x744;
     using Parent = DoorAnimatedSettings;
 
-    /// Class 0x54A (inherited fields).
-    DoorAnimatedSettings base;
 };
-static_assert(offsetof(PuzzleFancyDoorSettings, base) == 0, "PuzzleFancyDoorSettings::base");
-static_assert(std::is_standard_layout<PuzzleFancyDoorSettings>::value, "PuzzleFancyDoorSettings standard layout");
+static_assert(sizeof(PuzzleFancyDoorSettings) == 0x10C, "PuzzleFancyDoorSettings size");
 
 /// Class 0x745 "lawrence_holo", parent 0x187.
-struct LawrenceHoloSettings {
+struct LawrenceHoloSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x745;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 };
-static_assert(offsetof(LawrenceHoloSettings, base) == 0, "LawrenceHoloSettings::base");
-static_assert(std::is_standard_layout<LawrenceHoloSettings>::value, "LawrenceHoloSettings standard layout");
+static_assert(sizeof(LawrenceHoloSettings) == 0xD2C, "LawrenceHoloSettings size");
 
 /// Class 0x746 (unnamed in the .fields), parent 0x47.
-struct Class_0x746Settings {
+struct Class_0x746Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x746;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xB4];
     /// A vector it works with.
     /// Offset 0x110, component(0x10) "Vector 1".
@@ -8623,35 +7738,29 @@ struct Class_0x746Settings {
     /// Offset 0x130, component(0x10) "Vector 3".
     std::uint8_t vector3[0x10];
 };
-static_assert(offsetof(Class_0x746Settings, base) == 0, "Class_0x746Settings::base");
 static_assert(offsetof(Class_0x746Settings, vector1) == 0x110, "Class_0x746Settings::vector1");
 static_assert(offsetof(Class_0x746Settings, vector2) == 0x120, "Class_0x746Settings::vector2");
 static_assert(offsetof(Class_0x746Settings, vector3) == 0x130, "Class_0x746Settings::vector3");
-static_assert(std::is_standard_layout<Class_0x746Settings>::value, "Class_0x746Settings standard layout");
+static_assert(sizeof(Class_0x746Settings) == 0x140, "Class_0x746Settings size");
 
 /// Class 0x747 (unnamed in the .fields), parent 0x47.
-struct Class_0x747Settings {
+struct Class_0x747Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x747;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x914];
     /// A vector it works with.
     /// Offset 0x970, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x747Settings, base) == 0, "Class_0x747Settings::base");
 static_assert(offsetof(Class_0x747Settings, vector) == 0x970, "Class_0x747Settings::vector");
-static_assert(std::is_standard_layout<Class_0x747Settings>::value, "Class_0x747Settings standard layout");
+static_assert(sizeof(Class_0x747Settings) == 0x980, "Class_0x747Settings size");
 
 /// Class 0x749 "boss_trooper", parent 0x181.
-struct BossTrooperSettings {
+struct BossTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x749;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x2C8];
     /// Offset 0xBE8, Clue.
     Luna::Handle<Luna::Ref::Clue> unk_0xBE8;
@@ -8659,18 +7768,15 @@ struct BossTrooperSettings {
     /// Offset 0xBF0, ref.
     Luna::Handle<Luna::Ref::Any> unk_0xBF0;
 };
-static_assert(offsetof(BossTrooperSettings, base) == 0, "BossTrooperSettings::base");
 static_assert(offsetof(BossTrooperSettings, unk_0xBE8) == 0xBE8, "BossTrooperSettings::unk_0xBE8");
 static_assert(offsetof(BossTrooperSettings, unk_0xBF0) == 0xBF0, "BossTrooperSettings::unk_0xBF0");
-static_assert(std::is_standard_layout<BossTrooperSettings>::value, "BossTrooperSettings standard layout");
+static_assert(sizeof(BossTrooperSettings) == 0xBF4, "BossTrooperSettings size");
 
 /// Class 0x74C "tumbler_puzzle", parent 0x47.
-struct TumblerPuzzleSettings {
+struct TumblerPuzzleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x74C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x384];
     /// Counts down to zero.
     /// Offset 0x3E0, float "Timer"; written by the game (runtime).
@@ -8679,34 +7785,28 @@ struct TumblerPuzzleSettings {
     /// Offset 0x430, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x430;
 };
-static_assert(offsetof(TumblerPuzzleSettings, base) == 0, "TumblerPuzzleSettings::base");
 static_assert(offsetof(TumblerPuzzleSettings, timer) == 0x3E0, "TumblerPuzzleSettings::timer");
 static_assert(offsetof(TumblerPuzzleSettings, unk_0x430) == 0x430, "TumblerPuzzleSettings::unk_0x430");
-static_assert(std::is_standard_layout<TumblerPuzzleSettings>::value, "TumblerPuzzleSettings standard layout");
+static_assert(sizeof(TumblerPuzzleSettings) == 0x434, "TumblerPuzzleSettings size");
 
 /// Class 0x74D "swarm_block", parent 0x47.
-struct SwarmBlockSettings {
+struct SwarmBlockSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x74D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xC];
     /// A scale it moves or sizes something by.
     /// Offset 0x68, float "Factor".
     float factor;
 };
-static_assert(offsetof(SwarmBlockSettings, base) == 0, "SwarmBlockSettings::base");
 static_assert(offsetof(SwarmBlockSettings, factor) == 0x68, "SwarmBlockSettings::factor");
-static_assert(std::is_standard_layout<SwarmBlockSettings>::value, "SwarmBlockSettings standard layout");
+static_assert(sizeof(SwarmBlockSettings) == 0x6C, "SwarmBlockSettings size");
 
 /// Class 0x751 (unnamed in the .fields), parent 0x47.
-struct Class_0x751Settings {
+struct Class_0x751Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x751;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// A vector it works with.
     /// Offset 0x60, component(0x10) "Vector 1".
@@ -8720,80 +7820,67 @@ struct Class_0x751Settings {
     /// Offset 0x110, float "Damage".
     float damage;
 };
-static_assert(offsetof(Class_0x751Settings, base) == 0, "Class_0x751Settings::base");
 static_assert(offsetof(Class_0x751Settings, vector1) == 0x60, "Class_0x751Settings::vector1");
 static_assert(offsetof(Class_0x751Settings, vector2) == 0xA0, "Class_0x751Settings::vector2");
 static_assert(offsetof(Class_0x751Settings, damage) == 0x110, "Class_0x751Settings::damage");
-static_assert(std::is_standard_layout<Class_0x751Settings>::value, "Class_0x751Settings standard layout");
+static_assert(sizeof(Class_0x751Settings) == 0x114, "Class_0x751Settings size");
 
 /// Class 0x753 (unnamed in the .fields), parent 0x47.
-struct Class_0x753Settings {
+struct Class_0x753Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x753;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x28];
     /// Counts down to zero.
     /// Offset 0x84, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x753Settings, base) == 0, "Class_0x753Settings::base");
 static_assert(offsetof(Class_0x753Settings, timer) == 0x84, "Class_0x753Settings::timer");
-static_assert(std::is_standard_layout<Class_0x753Settings>::value, "Class_0x753Settings standard layout");
+static_assert(sizeof(Class_0x753Settings) == 0x88, "Class_0x753Settings size");
 
 /// Class 0x757 "DerelictShip", parent 0x238.
-struct DerelictShipSettings {
+struct DerelictShipSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x757;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
 };
-static_assert(offsetof(DerelictShipSettings, base) == 0, "DerelictShipSettings::base");
-static_assert(std::is_standard_layout<DerelictShipSettings>::value, "DerelictShipSettings standard layout");
+static_assert(sizeof(DerelictShipSettings) == 0x4B0, "DerelictShipSettings size");
 
 /// Class 0x75D "SpaceAttackController (Agorian)", parent 0x714.
-struct SpaceAttackControllerAgorianSettings {
+struct SpaceAttackControllerAgorianSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x75D;
     using Parent = SpaceAttackControllerSettings;
 
-    /// Class 0x714 (inherited fields).
-    SpaceAttackControllerSettings base;
     /// Offset 0x5C, bool "Advanced fighters".
     std::uint8_t advancedFighters;
     /// Offset 0x5D, bool "Advanced bombers".
     std::uint8_t advancedBombers;
+    std::uint8_t _pad_0x5E[0x2];  // explicit tail padding
 };
-static_assert(offsetof(SpaceAttackControllerAgorianSettings, base) == 0, "SpaceAttackControllerAgorianSettings::base");
 static_assert(offsetof(SpaceAttackControllerAgorianSettings, advancedFighters) == 0x5C, "SpaceAttackControllerAgorianSettings::advancedFighters");
 static_assert(offsetof(SpaceAttackControllerAgorianSettings, advancedBombers) == 0x5D, "SpaceAttackControllerAgorianSettings::advancedBombers");
-static_assert(std::is_standard_layout<SpaceAttackControllerAgorianSettings>::value, "SpaceAttackControllerAgorianSettings standard layout");
+static_assert(sizeof(SpaceAttackControllerAgorianSettings) == 0x60, "SpaceAttackControllerAgorianSettings size");
 
 /// Class 0x75E "SpaceAttackController (Nefarious)", parent 0x714.
-struct SpaceAttackControllerNefariousSettings {
+struct SpaceAttackControllerNefariousSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x75E;
     using Parent = SpaceAttackControllerSettings;
 
-    /// Class 0x714 (inherited fields).
-    SpaceAttackControllerSettings base;
     /// Offset 0x5C, bool "Advanced fighters".
     std::uint8_t advancedFighters;
     /// Offset 0x5D, bool "Advanced bombers".
     std::uint8_t advancedBombers;
+    std::uint8_t _pad_0x5E[0x2];  // explicit tail padding
 };
-static_assert(offsetof(SpaceAttackControllerNefariousSettings, base) == 0, "SpaceAttackControllerNefariousSettings::base");
 static_assert(offsetof(SpaceAttackControllerNefariousSettings, advancedFighters) == 0x5C, "SpaceAttackControllerNefariousSettings::advancedFighters");
 static_assert(offsetof(SpaceAttackControllerNefariousSettings, advancedBombers) == 0x5D, "SpaceAttackControllerNefariousSettings::advancedBombers");
-static_assert(std::is_standard_layout<SpaceAttackControllerNefariousSettings>::value, "SpaceAttackControllerNefariousSettings standard layout");
+static_assert(sizeof(SpaceAttackControllerNefariousSettings) == 0x60, "SpaceAttackControllerNefariousSettings size");
 
 /// Class 0x75F "SpaceDefenseSatellite", parent 0x238.
-struct SpaceDefenseSatelliteSettings {
+struct SpaceDefenseSatelliteSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x75F;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x20];
     /// Controller for waves, enemies types, health...
     /// Offset 0x4D0, Controller "Attack controller".
@@ -8813,49 +7900,40 @@ struct SpaceDefenseSatelliteSettings {
     /// Offset 0x4E4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(SpaceDefenseSatelliteSettings, base) == 0, "SpaceDefenseSatelliteSettings::base");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, attackController) == 0x4D0, "SpaceDefenseSatelliteSettings::attackController");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, detectionVolume) == 0x4D4, "SpaceDefenseSatelliteSettings::detectionVolume");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, trackingVolume) == 0x4D8, "SpaceDefenseSatelliteSettings::trackingVolume");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, value) == 0x4DC, "SpaceDefenseSatelliteSettings::value");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, timer1) == 0x4E0, "SpaceDefenseSatelliteSettings::timer1");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, timer2) == 0x4E4, "SpaceDefenseSatelliteSettings::timer2");
-static_assert(std::is_standard_layout<SpaceDefenseSatelliteSettings>::value, "SpaceDefenseSatelliteSettings standard layout");
+static_assert(sizeof(SpaceDefenseSatelliteSettings) == 0x4E8, "SpaceDefenseSatelliteSettings size");
 
 /// Class 0x760 (unnamed in the .fields), parent 0x47.
-struct Class_0x760Settings {
+struct Class_0x760Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x760;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x7C];
     /// Counts down to zero.
     /// Offset 0xD8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x760Settings, base) == 0, "Class_0x760Settings::base");
 static_assert(offsetof(Class_0x760Settings, timer) == 0xD8, "Class_0x760Settings::timer");
-static_assert(std::is_standard_layout<Class_0x760Settings>::value, "Class_0x760Settings standard layout");
+static_assert(sizeof(Class_0x760Settings) == 0xDC, "Class_0x760Settings size");
 
 /// Class 0x762 "jn_axm_planter_breakable", parent 0x569.
-struct JnAxmPlanterBreakableSettings {
+struct JnAxmPlanterBreakableSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x762;
     using Parent = DamageableSettings;
 
-    /// Class 0x569 (inherited fields).
-    DamageableSettings base;
 };
-static_assert(offsetof(JnAxmPlanterBreakableSettings, base) == 0, "JnAxmPlanterBreakableSettings::base");
-static_assert(std::is_standard_layout<JnAxmPlanterBreakableSettings>::value, "JnAxmPlanterBreakableSettings standard layout");
+static_assert(sizeof(JnAxmPlanterBreakableSettings) == 0x200, "JnAxmPlanterBreakableSettings size");
 
 /// Class 0x765 "Vorselon's ship", parent 0x47.
-struct VorselonsShipSettings {
+struct VorselonsShipSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x765;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// Offset 0x80, float.
     float unk_0x80;
@@ -8865,19 +7943,16 @@ struct VorselonsShipSettings {
     /// Offset 0xD8, Volume "Outer volume".
     Luna::Handle<Luna::Ref::Volume> outerVolume;
 };
-static_assert(offsetof(VorselonsShipSettings, base) == 0, "VorselonsShipSettings::base");
 static_assert(offsetof(VorselonsShipSettings, unk_0x80) == 0x80, "VorselonsShipSettings::unk_0x80");
 static_assert(offsetof(VorselonsShipSettings, innerVolume) == 0xD4, "VorselonsShipSettings::innerVolume");
 static_assert(offsetof(VorselonsShipSettings, outerVolume) == 0xD8, "VorselonsShipSettings::outerVolume");
-static_assert(std::is_standard_layout<VorselonsShipSettings>::value, "VorselonsShipSettings standard layout");
+static_assert(sizeof(VorselonsShipSettings) == 0xDC, "VorselonsShipSettings size");
 
 /// Class 0x76D "SpaceShockwaveMine", parent 0x238.
-struct SpaceShockwaveMineSettings {
+struct SpaceShockwaveMineSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x76D;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x10];
     /// A vector it works with.
     /// Offset 0x4C0, component(0x10) "Vector".
@@ -8893,20 +7968,17 @@ struct SpaceShockwaveMineSettings {
     /// Offset 0x4EC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(SpaceShockwaveMineSettings, base) == 0, "SpaceShockwaveMineSettings::base");
 static_assert(offsetof(SpaceShockwaveMineSettings, vector) == 0x4C0, "SpaceShockwaveMineSettings::vector");
 static_assert(offsetof(SpaceShockwaveMineSettings, timer1) == 0x4E4, "SpaceShockwaveMineSettings::timer1");
 static_assert(offsetof(SpaceShockwaveMineSettings, damageRadius) == 0x4E8, "SpaceShockwaveMineSettings::damageRadius");
 static_assert(offsetof(SpaceShockwaveMineSettings, timer2) == 0x4EC, "SpaceShockwaveMineSettings::timer2");
-static_assert(std::is_standard_layout<SpaceShockwaveMineSettings>::value, "SpaceShockwaveMineSettings standard layout");
+static_assert(sizeof(SpaceShockwaveMineSettings) == 0x4F0, "SpaceShockwaveMineSettings size");
 
 /// Class 0x76E (unnamed in the .fields), parent 0x238.
-struct Class_0x76ESettings {
+struct Class_0x76ESettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x76E;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x10];
     /// A vector it works with.
     /// Offset 0x4C0, component(0x10) "Vector".
@@ -8916,73 +7988,58 @@ struct Class_0x76ESettings {
     /// Offset 0x4E4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x76ESettings, base) == 0, "Class_0x76ESettings::base");
 static_assert(offsetof(Class_0x76ESettings, vector) == 0x4C0, "Class_0x76ESettings::vector");
 static_assert(offsetof(Class_0x76ESettings, timer) == 0x4E4, "Class_0x76ESettings::timer");
-static_assert(std::is_standard_layout<Class_0x76ESettings>::value, "Class_0x76ESettings standard layout");
+static_assert(sizeof(Class_0x76ESettings) == 0x4E8, "Class_0x76ESettings size");
 
 /// Class 0x773 "cluehbsambientmovement", parent 0x11D.
-struct ClueHBSAmbientMovementSettings {
+struct ClueHBSAmbientMovementSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x773;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueHBSAmbientMovementSettings, base) == 0, "ClueHBSAmbientMovementSettings::base");
-static_assert(std::is_standard_layout<ClueHBSAmbientMovementSettings>::value, "ClueHBSAmbientMovementSettings standard layout");
+static_assert(sizeof(ClueHBSAmbientMovementSettings) == 0x14, "ClueHBSAmbientMovementSettings size");
 
 /// Class 0x774 "cluehbsbounce", parent 0x11D.
-struct ClueHBSBounceSettings {
+struct ClueHBSBounceSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x774;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueHBSBounceSettings, base) == 0, "ClueHBSBounceSettings::base");
-static_assert(std::is_standard_layout<ClueHBSBounceSettings>::value, "ClueHBSBounceSettings standard layout");
+static_assert(sizeof(ClueHBSBounceSettings) == 0x14, "ClueHBSBounceSettings size");
 
 /// Class 0x775 "hsb_ambient", parent 0x181.
-struct HsbAmbientSettings {
+struct HsbAmbientSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x775;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x2C0];
     /// Offset 0xBE0, Scent.
     Luna::Handle<Luna::Ref::Scent> unk_0xBE0;
     /// Offset 0xBE4, Path.
     Luna::Handle<Luna::Ref::Path> unk_0xBE4;
 };
-static_assert(offsetof(HsbAmbientSettings, base) == 0, "HsbAmbientSettings::base");
 static_assert(offsetof(HsbAmbientSettings, unk_0xBE0) == 0xBE0, "HsbAmbientSettings::unk_0xBE0");
 static_assert(offsetof(HsbAmbientSettings, unk_0xBE4) == 0xBE4, "HsbAmbientSettings::unk_0xBE4");
-static_assert(std::is_standard_layout<HsbAmbientSettings>::value, "HsbAmbientSettings standard layout");
+static_assert(sizeof(HsbAmbientSettings) == 0xBE8, "HsbAmbientSettings size");
 
 /// Class 0x77B "boss_azimuth", parent 0x181.
-struct BossAzimuthSettings {
+struct BossAzimuthSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x77B;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x80];
     /// Offset 0x9A0, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x9A0;
 };
-static_assert(offsetof(BossAzimuthSettings, base) == 0, "BossAzimuthSettings::base");
 static_assert(offsetof(BossAzimuthSettings, unk_0x9A0) == 0x9A0, "BossAzimuthSettings::unk_0x9A0");
-static_assert(std::is_standard_layout<BossAzimuthSettings>::value, "BossAzimuthSettings standard layout");
+static_assert(sizeof(BossAzimuthSettings) == 0x9A4, "BossAzimuthSettings size");
 
 /// Class 0x788 "boss_cassy", parent 0x181.
-struct BossCassySettings {
+struct BossCassySettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x788;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x1C];
     /// Offset 0x93C, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x93C;
@@ -9008,8 +8065,8 @@ struct BossCassySettings {
     /// Used by the script function cassy_exit_arena.
     /// Offset 0xA3D, bool.
     std::uint8_t unk_0xA3D;
+    std::uint8_t _pad_0xA3E[0x2];  // explicit tail padding
 };
-static_assert(offsetof(BossCassySettings, base) == 0, "BossCassySettings::base");
 static_assert(offsetof(BossCassySettings, unk_0x93C) == 0x93C, "BossCassySettings::unk_0x93C");
 static_assert(offsetof(BossCassySettings, unk_0x940) == 0x940, "BossCassySettings::unk_0x940");
 static_assert(offsetof(BossCassySettings, unk_0x944) == 0x944, "BossCassySettings::unk_0x944");
@@ -9018,26 +8075,21 @@ static_assert(offsetof(BossCassySettings, unk_0x990) == 0x990, "BossCassySetting
 static_assert(offsetof(BossCassySettings, unk_0x994) == 0x994, "BossCassySettings::unk_0x994");
 static_assert(offsetof(BossCassySettings, unk_0x998) == 0x998, "BossCassySettings::unk_0x998");
 static_assert(offsetof(BossCassySettings, unk_0xA3D) == 0xA3D, "BossCassySettings::unk_0xA3D");
-static_assert(std::is_standard_layout<BossCassySettings>::value, "BossCassySettings standard layout");
+static_assert(sizeof(BossCassySettings) == 0xA40, "BossCassySettings size");
 
 /// Class 0x789 "cam_gcb_subcon_puzzle_cham_button", parent 0xD1.
-struct CamGcbSubconPuzzleChamButtonSettings {
+struct CamGcbSubconPuzzleChamButtonSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x789;
     using Parent = CamArgSettings;
 
-    /// Class 0xD1 (inherited fields).
-    CamArgSettings base;
 };
-static_assert(offsetof(CamGcbSubconPuzzleChamButtonSettings, base) == 0, "CamGcbSubconPuzzleChamButtonSettings::base");
-static_assert(std::is_standard_layout<CamGcbSubconPuzzleChamButtonSettings>::value, "CamGcbSubconPuzzleChamButtonSettings standard layout");
+static_assert(sizeof(CamGcbSubconPuzzleChamButtonSettings) == 0x50, "CamGcbSubconPuzzleChamButtonSettings size");
 
 /// Class 0x78F "tb_gc_clanksub_zoniscreen", parent 0x19F.
-struct TbGcClankSubZoniScreenSettings {
+struct TbGcClankSubZoniScreenSettings : MonitorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x78F;
     using Parent = MonitorBaseSettings;
 
-    /// Class 0x19F (inherited fields).
-    MonitorBaseSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Moby that will be rendered in that render target
     /// Offset 0x60, Moby "Moby 1".
@@ -9056,7 +8108,6 @@ struct TbGcClankSubZoniScreenSettings {
     /// Offset 0x78, float "Render Distance?".
     float renderDistance;
 };
-static_assert(offsetof(TbGcClankSubZoniScreenSettings, base) == 0, "TbGcClankSubZoniScreenSettings::base");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby1) == 0x60, "TbGcClankSubZoniScreenSettings::moby1");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby2) == 0x64, "TbGcClankSubZoniScreenSettings::moby2");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby3) == 0x68, "TbGcClankSubZoniScreenSettings::moby3");
@@ -9064,15 +8115,13 @@ static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby4) == 0x6C, "TbGcClan
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, linkSource) == 0x70, "TbGcClankSubZoniScreenSettings::linkSource");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, renderCameraFoV) == 0x74, "TbGcClankSubZoniScreenSettings::renderCameraFoV");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, renderDistance) == 0x78, "TbGcClankSubZoniScreenSettings::renderDistance");
-static_assert(std::is_standard_layout<TbGcClankSubZoniScreenSettings>::value, "TbGcClankSubZoniScreenSettings standard layout");
+static_assert(sizeof(TbGcClankSubZoniScreenSettings) == 0x7C, "TbGcClankSubZoniScreenSettings size");
 
 /// Class 0x790 "gcb_subcon_tube", parent 0x47.
-struct GcbSubconTubeSettings {
+struct GcbSubconTubeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x790;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0xAC];
     /// Offset 0x108, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x108;
@@ -9089,7 +8138,6 @@ struct GcbSubconTubeSettings {
     /// Offset 0x120, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x120;
 };
-static_assert(offsetof(GcbSubconTubeSettings, base) == 0, "GcbSubconTubeSettings::base");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x108) == 0x108, "GcbSubconTubeSettings::unk_0x108");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x10C) == 0x10C, "GcbSubconTubeSettings::unk_0x10C");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x110) == 0x110, "GcbSubconTubeSettings::unk_0x110");
@@ -9097,15 +8145,13 @@ static_assert(offsetof(GcbSubconTubeSettings, unk_0x114) == 0x114, "GcbSubconTub
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x118) == 0x118, "GcbSubconTubeSettings::unk_0x118");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x11C) == 0x11C, "GcbSubconTubeSettings::unk_0x11C");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x120) == 0x120, "GcbSubconTubeSettings::unk_0x120");
-static_assert(std::is_standard_layout<GcbSubconTubeSettings>::value, "GcbSubconTubeSettings standard layout");
+static_assert(sizeof(GcbSubconTubeSettings) == 0x124, "GcbSubconTubeSettings size");
 
 /// Class 0x796 "space mission ship", parent 0x67D.
-struct SpaceMissionShipSettings {
+struct SpaceMissionShipSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x796;
     using Parent = SpaceDriftingObjectBaseSettings;
 
-    /// Class 0x67D (inherited fields).
-    SpaceDriftingObjectBaseSettings base;
     /// Used by the script function space_make_attacker.
     /// Offset 0x510, u32.
     std::uint32_t unk_0x510;
@@ -9118,53 +8164,45 @@ struct SpaceMissionShipSettings {
     /// Used by the script function space_make_attacker.
     /// Offset 0x51C, bool.
     std::uint8_t unk_0x51C;
+    std::uint8_t _pad_0x51D[0x3];  // explicit tail padding
 };
-static_assert(offsetof(SpaceMissionShipSettings, base) == 0, "SpaceMissionShipSettings::base");
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x510) == 0x510, "SpaceMissionShipSettings::unk_0x510");
 static_assert(offsetof(SpaceMissionShipSettings, attackController) == 0x514, "SpaceMissionShipSettings::attackController");
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x518) == 0x518, "SpaceMissionShipSettings::unk_0x518");
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x51C) == 0x51C, "SpaceMissionShipSettings::unk_0x51C");
-static_assert(std::is_standard_layout<SpaceMissionShipSettings>::value, "SpaceMissionShipSettings standard layout");
+static_assert(sizeof(SpaceMissionShipSettings) == 0x520, "SpaceMissionShipSettings size");
 
 /// Class 0x79B "kb_gc_fixable_sconce_b", parent 0x569.
-struct KbGcFixableSconceBSettings {
+struct KbGcFixableSconceBSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x79B;
     using Parent = DamageableSettings;
 
-    /// Class 0x569 (inherited fields).
-    DamageableSettings base;
     std::uint8_t _pad_0x200[0x18];
     /// Used by the script functions fixable_fix, fixable_break.
     /// Offset 0x218, u32.
     std::uint32_t unk_0x218;
 };
-static_assert(offsetof(KbGcFixableSconceBSettings, base) == 0, "KbGcFixableSconceBSettings::base");
 static_assert(offsetof(KbGcFixableSconceBSettings, unk_0x218) == 0x218, "KbGcFixableSconceBSettings::unk_0x218");
-static_assert(std::is_standard_layout<KbGcFixableSconceBSettings>::value, "KbGcFixableSconceBSettings standard layout");
+static_assert(sizeof(KbGcFixableSconceBSettings) == 0x21C, "KbGcFixableSconceBSettings size");
 
 /// Class 0x79C "sigmund_squawk_box", parent 0x47.
-struct SigmundSquawkBoxSettings {
+struct SigmundSquawkBoxSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x79C;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Counts down to zero.
     /// Offset 0x6C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(SigmundSquawkBoxSettings, base) == 0, "SigmundSquawkBoxSettings::base");
 static_assert(offsetof(SigmundSquawkBoxSettings, timer) == 0x6C, "SigmundSquawkBoxSettings::timer");
-static_assert(std::is_standard_layout<SigmundSquawkBoxSettings>::value, "SigmundSquawkBoxSettings standard layout");
+static_assert(sizeof(SigmundSquawkBoxSettings) == 0x70, "SigmundSquawkBoxSettings size");
 
 /// Class 0x79D (unnamed in the .fields), parent 0x148.
-struct Class_0x79DSettings {
+struct Class_0x79DSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x79D;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x34];
     /// A vector it works with.
     /// Offset 0xD0, component(0x10) "Vector".
@@ -9174,29 +8212,23 @@ struct Class_0x79DSettings {
     /// Offset 0x510, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x79DSettings, base) == 0, "Class_0x79DSettings::base");
 static_assert(offsetof(Class_0x79DSettings, vector) == 0xD0, "Class_0x79DSettings::vector");
 static_assert(offsetof(Class_0x79DSettings, timer) == 0x510, "Class_0x79DSettings::timer");
-static_assert(std::is_standard_layout<Class_0x79DSettings>::value, "Class_0x79DSettings standard layout");
+static_assert(sizeof(Class_0x79DSettings) == 0x514, "Class_0x79DSettings size");
 
 /// Class 0x79E "dialogue_fongoid_past", parent 0xCF.
-struct DialogueFongoidPastSettings {
+struct DialogueFongoidPastSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x79E;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(DialogueFongoidPastSettings, base) == 0, "DialogueFongoidPastSettings::base");
-static_assert(std::is_standard_layout<DialogueFongoidPastSettings>::value, "DialogueFongoidPastSettings standard layout");
+static_assert(sizeof(DialogueFongoidPastSettings) == 0x10, "DialogueFongoidPastSettings size");
 
 /// Class 0x7A3 "hangar_chunk", parent 0xCF.
-struct HangarChunkSettings {
+struct HangarChunkSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A3;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x4];
     /// Counts down to zero.
     /// Offset 0x14, float "Timer 1"; written by the game (runtime).
@@ -9206,18 +8238,15 @@ struct HangarChunkSettings {
     /// Offset 0xC0, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(HangarChunkSettings, base) == 0, "HangarChunkSettings::base");
 static_assert(offsetof(HangarChunkSettings, timer1) == 0x14, "HangarChunkSettings::timer1");
 static_assert(offsetof(HangarChunkSettings, timer2) == 0xC0, "HangarChunkSettings::timer2");
-static_assert(std::is_standard_layout<HangarChunkSettings>::value, "HangarChunkSettings standard layout");
+static_assert(sizeof(HangarChunkSettings) == 0xC4, "HangarChunkSettings size");
 
 /// Class 0x7A5 "SpaceJumpingFireball", parent 0x47.
-struct SpaceJumpingFireballSettings {
+struct SpaceJumpingFireballSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A5;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x28];
     /// Roles open).
     /// Offset 0x84, float.
@@ -9235,22 +8264,19 @@ struct SpaceJumpingFireballSettings {
     /// Offset 0xA4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(SpaceJumpingFireballSettings, base) == 0, "SpaceJumpingFireballSettings::base");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x84) == 0x84, "SpaceJumpingFireballSettings::unk_0x84");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x88) == 0x88, "SpaceJumpingFireballSettings::unk_0x88");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x8C) == 0x8C, "SpaceJumpingFireballSettings::unk_0x8C");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x90) == 0x90, "SpaceJumpingFireballSettings::unk_0x90");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x94) == 0x94, "SpaceJumpingFireballSettings::unk_0x94");
 static_assert(offsetof(SpaceJumpingFireballSettings, timer) == 0xA4, "SpaceJumpingFireballSettings::timer");
-static_assert(std::is_standard_layout<SpaceJumpingFireballSettings>::value, "SpaceJumpingFireballSettings standard layout");
+static_assert(sizeof(SpaceJumpingFireballSettings) == 0xA8, "SpaceJumpingFireballSettings size");
 
 /// Class 0x7AB (unnamed in the .fields), parent 0x521.
-struct Class_0x7ABSettings {
+struct Class_0x7ABSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7AB;
     using Parent = Class_0x521Settings;
 
-    /// Class 0x521 (inherited fields).
-    Class_0x521Settings base;
     std::uint8_t _pad_0xC4[0x1C];
     /// A vector it works with.
     /// Offset 0xE0, component(0x10) "Vector".
@@ -9260,63 +8286,51 @@ struct Class_0x7ABSettings {
     /// Offset 0x108, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x7ABSettings, base) == 0, "Class_0x7ABSettings::base");
 static_assert(offsetof(Class_0x7ABSettings, vector) == 0xE0, "Class_0x7ABSettings::vector");
 static_assert(offsetof(Class_0x7ABSettings, timer) == 0x108, "Class_0x7ABSettings::timer");
-static_assert(std::is_standard_layout<Class_0x7ABSettings>::value, "Class_0x7ABSettings standard layout");
+static_assert(sizeof(Class_0x7ABSettings) == 0x10C, "Class_0x7ABSettings size");
 
 /// Class 0x7B0 "kb_gc_platform_gun_hazard", parent 0x3ED.
-struct KbGcPlatformGunHazardSettings {
+struct KbGcPlatformGunHazardSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x7B0;
     using Parent = PlatformMovingSettings;
 
-    /// Class 0x3ED (inherited fields).
-    PlatformMovingSettings base;
     std::uint8_t _pad_0x1A0[0x20];
     /// Offset 0x1C0, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x1C0;
 };
-static_assert(offsetof(KbGcPlatformGunHazardSettings, base) == 0, "KbGcPlatformGunHazardSettings::base");
 static_assert(offsetof(KbGcPlatformGunHazardSettings, unk_0x1C0) == 0x1C0, "KbGcPlatformGunHazardSettings::unk_0x1C0");
-static_assert(std::is_standard_layout<KbGcPlatformGunHazardSettings>::value, "KbGcPlatformGunHazardSettings standard layout");
+static_assert(sizeof(KbGcPlatformGunHazardSettings) == 0x1C4, "KbGcPlatformGunHazardSettings size");
 
 /// Class 0x7BB "SpaceComet", parent 0x47.
-struct SpaceCometSettings {
+struct SpaceCometSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BB;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// The path the comet flies.
     /// Offset 0x5C, Path "Path".
     Luna::Handle<Luna::Ref::Path> path;
 };
-static_assert(offsetof(SpaceCometSettings, base) == 0, "SpaceCometSettings::base");
 static_assert(offsetof(SpaceCometSettings, path) == 0x5C, "SpaceCometSettings::path");
-static_assert(std::is_standard_layout<SpaceCometSettings>::value, "SpaceCometSettings standard layout");
+static_assert(sizeof(SpaceCometSettings) == 0x60, "SpaceCometSettings size");
 
 /// Class 0x7BC (unnamed in the .fields), parent 0x67D.
-struct Class_0x7BCSettings {
+struct Class_0x7BCSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BC;
     using Parent = SpaceDriftingObjectBaseSettings;
 
-    /// Class 0x67D (inherited fields).
-    SpaceDriftingObjectBaseSettings base;
     /// Counts down to zero.
     /// Offset 0x510, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x7BCSettings, base) == 0, "Class_0x7BCSettings::base");
 static_assert(offsetof(Class_0x7BCSettings, timer) == 0x510, "Class_0x7BCSettings::timer");
-static_assert(std::is_standard_layout<Class_0x7BCSettings>::value, "Class_0x7BCSettings standard layout");
+static_assert(sizeof(Class_0x7BCSettings) == 0x514, "Class_0x7BCSettings size");
 
 /// Class 0x7BD (unnamed in the .fields), parent 0x47.
-struct Class_0x7BDSettings {
+struct Class_0x7BDSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BD;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4C];
     /// Joint of the Moby.
     /// Offset 0xA8, u32 "Joint".
@@ -9330,19 +8344,16 @@ struct Class_0x7BDSettings {
     /// Offset 0xD0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x7BDSettings, base) == 0, "Class_0x7BDSettings::base");
 static_assert(offsetof(Class_0x7BDSettings, joint) == 0xA8, "Class_0x7BDSettings::joint");
 static_assert(offsetof(Class_0x7BDSettings, timer) == 0xC4, "Class_0x7BDSettings::timer");
 static_assert(offsetof(Class_0x7BDSettings, vector) == 0xD0, "Class_0x7BDSettings::vector");
-static_assert(std::is_standard_layout<Class_0x7BDSettings>::value, "Class_0x7BDSettings standard layout");
+static_assert(sizeof(Class_0x7BDSettings) == 0xE0, "Class_0x7BDSettings size");
 
 /// Class 0x7BE "boss_ring_seg_c", parent 0x47.
-struct BossRingSegCSettings {
+struct BossRingSegCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BE;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x60];
     /// Offset 0xBC, ref.
     Luna::Handle<Luna::Ref::Any> unk_0xBC;
@@ -9352,19 +8363,16 @@ struct BossRingSegCSettings {
     /// Offset 0xCC, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0xCC;
 };
-static_assert(offsetof(BossRingSegCSettings, base) == 0, "BossRingSegCSettings::base");
 static_assert(offsetof(BossRingSegCSettings, unk_0xBC) == 0xBC, "BossRingSegCSettings::unk_0xBC");
 static_assert(offsetof(BossRingSegCSettings, unk_0xC0) == 0xC0, "BossRingSegCSettings::unk_0xC0");
 static_assert(offsetof(BossRingSegCSettings, unk_0xCC) == 0xCC, "BossRingSegCSettings::unk_0xCC");
-static_assert(std::is_standard_layout<BossRingSegCSettings>::value, "BossRingSegCSettings standard layout");
+static_assert(sizeof(BossRingSegCSettings) == 0xD0, "BossRingSegCSettings size");
 
 /// Class 0x7BF "boss_nefarious", parent 0x181.
-struct BossNefariousSettings {
+struct BossNefariousSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BF;
     using Parent = EnemyBaseSettings;
 
-    /// Class 0x181 (inherited fields).
-    EnemyBaseSettings base;
     std::uint8_t _pad_0x920[0x38];
     /// Used by the script function nefarious_laser_create.
     /// Offset 0x958, u32.
@@ -9413,8 +8421,8 @@ struct BossNefariousSettings {
     /// Used by the script function nefarious_laser_stop_chase.
     /// Offset 0xA45, bool.
     std::uint8_t unk_0xA45;
+    std::uint8_t _pad_0xA46[0x2];  // explicit tail padding
 };
-static_assert(offsetof(BossNefariousSettings, base) == 0, "BossNefariousSettings::base");
 static_assert(offsetof(BossNefariousSettings, unk_0x958) == 0x958, "BossNefariousSettings::unk_0x958");
 static_assert(offsetof(BossNefariousSettings, unk_0x95C) == 0x95C, "BossNefariousSettings::unk_0x95C");
 static_assert(offsetof(BossNefariousSettings, unk_0x960) == 0x960, "BossNefariousSettings::unk_0x960");
@@ -9430,15 +8438,13 @@ static_assert(offsetof(BossNefariousSettings, unk_0xA10) == 0xA10, "BossNefariou
 static_assert(offsetof(BossNefariousSettings, unk_0xA14) == 0xA14, "BossNefariousSettings::unk_0xA14");
 static_assert(offsetof(BossNefariousSettings, unk_0xA18) == 0xA18, "BossNefariousSettings::unk_0xA18");
 static_assert(offsetof(BossNefariousSettings, unk_0xA45) == 0xA45, "BossNefariousSettings::unk_0xA45");
-static_assert(std::is_standard_layout<BossNefariousSettings>::value, "BossNefariousSettings standard layout");
+static_assert(sizeof(BossNefariousSettings) == 0xA48, "BossNefariousSettings size");
 
 /// Class 0x7C0 "boss_ship_in_space", parent 0x47.
-struct BossShipInSpaceSettings {
+struct BossShipInSpaceSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C0;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x144];
     /// A scale it moves or sizes something by.
     /// Offset 0x1A0, float "Factor"; written by the game (runtime).
@@ -9457,21 +8463,18 @@ struct BossShipInSpaceSettings {
     /// Offset 0x1B4, float "Speed".
     float speed_0x1B4;
 };
-static_assert(offsetof(BossShipInSpaceSettings, base) == 0, "BossShipInSpaceSettings::base");
 static_assert(offsetof(BossShipInSpaceSettings, factor) == 0x1A0, "BossShipInSpaceSettings::factor");
 static_assert(offsetof(BossShipInSpaceSettings, unk_0x1A8) == 0x1A8, "BossShipInSpaceSettings::unk_0x1A8");
 static_assert(offsetof(BossShipInSpaceSettings, unk_0x1AC) == 0x1AC, "BossShipInSpaceSettings::unk_0x1AC");
 static_assert(offsetof(BossShipInSpaceSettings, speed) == 0x1B0, "BossShipInSpaceSettings::speed");
 static_assert(offsetof(BossShipInSpaceSettings, speed_0x1B4) == 0x1B4, "BossShipInSpaceSettings::speed_0x1B4");
-static_assert(std::is_standard_layout<BossShipInSpaceSettings>::value, "BossShipInSpaceSettings standard layout");
+static_assert(sizeof(BossShipInSpaceSettings) == 0x1B8, "BossShipInSpaceSettings size");
 
 /// Class 0x7C1 (unnamed in the .fields), parent 0x47.
-struct Class_0x7C1Settings {
+struct Class_0x7C1Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C1;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
     /// Offset 0x80, component(0x10) "Vector 1".
@@ -9499,7 +8502,6 @@ struct Class_0x7C1Settings {
     /// Offset 0x100, component(0x10) "Vector 8".
     std::uint8_t vector8[0x10];
 };
-static_assert(offsetof(Class_0x7C1Settings, base) == 0, "Class_0x7C1Settings::base");
 static_assert(offsetof(Class_0x7C1Settings, vector1) == 0x80, "Class_0x7C1Settings::vector1");
 static_assert(offsetof(Class_0x7C1Settings, vector2) == 0x90, "Class_0x7C1Settings::vector2");
 static_assert(offsetof(Class_0x7C1Settings, vector3) == 0xA0, "Class_0x7C1Settings::vector3");
@@ -9508,31 +8510,26 @@ static_assert(offsetof(Class_0x7C1Settings, vector5) == 0xD0, "Class_0x7C1Settin
 static_assert(offsetof(Class_0x7C1Settings, vector6) == 0xE0, "Class_0x7C1Settings::vector6");
 static_assert(offsetof(Class_0x7C1Settings, vector7) == 0xF0, "Class_0x7C1Settings::vector7");
 static_assert(offsetof(Class_0x7C1Settings, vector8) == 0x100, "Class_0x7C1Settings::vector8");
-static_assert(std::is_standard_layout<Class_0x7C1Settings>::value, "Class_0x7C1Settings standard layout");
+static_assert(sizeof(Class_0x7C1Settings) == 0x110, "Class_0x7C1Settings size");
 
 /// Class 0x7E2 (unnamed in the .fields), parent 0x18E.
-struct Class_0x7E2Settings {
+struct Class_0x7E2Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7E2;
     using Parent = Class_0x18ESettings;
 
-    /// Class 0x18E (inherited fields).
-    Class_0x18ESettings base;
     std::uint8_t _pad_0xE4[0x2C];
     /// A vector it works with.
     /// Offset 0x110, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x7E2Settings, base) == 0, "Class_0x7E2Settings::base");
 static_assert(offsetof(Class_0x7E2Settings, vector) == 0x110, "Class_0x7E2Settings::vector");
-static_assert(std::is_standard_layout<Class_0x7E2Settings>::value, "Class_0x7E2Settings standard layout");
+static_assert(sizeof(Class_0x7E2Settings) == 0x120, "Class_0x7E2Settings size");
 
 /// Class 0x7E3 "time_portal", parent 0x47.
-struct TimePortalSettings {
+struct TimePortalSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7E3;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x28];
     /// Used by the script function time_portal_set_id.
     /// Offset 0x84, u32 "Id".
@@ -9546,36 +8543,30 @@ struct TimePortalSettings {
     /// Offset 0x90, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(TimePortalSettings, base) == 0, "TimePortalSettings::base");
 static_assert(offsetof(TimePortalSettings, id) == 0x84, "TimePortalSettings::id");
 static_assert(offsetof(TimePortalSettings, unk_0x88) == 0x88, "TimePortalSettings::unk_0x88");
 static_assert(offsetof(TimePortalSettings, targetVolume) == 0x8C, "TimePortalSettings::targetVolume");
 static_assert(offsetof(TimePortalSettings, timer) == 0x90, "TimePortalSettings::timer");
-static_assert(std::is_standard_layout<TimePortalSettings>::value, "TimePortalSettings standard layout");
+static_assert(sizeof(TimePortalSettings) == 0x94, "TimePortalSettings size");
 
 /// Class 0x7E5 (unnamed in the .fields), parent 0x148.
-struct Class_0x7E5Settings {
+struct Class_0x7E5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E5;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x64];
     /// A vector it works with.
     /// Offset 0x100, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
-static_assert(offsetof(Class_0x7E5Settings, base) == 0, "Class_0x7E5Settings::base");
 static_assert(offsetof(Class_0x7E5Settings, vector) == 0x100, "Class_0x7E5Settings::vector");
-static_assert(std::is_standard_layout<Class_0x7E5Settings>::value, "Class_0x7E5Settings standard layout");
+static_assert(sizeof(Class_0x7E5Settings) == 0x110, "Class_0x7E5Settings size");
 
 /// Class 0x7E9 "bomb_emitter", parent 0x47.
-struct BombEmitterSettings {
+struct BombEmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7E9;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// Counts down to zero.
     /// Offset 0x60, float "Timer 1"; written by the game (runtime).
@@ -9585,40 +8576,31 @@ struct BombEmitterSettings {
     /// Offset 0x70, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(BombEmitterSettings, base) == 0, "BombEmitterSettings::base");
 static_assert(offsetof(BombEmitterSettings, timer1) == 0x60, "BombEmitterSettings::timer1");
 static_assert(offsetof(BombEmitterSettings, timer2) == 0x70, "BombEmitterSettings::timer2");
-static_assert(std::is_standard_layout<BombEmitterSettings>::value, "BombEmitterSettings standard layout");
+static_assert(sizeof(BombEmitterSettings) == 0x74, "BombEmitterSettings size");
 
 /// Class 0x7EB "tj_val_bomb_plate_c", parent 0x47.
-struct TjValBombPlateCSettings {
+struct TjValBombPlateCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7EB;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(TjValBombPlateCSettings, base) == 0, "TjValBombPlateCSettings::base");
-static_assert(std::is_standard_layout<TjValBombPlateCSettings>::value, "TjValBombPlateCSettings standard layout");
+static_assert(sizeof(TjValBombPlateCSettings) == 0x5C, "TjValBombPlateCSettings size");
 
 /// Class 0x7ED "ml_tombli_force_field_emitter", parent 0x47.
-struct MlTombliForceFieldEmitterSettings {
+struct MlTombliForceFieldEmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7ED;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(MlTombliForceFieldEmitterSettings, base) == 0, "MlTombliForceFieldEmitterSettings::base");
-static_assert(std::is_standard_layout<MlTombliForceFieldEmitterSettings>::value, "MlTombliForceFieldEmitterSettings standard layout");
+static_assert(sizeof(MlTombliForceFieldEmitterSettings) == 0x5C, "MlTombliForceFieldEmitterSettings size");
 
 /// Class 0x7F3 "tj_val_floor_ring_c", parent 0x47.
-struct TjValFloorRingCSettings {
+struct TjValFloorRingCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F3;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Used by the script function vap_set_gas_speed.
     /// Offset 0x5C, float "Gas speed".
     float gasSpeed;
@@ -9628,19 +8610,16 @@ struct TjValFloorRingCSettings {
     /// Offset 0x78, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x78;
 };
-static_assert(offsetof(TjValFloorRingCSettings, base) == 0, "TjValFloorRingCSettings::base");
 static_assert(offsetof(TjValFloorRingCSettings, gasSpeed) == 0x5C, "TjValFloorRingCSettings::gasSpeed");
 static_assert(offsetof(TjValFloorRingCSettings, unk_0x74) == 0x74, "TjValFloorRingCSettings::unk_0x74");
 static_assert(offsetof(TjValFloorRingCSettings, unk_0x78) == 0x78, "TjValFloorRingCSettings::unk_0x78");
-static_assert(std::is_standard_layout<TjValFloorRingCSettings>::value, "TjValFloorRingCSettings standard layout");
+static_assert(sizeof(TjValFloorRingCSettings) == 0x7C, "TjValFloorRingCSettings size");
 
 /// Class 0x7F4 "breaking_floor", parent 0x47.
-struct BreakingFloorSettings {
+struct BreakingFloorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F4;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// Counts down to zero.
     /// Offset 0x70, float "Timer 1"; written by the game (runtime).
@@ -9649,18 +8628,15 @@ struct BreakingFloorSettings {
     /// Offset 0x74, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
 };
-static_assert(offsetof(BreakingFloorSettings, base) == 0, "BreakingFloorSettings::base");
 static_assert(offsetof(BreakingFloorSettings, timer1) == 0x70, "BreakingFloorSettings::timer1");
 static_assert(offsetof(BreakingFloorSettings, timer2) == 0x74, "BreakingFloorSettings::timer2");
-static_assert(std::is_standard_layout<BreakingFloorSettings>::value, "BreakingFloorSettings standard layout");
+static_assert(sizeof(BreakingFloorSettings) == 0x78, "BreakingFloorSettings size");
 
 /// Class 0x7F8 "timeslowcontroller", parent 0xCF.
-struct TimeSlowControllerSettings {
+struct TimeSlowControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F8;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x8];
     /// Time slows inside.
     /// Offset 0x18, Volume "Time slow volume".
@@ -9686,7 +8662,6 @@ struct TimeSlowControllerSettings {
     /// Offset 0x3C, float "Tint value D".
     float tintValueD;
 };
-static_assert(offsetof(TimeSlowControllerSettings, base) == 0, "TimeSlowControllerSettings::base");
 static_assert(offsetof(TimeSlowControllerSettings, timeSlowVolume) == 0x18, "TimeSlowControllerSettings::timeSlowVolume");
 static_assert(offsetof(TimeSlowControllerSettings, timeSlowHandle) == 0x1C, "TimeSlowControllerSettings::timeSlowHandle");
 static_assert(offsetof(TimeSlowControllerSettings, startActive) == 0x20, "TimeSlowControllerSettings::startActive");
@@ -9698,31 +8673,26 @@ static_assert(offsetof(TimeSlowControllerSettings, tintValueA) == 0x30, "TimeSlo
 static_assert(offsetof(TimeSlowControllerSettings, tintValueB) == 0x34, "TimeSlowControllerSettings::tintValueB");
 static_assert(offsetof(TimeSlowControllerSettings, tintValueC) == 0x38, "TimeSlowControllerSettings::tintValueC");
 static_assert(offsetof(TimeSlowControllerSettings, tintValueD) == 0x3C, "TimeSlowControllerSettings::tintValueD");
-static_assert(std::is_standard_layout<TimeSlowControllerSettings>::value, "TimeSlowControllerSettings standard layout");
+static_assert(sizeof(TimeSlowControllerSettings) == 0x40, "TimeSlowControllerSettings size");
 
 /// Class 0x7FC (unnamed in the .fields), parent 0x521.
-struct Class_0x7FCSettings {
+struct Class_0x7FCSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FC;
     using Parent = Class_0x521Settings;
 
-    /// Class 0x521 (inherited fields).
-    Class_0x521Settings base;
     std::uint8_t _pad_0xC4[0x18];
     /// Counts down to zero.
     /// Offset 0xDC, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x7FCSettings, base) == 0, "Class_0x7FCSettings::base");
 static_assert(offsetof(Class_0x7FCSettings, timer) == 0xDC, "Class_0x7FCSettings::timer");
-static_assert(std::is_standard_layout<Class_0x7FCSettings>::value, "Class_0x7FCSettings standard layout");
+static_assert(sizeof(Class_0x7FCSettings) == 0xE0, "Class_0x7FCSettings size");
 
 /// Class 0x800 "security_module", parent 0x47.
-struct SecurityModuleSettings {
+struct SecurityModuleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x800;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4E4];
     /// Counts down to zero.
     /// Offset 0x540, float "Timer"; written by the game (runtime).
@@ -9762,7 +8732,6 @@ struct SecurityModuleSettings {
     /// Offset 0x574, Volume "Dropoff Volume".
     Luna::Handle<Luna::Ref::Volume> dropoffVolume;
 };
-static_assert(offsetof(SecurityModuleSettings, base) == 0, "SecurityModuleSettings::base");
 static_assert(offsetof(SecurityModuleSettings, timer) == 0x540, "SecurityModuleSettings::timer");
 static_assert(offsetof(SecurityModuleSettings, unk_0x544) == 0x544, "SecurityModuleSettings::unk_0x544");
 static_assert(offsetof(SecurityModuleSettings, unk_0x548) == 0x548, "SecurityModuleSettings::unk_0x548");
@@ -9775,15 +8744,13 @@ static_assert(offsetof(SecurityModuleSettings, unk_0x560) == 0x560, "SecurityMod
 static_assert(offsetof(SecurityModuleSettings, unk_0x564) == 0x564, "SecurityModuleSettings::unk_0x564");
 static_assert(offsetof(SecurityModuleSettings, unk_0x570) == 0x570, "SecurityModuleSettings::unk_0x570");
 static_assert(offsetof(SecurityModuleSettings, dropoffVolume) == 0x574, "SecurityModuleSettings::dropoffVolume");
-static_assert(std::is_standard_layout<SecurityModuleSettings>::value, "SecurityModuleSettings standard layout");
+static_assert(sizeof(SecurityModuleSettings) == 0x578, "SecurityModuleSettings size");
 
 /// Class 0x802 (unnamed in the .fields), parent 0x148.
-struct Class_0x802Settings {
+struct Class_0x802Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x802;
     using Parent = Class_0x148Settings;
 
-    /// Class 0x148 (inherited fields).
-    Class_0x148Settings base;
     std::uint8_t _pad_0x9C[0x74];
     /// A vector it works with.
     /// Offset 0x110, component(0x10) "Vector".
@@ -9793,107 +8760,83 @@ struct Class_0x802Settings {
     /// Offset 0x130, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x802Settings, base) == 0, "Class_0x802Settings::base");
 static_assert(offsetof(Class_0x802Settings, vector) == 0x110, "Class_0x802Settings::vector");
 static_assert(offsetof(Class_0x802Settings, timer) == 0x130, "Class_0x802Settings::timer");
-static_assert(std::is_standard_layout<Class_0x802Settings>::value, "Class_0x802Settings standard layout");
+static_assert(sizeof(Class_0x802Settings) == 0x134, "Class_0x802Settings size");
 
 /// Class 0x804 "orvus_staff_chamber", parent 0x47.
-struct OrvusStaffChamberSettings {
+struct OrvusStaffChamberSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x804;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(OrvusStaffChamberSettings, base) == 0, "OrvusStaffChamberSettings::base");
-static_assert(std::is_standard_layout<OrvusStaffChamberSettings>::value, "OrvusStaffChamberSettings standard layout");
+static_assert(sizeof(OrvusStaffChamberSettings) == 0x5C, "OrvusStaffChamberSettings size");
 
 /// Class 0x806 "orvus_staff_pickup", parent 0x47.
-struct OrvusStaffPickupSettings {
+struct OrvusStaffPickupSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x806;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x64];
     /// Offset 0xC0, Controller.
     Luna::Handle<Luna::Ref::Controller> unk_0xC0;
     /// Offset 0xC4, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0xC4;
 };
-static_assert(offsetof(OrvusStaffPickupSettings, base) == 0, "OrvusStaffPickupSettings::base");
 static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC0) == 0xC0, "OrvusStaffPickupSettings::unk_0xC0");
 static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC4) == 0xC4, "OrvusStaffPickupSettings::unk_0xC4");
-static_assert(std::is_standard_layout<OrvusStaffPickupSettings>::value, "OrvusStaffPickupSettings standard layout");
+static_assert(sizeof(OrvusStaffPickupSettings) == 0xC8, "OrvusStaffPickupSettings size");
 
 /// Class 0x80B "tb_gimlick_grindvine_spike_moby", parent 0x47.
-struct TbGimlickGrindvineSpikeMobySettings {
+struct TbGimlickGrindvineSpikeMobySettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(TbGimlickGrindvineSpikeMobySettings, base) == 0, "TbGimlickGrindvineSpikeMobySettings::base");
-static_assert(std::is_standard_layout<TbGimlickGrindvineSpikeMobySettings>::value, "TbGimlickGrindvineSpikeMobySettings standard layout");
+static_assert(sizeof(TbGimlickGrindvineSpikeMobySettings) == 0x5C, "TbGimlickGrindvineSpikeMobySettings size");
 
 /// Class 0x810 "large breakable crate", parent 0x291.
-struct LargeBreakableCrateSettings {
+struct LargeBreakableCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x810;
     using Parent = BreakableCrateBaseSettings;
 
-    /// Class 0x291 (inherited fields).
-    BreakableCrateBaseSettings base;
 };
-static_assert(offsetof(LargeBreakableCrateSettings, base) == 0, "LargeBreakableCrateSettings::base");
-static_assert(std::is_standard_layout<LargeBreakableCrateSettings>::value, "LargeBreakableCrateSettings standard layout");
+static_assert(sizeof(LargeBreakableCrateSettings) == 0x580, "LargeBreakableCrateSettings size");
 
 /// Class 0x811 "pollen_plant", parent 0x47.
-struct PollenPlantSettings {
+struct PollenPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x811;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x338];
     /// Counts down to zero.
     /// Offset 0x394, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(PollenPlantSettings, base) == 0, "PollenPlantSettings::base");
 static_assert(offsetof(PollenPlantSettings, timer) == 0x394, "PollenPlantSettings::timer");
-static_assert(std::is_standard_layout<PollenPlantSettings>::value, "PollenPlantSettings standard layout");
+static_assert(sizeof(PollenPlantSettings) == 0x398, "PollenPlantSettings size");
 
 /// Class 0x813 "combat modifier / exploding barrel", parent 0x56A.
-struct CombatModifierExplodingBarrelSettings {
+struct CombatModifierExplodingBarrelSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x813;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
 };
-static_assert(offsetof(CombatModifierExplodingBarrelSettings, base) == 0, "CombatModifierExplodingBarrelSettings::base");
-static_assert(std::is_standard_layout<CombatModifierExplodingBarrelSettings>::value, "CombatModifierExplodingBarrelSettings standard layout");
+static_assert(sizeof(CombatModifierExplodingBarrelSettings) == 0x238, "CombatModifierExplodingBarrelSettings size");
 
 /// Class 0x814 "red mist tank", parent 0x47.
-struct RedMistTankSettings {
+struct RedMistTankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x814;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(RedMistTankSettings, base) == 0, "RedMistTankSettings::base");
-static_assert(std::is_standard_layout<RedMistTankSettings>::value, "RedMistTankSettings standard layout");
+static_assert(sizeof(RedMistTankSettings) == 0x5C, "RedMistTankSettings size");
 
 /// Class 0x815 "death_beam_turret", parent 0x366.
-struct DeathBeamTurretSettings {
+struct DeathBeamTurretSettings : TurretBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x815;
     using Parent = TurretBaseSettings;
 
-    /// Class 0x366 (inherited fields).
-    TurretBaseSettings base;
     std::uint8_t _pad_0x5C[0x504];
     /// A vector it works with.
     /// Offset 0x560, component(0x10) "Vector".
@@ -9906,247 +8849,197 @@ struct DeathBeamTurretSettings {
     /// Offset 0x59C, u32.
     std::uint32_t unk_0x59C;
 };
-static_assert(offsetof(DeathBeamTurretSettings, base) == 0, "DeathBeamTurretSettings::base");
 static_assert(offsetof(DeathBeamTurretSettings, vector) == 0x560, "DeathBeamTurretSettings::vector");
 static_assert(offsetof(DeathBeamTurretSettings, unk_0x58C) == 0x58C, "DeathBeamTurretSettings::unk_0x58C");
 static_assert(offsetof(DeathBeamTurretSettings, unk_0x59C) == 0x59C, "DeathBeamTurretSettings::unk_0x59C");
-static_assert(std::is_standard_layout<DeathBeamTurretSettings>::value, "DeathBeamTurretSettings standard layout");
+static_assert(sizeof(DeathBeamTurretSettings) == 0x5A0, "DeathBeamTurretSettings size");
 
 /// Class 0x816 "blueprint", parent 0xD8.
-struct BlueprintSettings {
+struct BlueprintSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x816;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
 };
-static_assert(offsetof(BlueprintSettings, base) == 0, "BlueprintSettings::base");
-static_assert(std::is_standard_layout<BlueprintSettings>::value, "BlueprintSettings standard layout");
+static_assert(sizeof(BlueprintSettings) == 0xE8, "BlueprintSettings size");
 
 /// Class 0x818 "lagoon_bird", parent 0x47.
-struct LagoonBirdSettings {
+struct LagoonBirdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x818;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x20];
     /// Offset 0x7C, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x7C;
     /// Offset 0x80, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x80;
 };
-static_assert(offsetof(LagoonBirdSettings, base) == 0, "LagoonBirdSettings::base");
 static_assert(offsetof(LagoonBirdSettings, unk_0x7C) == 0x7C, "LagoonBirdSettings::unk_0x7C");
 static_assert(offsetof(LagoonBirdSettings, unk_0x80) == 0x80, "LagoonBirdSettings::unk_0x80");
-static_assert(std::is_standard_layout<LagoonBirdSettings>::value, "LagoonBirdSettings standard layout");
+static_assert(sizeof(LagoonBirdSettings) == 0x84, "LagoonBirdSettings size");
 
 /// Class 0x81D "SpaceAttackController (Valkyrie)", parent 0x714.
-struct SpaceAttackControllerValkyrieSettings {
+struct SpaceAttackControllerValkyrieSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x81D;
     using Parent = SpaceAttackControllerSettings;
 
-    /// Class 0x714 (inherited fields).
-    SpaceAttackControllerSettings base;
     /// Offset 0x5C, bool "Advanced ships".
     std::uint8_t advancedShips;
+    std::uint8_t _pad_0x5D[0x3];  // explicit tail padding
 };
-static_assert(offsetof(SpaceAttackControllerValkyrieSettings, base) == 0, "SpaceAttackControllerValkyrieSettings::base");
 static_assert(offsetof(SpaceAttackControllerValkyrieSettings, advancedShips) == 0x5C, "SpaceAttackControllerValkyrieSettings::advancedShips");
-static_assert(std::is_standard_layout<SpaceAttackControllerValkyrieSettings>::value, "SpaceAttackControllerValkyrieSettings standard layout");
+static_assert(sizeof(SpaceAttackControllerValkyrieSettings) == 0x60, "SpaceAttackControllerValkyrieSettings size");
 
 /// Class 0x824 "orvus_door", parent 0x54A.
-struct OrvusDoorSettings {
+struct OrvusDoorSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x824;
     using Parent = DoorAnimatedSettings;
 
-    /// Class 0x54A (inherited fields).
-    DoorAnimatedSettings base;
     std::uint8_t _pad_0x10C[0x188];
     /// Offset 0x294, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x294;
 };
-static_assert(offsetof(OrvusDoorSettings, base) == 0, "OrvusDoorSettings::base");
 static_assert(offsetof(OrvusDoorSettings, unk_0x294) == 0x294, "OrvusDoorSettings::unk_0x294");
-static_assert(std::is_standard_layout<OrvusDoorSettings>::value, "OrvusDoorSettings standard layout");
+static_assert(sizeof(OrvusDoorSettings) == 0x298, "OrvusDoorSettings size");
 
 /// Class 0x829 "zf_gear_hazard", parent 0x54D.
-struct ZfGearHazardSettings {
+struct ZfGearHazardSettings : PlatformRotatingSettings {
     static constexpr std::uint32_t kClassNumber = 0x829;
     using Parent = PlatformRotatingSettings;
 
-    /// Class 0x54D (inherited fields).
-    PlatformRotatingSettings base;
     std::uint8_t _pad_0x128[0x38];
     /// Used by the script function gear_hazard_set_speed.
     /// Offset 0x160, float "Speed".
     float speed;
 };
-static_assert(offsetof(ZfGearHazardSettings, base) == 0, "ZfGearHazardSettings::base");
 static_assert(offsetof(ZfGearHazardSettings, speed) == 0x160, "ZfGearHazardSettings::speed");
-static_assert(std::is_standard_layout<ZfGearHazardSettings>::value, "ZfGearHazardSettings standard layout");
+static_assert(sizeof(ZfGearHazardSettings) == 0x164, "ZfGearHazardSettings size");
 
 /// Class 0x830 (unnamed in the .fields), parent 0x47.
-struct Class_0x830Settings {
+struct Class_0x830Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x830;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x318];
     /// Counts down to zero.
     /// Offset 0x374, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x830Settings, base) == 0, "Class_0x830Settings::base");
 static_assert(offsetof(Class_0x830Settings, timer) == 0x374, "Class_0x830Settings::timer");
-static_assert(std::is_standard_layout<Class_0x830Settings>::value, "Class_0x830Settings standard layout");
+static_assert(sizeof(Class_0x830Settings) == 0x378, "Class_0x830Settings size");
 
 /// Class 0x834 "lawrence", parent 0x47.
-struct LawrenceSettings {
+struct LawrenceSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x834;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x8];
     /// Counts down to zero.
     /// Offset 0x64, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(LawrenceSettings, base) == 0, "LawrenceSettings::base");
 static_assert(offsetof(LawrenceSettings, timer) == 0x64, "LawrenceSettings::timer");
-static_assert(std::is_standard_layout<LawrenceSettings>::value, "LawrenceSettings standard layout");
+static_assert(sizeof(LawrenceSettings) == 0x68, "LawrenceSettings size");
 
 /// Class 0x836 "gcc_clankbooth", parent 0x47.
-struct GccClankBoothSettings {
+struct GccClankBoothSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x836;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x5C];
     /// Offset 0xB8, text "Prompt Text".
     Luna::TextId promptText;
 };
-static_assert(offsetof(GccClankBoothSettings, base) == 0, "GccClankBoothSettings::base");
 static_assert(offsetof(GccClankBoothSettings, promptText) == 0xB8, "GccClankBoothSettings::promptText");
-static_assert(std::is_standard_layout<GccClankBoothSettings>::value, "GccClankBoothSettings standard layout");
+static_assert(sizeof(GccClankBoothSettings) == 0xBC, "GccClankBoothSettings size");
 
 /// Class 0x837 "emitter", parent 0x47.
-struct EmitterSettings {
+struct EmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x837;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x6C;
 };
-static_assert(offsetof(EmitterSettings, base) == 0, "EmitterSettings::base");
 static_assert(offsetof(EmitterSettings, unk_0x6C) == 0x6C, "EmitterSettings::unk_0x6C");
-static_assert(std::is_standard_layout<EmitterSettings>::value, "EmitterSettings standard layout");
+static_assert(sizeof(EmitterSettings) == 0x70, "EmitterSettings size");
 
 /// Class 0x83F "grindvine_tree", parent 0x47.
-struct GrindvineTreeSettings {
+struct GrindvineTreeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(GrindvineTreeSettings, base) == 0, "GrindvineTreeSettings::base");
-static_assert(std::is_standard_layout<GrindvineTreeSettings>::value, "GrindvineTreeSettings standard layout");
+static_assert(sizeof(GrindvineTreeSettings) == 0x5C, "GrindvineTreeSettings size");
 
 /// Class 0x842 "SpaceFlotsam", parent 0x556.
-struct SpaceFlotsamSettings {
+struct SpaceFlotsamSettings : SpaceAsteroidSettings {
     static constexpr std::uint32_t kClassNumber = 0x842;
     using Parent = SpaceAsteroidSettings;
 
-    /// Class 0x556 (inherited fields).
-    SpaceAsteroidSettings base;
 };
-static_assert(offsetof(SpaceFlotsamSettings, base) == 0, "SpaceFlotsamSettings::base");
-static_assert(std::is_standard_layout<SpaceFlotsamSettings>::value, "SpaceFlotsamSettings standard layout");
+static_assert(sizeof(SpaceFlotsamSettings) == 0x52C, "SpaceFlotsamSettings size");
 
 /// Class 0x845 "sr_gc_boss_glass_outer", parent 0x47.
-struct SrGcBossGlassOuterSettings {
+struct SrGcBossGlassOuterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x845;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(SrGcBossGlassOuterSettings, base) == 0, "SrGcBossGlassOuterSettings::base");
-static_assert(std::is_standard_layout<SrGcBossGlassOuterSettings>::value, "SrGcBossGlassOuterSettings standard layout");
+static_assert(sizeof(SrGcBossGlassOuterSettings) == 0x5C, "SrGcBossGlassOuterSettings size");
 
 /// Class 0x84B "test_az_monitor", parent 0x47.
-struct TestAzMonitorSettings {
+struct TestAzMonitorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x84B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x20];
     /// Counts down to zero.
     /// Offset 0x7C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(TestAzMonitorSettings, base) == 0, "TestAzMonitorSettings::base");
 static_assert(offsetof(TestAzMonitorSettings, timer) == 0x7C, "TestAzMonitorSettings::timer");
-static_assert(std::is_standard_layout<TestAzMonitorSettings>::value, "TestAzMonitorSettings standard layout");
+static_assert(sizeof(TestAzMonitorSettings) == 0x80, "TestAzMonitorSettings size");
 
 /// Class 0x857 (unnamed in the .fields), parent 0x47.
-struct Class_0x857Settings {
+struct Class_0x857Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x857;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x45C];
     /// Counts down to zero.
     /// Offset 0x4B8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x857Settings, base) == 0, "Class_0x857Settings::base");
 static_assert(offsetof(Class_0x857Settings, timer) == 0x4B8, "Class_0x857Settings::timer");
-static_assert(std::is_standard_layout<Class_0x857Settings>::value, "Class_0x857Settings standard layout");
+static_assert(sizeof(Class_0x857Settings) == 0x4BC, "Class_0x857Settings size");
 
 /// Class 0x858 "crash_fire", parent 0xCF.
-struct CrashFireSettings {
+struct CrashFireSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x858;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(CrashFireSettings, base) == 0, "CrashFireSettings::base");
-static_assert(std::is_standard_layout<CrashFireSettings>::value, "CrashFireSettings standard layout");
+static_assert(sizeof(CrashFireSettings) == 0x10, "CrashFireSettings size");
 
 /// Class 0x859 (unnamed in the .fields), parent 0xCF.
-struct Class_0x859Settings {
+struct Class_0x859Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x859;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x110];
     /// Counts down to zero.
     /// Offset 0x120, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x859Settings, base) == 0, "Class_0x859Settings::base");
 static_assert(offsetof(Class_0x859Settings, timer) == 0x120, "Class_0x859Settings::timer");
-static_assert(std::is_standard_layout<Class_0x859Settings>::value, "Class_0x859Settings standard layout");
+static_assert(sizeof(Class_0x859Settings) == 0x124, "Class_0x859Settings size");
 
 /// Class 0x85A (unnamed in the .fields), parent 0x238.
-struct Class_0x85ASettings {
+struct Class_0x85ASettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x85A;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x30];
     /// A vector it works with.
     /// Offset 0x4E0, component(0x10) "Vector 1".
@@ -10159,67 +9052,52 @@ struct Class_0x85ASettings {
     /// Offset 0x510, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
 };
-static_assert(offsetof(Class_0x85ASettings, base) == 0, "Class_0x85ASettings::base");
 static_assert(offsetof(Class_0x85ASettings, vector1) == 0x4E0, "Class_0x85ASettings::vector1");
 static_assert(offsetof(Class_0x85ASettings, vector2) == 0x4F0, "Class_0x85ASettings::vector2");
 static_assert(offsetof(Class_0x85ASettings, factor) == 0x510, "Class_0x85ASettings::factor");
-static_assert(std::is_standard_layout<Class_0x85ASettings>::value, "Class_0x85ASettings standard layout");
+static_assert(sizeof(Class_0x85ASettings) == 0x514, "Class_0x85ASettings size");
 
 /// Class 0x85B "cluenoledgegrab", parent 0x11D.
-struct ClueNoLedgeGrabSettings {
+struct ClueNoLedgeGrabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x85B;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueNoLedgeGrabSettings, base) == 0, "ClueNoLedgeGrabSettings::base");
-static_assert(std::is_standard_layout<ClueNoLedgeGrabSettings>::value, "ClueNoLedgeGrabSettings standard layout");
+static_assert(sizeof(ClueNoLedgeGrabSettings) == 0x14, "ClueNoLedgeGrabSettings size");
 
 /// Class 0x85D "kb_gc_c_pedestal_a", parent 0x47.
-struct KbGcCPedestalASettings {
+struct KbGcCPedestalASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x85D;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(KbGcCPedestalASettings, base) == 0, "KbGcCPedestalASettings::base");
-static_assert(std::is_standard_layout<KbGcCPedestalASettings>::value, "KbGcCPedestalASettings standard layout");
+static_assert(sizeof(KbGcCPedestalASettings) == 0x5C, "KbGcCPedestalASettings size");
 
 /// Class 0x85E "lower_tower", parent 0x56A.
-struct LowerTowerSettings {
+struct LowerTowerSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x85E;
     using Parent = BreakableSettings;
 
-    /// Class 0x56A (inherited fields).
-    BreakableSettings base;
     std::uint8_t _pad_0x238[0x10];
     /// Offset 0x248, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x248;
 };
-static_assert(offsetof(LowerTowerSettings, base) == 0, "LowerTowerSettings::base");
 static_assert(offsetof(LowerTowerSettings, unk_0x248) == 0x248, "LowerTowerSettings::unk_0x248");
-static_assert(std::is_standard_layout<LowerTowerSettings>::value, "LowerTowerSettings standard layout");
+static_assert(sizeof(LowerTowerSettings) == 0x24C, "LowerTowerSettings size");
 
 /// Class 0x860 "clueduncanhoverboothack", parent 0x11D.
-struct ClueDuncanHoverbootHackSettings {
+struct ClueDuncanHoverbootHackSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x860;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueDuncanHoverbootHackSettings, base) == 0, "ClueDuncanHoverbootHackSettings::base");
-static_assert(std::is_standard_layout<ClueDuncanHoverbootHackSettings>::value, "ClueDuncanHoverbootHackSettings standard layout");
+static_assert(sizeof(ClueDuncanHoverbootHackSettings) == 0x14, "ClueDuncanHoverbootHackSettings size");
 
 /// Class 0x863 "burner platform", parent 0x47.
-struct BurnerPlatformSettings {
+struct BurnerPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x863;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, float "Timing".
     float timing;
@@ -10228,73 +9106,55 @@ struct BurnerPlatformSettings {
     /// Offset 0x7C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(BurnerPlatformSettings, base) == 0, "BurnerPlatformSettings::base");
 static_assert(offsetof(BurnerPlatformSettings, timing) == 0x70, "BurnerPlatformSettings::timing");
 static_assert(offsetof(BurnerPlatformSettings, timer) == 0x7C, "BurnerPlatformSettings::timer");
-static_assert(std::is_standard_layout<BurnerPlatformSettings>::value, "BurnerPlatformSettings standard layout");
+static_assert(sizeof(BurnerPlatformSettings) == 0x80, "BurnerPlatformSettings size");
 
 /// Class 0x869 "ratchet_rcf_simple", parent 0xF6.
-struct RatchetRcfSimpleSettings {
+struct RatchetRcfSimpleSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x869;
     using Parent = HEROHeroCharacterSettings;
 
-    /// Class 0xF6 (inherited fields).
-    HEROHeroCharacterSettings base;
 };
-static_assert(offsetof(RatchetRcfSimpleSettings, base) == 0, "RatchetRcfSimpleSettings::base");
-static_assert(std::is_standard_layout<RatchetRcfSimpleSettings>::value, "RatchetRcfSimpleSettings standard layout");
+static_assert(sizeof(RatchetRcfSimpleSettings) == 0x190C, "RatchetRcfSimpleSettings size");
 
 /// Class 0x86B "dcs_galacton_tease_galacton", parent 0x187.
-struct DcsGalactonTeaseGalactonSettings {
+struct DcsGalactonTeaseGalactonSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x86B;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 };
-static_assert(offsetof(DcsGalactonTeaseGalactonSettings, base) == 0, "DcsGalactonTeaseGalactonSettings::base");
-static_assert(std::is_standard_layout<DcsGalactonTeaseGalactonSettings>::value, "DcsGalactonTeaseGalactonSettings standard layout");
+static_assert(sizeof(DcsGalactonTeaseGalactonSettings) == 0xD2C, "DcsGalactonTeaseGalactonSettings size");
 
 /// Class 0x86E "sr_gc_mnemonic_chamber_lower_arm_broken", parent 0x47.
-struct SrGcMnemonicChamberLowerArmBrokenSettings {
+struct SrGcMnemonicChamberLowerArmBrokenSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x86E;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(SrGcMnemonicChamberLowerArmBrokenSettings, base) == 0, "SrGcMnemonicChamberLowerArmBrokenSettings::base");
-static_assert(std::is_standard_layout<SrGcMnemonicChamberLowerArmBrokenSettings>::value, "SrGcMnemonicChamberLowerArmBrokenSettings standard layout");
+static_assert(sizeof(SrGcMnemonicChamberLowerArmBrokenSettings) == 0x5C, "SrGcMnemonicChamberLowerArmBrokenSettings size");
 
 /// Class 0x86F "nefarious_security_card", parent 0xD8.
-struct NefariousSecurityCardSettings {
+struct NefariousSecurityCardSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x86F;
     using Parent = PickupSpecialBaseSettings;
 
-    /// Class 0xD8 (inherited fields).
-    PickupSpecialBaseSettings base;
 };
-static_assert(offsetof(NefariousSecurityCardSettings, base) == 0, "NefariousSecurityCardSettings::base");
-static_assert(std::is_standard_layout<NefariousSecurityCardSettings>::value, "NefariousSecurityCardSettings standard layout");
+static_assert(sizeof(NefariousSecurityCardSettings) == 0xE8, "NefariousSecurityCardSettings size");
 
 /// Class 0x874 "cassy_npc_trap", parent 0x187.
-struct CassyNpcTrapSettings {
+struct CassyNpcTrapSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x874;
     using Parent = NPCBaseSettings;
 
-    /// Class 0x187 (inherited fields).
-    NPCBaseSettings base;
 };
-static_assert(offsetof(CassyNpcTrapSettings, base) == 0, "CassyNpcTrapSettings::base");
-static_assert(std::is_standard_layout<CassyNpcTrapSettings>::value, "CassyNpcTrapSettings standard layout");
+static_assert(sizeof(CassyNpcTrapSettings) == 0xD2C, "CassyNpcTrapSettings size");
 
 /// Class 0x87B "nef_trooper_pingpong", parent 0x47.
-struct NefTrooperPingpongSettings {
+struct NefTrooperPingpongSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x87B;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x4];
     /// A vector it works with.
     /// Offset 0x60, component(0x10) "Vector".
@@ -10307,98 +9167,77 @@ struct NefTrooperPingpongSettings {
     /// Offset 0x7C, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x7C;
 };
-static_assert(offsetof(NefTrooperPingpongSettings, base) == 0, "NefTrooperPingpongSettings::base");
 static_assert(offsetof(NefTrooperPingpongSettings, vector) == 0x60, "NefTrooperPingpongSettings::vector");
 static_assert(offsetof(NefTrooperPingpongSettings, unk_0x74) == 0x74, "NefTrooperPingpongSettings::unk_0x74");
 static_assert(offsetof(NefTrooperPingpongSettings, unk_0x78) == 0x78, "NefTrooperPingpongSettings::unk_0x78");
 static_assert(offsetof(NefTrooperPingpongSettings, unk_0x7C) == 0x7C, "NefTrooperPingpongSettings::unk_0x7C");
-static_assert(std::is_standard_layout<NefTrooperPingpongSettings>::value, "NefTrooperPingpongSettings standard layout");
+static_assert(sizeof(NefTrooperPingpongSettings) == 0x80, "NefTrooperPingpongSettings size");
 
 /// Class 0x882 "moon hill / crater", parent 0x47.
-struct MoonHillCraterSettings {
+struct MoonHillCraterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x882;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     /// Up to 2: four hoverboot ramps around the hill. 3 and more: eight.
     /// Offset 0x5C, u32 "Ramp layout".
     std::uint32_t rampLayout;
     /// Offset 0x60, u32 "Spawned ramps"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> spawnedRamps;
 };
-static_assert(offsetof(MoonHillCraterSettings, base) == 0, "MoonHillCraterSettings::base");
 static_assert(offsetof(MoonHillCraterSettings, rampLayout) == 0x5C, "MoonHillCraterSettings::rampLayout");
 static_assert(offsetof(MoonHillCraterSettings, spawnedRamps) == 0x60, "MoonHillCraterSettings::spawnedRamps");
-static_assert(std::is_standard_layout<MoonHillCraterSettings>::value, "MoonHillCraterSettings standard layout");
+static_assert(sizeof(MoonHillCraterSettings) == 0x64, "MoonHillCraterSettings size");
 
 /// Class 0x883 "planter", parent 0x47.
-struct PlanterSettings {
+struct PlanterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x883;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(PlanterSettings, base) == 0, "PlanterSettings::base");
-static_assert(std::is_standard_layout<PlanterSettings>::value, "PlanterSettings standard layout");
+static_assert(sizeof(PlanterSettings) == 0x5C, "PlanterSettings size");
 
 /// Class 0x885 "fishnet", parent 0x54A.
-struct FishnetSettings {
+struct FishnetSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x885;
     using Parent = DoorAnimatedSettings;
 
-    /// Class 0x54A (inherited fields).
-    DoorAnimatedSettings base;
 };
-static_assert(offsetof(FishnetSettings, base) == 0, "FishnetSettings::base");
-static_assert(std::is_standard_layout<FishnetSettings>::value, "FishnetSettings standard layout");
+static_assert(sizeof(FishnetSettings) == 0x10C, "FishnetSettings size");
 
 /// Class 0x88A "forcefield_doors", parent 0x548.
-struct ForcefieldDoorsSettings {
+struct ForcefieldDoorsSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x88A;
     using Parent = DoorSettings;
 
-    /// Class 0x548 (inherited fields).
-    DoorSettings base;
 };
-static_assert(offsetof(ForcefieldDoorsSettings, base) == 0, "ForcefieldDoorsSettings::base");
-static_assert(std::is_standard_layout<ForcefieldDoorsSettings>::value, "ForcefieldDoorsSettings standard layout");
+static_assert(sizeof(ForcefieldDoorsSettings) == 0x10C, "ForcefieldDoorsSettings size");
 
 /// Class 0x893 "security_platform", parent 0x47.
-struct SecurityPlatformSettings {
+struct SecurityPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x893;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(SecurityPlatformSettings, base) == 0, "SecurityPlatformSettings::base");
-static_assert(std::is_standard_layout<SecurityPlatformSettings>::value, "SecurityPlatformSettings standard layout");
+static_assert(sizeof(SecurityPlatformSettings) == 0x5C, "SecurityPlatformSettings size");
 
 /// Class 0x897 "simple idle character", parent 0x47.
-struct SimpleIdleCharacterSettings {
+struct SimpleIdleCharacterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x897;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x10];
     /// Counts down to zero.
     /// Offset 0x6C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(SimpleIdleCharacterSettings, base) == 0, "SimpleIdleCharacterSettings::base");
 static_assert(offsetof(SimpleIdleCharacterSettings, timer) == 0x6C, "SimpleIdleCharacterSettings::timer");
-static_assert(std::is_standard_layout<SimpleIdleCharacterSettings>::value, "SimpleIdleCharacterSettings standard layout");
+static_assert(sizeof(SimpleIdleCharacterSettings) == 0x70, "SimpleIdleCharacterSettings size");
 
 /// Class 0x899 "Agorian satellite / champion ship", parent 0x238.
-struct AgorianSatelliteChampionShipSettings {
+struct AgorianSatelliteChampionShipSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x899;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x30];
     /// Sends enemy ships when the satellite spots the player.
     /// Offset 0x4E0, Controller "Attack controller".
@@ -10416,36 +9255,30 @@ struct AgorianSatelliteChampionShipSettings {
     /// Offset 0x4F8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(AgorianSatelliteChampionShipSettings, base) == 0, "AgorianSatelliteChampionShipSettings::base");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, attackController) == 0x4E0, "AgorianSatelliteChampionShipSettings::attackController");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, detectionVolume) == 0x4E4, "AgorianSatelliteChampionShipSettings::detectionVolume");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, trackingVolume) == 0x4E8, "AgorianSatelliteChampionShipSettings::trackingVolume");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, value) == 0x4EC, "AgorianSatelliteChampionShipSettings::value");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, timer) == 0x4F8, "AgorianSatelliteChampionShipSettings::timer");
-static_assert(std::is_standard_layout<AgorianSatelliteChampionShipSettings>::value, "AgorianSatelliteChampionShipSettings standard layout");
+static_assert(sizeof(AgorianSatelliteChampionShipSettings) == 0x4FC, "AgorianSatelliteChampionShipSettings size");
 
 /// Class 0x89A "SpaceValkyrieBossLibra", parent 0x238.
-struct SpaceValkyrieBossLibraSettings {
+struct SpaceValkyrieBossLibraSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x89A;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x1C];
     /// Offset 0x4CC, Controller "Attack controller".
     Luna::Handle<Luna::Ref::Controller> attackController;
 };
-static_assert(offsetof(SpaceValkyrieBossLibraSettings, base) == 0, "SpaceValkyrieBossLibraSettings::base");
 static_assert(offsetof(SpaceValkyrieBossLibraSettings, attackController) == 0x4CC, "SpaceValkyrieBossLibraSettings::attackController");
-static_assert(std::is_standard_layout<SpaceValkyrieBossLibraSettings>::value, "SpaceValkyrieBossLibraSettings standard layout");
+static_assert(sizeof(SpaceValkyrieBossLibraSettings) == 0x4D0, "SpaceValkyrieBossLibraSettings size");
 
 /// Class 0x89B "SpaceValkyrieBossCarina", parent 0x238.
-struct SpaceValkyrieBossCarinaSettings {
+struct SpaceValkyrieBossCarinaSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x89B;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
     std::uint8_t _pad_0x4B0[0x1C];
     /// Offset 0x4CC, Controller "Attack controller".
     Luna::Handle<Luna::Ref::Controller> attackController;
@@ -10457,80 +9290,65 @@ struct SpaceValkyrieBossCarinaSettings {
     /// Used by the script function space_is_aware.
     /// Offset 0x530, bool.
     std::uint8_t unk_0x530;
+    std::uint8_t _pad_0x531[0x3];  // explicit tail padding
 };
-static_assert(offsetof(SpaceValkyrieBossCarinaSettings, base) == 0, "SpaceValkyrieBossCarinaSettings::base");
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, attackController) == 0x4CC, "SpaceValkyrieBossCarinaSettings::attackController");
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, unk_0x51C) == 0x51C, "SpaceValkyrieBossCarinaSettings::unk_0x51C");
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, unk_0x530) == 0x530, "SpaceValkyrieBossCarinaSettings::unk_0x530");
-static_assert(std::is_standard_layout<SpaceValkyrieBossCarinaSettings>::value, "SpaceValkyrieBossCarinaSettings standard layout");
+static_assert(sizeof(SpaceValkyrieBossCarinaSettings) == 0x534, "SpaceValkyrieBossCarinaSettings size");
 
 /// Class 0x89F (unnamed in the .fields), parent 0x47.
-struct Class_0x89FSettings {
+struct Class_0x89FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x89F;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x28];
     /// Counts down to zero.
     /// Offset 0x84, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x89FSettings, base) == 0, "Class_0x89FSettings::base");
 static_assert(offsetof(Class_0x89FSettings, timer) == 0x84, "Class_0x89FSettings::timer");
-static_assert(std::is_standard_layout<Class_0x89FSettings>::value, "Class_0x89FSettings standard layout");
+static_assert(sizeof(Class_0x89FSettings) == 0x88, "Class_0x89FSettings size");
 
 /// Class 0x8A2 "pa_speaker", parent 0x47.
-struct PaSpeakerSettings {
+struct PaSpeakerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A2;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(PaSpeakerSettings, base) == 0, "PaSpeakerSettings::base");
-static_assert(std::is_standard_layout<PaSpeakerSettings>::value, "PaSpeakerSettings standard layout");
+static_assert(sizeof(PaSpeakerSettings) == 0x5C, "PaSpeakerSettings size");
 
 /// Class 0x8A3 "navclueazimuthbackstab", parent 0x11D.
-struct NavClueAzimuthBackstabSettings {
+struct NavClueAzimuthBackstabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A3;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(NavClueAzimuthBackstabSettings, base) == 0, "NavClueAzimuthBackstabSettings::base");
-static_assert(std::is_standard_layout<NavClueAzimuthBackstabSettings>::value, "NavClueAzimuthBackstabSettings standard layout");
+static_assert(sizeof(NavClueAzimuthBackstabSettings) == 0x14, "NavClueAzimuthBackstabSettings size");
 
 /// Class 0x8A5 "bucket_of_win_timepuzzle", parent 0x47.
-struct BucketOfWinTimePuzzleSettings {
+struct BucketOfWinTimePuzzleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A5;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
     std::uint8_t _pad_0x5C[0x24];
     /// Counts down to zero.
     /// Offset 0x80, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(BucketOfWinTimePuzzleSettings, base) == 0, "BucketOfWinTimePuzzleSettings::base");
 static_assert(offsetof(BucketOfWinTimePuzzleSettings, timer) == 0x80, "BucketOfWinTimePuzzleSettings::timer");
-static_assert(std::is_standard_layout<BucketOfWinTimePuzzleSettings>::value, "BucketOfWinTimePuzzleSettings standard layout");
+static_assert(sizeof(BucketOfWinTimePuzzleSettings) == 0x84, "BucketOfWinTimePuzzleSettings size");
 
 /// Class 0x8A8 "SpaceBillboard", parent 0x238.
-struct SpaceBillboardSettings {
+struct SpaceBillboardSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A8;
     using Parent = SpaceObjectBaseSettings;
 
-    /// Class 0x238 (inherited fields).
-    SpaceObjectBaseSettings base;
 };
-static_assert(offsetof(SpaceBillboardSettings, base) == 0, "SpaceBillboardSettings::base");
-static_assert(std::is_standard_layout<SpaceBillboardSettings>::value, "SpaceBillboardSettings standard layout");
+static_assert(sizeof(SpaceBillboardSettings) == 0x4B0, "SpaceBillboardSettings size");
 
 /// Class 0x8A9 "infocontroller", parent 0xCF.
-struct InfoControllerSettings {
+struct InfoControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A9;
     using Parent = ControllerBaseUpdateSettings;
 
@@ -10563,8 +9381,6 @@ struct InfoControllerSettings {
         Luna::ReadOnly<std::uint8_t> promptButtonState;
     };
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
     std::uint8_t _pad_0x10[0x8];
     /// The prompt shown near the exhibit.
     /// Offset 0x18, component(0x98) "Prompt".
@@ -10586,61 +9402,52 @@ static_assert(offsetof(InfoControllerSettings::Component_0x18, prompt3DDistance)
 static_assert(offsetof(InfoControllerSettings::Component_0x18, promptEnabled) == 0x95, "InfoControllerSettings::Component_0x18::promptEnabled");
 static_assert(offsetof(InfoControllerSettings::Component_0x18, promptShowing) == 0x96, "InfoControllerSettings::Component_0x18::promptShowing");
 static_assert(offsetof(InfoControllerSettings::Component_0x18, promptButtonState) == 0x97, "InfoControllerSettings::Component_0x18::promptButtonState");
-static_assert(offsetof(InfoControllerSettings, base) == 0, "InfoControllerSettings::base");
 static_assert(offsetof(InfoControllerSettings, prompt) == 0x18, "InfoControllerSettings::prompt");
 static_assert(offsetof(InfoControllerSettings, title) == 0xB0, "InfoControllerSettings::title");
 static_assert(offsetof(InfoControllerSettings, body) == 0xB4, "InfoControllerSettings::body");
-static_assert(std::is_standard_layout<InfoControllerSettings>::value, "InfoControllerSettings standard layout");
+static_assert(sizeof(InfoControllerSettings) == 0xB8, "InfoControllerSettings size");
 
 /// Class 0x8B6 "ClueNoWater", parent 0x11D.
-struct ClueNoWaterSettings {
+struct ClueNoWaterSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B6;
     using Parent = ClueBaseSettings;
 
-    /// Class 0x11D (inherited fields).
-    ClueBaseSettings base;
 };
-static_assert(offsetof(ClueNoWaterSettings, base) == 0, "ClueNoWaterSettings::base");
-static_assert(std::is_standard_layout<ClueNoWaterSettings>::value, "ClueNoWaterSettings standard layout");
+static_assert(sizeof(ClueNoWaterSettings) == 0x14, "ClueNoWaterSettings size");
 
 /// Class 0x8B8 "controller_nefarious_disguise", parent 0xCF.
-struct ControllerNefariousDisguiseSettings {
+struct ControllerNefariousDisguiseSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B8;
     using Parent = ControllerBaseUpdateSettings;
 
-    /// Class 0xCF (inherited fields).
-    ControllerBaseUpdateSettings base;
 };
-static_assert(offsetof(ControllerNefariousDisguiseSettings, base) == 0, "ControllerNefariousDisguiseSettings::base");
-static_assert(std::is_standard_layout<ControllerNefariousDisguiseSettings>::value, "ControllerNefariousDisguiseSettings standard layout");
+static_assert(sizeof(ControllerNefariousDisguiseSettings) == 0x10, "ControllerNefariousDisguiseSettings size");
 
 /// Class 0x8B9 "lightning_pillar", parent 0x47.
-struct LightningPillarSettings {
+struct LightningPillarSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B9;
     using Parent = MobyBaseUpdateSettings;
 
-    /// Class 0x47 (inherited fields).
-    MobyBaseUpdateSettings base;
 };
-static_assert(offsetof(LightningPillarSettings, base) == 0, "LightningPillarSettings::base");
-static_assert(std::is_standard_layout<LightningPillarSettings>::value, "LightningPillarSettings standard layout");
+static_assert(sizeof(LightningPillarSettings) == 0x5C, "LightningPillarSettings size");
 
 /// Class 0x8BE "space mission NPC", parent 0x4C4.
-struct SpaceMissionNPCSettings {
+struct SpaceMissionNPCSettings : SpaceNPCSettings {
     static constexpr std::uint32_t kClassNumber = 0x8BE;
     using Parent = SpaceNPCSettings;
 
-    /// Class 0x4C4 (inherited fields).
-    SpaceNPCSettings base;
     std::uint8_t _pad_0x128[0xB8];
     /// Used by the script function space_grab_junk.
     /// Offset 0x1E0, u32.
     std::uint32_t unk_0x1E0;
 };
-static_assert(offsetof(SpaceMissionNPCSettings, base) == 0, "SpaceMissionNPCSettings::base");
 static_assert(offsetof(SpaceMissionNPCSettings, unk_0x1E0) == 0x1E0, "SpaceMissionNPCSettings::unk_0x1E0");
-static_assert(std::is_standard_layout<SpaceMissionNPCSettings>::value, "SpaceMissionNPCSettings standard layout");
+static_assert(sizeof(SpaceMissionNPCSettings) == 0x1E4, "SpaceMissionNPCSettings size");
 
 }  // namespace Luna::Games::ACIT
+
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 
 #endif  // LUNA_GAMES_ACIT_CLASSES_H

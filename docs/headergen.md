@@ -29,9 +29,19 @@ Supported games: `acit` (A Crack in Time, namespace `Luna::Games::ACIT`).
 - One struct per class, `<Name>Settings`. It holds the class object's settings
   data at the game's offsets, plus:
   - `static constexpr std::uint32_t kClassNumber`;
-  - `using Parent = ...` when the parent is embedded;
-  - `static_assert(offsetof(...))` on every member, and
-    `std::is_standard_layout` on the struct.
+  - its parent as C++ base class (single, non-virtual inheritance), and
+    `using Parent = ...`; `Luna::Ptr32<Child>` converts to
+    `Luna::Ptr32<Parent>` like a C++ pointer;
+  - explicit tail padding, so that a child never reuses a parent's tail
+    padding (the Itanium ABI allows it for a non-POD base);
+  - `static_assert(offsetof(...))` on every member, and `sizeof` on the
+    struct. `offsetof` on a class with a base is "conditionally supported";
+    GCC and Clang support it for this kind of inheritance, and the header
+    silences their `-Winvalid-offsetof` warning.
+
+Until 2026-12-12 the parent was embedded as a first member `base`, to keep a
+standard layout. It became a base class so that class functions can be
+member functions inherited by children (plan, phase 6).
 
 ### Names
 

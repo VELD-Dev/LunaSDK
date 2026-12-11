@@ -21,6 +21,16 @@ static_assert(Functions::Class_SizeOf::kStatus == Luna::Status::Verified, "statu
 static_assert(std::is_same<Functions::Class_SizeOf::Signature, std::uint32_t(std::uint32_t)>::value,
               "signature");
 static_assert(sizeof(Globals::ClassTable_Sizes::Type) == 0x8BF * 4, "global type");
+// Parents are base classes: a child pointer converts to a parent pointer, as in C++,
+// and only that way.
+static_assert(std::is_base_of<HEROHeroCharacterSettings, RatchetSettings>::value, "inheritance");
+static_assert(std::is_convertible<Luna::Ptr32<RatchetSettings>, Luna::Ptr32<HEROHeroCharacterSettings>>::value,
+              "child to parent");
+static_assert(!std::is_convertible<Luna::Ptr32<HEROHeroCharacterSettings>, Luna::Ptr32<RatchetSettings>>::value,
+              "not parent to child");
+static_assert(!std::is_convertible<Luna::Ptr32<RatchetSettings>, Luna::Ptr32<NPCBaseSettings>>::value,
+              "not to an unrelated class");
+
 }  // namespace
 
 int main() { return 0; }

@@ -8,13 +8,18 @@ types.h, functions.h, globals.h and unsafe.h from decls/<game>/ (declsgen.py,
 docs/decls-format.md).
 
 classes.h holds one enum class per .fields
-enum and one standard-layout struct per class, named <Class>Settings, holding
-the class object's settings data at the game's offsets (rule 9: class fields
-come only from the .fields).
+enum and one struct per class, named <Class>Settings, holding the class
+object's settings data at the game's offsets (rule 9: class fields come only
+from the .fields).
 
-Layout rules (plan, phase 2):
-- the parent struct is embedded as the first member `base` (no C++
-  inheritance); a class whose parent is not in the .fields starts with padding;
+Layout rules (plan, phase 2, inheritance changed 2026-12-12):
+- the parent struct is the C++ base class (single, non-virtual inheritance),
+  so a child converts to its parents; a class whose parent is not in the
+  .fields starts with padding;
+- every struct ends with explicit padding up to its size, so a child never
+  reuses a parent's tail padding (Itanium C++ ABI); offsetof on these
+  non-standard-layout structs is supported by GCC and Clang, and the header
+  silences -Winvalid-offsetof;
 - explicit padding `_pad_0xNN`, never #pragma pack; static_assert(offsetof)
   on every field and sizeof on every component;
 - a component(size) becomes a nested struct holding the fields inside it, as in
@@ -22,7 +27,7 @@ Layout rules (plan, phase 2):
 - `runtime` fields are Luna::ReadOnly<T>; references, ids and pointers are the
   4-byte wrappers of luna/types.h.
 
-A field that cannot be placed at its offset in a standard-layout struct is left
+A field that cannot be placed at its offset is left
 out with a comment giving the reason: misaligned, overlapping another field, in
 the parent's bytes (inherited fields are the parent's), or crossing a component
 edge. These are the cases fieldslint reports; the .fields are never changed.
@@ -393,7 +398,7 @@ class Generator:
         if lay.note:
             doc.append(f"Note: {lay.note}.")
         out.extend(doc_comment(doc, ""))
-        out.append(f"struct {lay.struct} {{")
+        out.append(f"struct {lay.struct}" + (f" : {lay.parent}" if lay.parent else "") + " {")
         out.append(f"    static constexpr std::uint32_t kClassNumber = {hx(cls.number)};")
         if lay.parent:
             out.append(f"    using Parent = {lay.parent};")
@@ -406,10 +411,10 @@ class Generator:
                 out.append(f"        std::uint8_t _pad_{hx(end)}[{hx(size - end)}];")
             out.append("    };")
         out.append("")
-        if lay.parent:
-            out.append(f"    /// Class {hx(cls.parent)} (inherited fields).")
-            out.append(f"    {lay.parent} base;")
         self.emit_members(lay.members, lay.parent_size, "    ", out)
+        end = lay.members[-1].offset + lay.members[-1].size if lay.members else lay.parent_size
+        if lay.members and end < lay.size:
+            out.append(f"    std::uint8_t _pad_{hx(end)}[{hx(lay.size - end)}];  // explicit tail padding")
         omitted = sorted(lay.omitted + [o for *_, om in lay.components for o in om],
                          key=lambda o: (o.field.offset, o.field.line))
         if omitted:
@@ -428,11 +433,9 @@ class Generator:
             for m in ms:
                 out.append(f"static_assert(offsetof({s}::{cpp}, {m.name}) == {hx(m.offset)}, "
                            f"\"{s}::{cpp}::{m.name}\");")
-        if lay.parent:
-            out.append(f"static_assert(offsetof({s}, base) == 0, \"{s}::base\");")
         for m in lay.members:
             out.append(f"static_assert(offsetof({s}, {m.name}) == {hx(m.offset)}, \"{s}::{m.name}\");")
-        out.append(f"static_assert(std::is_standard_layout<{s}>::value, \"{s} standard layout\");")
+        out.append(f"static_assert(sizeof({s}) == {hx(lay.size)}, \"{s} size\");")
         out.append("")
 
     def emit_enum(self, e: F.Enum, out: list[str]) -> None:
@@ -477,7 +480,7 @@ class Generator:
             f"// Game: {self.title}.",
             "//",
             "// One struct per class: the settings data of a class object, at the game's",
-            "// offsets. Parents are embedded as `base`; fields that cannot be placed are",
+            "// offsets. A class's parent is its C++ base class; fields that cannot be placed are",
             "// listed as \"Omitted\" with the reason (see docs/headergen.md).",
             "",
             f"#ifndef LUNA_GAMES_{self.namespace}_CLASSES_H",
@@ -488,6 +491,13 @@ class Generator:
             "#include <type_traits>",
             "",
             "#include <luna/types.h>",
+            "",
+            "// offsetof on a class with a base class: supported by GCC and Clang for",
+            "// single, non-virtual inheritance (docs/headergen.md).",
+            "#if defined(__GNUC__)",
+            "#pragma GCC diagnostic push",
+            "#pragma GCC diagnostic ignored \"-Winvalid-offsetof\"",
+            "#endif",
             "",
             f"namespace Luna::Games::{self.namespace} {{",
             "",
@@ -503,6 +513,10 @@ class Generator:
         for lay in layouts:
             self.emit_class(lay, out)
         out.append(f"}}  // namespace Luna::Games::{self.namespace}")
+        out.append("")
+        out.append("#if defined(__GNUC__)")
+        out.append("#pragma GCC diagnostic pop")
+        out.append("#endif")
         out.append("")
         out.append(f"#endif  // LUNA_GAMES_{self.namespace}_CLASSES_H")
         return "\n".join(out) + "\n"

@@ -67,8 +67,15 @@ private:
 };
 
 /// A 4-byte game pointer to `T` (the game's address space, not the mod's).
+/// Like a C++ pointer, it converts implicitly to a pointer to any base class
+/// of `T` (a class's parents, classes.h): single, non-virtual inheritance puts
+/// the base at offset 0, so the address is the same.
 template <class T>
 struct Ptr32 {
+    Ptr32() = default;
+    template <class U, class = typename std::enable_if<std::is_base_of<T, U>::value>::type>
+    Ptr32(Ptr32<U> other) : address_(other.address()) {}
+
     std::uint32_t address() const { return address_; }
 
 private:
@@ -101,6 +108,7 @@ static_assert(sizeof(ReadOnly<float>) == 4 && alignof(ReadOnly<float>) == 4, "Re
 static_assert(sizeof(Handle<Ref::Any>) == 4 && alignof(Handle<Ref::Any>) == 4, "Handle layout");
 static_assert(sizeof(RefList<Ref::Any>) == 4 && alignof(RefList<Ref::Any>) == 4, "RefList layout");
 static_assert(sizeof(Ptr32<void>) == 4 && alignof(Ptr32<void>) == 4, "Ptr32 layout");
+static_assert(std::is_trivially_copyable<Ptr32<void>>::value, "Ptr32 copies as 4 bytes");
 static_assert(sizeof(TextId) == 4 && alignof(TextId) == 4, "Id layout");
 
 }  // namespace Luna

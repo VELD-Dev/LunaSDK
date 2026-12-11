@@ -127,7 +127,12 @@ class Layout(unittest.TestCase):
             (0x19, "std::uint8_t", "visible_0x19")])
         self.assertEqual(g.layout(0x10).members[0].cpp_type, "Luna::ReadOnly<std::uint32_t>")
         text = g.generate()
-        self.assertIn("    BaseSettings base;\n    std::uint8_t _pad_0x8[0x8];\n", text)
+        self.assertIn("struct ChildSettings : BaseSettings {\n", text)
+        self.assertIn("    using Parent = BaseSettings;\n\n    std::uint8_t _pad_0x8[0x8];\n", text)
+        self.assertNotIn(" base;", text)
+        # Tail padding is explicit, so that no child can reuse it.
+        self.assertIn("    std::uint8_t _pad_0x1A[0x2];  // explicit tail padding\n", text)
+        self.assertIn('static_assert(sizeof(ChildSettings) == 0x1C, "ChildSettings size");', text)
         self.assertIn("static_assert(offsetof(ChildSettings, zone) == 0x14", text)
 
     def test_omissions(self):
