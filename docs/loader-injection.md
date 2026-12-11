@@ -50,7 +50,9 @@ delivery.
 
 **Decision (2026-12-11):** `LunaModLoader.sprx` sits next to the game's
 `EBOOT.BIN`, in `/dev_hdd0/game/<TITLE_ID>/USRDIR/`; mods go in
-`USRDIR/mods/`, subfolders included (a mod may ship more than its `.sprx`).
+`USRDIR/mods/`, one folder per mod: the loader loads
+`USRDIR/mods/*/*.sprx` (the folder may hold the mod's other files; layout
+settled 2026-12-12).
 Not `/dev_hdd0/tmp/`: RPCS3 empties it at every boot ("Empty
 /dev_hdd0/tmp/", default on, `rpcs3/Emu/System.cpp`), which made the first
 phase 0 run fail with `CELL_ENOENT`. The bootstrap is built per title for
