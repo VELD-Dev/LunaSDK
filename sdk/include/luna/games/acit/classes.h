@@ -170,7 +170,7 @@ enum class ClassNumber : std::uint32_t {
     CameraSwayController = 0x2D0,
     PlatformFloating = 0x2D3,
     BreakableMetalCrate = 0x2D4,
-    Camarggravtube = 0x2E2,
+    CamArgGravTube = 0x2E2,
     BreakableAmmoCrate = 0x2E7,
     MachineBurner = 0x2EC,
     Class_0x308 = 0x308,
@@ -208,7 +208,7 @@ enum class ClassNumber : std::uint32_t {
     DoorSlide = 0x3BB,
     Class_0x3C0 = 0x3C0,
     DropShipBase = 0x3C8,
-    Swingcam = 0x3CC,
+    SwingCam = 0x3CC,
     ShotTargetHang = 0x3CD,
     FxController = 0x3D0,
     PhysicsObject = 0x3E7,
@@ -242,7 +242,7 @@ enum class ClassNumber : std::uint32_t {
     Azimuth = 0x4C7,
     NavClueNavPoint = 0x4D3,
     NavClueNavNetwork = 0x4D4,
-    Cluesupersoakerfillup = 0x4D6,
+    ClueSuperSoakerFillup = 0x4D6,
     ClueFirePoint = 0x4D9,
     Class_0x4DB = 0x4DB,
     Class_0x4E0 = 0x4E0,
@@ -326,7 +326,7 @@ enum class ClassNumber : std::uint32_t {
     HazardSwampGasJet = 0x626,
     Class_0x627 = 0x627,
     CamArgPathTraveler = 0x62D,
-    TbGcClanksubTilePlatform = 0x630,
+    TbGcClankSubTilePlatform = 0x630,
     Class_0x631 = 0x631,
     PrizedJunkPickup = 0x63D,
     MachineSawbladeHazard = 0x63F,
@@ -339,7 +339,7 @@ enum class ClassNumber : std::uint32_t {
     Class_0x64D = 0x64D,
     Class_0x653 = 0x653,
     CrankDrivenPlatform = 0x65B,
-    Planetgamec = 0x65C,
+    PlanetGameC = 0x65C,
     WinchCrank = 0x665,
     Class_0x667 = 0x667,
     BlasterGame = 0x668,
@@ -356,8 +356,8 @@ enum class ClassNumber : std::uint32_t {
     NefariousSwarmer = 0x699,
     NefariousTrooper = 0x69A,
     EnemyStateFollowTargetDebugData = 0x69D,
-    Clueazimuthship = 0x69F,
-    AzimuthTankbstrafe = 0x6A0,
+    ClueAzimuthShip = 0x69F,
+    AzimuthTankBStrafe = 0x6A0,
     DiceCrate = 0x6A3,
     CamoCrate = 0x6A4,
     Orvus = 0x6A9,
@@ -366,7 +366,7 @@ enum class ClassNumber : std::uint32_t {
     BlobSpawner = 0x6BD,
     Class_0x6C0 = 0x6C0,
     SubconMiniQwark = 0x6C7,
-    Clueallyjumpspot = 0x6CA,
+    ClueAllyJumpspot = 0x6CA,
     NefariousLargeTrooper = 0x6CD,
     FongoidStaffPanel = 0x6CE,
     StellarLeviathan = 0x6D0,
@@ -382,7 +382,7 @@ enum class ClassNumber : std::uint32_t {
     Class_0x6F6 = 0x6F6,
     VersaBolt = 0x6FC,
     ArmorPad = 0x706,
-    TbGcRinga = 0x708,
+    TbGCRingA = 0x708,
     AxiomCargo = 0x70D,
     Class_0x70F = 0x70F,
     Zapper = 0x713,
@@ -400,7 +400,7 @@ enum class ClassNumber : std::uint32_t {
     Class_0x73F = 0x73F,
     PingPongGearsMachine = 0x740,
     KbGcPowerCordStraightM = 0x741,
-    PuzzleFancydoor = 0x744,
+    PuzzleFancyDoor = 0x744,
     LawrenceHolo = 0x745,
     Class_0x746 = 0x746,
     Class_0x747 = 0x747,
@@ -416,16 +416,16 @@ enum class ClassNumber : std::uint32_t {
     SpaceDefenseSatellite = 0x75F,
     Class_0x760 = 0x760,
     JnAxmPlanterBreakable = 0x762,
-    VorselonSShip = 0x765,
+    VorselonsShip = 0x765,
     SpaceShockwaveMine = 0x76D,
     Class_0x76E = 0x76E,
-    Cluehbsambientmovement = 0x773,
-    Cluehbsbounce = 0x774,
+    ClueHBSAmbientMovement = 0x773,
+    ClueHBSBounce = 0x774,
     HsbAmbient = 0x775,
     BossAzimuth = 0x77B,
     BossCassy = 0x788,
     CamGcbSubconPuzzleChamButton = 0x789,
-    TbGcClanksubZoniscreen = 0x78F,
+    TbGcClankSubZoniScreen = 0x78F,
     GcbSubconTube = 0x790,
     SpaceMissionShip = 0x796,
     KbGcFixableSconceB = 0x79B,
@@ -451,7 +451,7 @@ enum class ClassNumber : std::uint32_t {
     MlTombliForceFieldEmitter = 0x7ED,
     TjValFloorRingC = 0x7F3,
     BreakingFloor = 0x7F4,
-    Timeslowcontroller = 0x7F8,
+    TimeSlowController = 0x7F8,
     Class_0x7FC = 0x7FC,
     SecurityModule = 0x800,
     Class_0x802 = 0x802,
@@ -470,7 +470,7 @@ enum class ClassNumber : std::uint32_t {
     ZfGearHazard = 0x829,
     Class_0x830 = 0x830,
     Lawrence = 0x834,
-    GccClankbooth = 0x836,
+    GccClankBooth = 0x836,
     Emitter = 0x837,
     GrindvineTree = 0x83F,
     SpaceFlotsam = 0x842,
@@ -480,10 +480,10 @@ enum class ClassNumber : std::uint32_t {
     CrashFire = 0x858,
     Class_0x859 = 0x859,
     Class_0x85A = 0x85A,
-    Cluenoledgegrab = 0x85B,
+    ClueNoLedgeGrab = 0x85B,
     KbGcCPedestalA = 0x85D,
     LowerTower = 0x85E,
-    Clueduncanhoverboothack = 0x860,
+    ClueDuncanHoverbootHack = 0x860,
     BurnerPlatform = 0x863,
     RatchetRcfSimple = 0x869,
     DcsGalactonTeaseGalacton = 0x86B,
@@ -502,10 +502,10 @@ enum class ClassNumber : std::uint32_t {
     SpaceValkyrieBossCarina = 0x89B,
     Class_0x89F = 0x89F,
     PaSpeaker = 0x8A2,
-    Navclueazimuthbackstab = 0x8A3,
-    BucketOfWinTimepuzzle = 0x8A5,
+    NavClueAzimuthBackstab = 0x8A3,
+    BucketOfWinTimePuzzle = 0x8A5,
     SpaceBillboard = 0x8A8,
-    Infocontroller = 0x8A9,
+    InfoController = 0x8A9,
     ClueNoWater = 0x8B6,
     ControllerNefariousDisguise = 0x8B8,
     LightningPillar = 0x8B9,
@@ -3375,15 +3375,15 @@ static_assert(offsetof(BreakableMetalCrateSettings, base) == 0, "BreakableMetalC
 static_assert(std::is_standard_layout<BreakableMetalCrateSettings>::value, "BreakableMetalCrateSettings standard layout");
 
 /// Class 0x2E2 "camarggravtube", parent 0xD1.
-struct CamarggravtubeSettings {
+struct CamArgGravTubeSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E2;
     using Parent = CamArgSettings;
 
     /// Class 0xD1 (inherited fields).
     CamArgSettings base;
 };
-static_assert(offsetof(CamarggravtubeSettings, base) == 0, "CamarggravtubeSettings::base");
-static_assert(std::is_standard_layout<CamarggravtubeSettings>::value, "CamarggravtubeSettings standard layout");
+static_assert(offsetof(CamArgGravTubeSettings, base) == 0, "CamArgGravTubeSettings::base");
+static_assert(std::is_standard_layout<CamArgGravTubeSettings>::value, "CamArgGravTubeSettings standard layout");
 
 /// Class 0x2E7 "BreakableAmmoCrate", parent 0x291.
 struct BreakableAmmoCrateSettings {
@@ -4218,15 +4218,15 @@ static_assert(offsetof(DropShipBaseSettings, unk_0x108) == 0x108, "DropShipBaseS
 static_assert(std::is_standard_layout<DropShipBaseSettings>::value, "DropShipBaseSettings standard layout");
 
 /// Class 0x3CC "swingcam", parent 0xD1.
-struct SwingcamSettings {
+struct SwingCamSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CC;
     using Parent = CamArgSettings;
 
     /// Class 0xD1 (inherited fields).
     CamArgSettings base;
 };
-static_assert(offsetof(SwingcamSettings, base) == 0, "SwingcamSettings::base");
-static_assert(std::is_standard_layout<SwingcamSettings>::value, "SwingcamSettings standard layout");
+static_assert(offsetof(SwingCamSettings, base) == 0, "SwingCamSettings::base");
+static_assert(std::is_standard_layout<SwingCamSettings>::value, "SwingCamSettings standard layout");
 
 /// Class 0x3CD "ShotTargetHang", parent 0x245.
 struct ShotTargetHangSettings {
@@ -5229,7 +5229,7 @@ static_assert(offsetof(NavClueNavNetworkSettings, unk_0x18) == 0x18, "NavClueNav
 static_assert(std::is_standard_layout<NavClueNavNetworkSettings>::value, "NavClueNavNetworkSettings standard layout");
 
 /// Class 0x4D6 "cluesupersoakerfillup", parent 0x11D.
-struct CluesupersoakerfillupSettings {
+struct ClueSuperSoakerFillupSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D6;
     using Parent = ClueBaseSettings;
 
@@ -5240,9 +5240,9 @@ struct CluesupersoakerfillupSettings {
     /// Offset 0x18, Path "Mask path".
     Luna::Handle<Luna::Ref::Path> maskPath;
 };
-static_assert(offsetof(CluesupersoakerfillupSettings, base) == 0, "CluesupersoakerfillupSettings::base");
-static_assert(offsetof(CluesupersoakerfillupSettings, maskPath) == 0x18, "CluesupersoakerfillupSettings::maskPath");
-static_assert(std::is_standard_layout<CluesupersoakerfillupSettings>::value, "CluesupersoakerfillupSettings standard layout");
+static_assert(offsetof(ClueSuperSoakerFillupSettings, base) == 0, "ClueSuperSoakerFillupSettings::base");
+static_assert(offsetof(ClueSuperSoakerFillupSettings, maskPath) == 0x18, "ClueSuperSoakerFillupSettings::maskPath");
+static_assert(std::is_standard_layout<ClueSuperSoakerFillupSettings>::value, "ClueSuperSoakerFillupSettings standard layout");
 
 /// Class 0x4D9 "ClueFirePoint", parent 0x11D.
 struct ClueFirePointSettings {
@@ -6967,7 +6967,7 @@ static_assert(offsetof(CamArgPathTravelerSettings, base) == 0, "CamArgPathTravel
 static_assert(std::is_standard_layout<CamArgPathTravelerSettings>::value, "CamArgPathTravelerSettings standard layout");
 
 /// Class 0x630 "tb_gc_clanksub_tile_platform", parent 0x201.
-struct TbGcClanksubTilePlatformSettings {
+struct TbGcClankSubTilePlatformSettings {
     static constexpr std::uint32_t kClassNumber = 0x630;
     using Parent = PlatformBaseSettings;
 
@@ -6977,9 +6977,9 @@ struct TbGcClanksubTilePlatformSettings {
     /// Offset 0x2B0, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x2B0;
 };
-static_assert(offsetof(TbGcClanksubTilePlatformSettings, base) == 0, "TbGcClanksubTilePlatformSettings::base");
-static_assert(offsetof(TbGcClanksubTilePlatformSettings, unk_0x2B0) == 0x2B0, "TbGcClanksubTilePlatformSettings::unk_0x2B0");
-static_assert(std::is_standard_layout<TbGcClanksubTilePlatformSettings>::value, "TbGcClanksubTilePlatformSettings standard layout");
+static_assert(offsetof(TbGcClankSubTilePlatformSettings, base) == 0, "TbGcClankSubTilePlatformSettings::base");
+static_assert(offsetof(TbGcClankSubTilePlatformSettings, unk_0x2B0) == 0x2B0, "TbGcClankSubTilePlatformSettings::unk_0x2B0");
+static_assert(std::is_standard_layout<TbGcClankSubTilePlatformSettings>::value, "TbGcClankSubTilePlatformSettings standard layout");
 
 /// Class 0x631 (unnamed in the .fields), parent 0x47.
 struct Class_0x631Settings {
@@ -7219,7 +7219,7 @@ static_assert(offsetof(CrankDrivenPlatformSettings, swingshotTarget) == 0x90, "C
 static_assert(std::is_standard_layout<CrankDrivenPlatformSettings>::value, "CrankDrivenPlatformSettings standard layout");
 
 /// Class 0x65C "planetgamec", parent 0x47.
-struct PlanetgamecSettings {
+struct PlanetGameCSettings {
     static constexpr std::uint32_t kClassNumber = 0x65C;
     using Parent = MobyBaseUpdateSettings;
 
@@ -7250,16 +7250,16 @@ struct PlanetgamecSettings {
     /// Offset 0x190, Controller.
     Luna::Handle<Luna::Ref::Controller> unk_0x190;
 };
-static_assert(offsetof(PlanetgamecSettings, base) == 0, "PlanetgamecSettings::base");
-static_assert(offsetof(PlanetgamecSettings, incomplete) == 0x5C, "PlanetgamecSettings::incomplete");
-static_assert(offsetof(PlanetgamecSettings, unk_0x80) == 0x80, "PlanetgamecSettings::unk_0x80");
-static_assert(offsetof(PlanetgamecSettings, unk_0x88) == 0x88, "PlanetgamecSettings::unk_0x88");
-static_assert(offsetof(PlanetgamecSettings, unk_0x8C) == 0x8C, "PlanetgamecSettings::unk_0x8C");
-static_assert(offsetof(PlanetgamecSettings, unk_0x90) == 0x90, "PlanetgamecSettings::unk_0x90");
-static_assert(offsetof(PlanetgamecSettings, unk_0x94) == 0x94, "PlanetgamecSettings::unk_0x94");
-static_assert(offsetof(PlanetgamecSettings, incomplete_0xA0) == 0xA0, "PlanetgamecSettings::incomplete_0xA0");
-static_assert(offsetof(PlanetgamecSettings, unk_0x190) == 0x190, "PlanetgamecSettings::unk_0x190");
-static_assert(std::is_standard_layout<PlanetgamecSettings>::value, "PlanetgamecSettings standard layout");
+static_assert(offsetof(PlanetGameCSettings, base) == 0, "PlanetGameCSettings::base");
+static_assert(offsetof(PlanetGameCSettings, incomplete) == 0x5C, "PlanetGameCSettings::incomplete");
+static_assert(offsetof(PlanetGameCSettings, unk_0x80) == 0x80, "PlanetGameCSettings::unk_0x80");
+static_assert(offsetof(PlanetGameCSettings, unk_0x88) == 0x88, "PlanetGameCSettings::unk_0x88");
+static_assert(offsetof(PlanetGameCSettings, unk_0x8C) == 0x8C, "PlanetGameCSettings::unk_0x8C");
+static_assert(offsetof(PlanetGameCSettings, unk_0x90) == 0x90, "PlanetGameCSettings::unk_0x90");
+static_assert(offsetof(PlanetGameCSettings, unk_0x94) == 0x94, "PlanetGameCSettings::unk_0x94");
+static_assert(offsetof(PlanetGameCSettings, incomplete_0xA0) == 0xA0, "PlanetGameCSettings::incomplete_0xA0");
+static_assert(offsetof(PlanetGameCSettings, unk_0x190) == 0x190, "PlanetGameCSettings::unk_0x190");
+static_assert(std::is_standard_layout<PlanetGameCSettings>::value, "PlanetGameCSettings standard layout");
 
 /// Class 0x665 "winch crank", parent 0x425.
 struct WinchCrankSettings {
@@ -7737,7 +7737,7 @@ static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1CC) == 0x
 static_assert(std::is_standard_layout<EnemyStateFollowTargetDebugDataSettings>::value, "EnemyStateFollowTargetDebugDataSettings standard layout");
 
 /// Class 0x69F "clueazimuthship", parent 0x11D.
-struct ClueazimuthshipSettings {
+struct ClueAzimuthShipSettings {
     static constexpr std::uint32_t kClassNumber = 0x69F;
     using Parent = ClueBaseSettings;
 
@@ -7749,13 +7749,13 @@ struct ClueazimuthshipSettings {
     /// Offset 0x28, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x28;
 };
-static_assert(offsetof(ClueazimuthshipSettings, base) == 0, "ClueazimuthshipSettings::base");
-static_assert(offsetof(ClueazimuthshipSettings, unk_0x24) == 0x24, "ClueazimuthshipSettings::unk_0x24");
-static_assert(offsetof(ClueazimuthshipSettings, unk_0x28) == 0x28, "ClueazimuthshipSettings::unk_0x28");
-static_assert(std::is_standard_layout<ClueazimuthshipSettings>::value, "ClueazimuthshipSettings standard layout");
+static_assert(offsetof(ClueAzimuthShipSettings, base) == 0, "ClueAzimuthShipSettings::base");
+static_assert(offsetof(ClueAzimuthShipSettings, unk_0x24) == 0x24, "ClueAzimuthShipSettings::unk_0x24");
+static_assert(offsetof(ClueAzimuthShipSettings, unk_0x28) == 0x28, "ClueAzimuthShipSettings::unk_0x28");
+static_assert(std::is_standard_layout<ClueAzimuthShipSettings>::value, "ClueAzimuthShipSettings standard layout");
 
 /// Class 0x6A0 "azimuth_tankbstrafe", parent 0x47.
-struct AzimuthTankbstrafeSettings {
+struct AzimuthTankBStrafeSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A0;
     using Parent = MobyBaseUpdateSettings;
 
@@ -7765,9 +7765,9 @@ struct AzimuthTankbstrafeSettings {
     /// Offset 0x110, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x110;
 };
-static_assert(offsetof(AzimuthTankbstrafeSettings, base) == 0, "AzimuthTankbstrafeSettings::base");
-static_assert(offsetof(AzimuthTankbstrafeSettings, unk_0x110) == 0x110, "AzimuthTankbstrafeSettings::unk_0x110");
-static_assert(std::is_standard_layout<AzimuthTankbstrafeSettings>::value, "AzimuthTankbstrafeSettings standard layout");
+static_assert(offsetof(AzimuthTankBStrafeSettings, base) == 0, "AzimuthTankBStrafeSettings::base");
+static_assert(offsetof(AzimuthTankBStrafeSettings, unk_0x110) == 0x110, "AzimuthTankBStrafeSettings::unk_0x110");
+static_assert(std::is_standard_layout<AzimuthTankBStrafeSettings>::value, "AzimuthTankBStrafeSettings standard layout");
 
 /// Class 0x6A3 "dice_crate", parent 0x47.
 struct DiceCrateSettings {
@@ -7887,7 +7887,7 @@ static_assert(offsetof(SubconMiniQwarkSettings, base) == 0, "SubconMiniQwarkSett
 static_assert(std::is_standard_layout<SubconMiniQwarkSettings>::value, "SubconMiniQwarkSettings standard layout");
 
 /// Class 0x6CA "clueallyjumpspot", parent 0x11D.
-struct ClueallyjumpspotSettings {
+struct ClueAllyJumpspotSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CA;
     using Parent = ClueBaseSettings;
 
@@ -7896,9 +7896,9 @@ struct ClueallyjumpspotSettings {
     /// Offset 0x14, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x14;
 };
-static_assert(offsetof(ClueallyjumpspotSettings, base) == 0, "ClueallyjumpspotSettings::base");
-static_assert(offsetof(ClueallyjumpspotSettings, unk_0x14) == 0x14, "ClueallyjumpspotSettings::unk_0x14");
-static_assert(std::is_standard_layout<ClueallyjumpspotSettings>::value, "ClueallyjumpspotSettings standard layout");
+static_assert(offsetof(ClueAllyJumpspotSettings, base) == 0, "ClueAllyJumpspotSettings::base");
+static_assert(offsetof(ClueAllyJumpspotSettings, unk_0x14) == 0x14, "ClueAllyJumpspotSettings::unk_0x14");
+static_assert(std::is_standard_layout<ClueAllyJumpspotSettings>::value, "ClueAllyJumpspotSettings standard layout");
 
 /// Class 0x6CD "nefarious_large_trooper", parent 0x181.
 struct NefariousLargeTrooperSettings {
@@ -8259,15 +8259,15 @@ static_assert(offsetof(ArmorPadSettings, base) == 0, "ArmorPadSettings::base");
 static_assert(std::is_standard_layout<ArmorPadSettings>::value, "ArmorPadSettings standard layout");
 
 /// Class 0x708 "tb_gc_ringa", parent 0x54D.
-struct TbGcRingaSettings {
+struct TbGCRingASettings {
     static constexpr std::uint32_t kClassNumber = 0x708;
     using Parent = PlatformRotatingSettings;
 
     /// Class 0x54D (inherited fields).
     PlatformRotatingSettings base;
 };
-static_assert(offsetof(TbGcRingaSettings, base) == 0, "TbGcRingaSettings::base");
-static_assert(std::is_standard_layout<TbGcRingaSettings>::value, "TbGcRingaSettings standard layout");
+static_assert(offsetof(TbGCRingASettings, base) == 0, "TbGCRingASettings::base");
+static_assert(std::is_standard_layout<TbGCRingASettings>::value, "TbGCRingASettings standard layout");
 
 /// Class 0x70D "axiom_cargo", parent 0x47.
 struct AxiomCargoSettings {
@@ -8584,15 +8584,15 @@ static_assert(offsetof(KbGcPowerCordStraightMSettings, unk_0x5C) == 0x5C, "KbGcP
 static_assert(std::is_standard_layout<KbGcPowerCordStraightMSettings>::value, "KbGcPowerCordStraightMSettings standard layout");
 
 /// Class 0x744 "puzzle_fancydoor", parent 0x54A.
-struct PuzzleFancydoorSettings {
+struct PuzzleFancyDoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x744;
     using Parent = DoorAnimatedSettings;
 
     /// Class 0x54A (inherited fields).
     DoorAnimatedSettings base;
 };
-static_assert(offsetof(PuzzleFancydoorSettings, base) == 0, "PuzzleFancydoorSettings::base");
-static_assert(std::is_standard_layout<PuzzleFancydoorSettings>::value, "PuzzleFancydoorSettings standard layout");
+static_assert(offsetof(PuzzleFancyDoorSettings, base) == 0, "PuzzleFancyDoorSettings::base");
+static_assert(std::is_standard_layout<PuzzleFancyDoorSettings>::value, "PuzzleFancyDoorSettings standard layout");
 
 /// Class 0x745 "lawrence_holo", parent 0x187.
 struct LawrenceHoloSettings {
@@ -8850,7 +8850,7 @@ static_assert(offsetof(JnAxmPlanterBreakableSettings, base) == 0, "JnAxmPlanterB
 static_assert(std::is_standard_layout<JnAxmPlanterBreakableSettings>::value, "JnAxmPlanterBreakableSettings standard layout");
 
 /// Class 0x765 "Vorselon's ship", parent 0x47.
-struct VorselonSShipSettings {
+struct VorselonsShipSettings {
     static constexpr std::uint32_t kClassNumber = 0x765;
     using Parent = MobyBaseUpdateSettings;
 
@@ -8865,11 +8865,11 @@ struct VorselonSShipSettings {
     /// Offset 0xD8, Volume "Outer volume".
     Luna::Handle<Luna::Ref::Volume> outerVolume;
 };
-static_assert(offsetof(VorselonSShipSettings, base) == 0, "VorselonSShipSettings::base");
-static_assert(offsetof(VorselonSShipSettings, unk_0x80) == 0x80, "VorselonSShipSettings::unk_0x80");
-static_assert(offsetof(VorselonSShipSettings, innerVolume) == 0xD4, "VorselonSShipSettings::innerVolume");
-static_assert(offsetof(VorselonSShipSettings, outerVolume) == 0xD8, "VorselonSShipSettings::outerVolume");
-static_assert(std::is_standard_layout<VorselonSShipSettings>::value, "VorselonSShipSettings standard layout");
+static_assert(offsetof(VorselonsShipSettings, base) == 0, "VorselonsShipSettings::base");
+static_assert(offsetof(VorselonsShipSettings, unk_0x80) == 0x80, "VorselonsShipSettings::unk_0x80");
+static_assert(offsetof(VorselonsShipSettings, innerVolume) == 0xD4, "VorselonsShipSettings::innerVolume");
+static_assert(offsetof(VorselonsShipSettings, outerVolume) == 0xD8, "VorselonsShipSettings::outerVolume");
+static_assert(std::is_standard_layout<VorselonsShipSettings>::value, "VorselonsShipSettings standard layout");
 
 /// Class 0x76D "SpaceShockwaveMine", parent 0x238.
 struct SpaceShockwaveMineSettings {
@@ -8922,26 +8922,26 @@ static_assert(offsetof(Class_0x76ESettings, timer) == 0x4E4, "Class_0x76ESetting
 static_assert(std::is_standard_layout<Class_0x76ESettings>::value, "Class_0x76ESettings standard layout");
 
 /// Class 0x773 "cluehbsambientmovement", parent 0x11D.
-struct CluehbsambientmovementSettings {
+struct ClueHBSAmbientMovementSettings {
     static constexpr std::uint32_t kClassNumber = 0x773;
     using Parent = ClueBaseSettings;
 
     /// Class 0x11D (inherited fields).
     ClueBaseSettings base;
 };
-static_assert(offsetof(CluehbsambientmovementSettings, base) == 0, "CluehbsambientmovementSettings::base");
-static_assert(std::is_standard_layout<CluehbsambientmovementSettings>::value, "CluehbsambientmovementSettings standard layout");
+static_assert(offsetof(ClueHBSAmbientMovementSettings, base) == 0, "ClueHBSAmbientMovementSettings::base");
+static_assert(std::is_standard_layout<ClueHBSAmbientMovementSettings>::value, "ClueHBSAmbientMovementSettings standard layout");
 
 /// Class 0x774 "cluehbsbounce", parent 0x11D.
-struct CluehbsbounceSettings {
+struct ClueHBSBounceSettings {
     static constexpr std::uint32_t kClassNumber = 0x774;
     using Parent = ClueBaseSettings;
 
     /// Class 0x11D (inherited fields).
     ClueBaseSettings base;
 };
-static_assert(offsetof(CluehbsbounceSettings, base) == 0, "CluehbsbounceSettings::base");
-static_assert(std::is_standard_layout<CluehbsbounceSettings>::value, "CluehbsbounceSettings standard layout");
+static_assert(offsetof(ClueHBSBounceSettings, base) == 0, "ClueHBSBounceSettings::base");
+static_assert(std::is_standard_layout<ClueHBSBounceSettings>::value, "ClueHBSBounceSettings standard layout");
 
 /// Class 0x775 "hsb_ambient", parent 0x181.
 struct HsbAmbientSettings {
@@ -9032,7 +9032,7 @@ static_assert(offsetof(CamGcbSubconPuzzleChamButtonSettings, base) == 0, "CamGcb
 static_assert(std::is_standard_layout<CamGcbSubconPuzzleChamButtonSettings>::value, "CamGcbSubconPuzzleChamButtonSettings standard layout");
 
 /// Class 0x78F "tb_gc_clanksub_zoniscreen", parent 0x19F.
-struct TbGcClanksubZoniscreenSettings {
+struct TbGcClankSubZoniScreenSettings {
     static constexpr std::uint32_t kClassNumber = 0x78F;
     using Parent = MonitorBaseSettings;
 
@@ -9056,15 +9056,15 @@ struct TbGcClanksubZoniscreenSettings {
     /// Offset 0x78, float "Render Distance?".
     float renderDistance;
 };
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, base) == 0, "TbGcClanksubZoniscreenSettings::base");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, moby1) == 0x60, "TbGcClanksubZoniscreenSettings::moby1");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, moby2) == 0x64, "TbGcClanksubZoniscreenSettings::moby2");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, moby3) == 0x68, "TbGcClanksubZoniscreenSettings::moby3");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, moby4) == 0x6C, "TbGcClanksubZoniscreenSettings::moby4");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, linkSource) == 0x70, "TbGcClanksubZoniscreenSettings::linkSource");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, renderCameraFoV) == 0x74, "TbGcClanksubZoniscreenSettings::renderCameraFoV");
-static_assert(offsetof(TbGcClanksubZoniscreenSettings, renderDistance) == 0x78, "TbGcClanksubZoniscreenSettings::renderDistance");
-static_assert(std::is_standard_layout<TbGcClanksubZoniscreenSettings>::value, "TbGcClanksubZoniscreenSettings standard layout");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, base) == 0, "TbGcClankSubZoniScreenSettings::base");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby1) == 0x60, "TbGcClankSubZoniScreenSettings::moby1");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby2) == 0x64, "TbGcClankSubZoniScreenSettings::moby2");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby3) == 0x68, "TbGcClankSubZoniScreenSettings::moby3");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby4) == 0x6C, "TbGcClankSubZoniScreenSettings::moby4");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, linkSource) == 0x70, "TbGcClankSubZoniScreenSettings::linkSource");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, renderCameraFoV) == 0x74, "TbGcClankSubZoniScreenSettings::renderCameraFoV");
+static_assert(offsetof(TbGcClankSubZoniScreenSettings, renderDistance) == 0x78, "TbGcClankSubZoniScreenSettings::renderDistance");
+static_assert(std::is_standard_layout<TbGcClankSubZoniScreenSettings>::value, "TbGcClankSubZoniScreenSettings standard layout");
 
 /// Class 0x790 "gcb_subcon_tube", parent 0x47.
 struct GcbSubconTubeSettings {
@@ -9655,7 +9655,7 @@ static_assert(offsetof(BreakingFloorSettings, timer2) == 0x74, "BreakingFloorSet
 static_assert(std::is_standard_layout<BreakingFloorSettings>::value, "BreakingFloorSettings standard layout");
 
 /// Class 0x7F8 "timeslowcontroller", parent 0xCF.
-struct TimeslowcontrollerSettings {
+struct TimeSlowControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F8;
     using Parent = ControllerBaseUpdateSettings;
 
@@ -9686,19 +9686,19 @@ struct TimeslowcontrollerSettings {
     /// Offset 0x3C, float "Tint value D".
     float tintValueD;
 };
-static_assert(offsetof(TimeslowcontrollerSettings, base) == 0, "TimeslowcontrollerSettings::base");
-static_assert(offsetof(TimeslowcontrollerSettings, timeSlowVolume) == 0x18, "TimeslowcontrollerSettings::timeSlowVolume");
-static_assert(offsetof(TimeslowcontrollerSettings, timeSlowHandle) == 0x1C, "TimeslowcontrollerSettings::timeSlowHandle");
-static_assert(offsetof(TimeslowcontrollerSettings, startActive) == 0x20, "TimeslowcontrollerSettings::startActive");
-static_assert(offsetof(TimeslowcontrollerSettings, timeSlowFlags) == 0x22, "TimeslowcontrollerSettings::timeSlowFlags");
-static_assert(offsetof(TimeslowcontrollerSettings, timeScale) == 0x24, "TimeslowcontrollerSettings::timeScale");
-static_assert(offsetof(TimeslowcontrollerSettings, tintNear) == 0x28, "TimeslowcontrollerSettings::tintNear");
-static_assert(offsetof(TimeslowcontrollerSettings, tintFar) == 0x2C, "TimeslowcontrollerSettings::tintFar");
-static_assert(offsetof(TimeslowcontrollerSettings, tintValueA) == 0x30, "TimeslowcontrollerSettings::tintValueA");
-static_assert(offsetof(TimeslowcontrollerSettings, tintValueB) == 0x34, "TimeslowcontrollerSettings::tintValueB");
-static_assert(offsetof(TimeslowcontrollerSettings, tintValueC) == 0x38, "TimeslowcontrollerSettings::tintValueC");
-static_assert(offsetof(TimeslowcontrollerSettings, tintValueD) == 0x3C, "TimeslowcontrollerSettings::tintValueD");
-static_assert(std::is_standard_layout<TimeslowcontrollerSettings>::value, "TimeslowcontrollerSettings standard layout");
+static_assert(offsetof(TimeSlowControllerSettings, base) == 0, "TimeSlowControllerSettings::base");
+static_assert(offsetof(TimeSlowControllerSettings, timeSlowVolume) == 0x18, "TimeSlowControllerSettings::timeSlowVolume");
+static_assert(offsetof(TimeSlowControllerSettings, timeSlowHandle) == 0x1C, "TimeSlowControllerSettings::timeSlowHandle");
+static_assert(offsetof(TimeSlowControllerSettings, startActive) == 0x20, "TimeSlowControllerSettings::startActive");
+static_assert(offsetof(TimeSlowControllerSettings, timeSlowFlags) == 0x22, "TimeSlowControllerSettings::timeSlowFlags");
+static_assert(offsetof(TimeSlowControllerSettings, timeScale) == 0x24, "TimeSlowControllerSettings::timeScale");
+static_assert(offsetof(TimeSlowControllerSettings, tintNear) == 0x28, "TimeSlowControllerSettings::tintNear");
+static_assert(offsetof(TimeSlowControllerSettings, tintFar) == 0x2C, "TimeSlowControllerSettings::tintFar");
+static_assert(offsetof(TimeSlowControllerSettings, tintValueA) == 0x30, "TimeSlowControllerSettings::tintValueA");
+static_assert(offsetof(TimeSlowControllerSettings, tintValueB) == 0x34, "TimeSlowControllerSettings::tintValueB");
+static_assert(offsetof(TimeSlowControllerSettings, tintValueC) == 0x38, "TimeSlowControllerSettings::tintValueC");
+static_assert(offsetof(TimeSlowControllerSettings, tintValueD) == 0x3C, "TimeSlowControllerSettings::tintValueD");
+static_assert(std::is_standard_layout<TimeSlowControllerSettings>::value, "TimeSlowControllerSettings standard layout");
 
 /// Class 0x7FC (unnamed in the .fields), parent 0x521.
 struct Class_0x7FCSettings {
@@ -10019,7 +10019,7 @@ static_assert(offsetof(LawrenceSettings, timer) == 0x64, "LawrenceSettings::time
 static_assert(std::is_standard_layout<LawrenceSettings>::value, "LawrenceSettings standard layout");
 
 /// Class 0x836 "gcc_clankbooth", parent 0x47.
-struct GccClankboothSettings {
+struct GccClankBoothSettings {
     static constexpr std::uint32_t kClassNumber = 0x836;
     using Parent = MobyBaseUpdateSettings;
 
@@ -10029,9 +10029,9 @@ struct GccClankboothSettings {
     /// Offset 0xB8, text "Prompt Text".
     Luna::TextId promptText;
 };
-static_assert(offsetof(GccClankboothSettings, base) == 0, "GccClankboothSettings::base");
-static_assert(offsetof(GccClankboothSettings, promptText) == 0xB8, "GccClankboothSettings::promptText");
-static_assert(std::is_standard_layout<GccClankboothSettings>::value, "GccClankboothSettings standard layout");
+static_assert(offsetof(GccClankBoothSettings, base) == 0, "GccClankBoothSettings::base");
+static_assert(offsetof(GccClankBoothSettings, promptText) == 0xB8, "GccClankBoothSettings::promptText");
+static_assert(std::is_standard_layout<GccClankBoothSettings>::value, "GccClankBoothSettings standard layout");
 
 /// Class 0x837 "emitter", parent 0x47.
 struct EmitterSettings {
@@ -10166,15 +10166,15 @@ static_assert(offsetof(Class_0x85ASettings, factor) == 0x510, "Class_0x85ASettin
 static_assert(std::is_standard_layout<Class_0x85ASettings>::value, "Class_0x85ASettings standard layout");
 
 /// Class 0x85B "cluenoledgegrab", parent 0x11D.
-struct CluenoledgegrabSettings {
+struct ClueNoLedgeGrabSettings {
     static constexpr std::uint32_t kClassNumber = 0x85B;
     using Parent = ClueBaseSettings;
 
     /// Class 0x11D (inherited fields).
     ClueBaseSettings base;
 };
-static_assert(offsetof(CluenoledgegrabSettings, base) == 0, "CluenoledgegrabSettings::base");
-static_assert(std::is_standard_layout<CluenoledgegrabSettings>::value, "CluenoledgegrabSettings standard layout");
+static_assert(offsetof(ClueNoLedgeGrabSettings, base) == 0, "ClueNoLedgeGrabSettings::base");
+static_assert(std::is_standard_layout<ClueNoLedgeGrabSettings>::value, "ClueNoLedgeGrabSettings standard layout");
 
 /// Class 0x85D "kb_gc_c_pedestal_a", parent 0x47.
 struct KbGcCPedestalASettings {
@@ -10203,15 +10203,15 @@ static_assert(offsetof(LowerTowerSettings, unk_0x248) == 0x248, "LowerTowerSetti
 static_assert(std::is_standard_layout<LowerTowerSettings>::value, "LowerTowerSettings standard layout");
 
 /// Class 0x860 "clueduncanhoverboothack", parent 0x11D.
-struct ClueduncanhoverboothackSettings {
+struct ClueDuncanHoverbootHackSettings {
     static constexpr std::uint32_t kClassNumber = 0x860;
     using Parent = ClueBaseSettings;
 
     /// Class 0x11D (inherited fields).
     ClueBaseSettings base;
 };
-static_assert(offsetof(ClueduncanhoverboothackSettings, base) == 0, "ClueduncanhoverboothackSettings::base");
-static_assert(std::is_standard_layout<ClueduncanhoverboothackSettings>::value, "ClueduncanhoverboothackSettings standard layout");
+static_assert(offsetof(ClueDuncanHoverbootHackSettings, base) == 0, "ClueDuncanHoverbootHackSettings::base");
+static_assert(std::is_standard_layout<ClueDuncanHoverbootHackSettings>::value, "ClueDuncanHoverbootHackSettings standard layout");
 
 /// Class 0x863 "burner platform", parent 0x47.
 struct BurnerPlatformSettings {
@@ -10492,18 +10492,18 @@ static_assert(offsetof(PaSpeakerSettings, base) == 0, "PaSpeakerSettings::base")
 static_assert(std::is_standard_layout<PaSpeakerSettings>::value, "PaSpeakerSettings standard layout");
 
 /// Class 0x8A3 "navclueazimuthbackstab", parent 0x11D.
-struct NavclueazimuthbackstabSettings {
+struct NavClueAzimuthBackstabSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A3;
     using Parent = ClueBaseSettings;
 
     /// Class 0x11D (inherited fields).
     ClueBaseSettings base;
 };
-static_assert(offsetof(NavclueazimuthbackstabSettings, base) == 0, "NavclueazimuthbackstabSettings::base");
-static_assert(std::is_standard_layout<NavclueazimuthbackstabSettings>::value, "NavclueazimuthbackstabSettings standard layout");
+static_assert(offsetof(NavClueAzimuthBackstabSettings, base) == 0, "NavClueAzimuthBackstabSettings::base");
+static_assert(std::is_standard_layout<NavClueAzimuthBackstabSettings>::value, "NavClueAzimuthBackstabSettings standard layout");
 
 /// Class 0x8A5 "bucket_of_win_timepuzzle", parent 0x47.
-struct BucketOfWinTimepuzzleSettings {
+struct BucketOfWinTimePuzzleSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A5;
     using Parent = MobyBaseUpdateSettings;
 
@@ -10514,9 +10514,9 @@ struct BucketOfWinTimepuzzleSettings {
     /// Offset 0x80, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(BucketOfWinTimepuzzleSettings, base) == 0, "BucketOfWinTimepuzzleSettings::base");
-static_assert(offsetof(BucketOfWinTimepuzzleSettings, timer) == 0x80, "BucketOfWinTimepuzzleSettings::timer");
-static_assert(std::is_standard_layout<BucketOfWinTimepuzzleSettings>::value, "BucketOfWinTimepuzzleSettings standard layout");
+static_assert(offsetof(BucketOfWinTimePuzzleSettings, base) == 0, "BucketOfWinTimePuzzleSettings::base");
+static_assert(offsetof(BucketOfWinTimePuzzleSettings, timer) == 0x80, "BucketOfWinTimePuzzleSettings::timer");
+static_assert(std::is_standard_layout<BucketOfWinTimePuzzleSettings>::value, "BucketOfWinTimePuzzleSettings standard layout");
 
 /// Class 0x8A8 "SpaceBillboard", parent 0x238.
 struct SpaceBillboardSettings {
@@ -10530,7 +10530,7 @@ static_assert(offsetof(SpaceBillboardSettings, base) == 0, "SpaceBillboardSettin
 static_assert(std::is_standard_layout<SpaceBillboardSettings>::value, "SpaceBillboardSettings standard layout");
 
 /// Class 0x8A9 "infocontroller", parent 0xCF.
-struct InfocontrollerSettings {
+struct InfoControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A9;
     using Parent = ControllerBaseUpdateSettings;
 
@@ -10576,21 +10576,21 @@ struct InfocontrollerSettings {
     /// Offset 0xB4, text "Body".
     Luna::TextId body;
 };
-static_assert(sizeof(InfocontrollerSettings::Component_0x18) == 0x98, "InfocontrollerSettings::Component_0x18 size");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptText) == 0x58, "InfocontrollerSettings::Component_0x18::promptText");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptVolume) == 0x5C, "InfocontrollerSettings::Component_0x18::promptVolume");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptRange) == 0x64, "InfocontrollerSettings::Component_0x18::promptRange");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptValueA) == 0x78, "InfocontrollerSettings::Component_0x18::promptValueA");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptValueB) == 0x88, "InfocontrollerSettings::Component_0x18::promptValueB");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, prompt3DDistance) == 0x94, "InfocontrollerSettings::Component_0x18::prompt3DDistance");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptEnabled) == 0x95, "InfocontrollerSettings::Component_0x18::promptEnabled");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptShowing) == 0x96, "InfocontrollerSettings::Component_0x18::promptShowing");
-static_assert(offsetof(InfocontrollerSettings::Component_0x18, promptButtonState) == 0x97, "InfocontrollerSettings::Component_0x18::promptButtonState");
-static_assert(offsetof(InfocontrollerSettings, base) == 0, "InfocontrollerSettings::base");
-static_assert(offsetof(InfocontrollerSettings, prompt) == 0x18, "InfocontrollerSettings::prompt");
-static_assert(offsetof(InfocontrollerSettings, title) == 0xB0, "InfocontrollerSettings::title");
-static_assert(offsetof(InfocontrollerSettings, body) == 0xB4, "InfocontrollerSettings::body");
-static_assert(std::is_standard_layout<InfocontrollerSettings>::value, "InfocontrollerSettings standard layout");
+static_assert(sizeof(InfoControllerSettings::Component_0x18) == 0x98, "InfoControllerSettings::Component_0x18 size");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptText) == 0x58, "InfoControllerSettings::Component_0x18::promptText");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptVolume) == 0x5C, "InfoControllerSettings::Component_0x18::promptVolume");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptRange) == 0x64, "InfoControllerSettings::Component_0x18::promptRange");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptValueA) == 0x78, "InfoControllerSettings::Component_0x18::promptValueA");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptValueB) == 0x88, "InfoControllerSettings::Component_0x18::promptValueB");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, prompt3DDistance) == 0x94, "InfoControllerSettings::Component_0x18::prompt3DDistance");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptEnabled) == 0x95, "InfoControllerSettings::Component_0x18::promptEnabled");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptShowing) == 0x96, "InfoControllerSettings::Component_0x18::promptShowing");
+static_assert(offsetof(InfoControllerSettings::Component_0x18, promptButtonState) == 0x97, "InfoControllerSettings::Component_0x18::promptButtonState");
+static_assert(offsetof(InfoControllerSettings, base) == 0, "InfoControllerSettings::base");
+static_assert(offsetof(InfoControllerSettings, prompt) == 0x18, "InfoControllerSettings::prompt");
+static_assert(offsetof(InfoControllerSettings, title) == 0xB0, "InfoControllerSettings::title");
+static_assert(offsetof(InfoControllerSettings, body) == 0xB4, "InfoControllerSettings::body");
+static_assert(std::is_standard_layout<InfoControllerSettings>::value, "InfoControllerSettings standard layout");
 
 /// Class 0x8B6 "ClueNoWater", parent 0x11D.
 struct ClueNoWaterSettings {

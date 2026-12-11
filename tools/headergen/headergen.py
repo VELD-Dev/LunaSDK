@@ -47,6 +47,7 @@ GAMES = {
     "acit": {"namespace": "ACIT", "fields": "ACrackInTime.fields",
              "title": "Ratchet & Clank Future: A Crack in Time"},
 }
+NAMES_DIR = os.path.join(ROOT, "tools", "headergen", "names")
 
 CPP_KEYWORDS = set("""
 alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t
@@ -105,6 +106,37 @@ def entry_name(text: str) -> str:
     return name
 
 
+def load_names(path: str, ff: F.FieldsFile) -> dict[int, str]:
+    """Read a names/<game>.csv override file (number,name). A name must be a
+    C++ identifier spelling the .fields name with the same letters and digits,
+    so it changes the case only, never the name (rules 2 and 9)."""
+    names: dict[int, str] = {}
+    if not os.path.exists(path):
+        return names
+    with open(path, encoding="utf-8") as fh:
+        for lineno, line in enumerate(fh, 1):
+            line = line.strip()
+            if not line or line.startswith("#") or line == "number,name":
+                continue
+            where = f"{os.path.relpath(path, ROOT)}:{lineno}"
+            try:
+                number_text, name = (x.strip() for x in line.split(","))
+                number = int(number_text, 16)
+            except ValueError:
+                raise ValueError(f"{where}: expected 'number,name', got {line!r}") from None
+            cls = ff.classes.get(number)
+            if cls is None or not cls.name:
+                raise ValueError(f"{where}: class {hx(number)} is not a named class of the .fields")
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) or name in CPP_KEYWORDS:
+                raise ValueError(f"{where}: {name!r} is not a valid identifier")
+            if "".join(words(name)).lower() != "".join(words(cls.name)).lower():
+                raise ValueError(f"{where}: {name!r} does not spell the .fields name {cls.name!r}")
+            if number in names:
+                raise ValueError(f"{where}: class {hx(number)} is listed twice")
+            names[number] = name
+    return names
+
+
 def doc_comment(lines: list[str], indent: str) -> list[str]:
     out = []
     for line in lines:
@@ -145,8 +177,10 @@ class Layout:
 
 
 class Generator:
-    def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str):
+    def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str,
+                 names: dict[int, str] | None = None):
         self.ff = ff
+        self.names = names or {}
         self.namespace = namespace
         self.title = title
         self.source = source
@@ -160,7 +194,7 @@ class Generator:
         for cls in self.ff.class_decls:
             if cls.number in names:
                 continue
-            base = type_name(cls.name) if cls.name else ""
+            base = self.names.get(cls.number) or (type_name(cls.name) if cls.name else "")
             name = f"{base}Settings" if base else f"Class_{hx(cls.number)}Settings"
             if name in used or name[:-8] in self.enum_names.values():
                 name = f"{base}_{hx(cls.number)}Settings"
@@ -483,7 +517,8 @@ def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None 
     info = GAMES[game]
     path = os.path.join(classes_dir, info["fields"])
     ff = F.load(path)
-    return Generator(ff, info["namespace"], info["title"], source or source_line(path)).generate()
+    names = load_names(os.path.join(NAMES_DIR, f"{game}.csv"), ff)
+    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names).generate()
 
 
 def main(argv: list[str] | None = None) -> int:

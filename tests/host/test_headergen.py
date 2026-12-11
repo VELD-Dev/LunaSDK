@@ -72,6 +72,36 @@ class Names(unittest.TestCase):
                                           0x12: "Door_0x12Settings"})
 
 
+    def test_name_overrides(self):
+        body = """\
+            class 0x10 camarggravtube
+            {
+            }
+            class 0x11 Vorselon's ship
+            {
+            }
+            """
+        ff = F.parse(HEADER + textwrap.dedent(body), "test.fields")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "names.csv"
+            path.write_text("# comment\nnumber,name\n0x10,CamArgGravTube\n0x11,VorselonsShip\n")
+            names = H.load_names(str(path), ff)
+            g = H.Generator(ff, "Test", "t", "s", names)
+            self.assertEqual(g.struct_names, {0x10: "CamArgGravTubeSettings", 0x11: "VorselonsShipSettings"})
+            self.assertIn("    CamArgGravTube = 0x10,", g.generate())
+            for bad, why in (("0x10,CamArgGravTubes", "does not spell"), ("0x12,Thing", "not a named class"),
+                             ("0x10,Cam-Arg", "not a valid identifier"), ("0x10", "expected")):
+                path.write_text(bad + "\n")
+                with self.assertRaisesRegex(ValueError, why):
+                    H.load_names(str(path), ff)
+
+    @unittest.skipUnless((CLASSES / "ACrackInTime.fields").exists(), "external/relunacy not checked out")
+    def test_acit_names_file(self):
+        ff = F.load(str(CLASSES / "ACrackInTime.fields"))
+        names = H.load_names(str(ROOT / "tools" / "headergen" / "names" / "acit.csv"), ff)
+        self.assertEqual(names[0x2E2], "CamArgGravTube")
+
+
 class Layout(unittest.TestCase):
     def test_parent_padding_and_types(self):
         g = generator("""\
