@@ -18,7 +18,7 @@ by name.
 | --- | --- |
 | `decls/<game>/functions.yaml` | Functions: name, signature, documentation |
 | `decls/<game>/globals.yaml` | Global variables: name, type |
-| `decls/<game>/types.yaml` | Enums and structs missing from the `.fields`; later, skeletons of undocumented classes (phase 3) |
+| `decls/<game>/types.yaml` | Enums and structs missing from the `.fields`, skeletons of undocumented classes, vtables (phase 3) |
 
 All three are YAML, and each starts with `game: <game>`, the directory name.
 
@@ -95,6 +95,14 @@ functions:
 - **`unknown`** functions use `signature: raw`. That means up to eight
   integer arguments (`r3`–`r10`, as `u64`) and thirteen float arguments
   (`f1`–`f13`, as `double`), returning `u64`.
+- **`slot`** (optional) makes the function a vtable entry: the slot
+  number it fills, and in `classes` the numbers of the classes whose vtable
+  holds it in that slot without inheriting it from their parent. See
+  [Vtables](#vtables). A slot function never also has `class`.
+
+  ```yaml
+  - { name: sub_527E6C, status: unknown, signature: raw, slot: 6, classes: [0x337] }
+  ```
 - **Promotion.** When an `unknown` function gets a real name, its old
   `sub_…` name moves to `aliases`. Mods that used it still compile, with a
   deprecation warning.
@@ -138,6 +146,64 @@ structs:
   misaligned or overlapping (an error here, since `decls/` is ours to fix).
 - Names must not clash with `.fields` classes and enums.
 
+### Skeletons of undocumented classes
+
+```yaml
+classes:
+  - { number: 0x1FD, status: unknown, parent: 0x47, size: 0x160 }
+```
+
+One entry per class of the game's class table that has no `.fields` entry
+(phase 3). Its name is generated, `Class_0x1FD`, and its struct
+`Class_0x1FDSettings`: the parent as base class, then the rest of `size` as one
+opaque array `unk`. Number, parent and size come from the class table of the
+pilot version (`symbols/<game>/<version>-classes.csv`), which is why the
+status is `unknown`: nothing about the class is understood yet. A name is
+given only once proven (for example from the game's own debug strings), with
+`evidence`; once ReLunacy documents the class, the `.fields` take over and the
+skeleton is removed. A `.fields` class whose parent is a skeleton inherits
+from it.
+
+### Vtables
+
+```yaml
+vtable_rule: &vtable_rule >-
+  Static analysis of the EBOOT: ...
+vtables:
+  - { class: 0x6, status: named, slots: 9, names: { 6: Update }, evidence: *vtable_rule }
+  - { class: 0x337, status: named, slots: 58, evidence: *vtable_rule }
+```
+
+One entry per class with a vtable (`.fields` classes and skeletons). `slots`
+is its number of entries. `names` names slots, on the class that introduces
+them (the first class in the chain whose vtable is that long); a slot without
+a name is `slot_N`. A child's vtable starts with all of its parent's slots,
+so `slots` never decreases down the hierarchy (lint).
+
+Which function fills a slot is in `functions.yaml` (`slot`, `classes`); a
+class that lists no function for a slot inherits its parent's.
+
+**How the slot count is measured** (A Crack in Time, 2026-12-12). A vtable
+is the class table's vtable address; each entry is the 4-byte address of an
+`.opd` descriptor. Entries are read until the first word that is not one
+(always a zero word in ACIT: vtables are separated by two zero words). Two
+corrections, both from evidence in the EBOOT:
+
+- a parent has at most as many slots as its shortest child (two cases:
+  `0x207` and `0x3ED` are followed by data that the zero rule took for one
+  more slot);
+- a last entry that code references directly and that is followed by a zero
+  word is the first `{function, 0}` pair of a table of member-function
+  pointers, not a slot (31 leaf classes; checked on `0xC24B78`, which code
+  indexes in 8-byte steps).
+
+A reference into the middle of a vtable is not a cut: the one case
+(`0xC50008`, class `0x764`) is a word of a table of small integers.
+
+C++ cannot use these slots as `virtual` functions (the game's entries are
+4-byte, the mod compiler's are 8-byte). How mods call and override them is
+phase 6 and 10 of the plan: members that read the object's own game vtable.
+
 ## `symbols/` entries
 
 The pilot symbol file gains two kinds. Phase 3 adds `signature`.
@@ -175,11 +241,11 @@ All headers live under `sdk/include/luna/games/<game>/`.
 
 | Header | Holds |
 | --- | --- |
-| `classes.h` | Already done: `.fields` classes and enums |
+| `classes.h` | `.fields` classes and enums, skeletons, and each class's vtable size (`kVtableSlots`) |
 | `types.h` | `types.yaml` enums and structs, in the same style as `classes.h` |
 | `functions.h` | One descriptor per `verified` / `named` function |
 | `globals.h` | One descriptor per `verified` / `named` global |
-| `unsafe.h` | The same for `unknown` declarations, in `Luna::Unsafe::Games::<GAME>`. Included only by mods that opt in |
+| `unsafe.h` | The same for `unknown` declarations (slot functions also get `kSlot` and `kClasses`), in `Luna::Unsafe::Games::<GAME>`. Included only by mods that opt in |
 
 A function descriptor holds the name, status and signature as a type. It holds
 **no address**: the loader resolves the name in the running game's symbol file
@@ -262,6 +328,16 @@ rule names are listed in the script's help.
 4. `T*` is always a 4-byte `Luna::Ptr32<T>`, mod pointers included.
 5. The lint checks every symbol file of the game, so a declaration works in
    every supported version.
+
+Added 2026-12-12 (phase 3):
+
+6. Parents are C++ base classes; class functions will be members (phase 6),
+   and supersede the `Functions::<Class>::<Name>(self, ...)` layout of
+   decision 3 once calls exist.
+7. Undocumented classes are skeletons named `Class_0xNNN`, body opaque.
+8. Every vtable slot a class does not inherit is declared, as an `unknown`
+   function until understood; a virtual is declared once, on the class that
+   introduces its slot.
 
 `Class_Construct` (`0x3DF5AC`) is left out: it dispatches to per-class
 constructors through a jump table, and its full signature needs those
