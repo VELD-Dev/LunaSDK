@@ -94,8 +94,16 @@ with "Automatically start games after boot" off, `Emulator::Load`
 1. Game Patches: untick **LunaModLoader bootstrap** (otherwise `0x10280`
    holds the branch to the cave).
 2. Game's custom configuration, CPU tab: **PPU Decoder → Interpreter
-   (static)**. Global settings, Emulator tab: untick **Automatically start
-   games after boot**.
+   (static)**. Then turn autostart off. The checkbox is on the settings'
+   Debug tab, which RPCS3 hides unless `showDebugTab=true` is set under
+   `[Meta]` in `GuiConfigs/CurrentSettings.ini` (`settings_dialog.cpp`). The
+   simplest route is to close RPCS3 and set, in the game's custom config
+   `custom_configs/config_NPUA80966.yml` (it overrides `config.yml`):
+
+   ```yaml
+   Miscellaneous:
+     Automatically start games after boot: false
+   ```
 3. **View → Show Debugger**. Boot the game: it loads and stays stopped.
 4. In the debugger, select the PPU main thread, press **Ctrl+G**, enter
    `10280`, then **double-click** the line at `0x10280` to set the
