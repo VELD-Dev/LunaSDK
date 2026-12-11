@@ -17,6 +17,49 @@
 
 namespace Luna::Games::ACIT {
 
+struct MobyInstance;
+struct MobyTable;
+
+/// A moby: an object placed in the level. Only the link to its update object and its handle are
+/// declared so far.
+/// Status: named. Evidence: Static analysis: Moby_FromHandle indexes 0x180-byte entries and
+/// compares +0x44 with the handle; the hero lookup returns +0x40; MobyBaseUpdate+0x14 ("Moby
+/// instance" in the .fields) points back to the moby.
+struct MobyInstance {
+    std::uint8_t _pad_0x0[0x40];
+    /// The moby's update object: a class object whose fields are its class's <Class>Settings
+    /// struct (classes.h). The class number is at +4.
+    /// Offset 0x40, IGGGameObjectUpdateSettings*.
+    Luna::Ptr32<IGGGameObjectUpdateSettings> settings;
+    /// This moby's handle. Its low 16 bits are the index in Moby_Table; a handle is valid only
+    /// while this whole value still matches.
+    /// Offset 0x44, u32.
+    std::uint32_t handle;
+    std::uint8_t _pad_0x48[0x138];
+};
+static_assert(offsetof(MobyInstance, settings) == 0x40, "MobyInstance::settings");
+static_assert(offsetof(MobyInstance, handle) == 0x44, "MobyInstance::handle");
+static_assert(sizeof(MobyInstance) == 0x180, "MobyInstance size");
+static_assert(std::is_standard_layout<MobyInstance>::value, "MobyInstance standard layout");
+
+/// The moby array of the current level (global Moby_Table).
+/// Status: named. Evidence: Static analysis: cleared as a 0x80-byte block with lastIndex = -1;
+/// Moby_FromHandle rejects an index greater than lastIndex.
+struct MobyTable {
+    /// Array of mobies, indexed by the low 16 bits of a handle.
+    /// Offset 0x0, MobyInstance*.
+    Luna::Ptr32<MobyInstance> mobies;
+    std::uint8_t _pad_0x4[0x14];
+    /// Highest valid index; -1 when there are no mobies.
+    /// Offset 0x18, s32.
+    std::int32_t lastIndex;
+    std::uint8_t _pad_0x1C[0x64];
+};
+static_assert(offsetof(MobyTable, mobies) == 0x0, "MobyTable::mobies");
+static_assert(offsetof(MobyTable, lastIndex) == 0x18, "MobyTable::lastIndex");
+static_assert(sizeof(MobyTable) == 0x80, "MobyTable size");
+static_assert(std::is_standard_layout<MobyTable>::value, "MobyTable standard layout");
+
 }  // namespace Luna::Games::ACIT
 
 #endif  // LUNA_GAMES_ACIT_TYPES_H

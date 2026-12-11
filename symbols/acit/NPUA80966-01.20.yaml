@@ -76,3 +76,49 @@ symbols:
     address: 0x00EE403C
     status: named
     evidence: "Static analysis: written by Class_RegisterAll"
+
+  # Phase 3: mobies, hero, level. Descriptors found in .opd by their {code, toc}
+  # words (one each). In-game checks: docs/procedures/acit-phase3-symbols.md.
+  - name: Moby_FromHandle
+    kind: function
+    opd: 0x00D0BD38
+    code: 0x004F950C
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x4F950C, TOC}"
+  - name: Hero_Get
+    kind: function
+    opd: 0x00CC5260
+    code: 0x0016ACA8
+    toc: 0x00D34770
+    first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x16ACA8, TOC}"
+  - name: Level_StartGameplay
+    kind: function
+    opd: 0x00CCEF78
+    code: 0x0021703C
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x21703C, TOC}"
+  - name: Level_GetCurrent
+    kind: function
+    opd: 0x00CD34C8
+    code: 0x00299EB8
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x299EB8, TOC}"
+
+  - name: Moby_Table
+    kind: global
+    address: 0x00F5CE00
+    status: named
+    evidence: "Static analysis: read by Moby_FromHandle"
+  - name: Level_Current
+    kind: global
+    address: 0x00EF7D90
+    status: named
+    evidence: "Static analysis: returned by Level_GetCurrent"

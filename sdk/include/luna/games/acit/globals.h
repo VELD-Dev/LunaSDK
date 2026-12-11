@@ -56,6 +56,24 @@ struct LUNA_NAMED ClassTable_Registered {
     using Type = std::uint8_t;
 };
 
+/// The mobies of the current level: array and last valid index.
+/// Status: named. Evidence: Static analysis: read by Moby_FromHandle and about 2300 inlined
+/// copies of it; cleared as a 0x80-byte block with lastIndex = -1 (0x646484, 0x6464DC).
+struct LUNA_NAMED Moby_Table {
+    static constexpr const char* kName = "Moby_Table";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = MobyTable;
+};
+
+/// Number of the current level.
+/// Status: named. Evidence: Static analysis: returned by Level_GetCurrent, read 86 times,
+/// written by the level loader.
+struct LUNA_NAMED Level_Current {
+    static constexpr const char* kName = "Level_Current";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = Level;
+};
+
 }  // namespace Luna::Games::ACIT::Globals
 
 #endif  // LUNA_GAMES_ACIT_GLOBALS_H

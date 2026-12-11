@@ -69,6 +69,58 @@ struct LUNA_NAMED Class_RegisterAll {
     using Signature = void();
 };
 
+/// The moby a handle refers to, or null if it no longer exists. The low 16 bits of the handle
+/// index Moby_Table; the moby is returned only if its `handle` field still equals the whole
+/// handle. Not hookable: the game inlines the same test about 2300 times, so a hook would miss
+/// most lookups.
+/// Status: named. Evidence: Static analysis: bound check against Moby_Table.lastIndex, index *
+/// 0x180 into Moby_Table.mobies, compare with MobyInstance+0x44. The Lua binding is_valid does
+/// the same test.
+/// Callable, not hookable.
+struct LUNA_NAMED Moby_FromHandle {
+    static constexpr const char* kName = "Moby_FromHandle";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    using Signature = Luna::Ptr32<MobyInstance>(Luna::Ptr32<std::uint32_t> handle);
+};
+
+/// Update object of the character player `player` controls (0 = the hero), or null. Reads the
+/// player's entry in the players singleton (0x50 bytes per player) and resolves the character's
+/// handle like Moby_FromHandle, then returns that moby's `settings`.
+/// Status: named. Evidence: Static analysis: 328 callers; the Lua binding get_hero calls it
+/// with 0 and pushes the moby of the result (+0x14, MobyBaseUpdate "Moby instance").
+struct LUNA_NAMED Hero_Get {
+    static constexpr const char* kName = "Hero_Get";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = Luna::Ptr32<IGGGameObjectUpdateSettings>(std::uint32_t player);
+};
+
+/// Runs once per level load, after the level data is in memory: applies the spawn rules,
+/// collects gravity clues and starts gameplay systems. A postfix hook here is the level-load
+/// event; Level_GetCurrent already gives the new level.
+/// Status: named. Evidence: Static analysis: state 5 of the level-load state machine
+/// (0x32AD34), after state 4 waits for the data; also called by the loader loop 0x217DB8.
+struct LUNA_NAMED Level_StartGameplay {
+    static constexpr const char* kName = "Level_StartGameplay";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void();
+};
+
+/// Number of the current level (Level_Current). A 6-instruction getter: read the global instead
+/// of hooking it.
+/// Status: named. Evidence: Static analysis: returns Level_Current; the Lua binding get_level
+/// calls it, and the level loader compares it with 0xC (AgorianArena in the .fields Level
+/// enum).
+/// Callable, not hookable.
+struct LUNA_NAMED Level_GetCurrent {
+    static constexpr const char* kName = "Level_GetCurrent";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    using Signature = Level();
+};
+
 }  // namespace Luna::Games::ACIT::Functions
 
 #endif  // LUNA_GAMES_ACIT_FUNCTIONS_H

@@ -54,3 +54,31 @@ PRX-related `sysPrxForUser` imports, names checked by recomputing each NID
 module therefore needs the LV2 syscall directly, or an import added by the
 bootstrap. Three `sysPrxForUser` NIDs remain unnamed: `0x2C847572`,
 `0x4643BA6E`, `0x96328741`.
+
+## Phase 3 findings (static analysis, 2026-12-11)
+
+Declared in `decls/acit/` and `symbols/acit/NPUA80966-01.20.yaml` with status
+`named`; the in-game checks are in
+[procedures/acit-phase3-symbols.md](procedures/acit-phase3-symbols.md).
+
+| What | Where | Notes |
+| --- | --- | --- |
+| Moby array | `Moby_Table` `0xF5CE00` (`MobyTable`, 0x80 bytes) | `+0x0` array of 0x180-byte `MobyInstance`, `+0x18` last valid index (-1 = empty) |
+| Moby → update object | `MobyInstance+0x40` | The class object; its fields are the `.fields` offsets. Back link: `MobyBaseUpdate+0x14` |
+| Handle → moby | `Moby_FromHandle` `0x4F950C` | Low 16 bits index the array; valid only if `+0x44` equals the handle. Inlined about 2300 times |
+| Hero | `Hero_Get` `0x16ACA8` | Player entries are 0x50 bytes in the players singleton (`0xEE7600`) |
+| Level load | `Level_StartGameplay` `0x21703C` | State 5 of the level-load state machine `0x32AD34`, after the data is in |
+| Current level | `Level_Current` `0xEF7D90` | `Level` enum of the `.fields` |
+
+Assumptions of the plan:
+
+| Assumption | Static result | In game |
+| --- | --- | --- |
+| Settings used in place | Holds so far: `.fields` offsets are the update object's offsets (class number at +4, moby at +0x14 are themselves `.fields` fields) | Procedure step 5 |
+| Class table holds update functions | Holds, through vtables: the 1204 classes with a vtable all have it in writable data (`0xC20448`–`0xC5C7CF`); slot 6 is Update (set in 1141). 151 of 180 named `*_Update` are reached only through vtables; the other direct calls are mostly a child's Update calling its parent's | Procedure step 4 |
+| Script functions have plain-text names | Holds: 71 `{const char* name, OPD}` tables (Lua base library, Scaleform, and the game's: e.g. `"get_hero"` at `0xC8D818`); 1101 entries match a `lua_<name>` function | Static data, no check needed |
+
+Consequences for phase 5: a vtable entry is a 4-byte OPD pointer in writable
+data, so a table hook needs no code write. It replaces one class's slot: the
+game's virtual calls on that class go through it, but a subclass calling the
+parent's Update directly does not. A code hook on the function catches both.

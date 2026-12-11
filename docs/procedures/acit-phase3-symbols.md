@@ -1,0 +1,101 @@
+# ACIT phase 3 symbols: verification in RPCS3
+
+What this checks: the phase 3 declarations that are `named` (static analysis)
+in `decls/acit/` and `symbols/acit/NPUA80966-01.20.yaml`, and two of the
+plan's assumptions. Each step says what to read and what to expect; report the
+values you see, and the declarations whose step passes become `verified`.
+
+Setup: game NPUA80966 01.20, same RPCS3 as phase 0 (Flatpak), PPU decoder set
+to **Interpreter** (breakpoints need it). The LunaModLoader patch can stay on.
+All values are 32-bit big-endian words. "Read X" means: open the memory viewer
+(**Utilities → Memory Viewer**, or from the debugger), go to address X, read the
+word there.
+
+Write down, for every step, the numbers you read. Steps 1–3 are required; 4
+and 5 test the plan's assumptions.
+
+## 1. Moby table (`Moby_Table`, `MobyInstance`)
+
+1. Load a save and wait until you control Ratchet in a level. Note the level.
+2. Pause emulation.
+3. Read `0xF5CE00` → call it **P** (the moby array; expected: non-zero).
+4. Read `0xF5CE18` → **N** (last valid index; expected: positive, not
+   `0xFFFFFFFF`).
+5. For i = 0, 1, 2: the moby is at **P + i × 0x180**. Read its word at
+   `+0x44` (handle). Expected: the **low 16 bits equal i** (e.g. `0x0123_0001`
+   for i = 1; the high bits can be anything). If one is 0, that slot is empty: try the next i.
+6. For one of those mobies, read `+0x40` → **O** (its update object), then read
+   **O + 4**. Expected: a class number below `0x8BF`.
+   Then read **O + 0x14**. Expected: equal to the moby's own address
+   (P + i × 0x180), when the class derives from MobyBaseUpdate (`0x47`).
+
+Passes if 3–6 hold: `Moby_Table`, `MobyTable`, `MobyInstance` become verified.
+
+## 2. Hero (`Hero_Get`)
+
+1. In a level, open the debugger and set a breakpoint on **`0x16ACA8`**
+   (`Hero_Get`). Resume.
+2. Expected: it hits almost immediately (hundreds of callers), with **r3 = 0**
+   most of the time (player 0).
+3. Set a second breakpoint on **`0x16ACF0`** (its `blr`) and resume. At that
+   hit, **r3 = H**, the hero's update object (non-zero).
+4. Remove both breakpoints. Read **H + 4** (class number: write it down; it is
+   the hero class) and **H + 0x14** → **M**. Read **M + 0x40**.
+   Expected: **M + 0x40 = H** (the moby points back to the object).
+
+Passes if 2–4 hold: `Hero_Get` becomes verified.
+
+## 3. Level load (`Level_StartGameplay`, `Level_GetCurrent`, `Level_Current`)
+
+1. From a level, set a breakpoint on **`0x21703C`** (`Level_StartGameplay`)
+   and resume. Expected: **no hit** while you play (it is not per frame).
+2. Travel to another level (ship, or reload a save in another level).
+   Expected: **exactly one hit** during the load, before you get control.
+3. At that hit, read **`0xEF7D90`** (`Level_Current`). Expected: the number of
+   the level you are going to, as in the `Level` enum (`classes.h`): e.g.
+   ZolarForest = 2, AxiomCity = 8, Tombli = 0xD, GreatClockA = 1.
+4. Optional: breakpoint on **`0x299EB8`** (`Level_GetCurrent`) hits often; at
+   its `blr` (`0x299ECC`), r3 equals the word at `0xEF7D90`.
+
+Passes if 1–3 hold: `Level_StartGameplay`, `Level_Current` become verified
+(`Level_GetCurrent` too if step 4 is done).
+
+## 4. Assumption: Update is called through the vtable
+
+1. In a level, set a breakpoint on **`0x1DF714`** (`HERO_HeroCharacter_Update`
+   in Ghidra, the hero class's vtable slot 6). Expected: it hits **every frame**.
+2. At the hit, note **LR**. Open the disassembly at **LR − 4**.
+   Expected: the instruction there is **`bctrl`** (an indirect call, as a
+   vtable call is), not `bl 0x1df714`.
+3. Read the object's vtable: **r3** is the object; read **r3 + 0** → **V**
+   (vtable), then **V + 0x18** (slot 6) → an OPD address **D**; read **D**.
+   Expected: `0x001DF714`.
+
+Passes if 1–3 hold: the "class table holds update functions" assumption is
+confirmed in game (as vtable slot 6, reachable from the class table), so table
+hooks are possible.
+
+## 5. Assumption: settings are used in place
+
+Uses the hero object **H** from step 2, or any update object **O** from step 1.
+
+1. Read **H + 4** (class number). In `sdk/include/luna/games/acit/classes.h`,
+   find the struct whose `kClassNumber` is that number, or one of its parents
+   (`using Parent`), and pick a non-runtime field (no `ReadOnly`) with a known
+   value: a float such as a speed or a range is easiest.
+2. Read **H + that field's offset** (the `static_assert(offsetof(...))` line
+   gives it). Expected: a plausible value (a float, not garbage), and, if you
+   have the level open in ReLunacy, the same value as the instance shows there.
+
+Passes if the values match: the "load-in-place" assumption holds (one struct
+per class, no disk/memory conversion).
+
+## Results
+
+| Step | Date | Values read | Result |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |

@@ -31,3 +31,17 @@ globals:
     type: "u8"
     doc: "Set to 1 by Class_RegisterAll once the class table is filled."
     evidence: "Static analysis: written by Class_RegisterAll, tested by Class_SizeOf and Class_VtableOf."
+
+  - name: Moby_Table
+    status: named
+    type: "MobyTable"
+    doc: "The mobies of the current level: array and last valid index."
+    evidence: >-
+      Static analysis: read by Moby_FromHandle and about 2300 inlined copies of
+      it; cleared as a 0x80-byte block with lastIndex = -1 (0x646484, 0x6464DC).
+
+  - name: Level_Current
+    status: named
+    type: "Level"
+    doc: "Number of the current level."
+    evidence: "Static analysis: returned by Level_GetCurrent, read 86 times, written by the level loader."

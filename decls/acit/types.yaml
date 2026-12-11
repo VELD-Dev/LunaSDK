@@ -3,4 +3,37 @@
 game: acit
 
 enums: []
-structs: []
+
+structs:
+  - name: MobyInstance
+    status: named
+    size: 0x180
+    fields:
+      - offset: 0x40
+        type: "IGGGameObjectUpdateSettings*"
+        name: settings
+        doc: >-
+          The moby's update object: a class object whose fields are its class's
+          <Class>Settings struct (classes.h). The class number is at +4.
+      - offset: 0x44
+        type: u32
+        name: handle
+        doc: "This moby's handle. Its low 16 bits are the index in Moby_Table; a handle is valid only while this whole value still matches."
+    doc: >-
+      A moby: an object placed in the level. Only the link to its update
+      object and its handle are declared so far.
+    evidence: >-
+      Static analysis: Moby_FromHandle indexes 0x180-byte entries and compares
+      +0x44 with the handle; the hero lookup returns +0x40; MobyBaseUpdate+0x14
+      ("Moby instance" in the .fields) points back to the moby.
+
+  - name: MobyTable
+    status: named
+    size: 0x80
+    fields:
+      - { offset: 0x0, type: "MobyInstance*", name: mobies, doc: "Array of mobies, indexed by the low 16 bits of a handle." }
+      - { offset: 0x18, type: s32, name: lastIndex, doc: "Highest valid index; -1 when there are no mobies." }
+    doc: "The moby array of the current level (global Moby_Table)."
+    evidence: >-
+      Static analysis: cleared as a 0x80-byte block with lastIndex = -1;
+      Moby_FromHandle rejects an index greater than lastIndex.

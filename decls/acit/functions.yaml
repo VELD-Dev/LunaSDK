@@ -49,3 +49,55 @@ functions:
     evidence: >-
       Static analysis. Emulating its 23 callees gives the class table that was
       then verified in RPCS3 (symbols/acit/NPUA80966-01.20-classes.csv).
+
+  # Phase 3: mobies, hero, level (static analysis 2026-12-11; in-game checks in
+  # docs/procedures/acit-phase3-symbols.md).
+  - name: Moby_FromHandle
+    status: named
+    signature: "MobyInstance* (u32* handle)"
+    hookable: false
+    doc: >-
+      The moby a handle refers to, or null if it no longer exists. The low 16
+      bits of the handle index Moby_Table; the moby is returned only if its
+      `handle` field still equals the whole handle. Not hookable: the game
+      inlines the same test about 2300 times, so a hook would miss most lookups.
+    evidence: >-
+      Static analysis: bound check against Moby_Table.lastIndex, index * 0x180
+      into Moby_Table.mobies, compare with MobyInstance+0x44. The Lua binding
+      is_valid does the same test.
+
+  - name: Hero_Get
+    status: named
+    signature: "IGGGameObjectUpdateSettings* (u32 player)"
+    hookable: true
+    doc: >-
+      Update object of the character player `player` controls (0 = the hero),
+      or null. Reads the player's entry in the players singleton (0x50 bytes per
+      player) and resolves the character's handle like Moby_FromHandle, then
+      returns that moby's `settings`.
+    evidence: >-
+      Static analysis: 328 callers; the Lua binding get_hero calls it with 0 and
+      pushes the moby of the result (+0x14, MobyBaseUpdate "Moby instance").
+
+  - name: Level_StartGameplay
+    status: named
+    signature: "void ()"
+    hookable: true
+    doc: >-
+      Runs once per level load, after the level data is in memory: applies the
+      spawn rules, collects gravity clues and starts gameplay systems. A
+      postfix hook here is the level-load event; Level_GetCurrent already gives
+      the new level.
+    evidence: >-
+      Static analysis: state 5 of the level-load state machine (0x32AD34), after
+      state 4 waits for the data; also called by the loader loop 0x217DB8.
+
+  - name: Level_GetCurrent
+    status: named
+    signature: "Level ()"
+    hookable: false
+    doc: "Number of the current level (Level_Current). A 6-instruction getter: read the global instead of hooking it."
+    evidence: >-
+      Static analysis: returns Level_Current; the Lua binding get_level calls it,
+      and the level loader compares it with 0xC (AgorianArena in the .fields
+      Level enum).
