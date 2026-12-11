@@ -84,8 +84,8 @@ level when `sys_tty_write` is called; that dump is not a crash.
 
 ## Symbol verification (optional)
 
-`process_entry` in `symbols/acit/NPUA80966-01.20.yaml` is `named`. This check
-promotes it to `verified`. RPCS3 behaviours below are from its source
+`process_entry` in `symbols/acit/NPUA80966-01.20.yaml` was `named`; this check
+promoted it to `verified` on 2026-12-11 (see Results). RPCS3 behaviours below are from its source
 (master, 2026-12-11): `ppu_breakpoint` (`rpcs3/Emu/Cell/PPUThread.cpp`)
 refuses breakpoints under the LLVM recompiler and on unmapped addresses;
 with "Automatically start games after boot" off, `Emulator::Load`
@@ -128,3 +128,4 @@ SELF, as RPCS3 requires too.
 | 2026-12-10 | Flatpak | Patch applied, bootstrap ran; load failed `CELL_ENOENT`: `/dev_hdd0/tmp` is emptied at boot. Loader moved to `USRDIR`. |
 | 2026-12-11 | Flatpak | Load failed `Failed to decrypt file`: RPCS3 needs a SELF. Modules now wrapped with `fself`. |
 | 2026-12-11 | Flatpak | **All items observed.** 3: `Library LunaHello (rtoc=0x1228068)`, `[module_start]` at `0x1220028`, `[module_stop]` at `0x1220030`. 4: both start calls. 5: `[LunaSDK] hello from a GCC-built PRX`. 6: the game boots and plays normally. **RPCS3 half of the phase 0 criterion met.** |
+| 2026-12-11 | Flatpak | Symbol check: breakpoint on `0x10280` hit with CIA = CTR = `0x10280`, `li r2,0`, r8 = `0xCA6B58` → `{0x10280, 0xD34770}`, r2 = `0xD34770`, LR `0x116015C` in liblv2. `process_entry` → `verified`. |

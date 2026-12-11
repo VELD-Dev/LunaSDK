@@ -1,6 +1,7 @@
 # Symbol database: Ratchet & Clank Future: A Crack in Time, NPUA80966 01.20.
 # Phase 0 subset; the full format is settled in phase 3 (docs/pilot.md).
-# Status: named = from static analysis, not yet checked in the RPCS3 debugger.
+# Status: named = from static analysis, not yet checked in the RPCS3 debugger;
+#         verified = checked in the RPCS3 debugger (date and evidence given).
 game: acit
 title: "Ratchet & Clank Future: A Crack in Time"
 title_id: NPUA80966
@@ -15,5 +16,6 @@ symbols:
     code: 0x00010280         # opd[0]
     toc: 0x00D34770          # opd[1]
     first_insn: 0x38400000   # li r2, 0 (displaced by the bootstrap)
-    status: named
+    status: verified
     evidence: "ELF header e_entry and the descriptor it points to"
+    verified: "2026-12-11, RPCS3 debugger, patch off, interpreter: breakpoint on 0x10280 hit with CIA=CTR=0x10280, insn li r2,0, r8=0xCA6B58 -> {0x10280, 0xD34770}, r2=0xD34770, LR in liblv2 (0x116015C), no game code before (docs/procedures/phase0-hello-world.md)"
