@@ -11,6 +11,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/sdk/cmake")
 include(LunaPython)
 enable_testing()
 
+add_subdirectory(sdk)
 add_subdirectory(tests/host)
 
 if(LUNA_PPU)

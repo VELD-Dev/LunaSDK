@@ -1,0 +1,70 @@
+# Working in CLion
+
+LunaSDK is a CMake project, and the project model comes from
+`CMakePresets.json`. `.idea/` is not committed, so the setup below is done once
+per machine.
+
+## Profiles
+
+CLion imports each CMake preset as a profile. It also creates its own "Debug"
+profile, which builds in `cmake-build-debug/`.
+
+1. Open **Settings → Build, Execution, Deployment → CMake**.
+2. Enable **host** and your PPU preset (see below).
+3. Disable or delete **Debug**: it is a plain host build that duplicates `host`.
+
+What each configuration contains:
+
+| Profile | Code CLion can index | Needs |
+| --- | --- | --- |
+| `host` | SDK headers (`sdk/include`, through `luna_sdk_headers`), Python tests as CTest | Python 3.9+ with PyYAML |
+| PPU | the above, plus the loader bootstrap (`.S`), PRX modules (`tests/ingame`), and in-game tests | `PS3DEV` |
+
+Use the PPU profile for loader and module code: in `host`, PSL1GHT headers and
+`ppu-gcc` do not exist, so those files are not part of any target.
+
+## The PPU profile: `CMakeUserPresets.json`
+
+The `ppu` preset reads `PS3DEV` from the environment, and CLion usually does
+not have it. Put a local preset in `CMakeUserPresets.json` at the repository
+root. Git ignores it.
+
+```json
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "ppu-local",
+      "displayName": "PS3 PPU (this machine)",
+      "inherits": "ppu",
+      "binaryDir": "${sourceDir}/build/ppu-local",
+      "cacheVariables": { "PS3DEV": "/path/to/ps3dev" }
+    }
+  ],
+  "buildPresets": [ { "name": "ppu-local", "configurePreset": "ppu-local" } ],
+  "testPresets": [
+    { "name": "ppu-local", "configurePreset": "ppu-local", "output": { "outputOnFailure": true } }
+  ]
+}
+```
+
+Its own `binaryDir` matters. A build directory remembers the Python command
+found when it was configured. `build/ppu`, when configured inside the ps3dev
+distrobox, holds `distrobox-host-exec python3`, which fails outside the
+container. CLion runs on the host, so give it a directory configured on the
+host.
+
+## Tests
+
+**Run → Edit Configurations → + → CTest Application** runs the CTests of the
+selected profile. Single Python tests also run from the editor once a Python
+interpreter is set (Python plugin). Mark `tools/fieldslint` and
+`tools/headergen` as source roots so that `import fields` resolves.
+
+## Generated files
+
+`sdk/include/luna/games/*/classes.h` is generated (`docs/headergen.md`). Edits
+there are overwritten, and `headergen.up_to_date` fails until they are undone.
+
+- To fix a class name's spelling, edit `tools/headergen/names/<game>.csv`.
+- To fix anything else about a field, fix the `.fields` upstream.
