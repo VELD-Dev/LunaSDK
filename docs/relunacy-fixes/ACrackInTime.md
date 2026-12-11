@@ -4,8 +4,9 @@ These are fixes to send upstream to ReLunacy. The `.fields` are never edited in
 this repository (rule 3). They apply to `dev` @ `41abc8d`, the pinned commit.
 
 The evidence comes from the EBOOT of NPUA80966 01.20, studied in Ghidra on
-2026-12-11. That is static analysis only: none of it has been checked in the
-RPCS3 debugger yet. Function names such as `PathFollower_Init` are the ones in
+2026-12-11. The class table (parents and sizes) was then verified in RPCS3
+(`docs/procedures/acit-class-table.md`). The rest, how class methods use each
+offset, is static analysis. Function names such as `PathFollower_Init` are the ones in
 the shared Ghidra project.
 
 ## The class table
@@ -192,6 +193,6 @@ For ACIT, the heuristic is wrong in the 3 cases the EBOOT can decide.
 
 Breakpoints in the RPCS3 debugger will confirm:
 
-- The three arrays and `Class_SizeOf`: `docs/procedures/acit-class-table.md`.
+- ~~The three arrays and `Class_SizeOf`~~: verified 2026-12-11 (`docs/procedures/acit-class-table.md`).
 - `0x2BA648` writing `0xD28` when a level calls `npc_vorselon_set_visible`.
 - The meaning of `0x54A`, `0x54C` and `0x550` in a level with a path follower.

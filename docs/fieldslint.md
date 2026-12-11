@@ -88,7 +88,7 @@ script. Tables live next to the symbols of their version:
 
 | Game | Table |
 | --- | --- |
-| A Crack in Time NPUA80966 01.20 | `symbols/acit/NPUA80966-01.20-classes.csv` (1858 classes, status named) |
+| A Crack in Time NPUA80966 01.20 | `symbols/acit/NPUA80966-01.20-classes.csv` (1858 classes, verified in RPCS3) |
 
 ```sh
 python3 tools/fieldslint/fieldslint.py --missing-classes \

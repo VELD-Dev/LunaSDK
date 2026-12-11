@@ -1,6 +1,8 @@
 # Class table of A Crack in Time, NPUA80966 01.20 (EBOOT SHA-1 4bd056916d41d060ea784c9bfd6790af56c71ed3).
 # Dumped 2026-12-11 by tools/ghidra/LunaClassTable.java: emulation of the registration functions
-# called by Class_RegisterAll (0x3DF404). Status: named (static analysis, not yet checked in RPCS3).
+# called by Class_RegisterAll (0x3DF404). Status: verified 2026-12-11 in RPCS3
+# (docs/procedures/acit-class-table.md): 14 parent/size words of the running game and 2 Class_SizeOf
+# returns (0x5A4 -> 0x290, 0x869 -> 0x1AC0) match.
 # Arrays (0x8BF entries, .bss): sizes 0xEDD73C, parents 0xEDFA3C, vtables 0xEE1D3C.
 # Columns: class number, parent (-1 = none), instance size, vtable (0 = not a constant at registration).
 # Only registered numbers are listed. Used by fieldslint --class-table.
