@@ -60,6 +60,11 @@ Naming:
 2. In Ghidra, run `LunaImport.java` with that path. It renames the functions
    (creating class namespaces), labels the globals, writes the plate comments
    and adds the `LUNA` marks. Unknown (`sub_`) declarations are left out.
+   It also labels the vtable of every `.fields` class (`Ratchet::vtable`, from
+   the class table next to the symbol file) and names `Class::Update` the
+   function in vtable slot 6 when the class does not inherit it from its
+   parent. That second rename only touches functions that still have Ghidra's
+   default name, and adds no `LUNA` tag: these are not declarations.
 
 Exporting right after an import gives back the same entries: the merge then
 reports nothing added and no conflict. This was checked on ACIT 01.20

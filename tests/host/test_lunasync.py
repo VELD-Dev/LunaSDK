@@ -155,5 +155,18 @@ class Merge(unittest.TestCase):
         self.assertIn("Hookable: no", p["functions"][0]["comment"])
 
 
+class ClassPlan(unittest.TestCase):
+    def test_named_classes_with_parent_vtable(self):
+        tmp = pathlib.Path(tempfile.mkdtemp()) / "t-classes.csv"
+        tmp.write_text("# comment\nnumber,parent,size,vtable\n0x6,-1,0x8,0xC21600\n"
+                       "0x47,0x6,0x20,0xC22000\n0x48,0x47,0x30,0x0\n0x337,0x47,0x160,0xC45230\n")
+        table = S.read_class_table(str(tmp))
+        self.assertEqual(table[0x337], (0x47, 0x160, 0xC45230))
+        plan = S.class_plan(table, {0x6: "Base", 0x47: "Mid", 0x48: "NoVtable", 0x337: "Leaf"})
+        self.assertEqual([(c["name"], c["parent_vtable"]) for c in plan],
+                         [("Base", 0), ("Mid", 0xC21600), ("Leaf", 0xC22000)])
+        self.assertEqual(plan[2]["parent_name"], "Mid")
+
+
 if __name__ == "__main__":
     unittest.main()

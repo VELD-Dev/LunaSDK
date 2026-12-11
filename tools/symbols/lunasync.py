@@ -11,7 +11,8 @@ Usage:
       with no decls equivalent, no doc or evidence) is reported and skipped.
   lunasync.py plan --game GAME --symbols SYMBOLS.yaml -o PLAN.json
       What tools/ghidra/LunaImport.java applies to Ghidra: the name, address
-      and comment of every named or verified declaration.
+      and comment of every named or verified declaration, and the vtable of
+      every .fields class from the class table (SYMBOLS with -classes.csv).
 
 Ghidra side conventions (docs/ghidra-sync.md):
   - exported: functions tagged LUNA, data with a bookmark of category LUNA;
@@ -278,6 +279,39 @@ def plan(d: D.Decls, symbols: dict) -> dict:
     return out
 
 
+def read_class_table(path: str) -> dict[int, tuple[int, int, int]]:
+    """number -> (parent or -1, size, vtable) from a <version>-classes.csv."""
+    table = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith("#") or line.startswith("number") or not line.strip():
+                continue
+            number, parent, size, vtable = (int(x, 0) for x in line.strip().split(","))
+            table[number] = (parent, size, vtable)
+    return table
+
+
+def class_plan(table: dict[int, tuple[int, int, int]], names: dict[int, str]) -> list[dict]:
+    """The classes with a name and a vtable, with their parent's vtable (0 if
+    none) so the import can tell a class's own functions from inherited ones."""
+    out = []
+    for number, (parent, size, vtable) in sorted(table.items()):
+        if number not in names or not vtable:
+            continue
+        pv = table.get(parent, (0, 0, 0))[2] if parent >= 0 else 0
+        out.append({"number": number, "name": names[number], "size": size, "vtable": vtable,
+                    "parent": parent, "parent_name": names.get(parent, ""), "parent_vtable": pv})
+    return out
+
+
+def class_names_for(game: str) -> dict[int, str]:
+    """number -> ClassNumber name (classes.h), for the .fields classes."""
+    import headergen as H
+    gen = H.class_generator(game)
+    gen.generate()
+    return {lay.cls.number: lay.struct[:-len("Settings")] for lay in gen.layouts.values()}
+
+
 def known_for(game: str) -> D.Known:
     import headergen as H
     gen = H.class_generator(game)
@@ -310,8 +344,12 @@ def main(argv: list[str] | None = None) -> int:
     symbols = yaml.safe_load(sym_text) or {}
 
     if args.cmd == "plan":
+        out = plan(d, symbols)
+        table_path = args.symbols[:-len(".yaml")] + "-classes.csv"
+        if os.path.exists(table_path):
+            out["classes"] = class_plan(read_class_table(table_path), class_names_for(args.game))
         with open(args.output, "w", encoding="utf-8") as fh:
-            json.dump(plan(d, symbols), fh, indent=1)
+            json.dump(out, fh, indent=1)
             fh.write("\n")
         return 0
 
