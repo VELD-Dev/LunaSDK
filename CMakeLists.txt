@@ -12,6 +12,7 @@ include(LunaPython)
 enable_testing()
 
 add_subdirectory(sdk)
+add_subdirectory(tools)
 add_subdirectory(tests/host)
 
 if(LUNA_PPU)

@@ -63,6 +63,23 @@ distrobox, holds `distrobox-host-exec python3`, which fails outside the
 container. CLion runs on the host, so give it a directory configured on the
 host.
 
+## Tasks
+
+Developer tasks are CMake targets (`tools/CMakeLists.txt`), so they show up in
+the target list of the run configuration selector, next to the build targets.
+They also run from a terminal: `cmake --build --preset host -t <target>`.
+None is part of the default build.
+
+| Target | Does |
+| --- | --- |
+| `headergen` | Regenerates `sdk/include/luna/games/*/classes.h` (`docs/headergen.md`). |
+| `fieldslint` | Lints the pinned ReLunacy `.fields`, warnings included (`docs/fieldslint.md`). |
+| `ps3dev-image` | Builds the toolchain container image (podman or docker). |
+| `ps3dev-toolchain` | Builds the pinned PS3 toolchain into `LUNA_TOOLCHAIN_DIR` (default `~/ps3dev`) inside that image; 30-90 min. Then use that directory as `PS3DEV`. |
+| `update-fixtures` | PPU profile only: refreshes `tests/host/fixtures/hello.{elf,sprx}`. |
+
+The container targets exist only when podman or docker is found.
+
 ## Tests
 
 **Run → Edit Configurations → + → CTest Application** runs the CTests of the

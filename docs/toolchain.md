@@ -20,6 +20,9 @@ distrobox create --image localhost/ps3dev --name ps3dev
 distrobox enter ps3dev -- tools/ps3dev/build-toolchain.sh ~/ps3dev   # 30-90 min
 ```
 
+From an IDE or CMake, the `ps3dev-image` and `ps3dev-toolchain` targets do the
+same, without distrobox (`docs/clion.md`, "Tasks").
+
 `build-toolchain.sh` checks out ps3toolchain at the pinned commit and builds
 it into `PS3DEV`. ps3toolchain checks GCC, binutils and newlib against SHA-256,
 but fetches PSL1GHT and ps3libraries from their `master` branch. The script
