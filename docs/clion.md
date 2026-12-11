@@ -20,6 +20,15 @@ What each configuration contains:
 | `host` | SDK headers (`sdk/include`, through `luna_sdk_headers`), Python tests as CTest | Python 3.9+ with PyYAML |
 | PPU | the above, plus the loader bootstrap (`.S`), PRX modules (`tests/ingame`), and in-game tests | `PS3DEV` |
 
+A preset is only loaded once its profile is enabled in Settings (the profile
+switcher alone does not load it). After enabling one, run **Tools → CMake →
+Reset Cache and Reload Project**. Then pick the profile in the editor's context
+switcher (bottom right). The CMake tool window shows each profile's configure
+output; a profile without it was never loaded.
+
+The presets pin the generator (Unix Makefiles). CMake refuses to reuse a build
+directory with another generator, and CLion would otherwise pick Ninja.
+
 Use the PPU profile for loader and module code: in `host`, PSL1GHT headers and
 `ppu-gcc` do not exist, so those files are not part of any target.
 

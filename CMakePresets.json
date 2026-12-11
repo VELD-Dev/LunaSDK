@@ -6,13 +6,15 @@
       "name": "host",
       "displayName": "Host tools and tests",
       "description": "Python tools and host tests; no PS3 toolchain needed.",
-      "binaryDir": "${sourceDir}/build/host"
+      "binaryDir": "${sourceDir}/build/host",
+      "generator": "Unix Makefiles"
     },
     {
       "name": "ppu",
       "displayName": "PS3 PPU (PSL1GHT)",
       "description": "PRX modules, bootstrap and RPCS3 patch. Needs PS3DEV (docs/toolchain.md).",
       "binaryDir": "${sourceDir}/build/ppu",
+      "generator": "Unix Makefiles",
       "toolchainFile": "${sourceDir}/sdk/cmake/ps3-ppu.toolchain.cmake"
     }
   ],
