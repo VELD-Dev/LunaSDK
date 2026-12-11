@@ -81,18 +81,28 @@ hooks are possible.
 
 ## 5. Assumption: settings are used in place
 
-Uses the hero object **H** from step 2, or any update object **O** from step 1.
+The hero is a poor subject: its `.fields` fields are runtime state. Use a
+level-placed object instead, whose values come from the level file:
+`SimplePathFollower` (class `0x337`, seen in step 1), with two floats set in
+the level data (`classes.h`, `SimplePathFollowerSettings`):
+`+0x130` "Speed-like value" and `+0x14C` "Angle-like value".
 
-1. Read **H + 4** (class number). In `sdk/include/luna/games/acit/classes.h`,
-   find the struct whose `kClassNumber` is that number, or one of its parents
-   (`using Parent`), and pick a non-runtime field (no `ReadOnly`) with a known
-   value: a float such as a speed or a range is easiest.
-2. Read **H + that field's offset** (the `static_assert(offsetof(...))` line
-   gives it). Expected: a plausible value (a float, not garbage), and, if you
-   have the level open in ReLunacy, the same value as the instance shows there.
+1. In a level (Zolar Forest is fine), pause and walk the moby table as in
+   step 1: for i = 0, 1, 2…, read the update object O = word at
+   P + i × 0x180 + 0x40, then O + 4. Stop at the first objects whose class
+   number is `0x337`; take two or three of them.
+2. For each, read **O + 0x130** and **O + 0x14C** (32-bit floats: the
+   memory viewer may show them as hex; e.g. `3F800000` = 1.0,
+   `40A00000` = 5.0, `00000000` = 0.0).
+3. Open the same level in ReLunacy and list its SimplePathFollower instances
+   with their "Speed-like value" and "Angle-like value".
+   Expected: each pair you read appears in ReLunacy (the moby order may
+   differ from ReLunacy's, so compare the values, not the positions).
 
-Passes if the values match: the "load-in-place" assumption holds (one struct
-per class, no disk/memory conversion).
+Passes if the values match: the "load-in-place" assumption holds (the
+`.fields` offsets are the object's offsets, with no disk/memory conversion).
+If ReLunacy is not at hand, plausible floats (not huge or `NaN`, the same
+for objects that move alike) are a weaker pass: note it as such.
 
 ## Results
 
