@@ -67,7 +67,7 @@ functions:
       is_valid does the same test.
 
   - name: Hero_Get
-    status: named
+    status: verified
     signature: "IGGGameObjectUpdateSettings* (u32 player)"
     hookable: true
     doc: >-
@@ -78,6 +78,7 @@ functions:
     evidence: >-
       Static analysis: 328 callers; the Lua binding get_hero calls it with 0 and
       pushes the moby of the result (+0x14, MobyBaseUpdate "Moby instance").
+      2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 2): breakpoint hit with r3 = 0; returned 0x49170480, an object of class 0xF7 (Ratchet) with vtable 0xC30818 as in the class table, whose moby (+0x14) points back to it at +0x40.
 
   - name: Level_StartGameplay
     status: named

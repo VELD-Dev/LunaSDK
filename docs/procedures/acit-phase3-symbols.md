@@ -62,14 +62,18 @@ Passes if 1–3 hold: `Level_StartGameplay`, `Level_Current` become verified
 
 ## 4. Assumption: Update is called through the vtable
 
-1. In a level, set a breakpoint on **`0x1DF714`** (`HERO_HeroCharacter_Update`
-   in Ghidra, the hero class's vtable slot 6). Expected: it hits **every frame**.
+The hero is class `0xF7` "Ratchet" (step 2), vtable `0xC30818`. Its slot 6
+holds `.opd` `0xCC5790` → code **`0x1705C4`**, Ratchet's own Update. (Do not
+use `0x1DF714`, HERO_HeroCharacter's Update: Ratchet's Update calls it
+directly with `bl`, so its caller is not the virtual dispatch.)
+
+1. In a level, set a breakpoint on **`0x1705C4`**. Expected: it hits
+   **every frame**, with **r3 = H** (the hero object of step 2).
 2. At the hit, note **LR**. Open the disassembly at **LR − 4**.
    Expected: the instruction there is **`bctrl`** (an indirect call, as a
-   vtable call is), not `bl 0x1df714`.
-3. Read the object's vtable: **r3** is the object; read **r3 + 0** → **V**
-   (vtable), then **V + 0x18** (slot 6) → an OPD address **D**; read **D**.
-   Expected: `0x001DF714`.
+   vtable call is), not a `bl`.
+3. Read **r3 + 0** → **V** (expected `0x00C30818`), then **V + 0x18** (slot 6)
+   → **D** (expected `0x00CC5790`), then **D** → expected `0x001705C4`.
 
 Passes if 1–3 hold: the "class table holds update functions" assumption is
 confirmed in game (as vtable slot 6, reachable from the class table), so table
@@ -95,7 +99,7 @@ per class, no disk/memory conversion).
 | Step | Date | Values read | Result |
 | --- | --- | --- | --- |
 | 1 | 2026-12-11 | P = `0x49620D00`, N = `0x57F`; i = 0, 1, 2: handles `0x00010000`, `0x00020001`, `0x00030002`; O + 4 = `0x337` (SimplePathFollower, vtable `0xC45230` at O + 0 as in the class table); O + 0x14 = `0x49620D00`, `0x49620E80`, `0x49621000` | Pass |
-| 2 | | | |
+| 2 | 2026-12-11 | r3 = 0 on entry; at `blr` H = `0x49170480`; H + 0 = `0x00C30818`, H + 4 = `0xF7` (Ratchet, vtable `0xC30818` as in the class table); H + 0x14 = M = `0x49690780`; M + 0x40 = `0x49170480` = H | Pass |
 | 3 | | | |
 | 4 | | | |
 | 5 | | | |

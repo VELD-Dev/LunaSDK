@@ -87,11 +87,14 @@ struct LUNA_NAMED Moby_FromHandle {
 /// Update object of the character player `player` controls (0 = the hero), or null. Reads the
 /// player's entry in the players singleton (0x50 bytes per player) and resolves the character's
 /// handle like Moby_FromHandle, then returns that moby's `settings`.
-/// Status: named. Evidence: Static analysis: 328 callers; the Lua binding get_hero calls it
+/// Status: verified. Evidence: Static analysis: 328 callers; the Lua binding get_hero calls it
 /// with 0 and pushes the moby of the result (+0x14, MobyBaseUpdate "Moby instance").
-struct LUNA_NAMED Hero_Get {
+/// 2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 2): breakpoint hit
+/// with r3 = 0; returned 0x49170480, an object of class 0xF7 (Ratchet) with vtable 0xC30818 as
+/// in the class table, whose moby (+0x14) points back to it at +0x40.
+struct Hero_Get {
     static constexpr const char* kName = "Hero_Get";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = true;
     using Signature = Luna::Ptr32<IGGGameObjectUpdateSettings>(std::uint32_t player);
 };

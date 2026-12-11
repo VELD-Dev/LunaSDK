@@ -100,8 +100,9 @@ symbols:
     toc: 0x00D34770
     first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
     signature: "F821FF71 7CA802A6 FBA10078 7C7D1B78 F8A100A0 48000001/FC000003 60000000 1FBD0050"
-    status: named
+    status: verified
     evidence: "Static analysis: .opd descriptor {0x16ACA8, TOC}"
+    verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 2)"
   - name: Level_StartGameplay
     kind: function
     opd: 0x00CCEF78
