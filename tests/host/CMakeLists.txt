@@ -14,6 +14,7 @@ if(_luna_fields)
     add_test(NAME fieldslint.relunacy
              COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/fieldslint/fieldslint.py"
                      -q --known "${PROJECT_SOURCE_DIR}/tools/fieldslint/known-issues.txt"
+                     --class-table "ACrackInTime.fields=${PROJECT_SOURCE_DIR}/symbols/acit/NPUA80966-01.20-classes.csv"
                      ${_luna_fields})
 else()
     message(WARNING "external/relunacy is not checked out: fieldslint.relunacy is not registered "

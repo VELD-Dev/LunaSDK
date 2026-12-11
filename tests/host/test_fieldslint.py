@@ -19,6 +19,7 @@ import fieldslint  # noqa: E402
 
 CLASSES = ROOT / "external" / "relunacy" / "ReLunacy.Engine" / "Resources" / "Classes"
 KNOWN = ROOT / "tools" / "fieldslint" / "known-issues.txt"
+ACIT_TABLE = ROOT / "symbols" / "acit" / "NPUA80966-01.20-classes.csv"
 FIXES = ROOT / "tools" / "fieldslint" / "fixes" / "relunacy-41abc8d.patch"
 
 HEADER = """\
@@ -174,6 +175,47 @@ class Rules(unittest.TestCase):
         self.assertEqual([d.rule for d in got], ["undocumented-type"])
 
 
+class ClassTable(unittest.TestCase):
+    TABLE = {n: fieldslint.TableClass(n, p, size, 0) for n, p, size in
+             [(0x10, None, 0x20), (0x11, 0x10, 0x30), (0x12, 0x10, 0x40)]}
+
+    def lint(self, body):
+        return fieldslint.lint(
+            F.parse(HEADER + textwrap.dedent(body), "t.fields"), "", self.TABLE)
+
+    def test_matching_file_is_clean(self):
+        self.assertEqual(self.lint("class 0x10 A\n{\n    [0x1C, u32] X;\n}\n"
+                                   "class 0x11 B : 0x10\n{\n    [0x2C, float] Y;\n}\n"), [])
+
+    def test_parent_size_and_unknown(self):
+        got = {(d.rule, d.key) for d in self.lint(
+            "class 0x10 A\n{\n    [0x20, u32] X;\n}\nclass 0x11 B\n{\n}\nclass 0x12 C : 0x11\n{\n}\n"
+            "class 0x99 D : 0x10\n{\n}\n")}
+        self.assertEqual(got, {("table-size", "0x10+0x20"), ("table-parent", "0x11"),
+                               ("table-parent", "0x12"), ("table-unknown", "0x99")})
+
+    def test_undeclared_parent_gets_the_game_parent(self):
+        d, = fieldslint.lint(F.parse(HEADER + "class 0x11 B : 0x10\n{\n}\n", "t.fields"), "",
+                             {0x10: fieldslint.TableClass(0x10, 0x5, 0x20, 0),
+                              0x11: fieldslint.TableClass(0x11, 0x10, 0x20, 0)})
+        self.assertIn("game: parent 0x5, size 0x20", d.message)
+
+    def test_missing_classes(self):
+        ff = F.parse(HEADER + "class 0x11 B : 0x10\n{\n}\n", "t.fields")
+        self.assertEqual(fieldslint.missing_classes(ff, self.TABLE),
+                         ["class 0x10  # instance size 0x20", "class 0x12 : 0x10  # instance size 0x40"])
+
+    def test_read_class_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp, "t.csv")
+            path.write_text("# comment\nnumber,parent,size,vtable\n0x10,-1,0x20,0x0\n0x11,0x10,0x30,0xC00\n")
+            table = fieldslint.read_class_table(str(path))
+            self.assertEqual((table[0x10].parent, table[0x11].parent, table[0x11].vtable), (None, 0x10, 0xC00))
+            path.write_text("number,parent,size,vtable\n0x10,zz,0x20,0\n")
+            with self.assertRaises(ValueError):
+                fieldslint.read_class_table(str(path))
+
+
 class Cli(unittest.TestCase):
     def run_cli(self, *args):
         out, err = io.StringIO(), io.StringIO()
@@ -215,8 +257,11 @@ class PinnedRelunacy(unittest.TestCase):
         return {(d.rule, d.key) for d in self.diags(game) if d.severity == severity}
 
     def test_errors_are_exactly_the_known_issues(self):
+        table = fieldslint.read_class_table(str(ACIT_TABLE))
         found = {d.known_id() for p in sorted(CLASSES.glob("*.fields"))
-                 for d in fieldslint.lint(F.load(str(p)), str(CLASSES)) if d.severity == "error"}
+                 for d in fieldslint.lint(F.load(str(p)), str(CLASSES),
+                                          table if p.name == "ACrackInTime.fields" else None)
+                 if d.severity == "error"}
         self.assertEqual(found, fieldslint.read_known(str(KNOWN)))
 
     def test_plan_known_issues(self):
@@ -244,7 +289,9 @@ class FixedRelunacy(unittest.TestCase):
             shutil.copy(p, cls.tmp.name)
         subprocess.run(["git", "apply", "-p1", "--unsafe-paths", str(FIXES)],
                        cwd=cls.tmp.name, check=True, capture_output=True)
-        cls.diags = {p.name: fieldslint.lint(F.load(str(p)), cls.tmp.name)
+        table = fieldslint.read_class_table(str(ACIT_TABLE))
+        cls.diags = {p.name: fieldslint.lint(F.load(str(p)), cls.tmp.name,
+                                             table if p.name == "ACrackInTime.fields" else None)
                      for p in sorted(pathlib.Path(cls.tmp.name).glob("*.fields"))}
 
     @classmethod

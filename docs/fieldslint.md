@@ -27,11 +27,13 @@ python3 tools/fieldslint/fieldslint.py \
 | `--known FILE` | Errors listed in FILE don't fail the run. An entry that is no longer found fails it (stale list). |
 | `--werror` | Warnings fail the run. |
 | `-q` | Hide warnings and known issues. |
+| `--class-table FILE.fields=TABLE.csv` | Also check FILE against the game's class table (see below). Repeatable, one per game. |
+| `--missing-classes` | Print the registered classes each `--class-table` file does not declare, as empty `class 0xN : 0xP` declarations to report to ReLunacy. |
 | `--print-known` | Print the errors in the `known-issues.txt` format, to start or refresh the list after a submodule update. |
 
 Exit status: 0 clean, 1 new errors or stale known issues, 2 usage.
 
-CTest runs it as `fieldslint.relunacy` (plus the unit tests `host.test_fieldslint`).
+CTest runs it as `fieldslint.relunacy`, with the ACIT class table, (plus the unit tests `host.test_fieldslint`).
 CI checks out the submodule for this.
 
 After bumping the submodule, run with `--print-known`, check every difference
@@ -57,6 +59,17 @@ Errors (ReLunacy would read the file wrongly, or the layout cannot be right):
 | `enum-entry` | An enum entry repeated or too large for the enum's size. |
 | `bad-default` | A `default` that does not fit the field's type, or isn't an entry of its enum. |
 
+With `--class-table`, against the game's class table:
+
+| Rule | Meaning |
+| --- | --- |
+| `table-parent` | The class's parent (or lack of one) differs from the game's. |
+| `table-unknown` | The class number is not registered in the game. |
+| `table-size` | A field ends past the class's instance size. |
+
+`undeclared-parent` warnings then also give the missing parent's own parent
+and size from the table.
+
 Warnings:
 
 | Rule | Meaning |
@@ -65,6 +78,26 @@ Warnings:
 | `parent-repeat` | A child redeclares an inherited field with the same type (harmless, but redundant). |
 | `undocumented-type` | A type missing from the "types:" block of the file header. A file saying "Same syntax as X.fields" is checked against X's header. |
 | `possible-bool32` | A `bool` at an offset ending in 3 (`0x…3`, `0x…7`, `0x…B`, `0x…F`) with nothing else in its 4-byte word: probably the low byte of a big-endian `bool32`. |
+
+## Class tables
+
+A class table lists each registered class number with its parent, instance
+size and vtable. It is dumped from the EBOOT in Ghidra by
+`tools/ghidra/LunaClassTable.java`; the addresses it needs are at the top of the
+script. Tables live next to the symbols of their version:
+
+| Game | Table |
+| --- | --- |
+| A Crack in Time NPUA80966 01.20 | `symbols/acit/NPUA80966-01.20-classes.csv` (1858 classes, status named) |
+
+```sh
+python3 tools/fieldslint/fieldslint.py --missing-classes \
+    --class-table ACrackInTime.fields=symbols/acit/NPUA80966-01.20-classes.csv \
+    external/relunacy/ReLunacy.Engine/Resources/Classes/ACrackInTime.fields
+```
+
+At `41abc8d`, 1435 registered ACIT classes are missing from the file. Phase 3
+turns them into skeletons in `decls/`.
 
 ## Lint base: the fixed files
 

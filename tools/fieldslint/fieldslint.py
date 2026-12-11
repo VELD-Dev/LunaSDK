@@ -11,6 +11,17 @@ errors    syntax, unknown-type, duplicate-class, duplicate-enum, duplicate-field
           enum-entry, bad-default
 warnings  undeclared-parent, parent-repeat, undocumented-type, possible-bool32
 
+With --class-table FILE.fields=TABLE.csv (the game's class table, dumped from
+the EBOOT by tools/ghidra/LunaClassTable.java), that file is also checked
+against the game:
+
+errors    table-parent (the parent differs from the game's), table-unknown (the
+          class number is not registered), table-size (a field ends past the
+          instance size)
+
+--missing-classes prints, for each table, the registered classes the .fields
+do not declare, as empty declarations to report to ReLunacy.
+
 The .fields are incomplete by design: they describe the classes ReLunacy has
 documented, not every class of the game. A parent missing from the file is
 therefore a gap to fill from the EBOOT's class table (phase 3 skeletons in
@@ -113,7 +124,33 @@ def type_documented(ftype: F.FieldType, words: set[str]) -> bool:
     return base in words
 
 
-def lint(ff: F.FieldsFile, directory: str) -> list[Diagnostic]:
+@dataclasses.dataclass
+class TableClass:
+    number: int
+    parent: int | None
+    size: int
+    vtable: int
+
+
+def read_class_table(path: str) -> dict[int, TableClass]:
+    """number,parent,size,vtable rows (hex), # comments; parent -1 = none."""
+    table: dict[int, TableClass] = {}
+    with open(path, encoding="utf-8") as fh:
+        rows = [line for line in fh if line.strip() and not line.lstrip().startswith("#")]
+    if not rows or rows[0].strip() != "number,parent,size,vtable":
+        raise ValueError(f"{path}: expected the header 'number,parent,size,vtable'")
+    for n, line in enumerate(rows[1:], start=2):
+        cols = [c.strip() for c in line.split(",")]
+        values = [F.parse_number(c) for c in cols] if len(cols) == 4 else []
+        if len(values) != 4 or any(v is None for v in values):
+            raise ValueError(f"{path}: unreadable row '{line.rstrip()}'")
+        number, parent, size, vtable = values
+        table[number] = TableClass(number, None if parent == -1 else parent, size, vtable)
+    return table
+
+
+def lint(ff: F.FieldsFile, directory: str,
+         table: dict[int, TableClass] | None = None) -> list[Diagnostic]:
     out: list[Diagnostic] = []
 
     def report(line, severity, rule, key, message):
@@ -150,9 +187,12 @@ def lint(ff: F.FieldsFile, directory: str) -> list[Diagnostic]:
             if cls.parent == cls.number:
                 report(cls.line, ERROR, "self-inheritance", c, f"class {c} inherits from itself")
             elif cls.parent not in ff.classes:
+                game = table.get(cls.parent) if table else None
+                hint = (f"; game: parent {hx(game.parent) if game.parent is not None else 'none'}, "
+                        f"size {hx(game.size)}") if game else ""
                 report(cls.line, WARNING, "undeclared-parent", f"{c}:{hx(cls.parent)}",
                        f"class {c}: parent {hx(cls.parent)} is not in the .fields "
-                       f"(to fill from the class table; inherited fields not checked)")
+                       f"(to fill from the class table; inherited fields not checked{hint})")
             else:
                 seen_chain = [cls.number]
                 current = cls.parent
@@ -258,8 +298,36 @@ def lint(ff: F.FieldsFile, directory: str) -> list[Diagnostic]:
                             report(f.line, ERROR, "parent-overlap", key,
                                    f"class {c}: [{hx(f.offset)}, {f.type.spelling}] overlaps "
                                    f"[{hx(g.offset)}, {g.type.spelling}] inherited from {hx(anc)} (line {g.line})")
+    if table is not None:
+        for cls in ff.class_decls:
+            c = hx(cls.number)
+            game = table.get(cls.number)
+            if game is None:
+                report(cls.line, ERROR, "table-unknown", c,
+                       f"class {c} is not registered in the game's class table")
+                continue
+            if cls.parent != game.parent and cls.parent != cls.number:
+                want = hx(game.parent) if game.parent is not None else "no parent"
+                have = hx(cls.parent) if cls.parent is not None else "no parent"
+                report(cls.line, ERROR, "table-parent", c,
+                       f"class {c} has {have}; the game's class table gives {want}")
+            for f in cls.fields:
+                if f.end > game.size:
+                    report(f.line, ERROR, "table-size", f"{c}+{hx(f.offset)}",
+                           f"class {c} [{hx(f.offset)}, {f.type.spelling}]: ends at {hx(f.end)}, "
+                           f"past the instance size {hx(game.size)} in the game's class table")
     out.sort(key=lambda d: (d.line, d.rule))
     return out
+
+
+def missing_classes(ff: F.FieldsFile, table: dict[int, TableClass]) -> list[str]:
+    """Registered classes the file does not declare, as .fields declarations."""
+    lines = []
+    for number in sorted(set(table) - set(ff.classes)):
+        game = table[number]
+        parent = f" : {hx(game.parent)}" if game.parent is not None else ""
+        lines.append(f"class {hx(number)}{parent}  # instance size {hx(game.size)}")
+    return lines
 
 
 def read_known(path: str) -> set[tuple[str, str, str]]:
@@ -283,9 +351,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-q", "--quiet", action="store_true", help="hide warnings and known issues")
     ap.add_argument("--print-known", action="store_true",
                     help="print the errors found in --known format (to start or refresh the list)")
+    ap.add_argument("--class-table", action="append", default=[], metavar="FILE.fields=TABLE.csv",
+                    help="check a .fields file against the game's class table (repeatable)")
+    ap.add_argument("--missing-classes", action="store_true",
+                    help="print the registered classes each --class-table file does not declare")
     args = ap.parse_args(argv)
     try:
         known = read_known(args.known) if args.known else set()
+        tables = {}
+        for spec in args.class_table:
+            name, eq, csv_path = spec.partition("=")
+            if not eq or not name or not csv_path:
+                raise ValueError(f"--class-table expects FILE.fields=TABLE.csv, not '{spec}'")
+            tables[os.path.basename(name)] = read_class_table(csv_path)
     except (OSError, ValueError) as exc:
         print(f"fieldslint: {exc}", file=sys.stderr)
         return 2
@@ -300,7 +378,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"fieldslint: {exc}", file=sys.stderr)
             return 2
         linted.add(os.path.basename(path))
-        diags = lint(ff, os.path.dirname(path))
+        table = tables.get(os.path.basename(path))
+        if args.missing_classes:
+            if table is not None:
+                missing = missing_classes(ff, table)
+                print(f"# {path}: {len(missing)} registered class(es) not declared")
+                print("\n".join(missing))
+            continue
+        diags = lint(ff, os.path.dirname(path), table)
         if args.print_known:
             for d in diags:
                 if d.severity == ERROR:
@@ -322,7 +407,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{path}: {counts[ERROR]} error(s), {counts[WARNING]} warning(s), "
               f"{counts['known']} known issue(s)", file=sys.stderr)
 
-    if args.print_known:
+    if args.print_known or args.missing_classes:
         return 0
     stale = sorted(k for k in known - found_ids if k[0] in linted)
     for k in stale:
