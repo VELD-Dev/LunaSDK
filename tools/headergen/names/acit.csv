@@ -1,0 +1,28 @@
+# Hand-picked PascalCase spellings of ACIT class names, for the classes whose
+# .fields name has no word breaks headergen can find (camarggravtube ->
+# CamArgGravTube). Used for <Name>Settings and ClassNumber::<Name>.
+# Each name must spell the .fields name with the same letters and digits
+# (case and punctuation aside); headergen refuses anything else. The .fields
+# name is still given in the struct's comment.
+number,name
+0x2E2,CamArgGravTube
+0x3CC,SwingCam
+0x4D6,ClueSuperSoakerFillup
+0x630,TbGcClankSubTilePlatform
+0x65C,PlanetGameC
+0x69F,ClueAzimuthShip
+0x6A0,AzimuthTankBStrafe
+0x6CA,ClueAllyJumpspot
+0x708,TbGCRingA
+0x744,PuzzleFancyDoor
+0x765,VorselonsShip
+0x773,ClueHBSAmbientMovement
+0x774,ClueHBSBounce
+0x78F,TbGcClankSubZoniScreen
+0x7F8,TimeSlowController
+0x836,GccClankBooth
+0x85B,ClueNoLedgeGrab
+0x860,ClueDuncanHoverbootHack
+0x8A3,NavClueAzimuthBackstab
+0x8A5,BucketOfWinTimePuzzle
+0x8A9,InfoController
