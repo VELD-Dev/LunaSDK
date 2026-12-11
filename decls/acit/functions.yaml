@@ -1,0 +1,51 @@
+# A Crack in Time: game functions (format: docs/decls-format.md).
+# Version-independent: addresses are in symbols/acit/<titleid>-<version>.yaml,
+# matched by name.
+game: acit
+
+functions:
+  - name: Class_SizeOf
+    status: verified
+    signature: "u32 (u32 classNumber)"
+    hookable: true
+    doc: >-
+      Size in bytes of an object of class `classNumber`, read from the class
+      table (ClassTable_Sizes). Registers the classes first if they are not yet
+      (Class_RegisterAll). Returns 0 for a number past the table.
+    evidence: >-
+      2026-12-11, RPCS3 debugger (docs/procedures/acit-class-table.md, step 2):
+      breakpoint hit with r3 = 0x5A3, 0x5A4, 0x869; returned 0x290 and 0x1AC0
+      for the last two, as in the class table.
+
+  - name: Class_VtableOf
+    status: named
+    signature: "u32 (u32 classNumber)"
+    hookable: true
+    doc: >-
+      Address of the vtable of class `classNumber` (ClassTable_Vtables), 0 for
+      a number past the table. Registers the classes first if needed.
+    evidence: "Static analysis: bound check against 0x8BF, then reads ClassTable_Vtables."
+
+  - name: Class_IsA
+    status: named
+    signature: "bool (u32 classNumber, u32 ancestor)"
+    hookable: true
+    doc: >-
+      True if `classNumber` is `ancestor` or inherits from it, walking
+      ClassTable_Parents. False when either number is -1 (no class).
+    evidence: >-
+      Static analysis: loop over ClassTable_Parents until the number equals
+      `ancestor` (returns 1) or is -1 (returns 0). Used as
+      Class_IsA(*(object + 4), ...) by callers.
+
+  - name: Class_RegisterAll
+    status: named
+    signature: "void ()"
+    hookable: true
+    doc: >-
+      Fills the class table (ClassTable_Sizes, _Parents, _Vtables) by calling
+      the 23 registration functions, then sets ClassTable_Registered. Called
+      lazily by Class_SizeOf and Class_VtableOf.
+    evidence: >-
+      Static analysis. Emulating its 23 callees gives the class table that was
+      then verified in RPCS3 (symbols/acit/NPUA80966-01.20-classes.csv).

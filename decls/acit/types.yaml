@@ -1,0 +1,6 @@
+# A Crack in Time: types not covered by ReLunacy's .fields
+# (format: docs/decls-format.md). Class settings come from the .fields only.
+game: acit
+
+enums: []
+structs: []

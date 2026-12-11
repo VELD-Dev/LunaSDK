@@ -19,3 +19,60 @@ symbols:
     status: verified
     evidence: "ELF header e_entry and the descriptor it points to"
     verified: "2026-12-11, RPCS3 debugger, patch off, interpreter: breakpoint on 0x10280 hit with CIA=CTR=0x10280, insn li r2,0, r8=0xCA6B58 -> {0x10280, 0xD34770}, r2=0xD34770, LR in liblv2 (0x116015C), no game code before (docs/procedures/phase0-hello-world.md)"
+
+  # Class table (decls/acit/functions.yaml, globals.yaml). Descriptors found in
+  # .opd by their {code, toc} words; each is referenced from the TOC.
+  - name: Class_SizeOf
+    kind: function
+    opd: 0x00CF4EB0
+    code: 0x003DF54C
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    status: verified
+    evidence: "Descriptor: static analysis (.opd, TOC reference 0xD2DB28)"
+    verified: "2026-12-11, RPCS3 debugger: breakpoint on 0x3DF54C hit with class numbers in r3, returns match the class table (docs/procedures/acit-class-table.md, step 2)"
+  - name: Class_VtableOf
+    kind: function
+    opd: 0x00CF4EA0
+    code: 0x003DF4A0
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x3DF4A0, TOC}"
+  - name: Class_IsA
+    kind: function
+    opd: 0x00CF4A18
+    code: 0x003A8CE0
+    toc: 0x00D34770
+    first_insn: 0x816293B0   # lwz r11, -0x6C50(r2)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x3A8CE0, TOC}, TOC reference 0xD2DB38"
+  - name: Class_RegisterAll
+    kind: function
+    opd: 0x00CF4E98
+    code: 0x003DF404
+    toc: 0x00D34770
+    first_insn: 0x812293B0   # lwz r9, -0x6C50(r2)
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x3DF404, TOC}"
+
+  - name: ClassTable_Sizes
+    kind: global
+    address: 0x00EDD73C
+    status: verified
+    verified: "2026-12-11, RPCS3 memory viewer (docs/procedures/acit-class-table.md, step 1)"
+  - name: ClassTable_Parents
+    kind: global
+    address: 0x00EDFA3C
+    status: verified
+    verified: "2026-12-11, RPCS3 memory viewer (docs/procedures/acit-class-table.md, step 1)"
+  - name: ClassTable_Vtables
+    kind: global
+    address: 0x00EE1D3C
+    status: named
+    evidence: "Static analysis: read by Class_VtableOf"
+  - name: ClassTable_Registered
+    kind: global
+    address: 0x00EE403C
+    status: named
+    evidence: "Static analysis: written by Class_RegisterAll"

@@ -1,0 +1,33 @@
+# A Crack in Time: game globals (format: docs/decls-format.md).
+# Addresses are in symbols/acit/<titleid>-<version>.yaml, matched by name.
+game: acit
+
+globals:
+  - name: ClassTable_Sizes
+    status: verified
+    type: "u32[0x8BF]"
+    doc: "Size of an object of each class, indexed by class number; 0 = not registered."
+    evidence: &classtable >-
+      2026-12-11, RPCS3 memory viewer at the main menu: 14 words of the size
+      and parent arrays (7 classes) match the dumped class table
+      (docs/procedures/acit-class-table.md, step 1).
+
+  - name: ClassTable_Parents
+    status: verified
+    type: "u32[0x8BF]"
+    doc: "Parent class number of each class, indexed by class number; 0xFFFFFFFF = no parent."
+    evidence: *classtable
+
+  - name: ClassTable_Vtables
+    status: named
+    type: "u32[0x8BF]"
+    doc: "Address of each class's vtable, indexed by class number; 0 = none."
+    evidence: >-
+      Static analysis: read by Class_VtableOf. Not checked in game (step 1 of
+      the procedure reads sizes and parents only).
+
+  - name: ClassTable_Registered
+    status: named
+    type: "u8"
+    doc: "Set to 1 by Class_RegisterAll once the class table is filled."
+    evidence: "Static analysis: written by Class_RegisterAll, tested by Class_SizeOf and Class_VtableOf."
