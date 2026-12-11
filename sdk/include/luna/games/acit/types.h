@@ -22,9 +22,13 @@ struct MobyTable;
 
 /// A moby: an object placed in the level. Only the link to its update object and its handle are
 /// declared so far.
-/// Status: named. Evidence: Static analysis: Moby_FromHandle indexes 0x180-byte entries and
+/// Status: verified. Evidence: Static analysis: Moby_FromHandle indexes 0x180-byte entries and
 /// compares +0x44 with the handle; the hero lookup returns +0x40; MobyBaseUpdate+0x14 ("Moby
-/// instance" in the .fields) points back to the moby.
+/// instance" in the .fields) points back to the moby. 2026-12-11, RPCS3 memory viewer
+/// (docs/procedures/acit-phase3-symbols.md, step 1): array 0x49620D00, last index 0x57F; mobies
+/// 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at +0x44; their +0x40 objects are class
+/// 0x337 (SimplePathFollower) with vtable 0xC45230 as in the class table, and +0x14 points back
+/// to each moby.
 struct MobyInstance {
     std::uint8_t _pad_0x0[0x40];
     /// The moby's update object: a class object whose fields are its class's <Class>Settings
@@ -43,8 +47,12 @@ static_assert(sizeof(MobyInstance) == 0x180, "MobyInstance size");
 static_assert(std::is_standard_layout<MobyInstance>::value, "MobyInstance standard layout");
 
 /// The moby array of the current level (global Moby_Table).
-/// Status: named. Evidence: Static analysis: cleared as a 0x80-byte block with lastIndex = -1;
-/// Moby_FromHandle rejects an index greater than lastIndex.
+/// Status: verified. Evidence: Static analysis: cleared as a 0x80-byte block with lastIndex =
+/// -1; Moby_FromHandle rejects an index greater than lastIndex. 2026-12-11, RPCS3 memory viewer
+/// (docs/procedures/acit-phase3-symbols.md, step 1): array 0x49620D00, last index 0x57F; mobies
+/// 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at +0x44; their +0x40 objects are class
+/// 0x337 (SimplePathFollower) with vtable 0xC45230 as in the class table, and +0x14 points back
+/// to each moby.
 struct MobyTable {
     /// Array of mobies, indexed by the low 16 bits of a handle.
     /// Offset 0x0, MobyInstance*.

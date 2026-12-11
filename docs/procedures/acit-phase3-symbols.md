@@ -94,7 +94,7 @@ per class, no disk/memory conversion).
 
 | Step | Date | Values read | Result |
 | --- | --- | --- | --- |
-| 1 | | | |
+| 1 | 2026-12-11 | P = `0x49620D00`, N = `0x57F`; i = 0, 1, 2: handles `0x00010000`, `0x00020001`, `0x00030002`; O + 4 = `0x337` (SimplePathFollower, vtable `0xC45230` at O + 0 as in the class table); O + 0x14 = `0x49620D00`, `0x49620E80`, `0x49621000` | Pass |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |

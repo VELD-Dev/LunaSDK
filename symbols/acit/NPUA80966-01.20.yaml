@@ -124,8 +124,9 @@ symbols:
   - name: Moby_Table
     kind: global
     address: 0x00F5CE00
-    status: named
+    status: verified
     evidence: "Static analysis: read by Moby_FromHandle"
+    verified: "2026-12-11, RPCS3 memory viewer (docs/procedures/acit-phase3-symbols.md, step 1)"
   - name: Level_Current
     kind: global
     address: 0x00EF7D90

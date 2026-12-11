@@ -57,11 +57,15 @@ struct LUNA_NAMED ClassTable_Registered {
 };
 
 /// The mobies of the current level: array and last valid index.
-/// Status: named. Evidence: Static analysis: read by Moby_FromHandle and about 2300 inlined
+/// Status: verified. Evidence: Static analysis: read by Moby_FromHandle and about 2300 inlined
 /// copies of it; cleared as a 0x80-byte block with lastIndex = -1 (0x646484, 0x6464DC).
-struct LUNA_NAMED Moby_Table {
+/// 2026-12-11, RPCS3 memory viewer (docs/procedures/acit-phase3-symbols.md, step 1): array
+/// 0x49620D00, last index 0x57F; mobies 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at
+/// +0x44; their +0x40 objects are class 0x337 (SimplePathFollower) with vtable 0xC45230 as in
+/// the class table, and +0x14 points back to each moby.
+struct Moby_Table {
     static constexpr const char* kName = "Moby_Table";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     using Type = MobyTable;
 };
 

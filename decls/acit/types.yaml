@@ -6,7 +6,7 @@ enums: []
 
 structs:
   - name: MobyInstance
-    status: named
+    status: verified
     size: 0x180
     fields:
       - offset: 0x40
@@ -26,9 +26,10 @@ structs:
       Static analysis: Moby_FromHandle indexes 0x180-byte entries and compares
       +0x44 with the handle; the hero lookup returns +0x40; MobyBaseUpdate+0x14
       ("Moby instance" in the .fields) points back to the moby.
+      2026-12-11, RPCS3 memory viewer (docs/procedures/acit-phase3-symbols.md, step 1): array 0x49620D00, last index 0x57F; mobies 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at +0x44; their +0x40 objects are class 0x337 (SimplePathFollower) with vtable 0xC45230 as in the class table, and +0x14 points back to each moby.
 
   - name: MobyTable
-    status: named
+    status: verified
     size: 0x80
     fields:
       - { offset: 0x0, type: "MobyInstance*", name: mobies, doc: "Array of mobies, indexed by the low 16 bits of a handle." }
@@ -37,3 +38,4 @@ structs:
     evidence: >-
       Static analysis: cleared as a 0x80-byte block with lastIndex = -1;
       Moby_FromHandle rejects an index greater than lastIndex.
+      2026-12-11, RPCS3 memory viewer (docs/procedures/acit-phase3-symbols.md, step 1): array 0x49620D00, last index 0x57F; mobies 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at +0x44; their +0x40 objects are class 0x337 (SimplePathFollower) with vtable 0xC45230 as in the class table, and +0x14 points back to each moby.
