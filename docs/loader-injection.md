@@ -57,5 +57,7 @@ Not `/dev_hdd0/tmp/`: RPCS3 empties it at every boot ("Empty
 /dev_hdd0/tmp/", default on, `rpcs3/Emu/System.cpp`), which made the first
 phase 0 run fail with `CELL_ENOENT`. The bootstrap is built per title for
 this reason (`loader/bootstrap/CMakeLists.txt`). Disc releases keep their
-EBOOT on `/dev_bdvd`; their `/dev_hdd0/game/<TITLE_ID>/` update folder is
-the candidate, to be checked when a disc title is added.
+EBOOT on `/dev_bdvd`. For them, the loader and mods are loaded from the
+uncached copy of the game files on the HDD (decision of 2026-12-12), not
+from the disc or the game data cache. The exact folder (RPCS3 and console)
+is checked when the first disc title is added.
