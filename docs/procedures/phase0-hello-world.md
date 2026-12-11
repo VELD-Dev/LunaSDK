@@ -51,6 +51,10 @@ more with the PPU decoder set to **Interpreter (static)** and report both.
 
 Boot A Crack in Time. Then read the logs:
 `~/.var/app/net.rpcs3.RPCS3/cache/rpcs3/TTY.log` and `RPCS3.log`.
+Read the files, not RPCS3's log window: lines 2 to 4 are logged at Warning
+and Notice level, which the window usually filters out. Between the two
+`_sys_prx_start_module` lines, RPCS3 prints the thread context at Notice
+level when `sys_tty_write` is called; that dump is not a crash.
 
 ## Expected results
 
@@ -98,4 +102,4 @@ SELF, as RPCS3 requires too.
 | --- | --- | --- |
 | 2026-12-10 | Flatpak | Patch applied, bootstrap ran; load failed `CELL_ENOENT`: `/dev_hdd0/tmp` is emptied at boot. Loader moved to `USRDIR`. |
 | 2026-12-11 | Flatpak | Load failed `Failed to decrypt file`: RPCS3 needs a SELF. Modules now wrapped with `fself`. |
-| 2026-12-11 | Flatpak | **Item 5 observed**: `[LunaSDK] hello from a GCC-built PRX` in the TTY. Item 6 (normal play) to confirm. |
+| 2026-12-11 | Flatpak | **All items observed.** 3: `Library LunaHello (rtoc=0x1228068)`, `[module_start]` at `0x1220028`, `[module_stop]` at `0x1220030`. 4: both start calls. 5: `[LunaSDK] hello from a GCC-built PRX`. 6: the game boots and plays normally. **RPCS3 half of the phase 0 criterion met.** |
