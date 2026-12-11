@@ -6,31 +6,53 @@
 source. The official SDK is never required nor committed; a modder may set it
 up locally, but no build path depends on it.
 
-The toolchain runs in the `ps3dev` distrobox (Ubuntu 22.04), prefix
-`powerpc64-ps3-elf-` / `ppu-`. Build scripts read its location from
-**`PS3DEV`** and fail if it is unset; nothing hard-codes a path. On the
-maintainer's machine it is built in `~/Ghidra-PS3/tools/ps3dev`:
+Build scripts read the toolchain's location from **`PS3DEV`** and fail if it
+is unset; nothing hard-codes a path. Prefix `powerpc64-ps3-elf-` / `ppu-`.
+
+### Building it
+
+The pinned GCC and binutils do not build with current host compilers, so the
+toolchain is built in an Ubuntu 22.04 container, `tools/ps3dev/Containerfile`:
 
 ```sh
-distrobox enter ps3dev -- env PS3DEV=$HOME/Ghidra-PS3/tools/ps3dev tools/build-phase0.sh
+podman build -t ps3dev -f tools/ps3dev/Containerfile tools/ps3dev
+distrobox create --image localhost/ps3dev --name ps3dev
+distrobox enter ps3dev -- tools/ps3dev/build-toolchain.sh ~/ps3dev   # 30-90 min
 ```
 
+`build-toolchain.sh` checks out ps3toolchain at the pinned commit and builds
+it into `PS3DEV`. ps3toolchain checks GCC, binutils and newlib against SHA-256,
+but fetches PSL1GHT and ps3libraries from their `master` branch. The script
+checks those two out at the pinned commits instead and puts them where
+ps3toolchain looks for its downloads. The versions used are written to
+`$PS3DEV/luna-toolchain.txt`. `--prepare-only` stops before compiling.
+
+The result runs on the host too. Point CMake at it with `PS3DEV`: in the
+environment, or with a `CMakeUserPresets.json` (`docs/clion.md`).
+
 The toolchain is **not** a submodule: ps3toolchain only holds scripts that
-download and build GCC/binutils/newlib (30–90 min), and phase 7 ships it
-prebuilt. The version in use is pinned here instead:
+download and build GCC/binutils/newlib, and phase 7 ships it prebuilt. The
+pins live in `build-toolchain.sh` and here:
 
 | Component | Version |
 | --- | --- |
 | ps3toolchain | `e13aa539c07abe86cdbcd095dc1340492dbca213` (2026-09-13) |
+| PSL1GHT | `f649a08fd536a9e27c08c7db2d93a2d7ee4c3bbe` (2026-06-29) |
+| ps3libraries | `df6a3a867f55be032a9df30cbdf23664e197d430` (2026-09-13) |
 | GCC (PPU) | 13.2.0 |
 | binutils | 2.22 |
 | newlib | 1.20.0 |
 
-Python tools need PyYAML (`tools/requirements.txt`). The ps3dev container's
-Python has none; CMake (`sdk/cmake/LunaPython.cmake`) then uses the host's
-Python through `distrobox-host-exec`. Old GCC and
-binutils releases do not build under current host compilers, which is why the
-container exists. Phase 7 ships it ready-built for Windows, Linux and macOS.
+The ppu CTests compare the built `hello.elf`/`hello.sprx` byte for byte with
+`tests/host/fixtures/`. Changing a pin changes them: refresh the fixtures
+(`cmake --build --preset ppu -t update-fixtures`) in the same commit.
+
+Python tools need PyYAML (`tools/requirements.txt`); the container has it
+(`python3-yaml`). A container built from an older image without it falls
+back to the host's Python through `distrobox-host-exec`
+(`sdk/cmake/LunaPython.cmake`). A build directory keeps the Python it was
+configured with: use separate build directories for the container and the
+host. Phase 7 ships the toolchain ready-built for Windows, Linux and macOS.
 
 ## Phase 0 finding: PSL1GHT cannot emit an SPRX
 

@@ -1,0 +1,28 @@
+# Build environment for the PS3 toolchain LunaSDK uses (docs/toolchain.md).
+#
+# Ubuntu 22.04 on purpose: the pinned GCC 13.2.0 / binutils 2.22 / newlib 1.20.0
+# do not build with the GCC 14/15 of current distributions.
+#
+# The toolchain is not baked into the image: it is built once, by
+# tools/ps3dev/build-toolchain.sh, into a directory that outlives the container.
+#
+#   podman build -t ps3dev -f tools/ps3dev/Containerfile tools/ps3dev
+#   distrobox create --image localhost/ps3dev --name ps3dev
+#   distrobox enter ps3dev -- tools/ps3dev/build-toolchain.sh ~/ps3dev
+#
+# Then build LunaSDK with PS3DEV=~/ps3dev, inside the container or on the host
+# (the built toolchain runs on any x86-64 glibc Linux).
+FROM docker.io/library/ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential autoconf automake libtool libtool-bin bison flex texinfo \
+      make patch pkg-config wget curl git ca-certificates xz-utils bzip2 unzip file \
+      libgmp-dev libmpfr-dev libmpc-dev libelf-dev libncurses-dev \
+      zlib1g-dev libssl-dev \
+      python3 python-is-python3 python3-yaml \
+      cmake ninja-build gdb sudo && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work

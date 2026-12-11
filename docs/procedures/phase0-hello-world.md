@@ -8,7 +8,7 @@ Pilot: A Crack in Time, `NPUA80966` 01.20 (`docs/pilot.md`).
 ## 1. Build
 
 ```sh
-distrobox enter ps3dev -- env PS3DEV=$HOME/Ghidra-PS3/tools/ps3dev tools/build-phase0.sh
+distrobox enter ps3dev -- env PS3DEV=$HOME/ps3dev tools/build-phase0.sh
 ```
 
 Expected: `build/ppu/tests/ingame/LunaModLoader.sprx` (about 1 KB),
