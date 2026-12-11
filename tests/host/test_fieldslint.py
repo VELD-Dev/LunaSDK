@@ -4,6 +4,8 @@ import contextlib
 import io
 import os
 import pathlib
+import shutil
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -17,6 +19,7 @@ import fieldslint  # noqa: E402
 
 CLASSES = ROOT / "external" / "relunacy" / "ReLunacy.Engine" / "Resources" / "Classes"
 KNOWN = ROOT / "tools" / "fieldslint" / "known-issues.txt"
+FIXES = ROOT / "tools" / "fieldslint" / "fixes" / "relunacy-41abc8d.patch"
 
 HEADER = """\
 # Test file.
@@ -227,6 +230,37 @@ class PinnedRelunacy(unittest.TestCase):
         types = {d.message.split("'")[1] for d in self.diags("RFallOfMan") if d.rule == "undocumented-type"}
         self.assertEqual(types, {"mobyclass", "ptr Element", "ptr Variable", "ptr Script", "ptr String"})
         self.assertTrue(any(d.rule == "possible-bool32" for d in self.diags("ToolsOfDestruction")))
+
+
+@unittest.skipUnless(CLASSES.is_dir() and shutil.which("git"), "ReLunacy submodule or git missing")
+class FixedRelunacy(unittest.TestCase):
+    """The lint base: the pinned files with the proposed upstream fixes applied
+    (to a copy; the submodule is never edited) have no error at all."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        for p in CLASSES.glob("*.fields"):
+            shutil.copy(p, cls.tmp.name)
+        subprocess.run(["git", "apply", "-p1", "--unsafe-paths", str(FIXES)],
+                       cwd=cls.tmp.name, check=True, capture_output=True)
+        cls.diags = {p.name: fieldslint.lint(F.load(str(p)), cls.tmp.name)
+                     for p in sorted(pathlib.Path(cls.tmp.name).glob("*.fields"))}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_no_errors(self):
+        errors = [d.format() for ds in self.diags.values() for d in ds if d.severity == "error"]
+        self.assertEqual(errors, [])
+
+    def test_every_known_issue_is_fixed(self):
+        found = {d.known_id() for ds in self.diags.values() for d in ds}
+        self.assertEqual(found & fieldslint.read_known(str(KNOWN)), set())
+
+    def test_acit_chains_complete(self):
+        self.assertNotIn("undeclared-parent", {d.rule for d in self.diags["ACrackInTime.fields"]})
 
 
 if __name__ == "__main__":

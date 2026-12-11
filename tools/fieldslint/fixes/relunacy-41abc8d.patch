@@ -1,0 +1,184 @@
+Fixes to ReLunacy's .fields (dev @ 41abc8d) proposed for upstream; see docs/relunacy-fixes/.
+Applied by the tests to a copy of Resources/Classes; the submodule is never edited (rule 3).
+
+diff --git a/ACrackInTime.fields b/ACrackInTime.fields
+index b0302f7..fb9c05c 100644
+--- a/ACrackInTime.fields
++++ b/ACrackInTime.fields
+@@ -310,6 +310,10 @@ class 0x148 : 0x47
+     [0x98, float] Damage = "Damage it deals.";
+ }
+ 
++class 0x149 : 0x148
++{
++}
++
+ class 0x14A : 0x149
+ {
+     # Inferred from how the EBOOT uses them (helper arguments), 2026-11-25.
+@@ -454,8 +458,6 @@ class 0x187 NPCBase : 0x160
+     [0xD18, u32] = "Used by the script function npc_get_attention.";
+     [0xD1C, u32] = "Used by the script function npc_get_attention.";
+     [0xD20, u32] = "Used by the script functions npc_goto, npc_patrol, npc_stop.";
+-    [0xD24, u32] Visible = "Used by the script function npc_vorselon_set_visible.";
+-    [0xD28, bool] Visible = "Used by the script function npc_vorselon_set_visible.";
+ }
+ 
+ class 0x18E : 0x148
+@@ -499,7 +501,6 @@ class 0x1FD : 0x15C
+ 
+ class 0x201 PlatformBase : 0x47
+ {
+-    [0x11C, float] Speed = "Used by the script function gear_hazard_set_speed.";
+ }
+ 
+ class 0x202 SoundEnvironment : 0xCF
+@@ -658,7 +659,9 @@ class 0x24C PathFollower : 0x47
+     [0x547, bool] Moby flag = "";
+     [0x548, bool] Targetable = "";
+     [0x549, bool] Start hidden = "";
+-    [0x54A, float] Far draw distance = "";
++    [0x54A, bool] = "";
++    [0x54C, float] = "";
++    [0x550, float] Far draw distance = "";
+ }
+ 
+ class 0x24D Taxi : 0x24C
+@@ -1136,6 +1139,10 @@ class 0x3BB DoorSlide : 0x548
+     [0x158, float] Close Speed? = "";
+ }
+ 
++class 0x274 : 0x154
++{
++}
++
+ class 0x3C0 : 0x274
+ {
+     # Inferred from how the EBOOT uses them (helper arguments), 2026-11-25.
+@@ -1296,6 +1303,10 @@ class 0x448 : 0x56A
+     [0x310, float, runtime] Timer = "Counts down to zero.";
+ }
+ 
++class 0x44B : 0x47
++{
++}
++
+ class 0x44C : 0x44B
+ {
+     # Inferred from how the EBOOT uses them (helper arguments), 2026-11-25.
+@@ -1477,6 +1488,10 @@ class 0x4DB : 0x274
+     [0x228, component(0xC), runtime] Moby link = "Handle of a Moby it follows.";
+ }
+ 
++class 0x522 : 0x521
++{
++}
++
+ class 0x4E0 : 0x522
+ {
+     # Inferred from how the EBOOT uses them (helper arguments), 2026-11-25.
+@@ -1564,6 +1579,7 @@ class 0x54A DoorAnimated : 0x548
+ 
+ class 0x54D PlatformRotating : 0x201
+ {
++    [0x11C, float] Speed = "First number of the script function gear_hazard_set_speed.";
+     [0x120, bool32] Unk = "";
+     [0x124, bool] b1 Rotation Direction? = "(4 bytes)";
+     [0x125, bool] b2 Rotation Direction? = "";
+@@ -1728,7 +1744,7 @@ class 0x586 : 0x148
+     [0x598, float, runtime] Timer 3 = "Counts down to zero.";
+ }
+ 
+-class 0x589 PlatformGrappleWinding
++class 0x589 PlatformGrappleWinding : 0x4D
+ {
+ }
+ 
+@@ -1764,7 +1780,7 @@ class 0x59D ClueSwarmBridge : 0x11D
+     [0x18, Path] = "";
+ }
+ 
+-class 0x5A0 PlatformGrappleAutoSpring
++class 0x5A0 PlatformGrappleAutoSpring : 0x4D
+ {
+     [0x468, Moby] Bolt crank = "A bolt crank (two instances).";
+     [0x488, float] Launch strength = "";
+@@ -1848,7 +1864,7 @@ class 0x5C0 : 0x148
+     [0x110, float, runtime] Timer = "Counts down to zero.";
+ }
+ 
+-class 0x5C6 PlatformGrappleJunkDoor
++class 0x5C6 PlatformGrappleJunkDoor : 0x4D
+ {
+ }
+ 
+@@ -2216,6 +2232,10 @@ class 0x66A blob : 0x181
+     [0xC78, bool] = "Used by the script function blob_scripted_combine.";
+ }
+ 
++class 0x66C : 0x47
++{
++}
++
+ class 0x671 : 0x66C
+ {
+     # Inferred from how the EBOOT uses them (helper arguments), 2026-11-25.
+@@ -2579,7 +2599,7 @@ class 0x73F : 0x74B
+     [0x1B4, float, runtime] Timer = "Counts down to zero.";
+ }
+ 
+-class 0x740 ping_pong_gears_machine
++class 0x740 ping_pong_gears_machine : 0x201
+ {
+ }
+ 
+@@ -3153,6 +3173,8 @@ class 0x869 ratchet_rcf_simple : 0xF6
+ 
+ class 0x86B dcs_galacton_tease_galacton : 0x187
+ {
++    [0xD24, float, runtime] = "Reset to 0 by the script function npc_vorselon_set_visible.";
++    [0xD28, bool, runtime] Visible = "Set by the script function npc_vorselon_set_visible.";
+ }
+ 
+ class 0x86E sr_gc_mnemonic_chamber_lower_arm_broken : 0x47
+diff --git a/QuestForBooty.fields b/QuestForBooty.fields
+index 8162eab..3c9f1b9 100644
+--- a/QuestForBooty.fields
++++ b/QuestForBooty.fields
+@@ -325,10 +325,6 @@ class 0x7C4 MapIconController : 0x48
+ {
+ }
+ 
+-class 0x66 MobyBaseUpdate : 0x66
+-{
+-}
+-
+ class 0xEA EnemyHunchbackPirate : 0x66
+ {
+     [0x5A0, Volume] Volume = "";
+diff --git a/RFallOfMan.fields b/RFallOfMan.fields
+index bb71c1f..4a4ada8 100644
+--- a/RFallOfMan.fields
++++ b/RFallOfMan.fields
+@@ -2886,7 +2886,7 @@ class 0x223 ScriptElem_TN_EndIf : 0xF9
+ 
+ class 0x224 ScriptElem_TN_BaseNugget : 0xF9
+ {
+-    size 0x3C;
++    size 0x40;
+     [0x3C, NuggetOp] Combine = "How this result joins the ones before it.";
+ }
+ 
+diff --git a/ToolsOfDestruction.fields b/ToolsOfDestruction.fields
+index 3a54cef..1904778 100644
+--- a/ToolsOfDestruction.fields
++++ b/ToolsOfDestruction.fields
+@@ -64,7 +64,7 @@ class 0x52 SoundEmitter : 0x48
+     [0x14, u32] Value 0x14 = "";
+ }
+ 
+-class 0x66 MobyBaseUpdate : 0x66
++class 0x66 MobyBaseUpdate
+ {
+ }
+ 

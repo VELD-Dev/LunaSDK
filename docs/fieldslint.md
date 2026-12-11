@@ -66,6 +66,28 @@ Warnings:
 | `undocumented-type` | A type missing from the "types:" block of the file header. A file saying "Same syntax as X.fields" is checked against X's header. |
 | `possible-bool32` | A `bool` at an offset ending in 3 (`0x…3`, `0x…7`, `0x…B`, `0x…F`) with nothing else in its 4-byte word: probably the low byte of a big-endian `bool32`. |
 
+## Lint base: the fixed files
+
+`tools/fieldslint/fixes/relunacy-41abc8d.patch` holds every proposed fix as one
+patch against the pinned files. It is the text to upstream. The tests
+(`FixedRelunacy` in `tests/host/test_fieldslint.py`) copy `Resources/Classes`
+to a temporary directory and apply the patch with `git apply`. They then
+require three things: no error in any file, none of the known issues left, and
+complete ACIT parent chains.
+
+The submodule itself stays untouched (rule 3), and headergen keeps reading the
+pinned files. When a fix lands upstream and the submodule is bumped, remove it
+from the patch and from `known-issues.txt` together.
+
+How sure each fix is:
+
+| Fix | Source |
+| --- | --- |
+| ACIT, all | EBOOT class table and methods, static analysis: [relunacy-fixes/ACrackInTime.md](relunacy-fixes/ACrackInTime.md). Only the `Far draw distance` name on `0x550` is a guess. |
+| QfB: second `class 0x66 MobyBaseUpdate : 0x66` removed | The first declaration (line 6) has no parent and the same name. |
+| ToD: `: 0x66` removed from `MobyBaseUpdate` | A class cannot be its own parent. ACIT's table also gives `0x66` no parent. |
+| FoM: `0x224` `size 0x3C` → `0x40` | **Unverified.** Only the sibling `0x223` (`size 0x40`, field at `0x3C`) suggests it. Check in the FoM EBOOT before upstreaming. |
+
 ## Known issues at `41abc8d` and proposed upstream fixes
 
 These are proposals for PRs to ReLunacy. None has been sent. Each must be
