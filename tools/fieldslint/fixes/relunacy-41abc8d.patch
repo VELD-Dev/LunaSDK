@@ -1,4 +1,4 @@
-Fixes to ReLunacy's .fields (dev @ 41abc8d) proposed for upstream; see docs/relunacy-fixes/.
+Fixes to ReLunacy's .fields (dev @ 41abc8d) proposed for upstream (the ACIT ones are on ReLunacy's dev branch); see docs/fieldslint.md.
 Applied by the tests to a copy of Resources/Classes; the submodule is never edited (rule 3).
 
 diff --git a/ACrackInTime.fields b/ACrackInTime.fields

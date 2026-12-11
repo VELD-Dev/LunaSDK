@@ -116,18 +116,19 @@ How sure each fix is:
 
 | Fix | Source |
 | --- | --- |
-| ACIT, all | EBOOT class table and methods, static analysis: [relunacy-fixes/ACrackInTime.md](relunacy-fixes/ACrackInTime.md). Only the `Far draw distance` name on `0x550` is a guess. |
+| ACIT, all | EBOOT class table and methods, static analysis; now fixed on ReLunacy's dev branch. Only the `Far draw distance` name on `0x550` is a guess. |
 | QfB: second `class 0x66 MobyBaseUpdate : 0x66` removed | The first declaration (line 6) has no parent and the same name. |
 | ToD: `: 0x66` removed from `MobyBaseUpdate` | A class cannot be its own parent. ACIT's table also gives `0x66` no parent. |
 | FoM: `0x224` `size 0x3C` → `0x40` | **Unverified.** Only the sibling `0x223` (`size 0x40`, field at `0x3C`) suggests it. Check in the FoM EBOOT before upstreaming. |
 
 ## Known issues at `41abc8d` and proposed upstream fixes
 
-These are proposals for PRs to ReLunacy. None has been sent. Each must be
-checked against the game before it is applied.
+These are proposals for ReLunacy. Each must be checked against the game
+before it is applied.
 
-The ACIT rows are worked out from the EBOOT, with exact replacement text, in
-[relunacy-fixes/ACrackInTime.md](relunacy-fixes/ACrackInTime.md).
+The ACIT rows were worked out from the EBOOT and are fixed on ReLunacy's dev
+branch. They stay listed here until the submodule is bumped past 41abc8d; then
+the known issues and the patch must be updated (the tests fail otherwise).
 
 | File | Issue | Proposed fix |
 | --- | --- | --- |

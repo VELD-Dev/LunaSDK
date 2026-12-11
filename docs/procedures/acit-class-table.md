@@ -3,7 +3,7 @@
 What this checks:
 
 - the class table in `symbols/acit/NPUA80966-01.20-classes.csv`;
-- the evidence for the ACIT fixes in `docs/relunacy-fixes/ACrackInTime.md`.
+- the evidence for the ACIT `.fields` fixes (now on ReLunacy's dev branch).
 
 That table was dumped in Ghidra by emulating the registration functions (static
 analysis). This procedure reads the real arrays in the running game. The

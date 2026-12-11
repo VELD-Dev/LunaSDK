@@ -251,7 +251,7 @@ class PinnedAcit(unittest.TestCase):
 
     def test_omissions_are_the_lint_findings(self):
         # parent-retype 0x198, 0x553, 0x6B2; misaligned 0x24C; parent-repeat 0x35E (see
-        # tools/fieldslint/known-issues.txt and docs/relunacy-fixes/ACrackInTime.md).
+        # tools/fieldslint/known-issues.txt; fixed on ReLunacy's dev branch).
         omitted = sorted((lay.cls.number, o.field.offset) for lay in self.g.layouts.values()
                          for o in lay.omitted + [o for *_, om in lay.components for o in om])
         self.assertEqual(omitted, [(0x198, 0xD24), (0x24C, 0x54A), (0x35E, 0xC), (0x553, 0x11C),
