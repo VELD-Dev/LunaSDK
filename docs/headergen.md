@@ -1,16 +1,23 @@
-# headergen: SDK headers from the .fields
+# headergen: SDK headers from the .fields and decls/
 
-`tools/headergen/headergen.py` writes `sdk/include/luna/games/<game>/classes.h`
-from the pinned ReLunacy `.fields` (rule 9: class fields come only from there).
-The output is committed; CTest checks it is current.
+`tools/headergen/headergen.py` writes `sdk/include/luna/games/<game>/`:
+
+| Header | From | Described in |
+| --- | --- | --- |
+| `classes.h` | the pinned ReLunacy `.fields` (rule 9: class fields come only from there) | this page |
+| `types.h`, `functions.h`, `globals.h`, `unsafe.h` | `decls/<game>/` (`tools/headergen/declsgen.py`) | [decls-format.md](decls-format.md) |
+
+The output is committed; CTest checks it is current. If `decls/` has errors,
+nothing is written and the errors are printed (the same ones
+`tools/declslint/declslint.py` reports).
 
 ```sh
 tools/headergen/headergen.py            # regenerate every game
 tools/headergen/headergen.py --check    # exit 1 if a committed header is stale
 ```
 
-After bumping `external/relunacy`, regenerate and commit the header with the
-bump. Never edit the header by hand.
+After bumping `external/relunacy` or changing `decls/`, regenerate and commit
+the headers with the change. Never edit a generated header by hand.
 
 Supported games: `acit` (A Crack in Time, namespace `Luna::Games::ACIT`).
 

@@ -1,6 +1,6 @@
 # Host tests: pure Python, no compiler needed; registered in both
 # configurations so `ctest` always covers them.
-foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen)
+foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint)
     add_test(NAME host.${module}
              COMMAND ${LUNA_PYTHON} -m unittest -v ${module}
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -27,7 +27,18 @@ endif()
 if(_luna_fields)
     add_test(NAME headergen.up_to_date
              COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/headergen/headergen.py" --check)
+    # decls/ is consistent with the .fields and with every symbol file: each
+    # declared function can be called (and hooked, if hookable) in every version.
+    add_test(NAME declslint.acit
+             COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/declslint/declslint.py" --game acit)
 endif()
+# A named descriptor warns unless LUNA_ALLOW_NAMED is defined (luna/decl.h):
+# with -Werror the compile fails, and the message must be the LUNA_NAMED one.
+add_test(NAME host.named_warns
+         COMMAND ${CMAKE_CXX_COMPILER} -std=c++17 -fsyntax-only -Wall -Wextra -Werror
+                 -I "${PROJECT_SOURCE_DIR}/sdk/include"
+                 "${CMAKE_CURRENT_SOURCE_DIR}/headers/named_warns.cpp")
+set_tests_properties(host.named_warns PROPERTIES PASS_REGULAR_EXPRESSION "named: not verified in game")
 add_test(NAME host.headers_compile
          COMMAND ${CMAKE_CXX_COMPILER} -std=c++17 -fsyntax-only -Wall -Wextra -Werror
                  -I "${PROJECT_SOURCE_DIR}/sdk/include"

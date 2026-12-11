@@ -259,7 +259,7 @@ class PinnedAcit(unittest.TestCase):
 
     def test_committed_header_is_current(self):
         committed = ROOT / "sdk" / "include" / "luna" / "games" / "acit" / "classes.h"
-        self.assertEqual(committed.read_text(), H.generate_game("acit"),
+        self.assertEqual(committed.read_text(), H.generate_game("acit")["classes.h"],
                          "run tools/headergen/headergen.py and commit the result")
 
 

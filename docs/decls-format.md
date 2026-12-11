@@ -1,6 +1,7 @@
 # `decls/`: declarations not covered by the .fields
 
-Status: **draft for review** (phase 2). Nothing reads these files yet.
+Status: **settled** (phase 2, reviewed 2026-12-11). Read by
+`tools/headergen` (headers) and `tools/declslint` (lint).
 
 Rule 9 splits the game headers between two sources:
 
@@ -61,12 +62,33 @@ functions:
   - name: Class_SizeOf            # C++ identifier; must match a symbols/ entry (kind: function)
     status: verified              # verified | named | unknown
     signature: "u32 (u32 classNumber)"
-    hookable: true                # default false
+    hookable: true                # default false; every function is callable
     doc: "Size in bytes of an object of class `classNumber` ..."
     evidence: "2026-12-11, RPCS3 debugger: ..."
-    class: 0x187                  # optional: the .fields class this function belongs to
     aliases: [sub_3DF54C]         # optional: old names kept compiling (deprecated)
+
+  - name: LiftOff                 # a function of a class (example, not a real declaration)
+    class: AphelionShipHero       # a ClassNumber name (classes.h)
+    status: named
+    signature: "void (AphelionShipHeroSettings* self, float height)"
+    doc: "..."
+    evidence: "..."
 ```
+
+- **Calling and hooking.** Every declared function can be **called** by a
+  mod, including from inside a hook on another function: a hook on
+  `Hero::Jump` can call `AphelionShipHero::LiftOff`. `hookable: true` means
+  it can also be **hooked**, which needs more from the symbol files (see the
+  lint). A call goes to the game's entry point, so it runs the hooks other mods
+  put on that function. Inside a hook, `original(...)` is the way to skip the
+  hooks and run the game's code (phases 5 and 6).
+- **`class`** puts the function in a namespace named after the class
+  (`Functions::AphelionShipHero::LiftOff`), and its symbol name becomes
+  `AphelionShipHero::LiftOff` in the symbol files. The object comes first, as
+  a pointer named `self`. Its type is whatever the game passes (a settings
+  struct, a moby once phase 3 declares it, or `void*`), so it is written out,
+  not implied. Classes missing from the `.fields` get their name with the
+  phase 3 skeletons.
 
 - **`signature`** is `RETURN (TYPE NAME, ...)`, with types from the table
   above. Parameter names are required, except for `void ()`.
@@ -151,8 +173,10 @@ All headers live under `sdk/include/luna/games/<game>/`.
 
 A function descriptor holds the name, status and signature as a type. It holds
 **no address**: the loader resolves the name in the running game's symbol file
-(phase 4). `LUNA_HOOK` and calls (phases 4–6) take a descriptor, so a wrong
-hook signature fails at compile time.
+(phase 4). Hooks and calls (phases 5–6) both take a descriptor, so a wrong
+hook signature or a wrong call fails at compile time. A function of a class
+also has `kClass`; a function that is not hookable says so in its comment and
+has `kHookable = false`, which `LUNA_HOOK` will reject.
 
 ```cpp
 namespace Luna::Games::ACIT::Functions {
@@ -177,13 +201,23 @@ struct LUNA_NAMED Class_IsA {
 }  // namespace Luna::Games::ACIT::Functions
 ```
 
-`LUNA_NAMED` expands to `[[deprecated("named: not verified in game")]]`,
-unless `LUNA_ALLOW_NAMED` is defined. Globals get the same kind of descriptor,
-with `using Type = ...`.
+`LUNA_NAMED` (`luna/decl.h`) expands to
+`[[deprecated("named: not verified in game ...")]]`, unless `LUNA_ALLOW_NAMED`
+is defined. Globals get the same kind of descriptor, with `using Type = ...`.
+`unknown` functions have `using Signature = Luna::RawSignature;`.
 
-`Signature` describes the function in the game's terms. How a call or hook
-crosses between the mod's 8-byte pointers and the game's 4-byte ones is
-the loader's job (phases 4 and 6), so `Ptr32` never needs converting by hand.
+Types in `types.h` carry their status in their comment only, not
+`LUNA_NAMED`: a named struct used inside another would warn in the SDK's own
+headers. The warning is on descriptors, which is where a mod touches the game.
+
+`Signature` describes the function in the game's terms: every pointer is a
+4-byte `Luna::Ptr32`, whether it points into the game or into a mod (decision
+of 2026-12-11). There is one kind of pointer in game types, so pointers to
+pointers and structs shared between the game and mods need no conversion.
+
+How a call or hook crosses between the mod's own 8-byte C++ pointers and the
+4-byte `Ptr32` is the SDK's job (phases 4 and 6), so `Ptr32` never needs
+converting by hand.
 
 ## Lint (`tools/declslint`, phase 2)
 
@@ -194,19 +228,31 @@ For each game, and for each symbol file of that game:
   and do not clash with `.fields` classes and enums;
 - every type exists, and every signature parses;
 - struct layouts are valid (alignment, overlap, size);
-- every `hookable` function has a `kind: function` entry with `opd`, `code`
-  and `first_insn` in each symbol file;
+- every function has a `kind: function` entry with `opd`, `code` and `toc`
+  in each symbol file, so a mod can call it in every version; a `hookable`
+  one also needs `first_insn`;
+- an `unknown` function's `sub_` name is its code address in a symbol file;
+- a function of a class names a `ClassNumber` class and takes `self` first;
 - every global has a `kind: global` entry with an `address` in each symbol
   file;
 - every `verified` declaration has a `verified` address in at least one
   version.
 
-## Open questions
+Run it with `tools/declslint/declslint.py` (CMake target `declslint`); CTest
+runs it as `declslint.acit`. Messages are `where: error: message [rule]`; the
+rule names are listed in the script's help.
 
-1. **`Class_Construct` (`0x3DF5AC`) is left out.** It dispatches to a
-   per-class constructor through a jump table, so its full signature (extra
-   arguments, what it returns) needs a look at the constructors first. It
-   stays undeclared until then, so rule 2 is not broken.
-2. **Lint scope.** "Each symbol file" means every hookable function must be
-   found in every supported version. That's strict, but it is what keeps
-   mods working across versions. ACIT has one version so far.
+## Decisions (review of 2026-12-11)
+
+1. Status is per declaration; symbol entries have their own, per address.
+2. `named` descriptors warn (`LUNA_NAMED`) unless `LUNA_ALLOW_NAMED`.
+3. Descriptors carry no address; the loader resolves them by name. Every
+   declared function is callable by mods, not only hookable ones, including
+   functions of other classes from inside a hook.
+4. `T*` is always a 4-byte `Luna::Ptr32<T>`, mod pointers included.
+5. The lint checks every symbol file of the game, so a declaration works in
+   every supported version.
+
+`Class_Construct` (`0x3DF5AC`) is left out: it dispatches to per-class
+constructors through a jump table, and its full signature needs those
+constructors first (phase 3). It stays undeclared until then (rule 2).

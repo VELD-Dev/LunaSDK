@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the SDK's C++ headers for a game from ReLunacy's .fields.
+"""Generate the SDK's C++ headers for a game from ReLunacy's .fields and decls/.
 
 Usage: headergen.py [--check] [--game GAME] [--out DIR]
 
-Writes sdk/include/luna/games/<game>/classes.h: one enum class per .fields
+Writes sdk/include/luna/games/<game>/: classes.h from the .fields (below), and
+types.h, functions.h, globals.h and unsafe.h from decls/<game>/ (declsgen.py,
+docs/decls-format.md).
+
+classes.h holds one enum class per .fields
 enum and one standard-layout struct per class, named <Class>Settings, holding
 the class object's settings data at the game's offsets (rule 9: class fields
 come only from the .fields).
@@ -39,6 +43,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "fieldslint"))
 import fields as F  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import declsgen  # noqa: E402
+from declsgen import D  # noqa: E402
 
 CLASSES_DIR = os.path.join(ROOT, "external", "relunacy", "ReLunacy.Engine", "Resources", "Classes")
 
@@ -513,12 +521,35 @@ def source_line(path: str) -> str:
     return f"{rel} (ReLunacy {rev})"
 
 
-def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None) -> str:
+def known_from(gen: Generator) -> D.Known:
+    """The C++ names classes.h declares, for the decls/ types and clashes.
+    Call after gen.generate() (which lays out every class)."""
+    return D.Known(
+        enums={gen.enum_names[e.name]: e.size for e in gen.ff.enums.values()},
+        classes={lay.struct: (lay.size, lay.align) for lay in gen.layouts.values()},
+        class_names={lay.struct[:-len("Settings")] for lay in gen.layouts.values()})
+
+
+def class_generator(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None) -> Generator:
     info = GAMES[game]
     path = os.path.join(classes_dir, info["fields"])
     ff = F.load(path)
     names = load_names(os.path.join(NAMES_DIR, f"{game}.csv"), ff)
-    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names).generate()
+    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names)
+
+
+def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None,
+                  decls_dir: str | None = None) -> dict[str, str]:
+    """Every header of the game, by file name. Raises D.DeclsError if decls/
+    has errors (tools/declslint reports the same ones)."""
+    gen = class_generator(game, classes_dir, source)
+    out = {"classes.h": gen.generate()}
+    d, issues = D.load(decls_dir or os.path.join(ROOT, "decls", game))
+    if issues:
+        raise D.DeclsError(issues)
+    info = GAMES[game]
+    out.update(declsgen.DeclsGenerator(d, known_from(gen), info["namespace"], info["title"]).generate())
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -530,24 +561,35 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     stale = False
     for game in args.game or sorted(GAMES):
-        text = generate_game(game)
-        path = os.path.join(args.out, game, "classes.h")
-        if args.check:
-            try:
-                with open(path, encoding="utf-8") as fh:
-                    current = fh.read()
-            except OSError:
-                current = None
-            if current != text:
-                print(f"headergen: {os.path.relpath(path, ROOT)} is out of date; "
-                      f"run tools/headergen/headergen.py", file=sys.stderr)
-                stale = True
-            continue
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        print(f"headergen: wrote {os.path.relpath(path, ROOT)}")
+        try:
+            headers = generate_game(game)
+        except D.DeclsError as e:
+            print(e, file=sys.stderr)
+            print(f"headergen: decls/{game} has errors; nothing written", file=sys.stderr)
+            return 1
+        for name, text in headers.items():
+            stale |= write_or_check(os.path.join(args.out, game, name), text, args.check)
     return 1 if stale else 0
+
+
+def write_or_check(path: str, text: str, check: bool) -> bool:
+    """Write the header, or with check compare it; True if it is stale."""
+    if check:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                current = fh.read()
+        except OSError:
+            current = None
+        if current != text:
+            print(f"headergen: {os.path.relpath(path, ROOT)} is out of date; "
+                  f"run tools/headergen/headergen.py", file=sys.stderr)
+            return True
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(f"headergen: wrote {os.path.relpath(path, ROOT)}")
+    return False
 
 
 if __name__ == "__main__":

@@ -2,7 +2,9 @@
 # (CLion, VS Code) as well as with `cmake --build --preset <p> -t <target>`.
 # None is part of the default build.
 #
-#   headergen         regenerate sdk/include/luna/games/*/classes.h
+#   headergen         regenerate sdk/include/luna/games/*/ (classes, types,
+#                     functions, globals, unsafe)
+#   declslint         lint decls/ against the .fields and symbols/
 #   fieldslint        lint the pinned ReLunacy .fields, warnings included
 #   ps3dev-image      build the toolchain container image (podman or docker)
 #   ps3dev-toolchain  build the pinned PS3 toolchain into LUNA_TOOLCHAIN_DIR,
@@ -15,6 +17,12 @@ add_custom_target(headergen
     COMMAND ${LUNA_PYTHON} "${CMAKE_CURRENT_SOURCE_DIR}/headergen/headergen.py"
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Regenerating the SDK game headers (docs/headergen.md)"
+    VERBATIM USES_TERMINAL)
+
+add_custom_target(declslint
+    COMMAND ${LUNA_PYTHON} "${CMAKE_CURRENT_SOURCE_DIR}/declslint/declslint.py"
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    COMMENT "Linting decls/ (docs/decls-format.md)"
     VERBATIM USES_TERMINAL)
 
 if(_fields)
