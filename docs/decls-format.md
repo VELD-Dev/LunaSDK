@@ -140,7 +140,7 @@ structs:
 
 ## `symbols/` entries
 
-The pilot symbol file gains two kinds. Its full format is settled in phase 3.
+The pilot symbol file gains two kinds. Phase 3 adds `signature`.
 
 ```yaml
   - name: Class_SizeOf
@@ -149,6 +149,7 @@ The pilot symbol file gains two kinds. Its full format is settled in phase 3.
     code: 0x003DF54C
     toc: 0x00D34770
     first_insn: 0xF821FF81  # checked before hooking
+    signature: "F821FF81 7C0802A6 48000001/FC000003 ..."   # optional, see below
     status: verified        # the address, in this version
     evidence: "..."
     verified: "..."         # when status is verified: date and check
@@ -158,6 +159,15 @@ The pilot symbol file gains two kinds. Its full format is settled in phase 3.
     status: verified
     verified: "..."
 ```
+
+`signature` finds the function again in another version of the game. It is a
+list of instruction words from `code`: a plain word must match exactly, a
+`VALUE/MASK` word matches when `insn & MASK == VALUE`. The masks hide what
+moves between builds: branch offsets, TOC-relative displacements and absolute
+address halves. `tools/symbols/lunasym.py` checks a symbol file against the
+EBOOT it names (OPD words, `first_insn`, signature unique) and writes the
+shortest unique signature of each function (`sign`); `find` searches another
+EBOOT for one. The EBOOT stays outside the repository.
 
 ## What headergen generates
 

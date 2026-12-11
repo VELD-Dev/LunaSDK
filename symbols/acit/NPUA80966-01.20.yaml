@@ -16,6 +16,7 @@ symbols:
     code: 0x00010280         # opd[0]
     toc: 0x00D34770          # opd[1]
     first_insn: 0x38400000   # li r2, 0 (displaced by the bootstrap)
+    signature: "38400000 64420000/FFFF0000 60420000/FFFF0000 80420000/FFFF0000"
     status: verified
     evidence: "ELF header e_entry and the descriptor it points to"
     verified: "2026-12-11, RPCS3 debugger, patch off, interpreter: breakpoint on 0x10280 hit with CIA=CTR=0x10280, insn li r2,0, r8=0xCA6B58 -> {0x10280, 0xD34770}, r2=0xD34770, LR in liblv2 (0x116015C), no game code before (docs/procedures/phase0-hello-world.md)"
@@ -28,6 +29,7 @@ symbols:
     code: 0x003DF54C
     toc: 0x00D34770
     first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C8802A6 FBC10070 83C20000/FFFF0000 FBE10078 F8810090 7C7F1B78 881E0000/FFFF0000"
     status: verified
     evidence: "Descriptor: static analysis (.opd, TOC reference 0xD2DB28)"
     verified: "2026-12-11, RPCS3 debugger: breakpoint on 0x3DF54C hit with class numbers in r3, returns match the class table (docs/procedures/acit-class-table.md, step 2)"
@@ -37,6 +39,7 @@ symbols:
     code: 0x003DF4A0
     toc: 0x00D34770
     first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C0802A6 FBE10078 7C7F1B78 FBC10070 2B9F08BE"
     status: named
     evidence: "Static analysis: .opd descriptor {0x3DF4A0, TOC}"
   - name: Class_IsA
@@ -45,6 +48,7 @@ symbols:
     code: 0x003A8CE0
     toc: 0x00D34770
     first_insn: 0x816293B0   # lwz r11, -0x6C50(r2)
+    signature: "81620000/FFFF0000 2C84FFFF 78600020 2F83FFFF"
     status: named
     evidence: "Static analysis: .opd descriptor {0x3A8CE0, TOC}, TOC reference 0xD2DB38"
   - name: Class_RegisterAll
@@ -53,6 +57,7 @@ symbols:
     code: 0x003DF404
     toc: 0x00D34770
     first_insn: 0x812293B0   # lwz r9, -0x6C50(r2)
+    signature: "81220000/FFFF0000 39600000 38800001 7CA802A6"
     status: named
     evidence: "Static analysis: .opd descriptor {0x3DF404, TOC}"
 
@@ -85,6 +90,7 @@ symbols:
     code: 0x004F950C
     toc: 0x00D34770
     first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
+    signature: "FBC1FFF0 83C20000/FFFF0000 81430000 794B0420"
     status: named
     evidence: "Static analysis: .opd descriptor {0x4F950C, TOC}"
   - name: Hero_Get
@@ -93,6 +99,7 @@ symbols:
     code: 0x0016ACA8
     toc: 0x00D34770
     first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
+    signature: "F821FF71 7CA802A6 FBA10078 7C7D1B78 F8A100A0 48000001/FC000003 60000000 1FBD0050"
     status: named
     evidence: "Static analysis: .opd descriptor {0x16ACA8, TOC}"
   - name: Level_StartGameplay
@@ -101,6 +108,7 @@ symbols:
     code: 0x0021703C
     toc: 0x00D34770
     first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C6802A6 FBC10070 83C20000/FFFF0000 F8610090 48000001/FC000003 60000000 807E0000/FFFF0000 48000001/FC000003 60000000 48000001/FC000003"
     status: named
     evidence: "Static analysis: .opd descriptor {0x21703C, TOC}"
   - name: Level_GetCurrent
@@ -109,6 +117,7 @@ symbols:
     code: 0x00299EB8
     toc: 0x00D34770
     first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
+    signature: "FBC1FFF0 83C20000/FFFF0000 813E0000/FFFF0000 EBC1FFF0 80690000/FFFF0000 4E800020 FBC1FFF0 83C20000/FFFF0000 5460103A 7C0307B4 813E0000/FFFF0000 EBC1FFF0 7C69182E 4E800020 FBC1FFF0"
     status: named
     evidence: "Static analysis: .opd descriptor {0x299EB8, TOC}"
 
