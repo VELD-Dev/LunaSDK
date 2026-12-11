@@ -1,6 +1,6 @@
 # Host tests: pure Python, no compiler needed; registered in both
 # configurations so `ctest` always covers them.
-foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint)
+foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen)
     add_test(NAME host.${module}
              COMMAND ${LUNA_PYTHON} -m unittest -v ${module}
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -20,3 +20,15 @@ else()
     message(WARNING "external/relunacy is not checked out: fieldslint.relunacy is not registered "
                     "(git submodule update --init external/relunacy)")
 endif()
+
+# Phase 2: the committed headers are what headergen makes from the pinned
+# .fields, and every SDK header compiles warning-free with this configuration's
+# C++ compiler (host g++/clang++, or ppu-g++ in the ppu preset).
+if(_luna_fields)
+    add_test(NAME headergen.up_to_date
+             COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/headergen/headergen.py" --check)
+endif()
+add_test(NAME host.headers_compile
+         COMMAND ${CMAKE_CXX_COMPILER} -std=c++17 -fsyntax-only -Wall -Wextra -Werror
+                 -I "${PROJECT_SOURCE_DIR}/sdk/include"
+                 "${CMAKE_CURRENT_SOURCE_DIR}/headers/include_all.cpp")

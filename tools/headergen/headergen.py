@@ -1,0 +1,519 @@
+#!/usr/bin/env python3
+"""Generate the SDK's C++ headers for a game from ReLunacy's .fields.
+
+Usage: headergen.py [--check] [--game GAME] [--out DIR]
+
+Writes sdk/include/luna/games/<game>/classes.h: one enum class per .fields
+enum and one standard-layout struct per class, named <Class>Settings, holding
+the class object's settings data at the game's offsets (rule 9: class fields
+come only from the .fields).
+
+Layout rules (plan, phase 2):
+- the parent struct is embedded as the first member `base` (no C++
+  inheritance); a class whose parent is not in the .fields starts with padding;
+- explicit padding `_pad_0xNN`, never #pragma pack; static_assert(offsetof)
+  on every field and sizeof on every component;
+- a component(size) becomes a nested struct holding the fields inside it, as in
+  ReLunacy (ClassFields.KeyOf); if its members cannot be laid out, raw bytes;
+- `runtime` fields are Luna::ReadOnly<T>; references, ids and pointers are the
+  4-byte wrappers of luna/types.h.
+
+A field that cannot be placed at its offset in a standard-layout struct is left
+out with a comment giving the reason: misaligned, overlapping another field, in
+the parent's bytes (inherited fields are the parent's), or crossing a component
+edge. These are the cases fieldslint reports; the .fields are never changed.
+
+--check compares with the committed headers instead of writing (exit 1 if
+they differ). Names: PascalCase types, camelCase fields (decision of
+2026-12-11); unnamed classes are Class_0xNN, unnamed fields unk_0xNN.
+"""
+
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools", "fieldslint"))
+import fields as F  # noqa: E402
+
+CLASSES_DIR = os.path.join(ROOT, "external", "relunacy", "ReLunacy.Engine", "Resources", "Classes")
+
+# Supported games: directory under luna/games, namespace, .fields file.
+GAMES = {
+    "acit": {"namespace": "ACIT", "fields": "ACrackInTime.fields",
+             "title": "Ratchet & Clank Future: A Crack in Time"},
+}
+
+CPP_KEYWORDS = set("""
+alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t
+char32_t class compl concept const consteval constexpr constinit const_cast continue co_await
+co_return co_yield decltype default delete do double dynamic_cast else enum explicit export
+extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq
+nullptr operator or or_eq private protected public register reinterpret_cast requires return
+short signed sizeof static static_assert static_cast struct switch template this thread_local
+throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while
+xor xor_eq base
+""".split())
+
+SCALARS = {
+    "u8": ("std::uint8_t", 1), "u16": ("std::uint16_t", 2), "u32": ("std::uint32_t", 4),
+    "s32": ("std::int32_t", 4), "float": ("float", 4),
+}
+ENUM_BASE = {1: "std::uint8_t", 2: "std::uint16_t", 4: "std::uint32_t"}
+
+
+def hx(n: int) -> str:
+    return f"0x{n:X}"
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"[A-Za-z0-9]+", text)
+
+
+def type_name(text: str) -> str:
+    """'swamp flyer / wasp' -> SwampFlyerWasp, 'zf_gear_hazard' -> ZfGearHazard,
+    'NPCBase' -> NPCBase (inner capitals kept)."""
+    name = "".join(w[0].upper() + w[1:] for w in words(text))
+    if name and name[0].isdigit():
+        name = "C" + name
+    return name
+
+
+def field_name(text: str) -> str:
+    """'Far draw distance' -> farDrawDistance, 'NPC id' -> npcId,
+    'b1 Rotation Direction?' -> b1RotationDirection."""
+    ws = words(text)
+    if not ws:
+        return ""
+    first = ws[0].lower() if ws[0].isupper() else ws[0][0].lower() + ws[0][1:]
+    name = first + "".join(w[0].upper() + w[1:] for w in ws[1:])
+    if name[0].isdigit():
+        name = "f" + name
+    if name in CPP_KEYWORDS:
+        name += "_"
+    return name
+
+
+def entry_name(text: str) -> str:
+    name = "_".join(words(text)) or "Entry"
+    if name[0].isdigit() or name in CPP_KEYWORDS:
+        name = "E" + name
+    return name
+
+
+def doc_comment(lines: list[str], indent: str) -> list[str]:
+    out = []
+    for line in lines:
+        for part in line.split("\n"):
+            out.append(f"{indent}/// {part}".rstrip())
+    return out
+
+
+@dataclasses.dataclass
+class Member:
+    offset: int
+    size: int
+    align: int
+    cpp_type: str
+    name: str
+    field: F.Field | None
+    doc: list[str]
+
+
+@dataclasses.dataclass
+class Omitted:
+    field: F.Field
+    reason: str
+
+
+@dataclasses.dataclass
+class Layout:
+    struct: str
+    cls: F.Class
+    parent: str | None          # parent struct name, if embedded
+    parent_size: int
+    members: list[Member]
+    components: list[tuple[str, int, list[Member], list[Omitted]]]   # struct, size, members, omitted
+    omitted: list[Omitted]
+    size: int
+    align: int
+    note: str | None
+
+
+class Generator:
+    def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str):
+        self.ff = ff
+        self.namespace = namespace
+        self.title = title
+        self.source = source
+        self.enum_names = {e.name: type_name(e.name) for e in ff.enums.values()}
+        self.struct_names = self._struct_names()
+        self.layouts: dict[int, Layout] = {}
+
+    def _struct_names(self) -> dict[int, str]:
+        names: dict[int, str] = {}
+        used: dict[str, int] = {}
+        for cls in self.ff.class_decls:
+            if cls.number in names:
+                continue
+            base = type_name(cls.name) if cls.name else ""
+            name = f"{base}Settings" if base else f"Class_{hx(cls.number)}Settings"
+            if name in used or name[:-8] in self.enum_names.values():
+                name = f"{base}_{hx(cls.number)}Settings"
+            used[name] = cls.number
+            names[cls.number] = name
+        return names
+
+    # Types.
+    def cpp_type(self, t: F.FieldType) -> str | None:
+        if t.kind in SCALARS:
+            return SCALARS[t.kind][0]
+        if t.kind == "bool":
+            return "std::uint8_t" if t.length == 1 else "std::uint32_t"
+        if t.kind == "ref":
+            return f"Luna::Handle<Luna::Ref::{t.name or 'Any'}>"
+        if t.kind == "reflist":
+            return f"Luna::RefList<Luna::Ref::{t.name or 'Any'}>"
+        if t.kind == "ptr":
+            return "Luna::Ptr32<void>"
+        if t.kind in ("text", "sound", "effect"):
+            return f"Luna::{t.kind.capitalize()}Id"
+        if t.kind == "mobyclass":
+            return "Luna::MobyClassId"
+        if t.kind == "enum":
+            return self.enum_names.get(t.name)
+        return None
+
+    def member_for(self, f: F.Field, used: set[str], rel: int) -> Member:
+        cpp = self.cpp_type(f.type)
+        if f.runtime:
+            cpp = f"Luna::ReadOnly<{cpp}>"
+        name = field_name(f.name) if f.name else ""
+        if not name:
+            name = f"unk_{hx(f.offset)}"
+        elif name in used:
+            name = f"{name}_{hx(f.offset)}"
+        used.add(name)
+        doc = []
+        if f.description:
+            doc.append(f.description)
+        label = f"Offset {hx(f.offset)}, {f.type.spelling}" + (f" \"{f.name}\"" if f.name else "")
+        doc.append(label + ("; written by the game (runtime)." if f.runtime else "."))
+        if f.default is not None:
+            doc.append(f"Default: {f.default}.")
+        return Member(rel, f.type.length, max(1, f.type.length if f.type.length in (2, 4) else 1),
+                      cpp, name, f, doc)
+
+    # Layout.
+    def place(self, fields: list[F.Field], start: int, end: int | None, used: set[str],
+              base: int = 0, prior: list[Member] | None = None) -> tuple[list[Member], list[Omitted]]:
+        """Lay out plain (non-component) fields at offsets >= start (relative to
+        base), keeping file order on ties; returns members and omissions."""
+        members: list[Member] = []
+        omitted: list[Omitted] = []
+        cursor = start
+        for f in sorted(fields, key=lambda f: (f.offset, f.line)):
+            rel = f.offset - base
+            if self.cpp_type(f.type) is None:
+                omitted.append(Omitted(f, f"type '{f.type.spelling}' is not declared"))
+                continue
+            align = f.type.length if f.type.length in (2, 4) else 1
+            if f.offset % align:
+                omitted.append(Omitted(f, f"misaligned: a {f.type.length}-byte field at {hx(f.offset)}"))
+                continue
+            if rel < cursor:
+                placed = (prior or []) + members
+                prev = placed[-1] if placed else None
+                if prev is not None and rel >= prev.offset:
+                    omitted.append(Omitted(f, f"overlaps [{hx(prev.offset + base)}, "
+                                              f"{prev.field.type.spelling if prev.field else prev.cpp_type}]"))
+                else:
+                    omitted.append(Omitted(f, "in the parent's bytes (inherited fields belong to the parent)"))
+                continue
+            if end is not None and rel + f.type.length > end:
+                omitted.append(Omitted(f, f"crosses the component's end ({hx(end + base)})"))
+                continue
+            members.append(self.member_for(f, used, rel))
+            cursor = rel + f.type.length
+        return members, omitted
+
+    def layout(self, number: int) -> Layout:
+        if number in self.layouts:
+            return self.layouts[number]
+        cls = self.ff.classes[number]
+        parent = cls.parent
+        note = None
+        if parent is not None and (parent == number or number in self.ff.chain(parent)):
+            note, parent = f"parent {hx(cls.parent)} loops back to this class; not embedded", None
+        elif parent is not None and parent not in self.ff.classes:
+            note, parent = f"parent {hx(cls.parent)} is not in the .fields; its bytes are padding", None
+        p = self.layout(parent) if parent is not None else None
+        parent_size = p.size if p else 0
+        used: set[str] = {"base"}
+
+        comps = [f for f in cls.fields if f.is_component]
+        plain = [f for f in cls.fields if not f.is_component]
+        # Components first claim their members; a field crossing an edge is omitted.
+        components = []
+        comp_members: dict[int, F.Field] = {}
+        inside: set[int] = set()
+        omitted: list[Omitted] = []
+        for c in sorted(comps, key=lambda f: (f.offset, f.line)):
+            if any(o.offset <= c.offset < o.end for o in comps if o is not c and o.line < c.line):
+                continue   # nested or overlapping component: handled by the placement below
+            members_of = [f for f in plain if c.offset <= f.offset < c.end]
+            for f in members_of:
+                inside.add(id(f))
+            comp_members[id(c)] = c
+            sub_used: set[str] = set()
+            ok_members, sub_omitted = self.place(
+                [f for f in members_of if f.end <= c.end], 0, c.type.length, sub_used, base=c.offset)
+            sub_omitted += [Omitted(f, f"crosses the component's end ({hx(c.end)})")
+                            for f in members_of if f.end > c.end]
+            align = max([m.align for m in ok_members], default=1)
+            raw = bool(ok_members) and (c.type.length % align or c.offset % align)
+            components.append((c, ok_members if not raw else [], sub_omitted, align if not raw else 1))
+        # Components and plain fields together, in offset order.
+        top: list[F.Field] = [c for c, *_ in components] + [f for f in plain if id(f) not in inside]
+        members, top_omitted = self.place_with_components(top, parent_size, used, components)
+        omitted += top_omitted
+        comp_structs = []
+        for c, ms, sub_omitted, align in components:
+            m = next((m for m in members if m.field is c), None)
+            if m is None:
+                omitted.extend(sub_omitted)
+                continue
+            if ms:
+                comp_structs.append((m.cpp_type, c.type.length, ms, sub_omitted))
+            else:
+                omitted.extend(sub_omitted)
+        end = max([m.offset + m.size for m in members], default=parent_size)
+        align = max([m.align for m in members] + [p.align if p else 1])
+        size = -(-end // align) * align or 1   # an empty struct has sizeof 1 (_empty)
+        lay = Layout(self.struct_names[number], cls, p.struct if p else None, parent_size,
+                     members, comp_structs, omitted, size, align, note)
+        self.layouts[number] = lay
+        return lay
+
+    def place_with_components(self, top, parent_size, used, components):
+        info = {id(c): (ms, align) for c, ms, _, align in components}
+        members, omitted = [], []
+        cursor = parent_size
+        for f in sorted(top, key=lambda f: (f.offset, f.line)):
+            if f.is_component:
+                ms, align = info[id(f)]
+                if f.offset % align:
+                    omitted.append(Omitted(f, f"misaligned component at {hx(f.offset)}"))
+                    continue
+                if f.offset < cursor:
+                    omitted.append(Omitted(f, "overlaps the parent's bytes or a previous field"))
+                    continue
+                name = field_name(f.name) if f.name else f"unk_{hx(f.offset)}"
+                if not name or name in used:
+                    name = f"{name or 'unk'}_{hx(f.offset)}"
+                used.add(name)
+                cpp = f"Component_{hx(f.offset)}" if ms else f"std::uint8_t[{hx(f.type.length)}]"
+                doc = ([f.description] if f.description else []) + [
+                    f"Offset {hx(f.offset)}, component({hx(f.type.length)})" + (f" \"{f.name}\"" if f.name else "") + "."]
+                members.append(Member(f.offset, f.type.length, align, cpp, name, f, doc))
+                cursor = f.end
+            else:
+                ms, om = self.place([f], cursor, None, used, prior=members)
+                members += ms
+                omitted += om
+                if ms:
+                    cursor = f.end
+        return members, omitted
+
+    # Output.
+    def emit_members(self, members: list[Member], start: int, indent: str, out: list[str]) -> None:
+        cursor = start
+        for m in members:
+            if m.offset > cursor:
+                out.append(f"{indent}std::uint8_t _pad_{hx(cursor)}[{hx(m.offset - cursor)}];")
+            out.extend(doc_comment(m.doc, indent))
+            if m.cpp_type.startswith("std::uint8_t["):
+                out.append(f"{indent}std::uint8_t {m.name}[{hx(m.size)}];")
+            else:
+                out.append(f"{indent}{m.cpp_type} {m.name};")
+            cursor = m.offset + m.size
+
+    def emit_class(self, lay: Layout, out: list[str]) -> None:
+        cls = lay.cls
+        doc = [f"Class {hx(cls.number)}" + (f" \"{cls.name}\"" if cls.name else " (unnamed in the .fields)")
+               + (f", parent {hx(cls.parent)}." if cls.parent is not None else ", no parent.")]
+        if cls.label:
+            doc.append(f"Editor label: {cls.label}.")
+        if lay.note:
+            doc.append(f"Note: {lay.note}.")
+        out.extend(doc_comment(doc, ""))
+        out.append(f"struct {lay.struct} {{")
+        out.append(f"    static constexpr std::uint32_t kClassNumber = {hx(cls.number)};")
+        if lay.parent:
+            out.append(f"    using Parent = {lay.parent};")
+        for cpp, size, ms, _ in lay.components:
+            out.append("")
+            out.append(f"    struct {cpp} {{")
+            self.emit_members(ms, 0, "        ", out)
+            end = ms[-1].offset + ms[-1].size if ms else 0
+            if end < size:
+                out.append(f"        std::uint8_t _pad_{hx(end)}[{hx(size - end)}];")
+            out.append("    };")
+        out.append("")
+        if lay.parent:
+            out.append(f"    /// Class {hx(cls.parent)} (inherited fields).")
+            out.append(f"    {lay.parent} base;")
+        self.emit_members(lay.members, lay.parent_size, "    ", out)
+        omitted = sorted(lay.omitted + [o for *_, om in lay.components for o in om],
+                         key=lambda o: (o.field.offset, o.field.line))
+        if omitted:
+            out.append("")
+            for o in omitted:
+                f = o.field
+                out.append(f"    // Omitted [{hx(f.offset)}, {f.type.spelling}]"
+                           + (f" \"{f.name}\"" if f.name else "") + f": {o.reason} (.fields line {f.line}).")
+        if not lay.members and not lay.parent:
+            out.append("    std::uint8_t _empty[1];  // no field known yet")
+        out.append("};")
+        # Checks.
+        s = lay.struct
+        for cpp, size, ms, _ in lay.components:
+            out.append(f"static_assert(sizeof({s}::{cpp}) == {hx(size)}, \"{s}::{cpp} size\");")
+            for m in ms:
+                out.append(f"static_assert(offsetof({s}::{cpp}, {m.name}) == {hx(m.offset)}, "
+                           f"\"{s}::{cpp}::{m.name}\");")
+        if lay.parent:
+            out.append(f"static_assert(offsetof({s}, base) == 0, \"{s}::base\");")
+        for m in lay.members:
+            out.append(f"static_assert(offsetof({s}, {m.name}) == {hx(m.offset)}, \"{s}::{m.name}\");")
+        out.append(f"static_assert(std::is_standard_layout<{s}>::value, \"{s} standard layout\");")
+        out.append("")
+
+    def emit_enum(self, e: F.Enum, out: list[str]) -> None:
+        name = self.enum_names[e.name]
+        out.extend(doc_comment([f"{'Flags' if e.flags else 'Enum'} {e.name} : {e.size_spelling} "
+                                f"(.fields line {e.line})."], ""))
+        out.append(f"enum class {name} : {ENUM_BASE[e.size]} {{")
+        seen = set()
+        for entry, value, line in e.entries:
+            n = entry_name(entry)
+            if n in seen:
+                out.append(f"    // Omitted {entry} = {value}: name repeated (.fields line {line}).")
+                continue
+            seen.add(n)
+            out.append(f"    {n} = {hx(value) if value >= 0 else value},")
+        out.append("};")
+        if e.flags:
+            out.append(f"LUNA_FLAGS({name})")
+        out.append("")
+
+    def generate(self) -> str:
+        order: list[int] = []
+        seen: set[int] = set()
+
+        def visit(n: int) -> None:
+            if n in seen or n not in self.ff.classes:
+                return
+            seen.add(n)
+            p = self.ff.classes[n].parent
+            if p is not None and p != n and n not in self.ff.chain(p):
+                visit(p)
+            order.append(n)
+
+        for cls in sorted(self.ff.classes.values(), key=lambda c: c.number):
+            visit(cls.number)
+        layouts = [self.layout(n) for n in order]
+
+        out = [
+            "// Generated by tools/headergen/headergen.py from ReLunacy's .fields. Do not edit:",
+            "// fix the .fields upstream (ReLunacy), bump the submodule, then regenerate.",
+            f"// Source: {self.source}",
+            f"// Game: {self.title}.",
+            "//",
+            "// One struct per class: the settings data of a class object, at the game's",
+            "// offsets. Parents are embedded as `base`; fields that cannot be placed are",
+            "// listed as \"Omitted\" with the reason (see docs/headergen.md).",
+            "",
+            f"#ifndef LUNA_GAMES_{self.namespace}_CLASSES_H",
+            f"#define LUNA_GAMES_{self.namespace}_CLASSES_H",
+            "",
+            "#include <cstddef>",
+            "#include <cstdint>",
+            "#include <type_traits>",
+            "",
+            "#include <luna/types.h>",
+            "",
+            f"namespace Luna::Games::{self.namespace} {{",
+            "",
+        ]
+        for e in self.ff.enums.values():
+            self.emit_enum(e, out)
+        out.append("/// Class numbers of the classes declared in the .fields.")
+        out.append("enum class ClassNumber : std::uint32_t {")
+        for lay in sorted(layouts, key=lambda l: l.cls.number):
+            out.append(f"    {lay.struct[:-len('Settings')]} = {hx(lay.cls.number)},")
+        out.append("};")
+        out.append("")
+        for lay in layouts:
+            self.emit_class(lay, out)
+        out.append(f"}}  // namespace Luna::Games::{self.namespace}")
+        out.append("")
+        out.append(f"#endif  // LUNA_GAMES_{self.namespace}_CLASSES_H")
+        return "\n".join(out) + "\n"
+
+
+def source_line(path: str) -> str:
+    rel = os.path.relpath(path, ROOT)
+    head = os.path.join(ROOT, "external", "relunacy")
+    rev = "unknown"
+    try:
+        import subprocess
+        rev = subprocess.run(["git", "-C", head, "rev-parse", "--short", "HEAD"], capture_output=True,
+                             text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return f"{rel} (ReLunacy {rev})"
+
+
+def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None) -> str:
+    info = GAMES[game]
+    path = os.path.join(classes_dir, info["fields"])
+    ff = F.load(path)
+    return Generator(ff, info["namespace"], info["title"], source or source_line(path)).generate()
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--game", choices=sorted(GAMES), action="append",
+                    help="game to generate (default: all)")
+    ap.add_argument("--out", default=os.path.join(ROOT, "sdk", "include", "luna", "games"))
+    ap.add_argument("--check", action="store_true", help="fail if the committed headers differ")
+    args = ap.parse_args(argv)
+    stale = False
+    for game in args.game or sorted(GAMES):
+        text = generate_game(game)
+        path = os.path.join(args.out, game, "classes.h")
+        if args.check:
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    current = fh.read()
+            except OSError:
+                current = None
+            if current != text:
+                print(f"headergen: {os.path.relpath(path, ROOT)} is out of date; "
+                      f"run tools/headergen/headergen.py", file=sys.stderr)
+                stale = True
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print(f"headergen: wrote {os.path.relpath(path, ROOT)}")
+    return 1 if stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
