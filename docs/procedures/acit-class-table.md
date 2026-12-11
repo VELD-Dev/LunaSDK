@@ -25,7 +25,6 @@ menu they are complete.
 
 | Class | Parent word at | Expected | Size word at | Expected |
 | --- | --- | --- | --- | --- |
-| 2026-12-11 | Flatpak | Step 1: all 14 words match (7 classes, parent and size). Step 2: `Class_SizeOf` hit 3 times, `r3` = `0x5A3`, `0x5A4`, `0x869`; returns read for the last two, `0x290` and `0x1AC0`, both match the CSV (the first return was not read). No further hit. Class table → `verified`. |
 | `0x47` | `0xEDFB58` | `0x00000006` | `0xEDD858` | `0x00000060` |
 | `0x149` (missing from the `.fields`) | `0xEDFF60` | `0x00000148` | `0xEDDC60` | `0x000000B0` |
 | `0x187 NPCBase` | `0xEE0058` | `0x00000160` | `0xEDDD58` | `0x00000D30` |
@@ -59,3 +58,4 @@ remove the breakpoint afterwards.
 
 | Date | RPCS3 | Result |
 | --- | --- | --- |
+| 2026-12-11 | Flatpak | Step 1: all 14 words match (7 classes, parent and size). Step 2: `Class_SizeOf` hit 3 times, `r3` = `0x5A3`, `0x5A4`, `0x869`; returns read for the last two, `0x290` and `0x1AC0`, both match the CSV (the first return was not read). No further hit. Class table → `verified`. |
