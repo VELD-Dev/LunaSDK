@@ -70,11 +70,14 @@ struct Moby_Table {
 };
 
 /// Number of the current level.
-/// Status: named. Evidence: Static analysis: returned by Level_GetCurrent, read 86 times,
-/// written by the level loader.
-struct LUNA_NAMED Level_Current {
+/// Status: verified. Evidence: Static analysis: returned by Level_GetCurrent, read 86 times,
+/// written by the level loader. 2026-12-11, RPCS3 debugger
+/// (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading
+/// Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum);
+/// Level_GetCurrent returned 2 at its blr (0x299ECC).
+struct Level_Current {
     static constexpr const char* kName = "Level_Current";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     using Type = Level;
 };
 

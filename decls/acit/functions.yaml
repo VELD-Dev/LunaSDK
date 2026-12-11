@@ -81,7 +81,7 @@ functions:
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 2): breakpoint hit with r3 = 0; returned 0x49170480, an object of class 0xF7 (Ratchet) with vtable 0xC30818 as in the class table, whose moby (+0x14) points back to it at +0x40.
 
   - name: Level_StartGameplay
-    status: named
+    status: verified
     signature: "void ()"
     hookable: true
     doc: >-
@@ -92,9 +92,10 @@ functions:
     evidence: >-
       Static analysis: state 5 of the level-load state machine (0x32AD34), after
       state 4 waits for the data; also called by the loader loop 0x217DB8.
+      2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
 
   - name: Level_GetCurrent
-    status: named
+    status: verified
     signature: "Level ()"
     hookable: false
     doc: "Number of the current level (Level_Current). A 6-instruction getter: read the global instead of hooking it."
@@ -102,3 +103,4 @@ functions:
       Static analysis: returns Level_Current; the Lua binding get_level calls it,
       and the level loader compares it with 0xC (AgorianArena in the .fields
       Level enum).
+      2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).

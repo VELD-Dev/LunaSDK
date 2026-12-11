@@ -102,24 +102,29 @@ struct Hero_Get {
 /// Runs once per level load, after the level data is in memory: applies the spawn rules,
 /// collects gravity clues and starts gameplay systems. A postfix hook here is the level-load
 /// event; Level_GetCurrent already gives the new level.
-/// Status: named. Evidence: Static analysis: state 5 of the level-load state machine
+/// Status: verified. Evidence: Static analysis: state 5 of the level-load state machine
 /// (0x32AD34), after state 4 waits for the data; also called by the loader loop 0x217DB8.
-struct LUNA_NAMED Level_StartGameplay {
+/// 2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during
+/// play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the
+/// .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
+struct Level_StartGameplay {
     static constexpr const char* kName = "Level_StartGameplay";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = true;
     using Signature = void();
 };
 
 /// Number of the current level (Level_Current). A 6-instruction getter: read the global instead
 /// of hooking it.
-/// Status: named. Evidence: Static analysis: returns Level_Current; the Lua binding get_level
-/// calls it, and the level loader compares it with 0xC (AgorianArena in the .fields Level
-/// enum).
+/// Status: verified. Evidence: Static analysis: returns Level_Current; the Lua binding
+/// get_level calls it, and the level loader compares it with 0xC (AgorianArena in the .fields
+/// Level enum). 2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no
+/// hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2
+/// (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
 /// Callable, not hookable.
-struct LUNA_NAMED Level_GetCurrent {
+struct Level_GetCurrent {
     static constexpr const char* kName = "Level_GetCurrent";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = false;
     using Signature = Level();
 };

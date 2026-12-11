@@ -110,8 +110,9 @@ symbols:
     toc: 0x00D34770
     first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
     signature: "F821FF81 7C6802A6 FBC10070 83C20000/FFFF0000 F8610090 48000001/FC000003 60000000 807E0000/FFFF0000 48000001/FC000003 60000000 48000001/FC000003"
-    status: named
+    status: verified
     evidence: "Static analysis: .opd descriptor {0x21703C, TOC}"
+    verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
   - name: Level_GetCurrent
     kind: function
     opd: 0x00CD34C8
@@ -119,8 +120,9 @@ symbols:
     toc: 0x00D34770
     first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
     signature: "FBC1FFF0 83C20000/FFFF0000 813E0000/FFFF0000 EBC1FFF0 80690000/FFFF0000 4E800020 FBC1FFF0 83C20000/FFFF0000 5460103A 7C0307B4 813E0000/FFFF0000 EBC1FFF0 7C69182E 4E800020 FBC1FFF0"
-    status: named
+    status: verified
     evidence: "Static analysis: .opd descriptor {0x299EB8, TOC}"
+    verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
 
   - name: Moby_Table
     kind: global
@@ -131,5 +133,6 @@ symbols:
   - name: Level_Current
     kind: global
     address: 0x00EF7D90
-    status: named
+    status: verified
     evidence: "Static analysis: returned by Level_GetCurrent"
+    verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
