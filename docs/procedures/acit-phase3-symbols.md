@@ -101,5 +101,5 @@ per class, no disk/memory conversion).
 | 1 | 2026-12-11 | P = `0x49620D00`, N = `0x57F`; i = 0, 1, 2: handles `0x00010000`, `0x00020001`, `0x00030002`; O + 4 = `0x337` (SimplePathFollower, vtable `0xC45230` at O + 0 as in the class table); O + 0x14 = `0x49620D00`, `0x49620E80`, `0x49621000` | Pass |
 | 2 | 2026-12-11 | r3 = 0 on entry; at `blr` H = `0x49170480`; H + 0 = `0x00C30818`, H + 4 = `0xF7` (Ratchet, vtable `0xC30818` as in the class table); H + 0x14 = M = `0x49690780`; M + 0x40 = `0x49170480` = H | Pass |
 | 3 | 2026-12-11 | `0x21703C`: no hit while playing, one hit while loading Zolar Forest; `0xEF7D90` = `0x2` (ZolarForest); `0x299ECC`: r3 = `0x2` | Pass (with step 4 of the section) |
-| 4 | | | |
+| 4 | 2026-12-11 | `0x1705C4` hit once per frame (not during cutscenes and loads); r3 = `0x4A4E0C00`; LR = `0x2A1F18`, `bctrl` at `0x2A1F14` (in `0x2A1E28`, which calls slot 6 of each moby's update object); r3 + 0 = `0x00C30818`, + 0x18 → `0x00CC5790` → `0x001705C4` | Pass |
 | 5 | | | |
