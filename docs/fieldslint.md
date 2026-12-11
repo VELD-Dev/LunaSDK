@@ -71,13 +71,16 @@ Warnings:
 These are proposals for PRs to ReLunacy. None has been sent. Each must be
 checked against the game before it is applied.
 
+The ACIT rows are worked out from the EBOOT, with exact replacement text, in
+[relunacy-fixes/ACrackInTime.md](relunacy-fixes/ACrackInTime.md).
+
 | File | Issue | Proposed fix |
 | --- | --- | --- |
 | ToolsOfDestruction, QuestForBooty | `class 0x66 MobyBaseUpdate : 0x66` inherits from itself | Remove `: 0x66`. |
 | QuestForBooty | `0x66` declared twice (lines 6 and 328) | Keep one declaration. |
-| ACrackInTime | `0x198` and `0x6B2` redeclare `[0xD24, u32] Visible` of `0x187` as `ref` / `Area` | Check in game which type is right. If the children really hold a reference there, `Visible` belongs to a sibling class, not to `0x187`. |
-| ACrackInTime | `0x553` redeclares `[0x11C, float] Speed` of `0x201` as `Volume` | Same check. |
-| ACrackInTime | `[0x54A, float] Far draw distance` in `0x24C` is not 4-byte aligned | Probably `0x548` or `0x54C`. Check in a level file. |
+| ACrackInTime | `0x198` and `0x6B2` redeclare `[0xD24, u32] Visible` of `0x187` as `ref` / `Area` | `0xD24`/`0xD28` are in `NPCBase`'s tail padding, used by each child: move both `Visible` fields to `0x86B`. |
+| ACrackInTime | `0x553` redeclares `[0x11C, float] Speed` of `0x201` as `Volume` | Same tail padding: move `Speed` to `0x54D PlatformRotating`. |
+| ACrackInTime | `[0x54A, float] Far draw distance` in `0x24C` is not 4-byte aligned | The game reads `0x54A` as a byte; the floats are at `0x54C` and `0x550`. |
 | RFallOfMan | `0x224 ScriptElem_TN_BaseNugget` has `size 0x3C` but a field `[0x3C, NuggetOp]` | Probably `size 0x40`, like its sibling `0x223`. |
 
 These issues were described differently in the plan. Here is how they compare:
