@@ -82,13 +82,30 @@ level when `sys_tty_write` is called; that dump is not a crash.
 | Crash right after module_start | wrong TOC or descriptor | the PPU register dump (r2, LR, PC) |
 | Game crashes later, at boot | a register not restored by the bootstrap | the crash dump |
 
-## Symbol verification (same session, optional)
+## Symbol verification (optional)
 
-`process_entry` in `symbols/acit/NPUA80966-01.20.yaml` is `named`. To promote
-it to `verified`: with the patch **disabled**, set a breakpoint on `0x10280` in
-the RPCS3 debugger and boot. Expected: the breakpoint hits once, before
-anything else of the game, with `PC = 0x10280` and the instruction
-`li r2, 0`. Report it and the status becomes `verified`.
+`process_entry` in `symbols/acit/NPUA80966-01.20.yaml` is `named`. This check
+promotes it to `verified`. RPCS3 behaviours below are from its source
+(master, 2026-12-11): `ppu_breakpoint` (`rpcs3/Emu/Cell/PPUThread.cpp`)
+refuses breakpoints under the LLVM recompiler and on unmapped addresses;
+with "Automatically start games after boot" off, `Emulator::Load`
+(`rpcs3/Emu/System.cpp`) loads the game and stays ready without running it.
+
+1. Game Patches: untick **LunaModLoader bootstrap** (otherwise `0x10280`
+   holds the branch to the cave).
+2. Game's custom configuration, CPU tab: **PPU Decoder → Interpreter
+   (static)**. Global settings, Emulator tab: untick **Automatically start
+   games after boot**.
+3. **View → Show Debugger**. Boot the game: it loads and stays stopped.
+4. In the debugger, select the PPU main thread, press **Ctrl+G**, enter
+   `10280`, then **double-click** the line at `0x10280` to set the
+   breakpoint (it is highlighted).
+5. Start emulation (**Emulation → Start**, or the debugger's Run button).
+
+Expected: the debugger pauses on `0x10280`, PC = `0x10280`, instruction
+`li r2, 0`. System libraries (liblv2 and the modules it loads) run before
+it; no game code does. Report what you see and the status becomes
+`verified`. Afterwards, restore the PPU decoder, autostart and the patch.
 
 ## Not covered here
 
