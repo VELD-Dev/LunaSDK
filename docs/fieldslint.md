@@ -47,7 +47,6 @@ Errors (ReLunacy would read the file wrongly, or the layout cannot be right):
 | `unknown-type` | A type that is neither built in nor a declared enum. |
 | `duplicate-class`, `duplicate-enum`, `duplicate-field` | Declared twice. ReLunacy silently keeps or merges one. |
 | `self-inheritance`, `cyclic-inheritance` | The parent chain loops. |
-| `undeclared-parent` | The parent class number is not declared in the file. |
 | `overlap` | Two fields of a class share bytes. A field inside a `component(size)` is a member of it and is fine. |
 | `component-crossing` | A field starts inside a component but ends past it. |
 | `parent-overlap` | A field overlaps an inherited field without starting at the same offset. |
@@ -62,6 +61,7 @@ Warnings:
 
 | Rule | Meaning |
 | --- | --- |
+| `undeclared-parent` | The parent class is not in the file. The `.fields` only describe the classes ReLunacy has documented, so this is a gap, not a mistake. It is filled from the EBOOT's class table, by the phase 3 skeletons in `decls/` (see the plan, "Classes missing from the `.fields`"). Inherited-field checks stop at the missing parent. |
 | `parent-repeat` | A child redeclares an inherited field with the same type (harmless, but redundant). |
 | `undocumented-type` | A type missing from the "types:" block of the file header. A file saying "Same syntax as X.fields" is checked against X's header. |
 | `possible-bool32` | A `bool` at an offset ending in 3 (`0x…3`, `0x…7`, `0x…B`, `0x…F`) with nothing else in its 4-byte word: probably the low byte of a big-endian `bool32`. |
@@ -75,7 +75,6 @@ checked against the game before it is applied.
 | --- | --- | --- |
 | ToolsOfDestruction, QuestForBooty | `class 0x66 MobyBaseUpdate : 0x66` inherits from itself | Remove `: 0x66`. |
 | QuestForBooty | `0x66` declared twice (lines 6 and 328) | Keep one declaration. |
-| ACrackInTime | Undeclared parents `0x149` (of `0x14A`), `0x274` (of `0x3C0`, `0x4DB`), `0x44B` (of `0x44C`), `0x522` (of `0x4E0`), `0x66C` (of `0x671`, `0x67B`) | Declare the parent classes (empty if their fields are unknown), or correct the parent numbers. |
 | ACrackInTime | `0x198` and `0x6B2` redeclare `[0xD24, u32] Visible` of `0x187` as `ref` / `Area` | Check in game which type is right. If the children really hold a reference there, `Visible` belongs to a sibling class, not to `0x187`. |
 | ACrackInTime | `0x553` redeclares `[0x11C, float] Speed` of `0x201` as `Volume` | Same check. |
 | ACrackInTime | `[0x54A, float] Far draw distance` in `0x24C` is not 4-byte aligned | Probably `0x548` or `0x54C`. Check in a level file. |
@@ -86,3 +85,4 @@ These issues were described differently in the plan. Here is how they compare:
 - The plan's "24 overlaps within a single class" are fields inside a `component(...)`, such as `NPCBase` at `0x910`. They are members of the component, so they are not reported. Only a field crossing the component's edge would be.
 - The plan counted 5 conflicts with the parent class. The pinned commit has 4: 3 change the type (`parent-retype`, errors), and 1 repeats it (`0x35E` at `0xC`, a `parent-repeat` warning).
 - The `undocumented-type` warnings in Fall of Man (`mobyclass`, `ptr Element`, `ptr Variable`, `ptr Script`, `ptr String`) and the Tools of Destruction `possible-bool32` warnings are reported as warnings, not listed as known errors.
+- The plan's undeclared parents in A Crack in Time (`0x149` of `0x14A`, `0x274` of `0x3C0` and `0x4DB`, `0x44B` of `0x44C`, `0x522` of `0x4E0`, `0x66C` of `0x671` and `0x67B`) are `undeclared-parent` warnings. The `.fields` are incomplete; these classes come from the EBOOT's class table in phase 3, so they are not upstream fixes. Their fields can be reported to ReLunacy once they are reverse-engineered.

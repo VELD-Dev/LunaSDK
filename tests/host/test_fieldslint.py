@@ -109,7 +109,7 @@ class Rules(unittest.TestCase):
 
     def test_undeclared_parent(self):
         d, = lint_text("class 0x10 A : 0x99\n{\n}\n")
-        self.assertEqual((d.rule, d.key), ("undeclared-parent", "0x10:0x99"))
+        self.assertEqual((d.rule, d.key, d.severity), ("undeclared-parent", "0x10:0x99", "warning"))
 
     def test_overlap_and_duplicate_field(self):
         self.assertEqual(rules("class 0x10 A\n{\n    [0x4, u32] X;\n    [0x6, u16] Y;\n}\n"), ["overlap"])
@@ -181,14 +181,14 @@ class Cli(unittest.TestCase):
     def test_known_issues_and_stale_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp, "G.fields")
-            path.write_text(HEADER + "class 0x10 A : 0x99\n{\n}\n")
+            path.write_text(HEADER + "class 0x10 A\n{\n    [0x5, u16] X;\n}\n")
             known = pathlib.Path(tmp, "known.txt")
             code, out = self.run_cli(str(path))
             self.assertEqual(code, 1)
-            self.assertIn("G.fields:7: error: class 0x10: parent 0x99 is not declared [undeclared-parent]", out)
-            known.write_text("G.fields undeclared-parent 0x10:0x99  # accepted\n")
+            self.assertIn("G.fields:9: error: class 0x10 [0x5, u16]: a 2-byte field must be 2-byte aligned [misaligned]", out)
+            known.write_text("G.fields misaligned 0x10+0x5  # accepted\n")
             self.assertEqual(self.run_cli("--known", str(known), str(path))[0], 0)
-            known.write_text("G.fields undeclared-parent 0x10:0x99\nG.fields misaligned 0x10+0x5\n")
+            known.write_text("G.fields misaligned 0x10+0x5\nG.fields overlap 0x10+0x8\n")
             code, out = self.run_cli("--known", str(known), str(path))
             self.assertEqual(code, 1)
             self.assertIn("no longer found", out)
@@ -220,7 +220,7 @@ class PinnedRelunacy(unittest.TestCase):
         self.assertTrue({("self-inheritance", "0x66")} <= self.ids("ToolsOfDestruction"))
         self.assertTrue({("self-inheritance", "0x66"), ("duplicate-class", "0x66")} <= self.ids("QuestForBooty"))
         acit = self.ids("ACrackInTime")
-        undeclared = {k.split(":")[1] for r, k in acit if r == "undeclared-parent"}
+        undeclared = {k.split(":")[1] for r, k in self.ids("ACrackInTime", "warning") if r == "undeclared-parent"}
         self.assertEqual(undeclared, {"0x149", "0x274", "0x44B", "0x522", "0x66C"})
         self.assertIn(("misaligned", "0x24C+0x54A"), acit)
         self.assertIn(("parent-retype", "0x198+0xD24"), acit)

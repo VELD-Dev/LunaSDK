@@ -6,10 +6,16 @@ Usage: fieldslint.py [--known FILE] [--werror] [-q] FILE.fields...
 Reports, GCC style (path:line: severity: message [rule]):
 
 errors    syntax, unknown-type, duplicate-class, duplicate-enum, duplicate-field,
-          self-inheritance, cyclic-inheritance, undeclared-parent, overlap,
-          component-crossing, parent-overlap, parent-retype, misaligned,
-          class-number, out-of-size, enum-entry, bad-default
-warnings  parent-repeat, undocumented-type, possible-bool32
+          self-inheritance, cyclic-inheritance, overlap, component-crossing,
+          parent-overlap, parent-retype, misaligned, class-number, out-of-size,
+          enum-entry, bad-default
+warnings  undeclared-parent, parent-repeat, undocumented-type, possible-bool32
+
+The .fields are incomplete by design: they describe the classes ReLunacy has
+documented, not every class of the game. A parent missing from the file is
+therefore a gap to fill from the EBOOT's class table (phase 3 skeletons in
+decls/), not a mistake in the file; it is a warning, and the inherited-field
+checks stop at it.
 
 A field inside a component is that embedded object's member, as in ReLunacy
 (ClassFields.KeyOf: "both are kept, the object first"); only a field crossing
@@ -144,8 +150,9 @@ def lint(ff: F.FieldsFile, directory: str) -> list[Diagnostic]:
             if cls.parent == cls.number:
                 report(cls.line, ERROR, "self-inheritance", c, f"class {c} inherits from itself")
             elif cls.parent not in ff.classes:
-                report(cls.line, ERROR, "undeclared-parent", f"{c}:{hx(cls.parent)}",
-                       f"class {c}: parent {hx(cls.parent)} is not declared")
+                report(cls.line, WARNING, "undeclared-parent", f"{c}:{hx(cls.parent)}",
+                       f"class {c}: parent {hx(cls.parent)} is not in the .fields "
+                       f"(to fill from the class table; inherited fields not checked)")
             else:
                 seen_chain = [cls.number]
                 current = cls.parent
