@@ -173,11 +173,25 @@ The lint's `possible-bool32` warning on `[0x547, bool] Moby flag` is wrong
 here: `PathFollower_Init` and `PathFollower_v11` read `0x547` with `lbz`, so it
 really is a byte.
 
+## 6. `possible-bool32` warnings: no change
+
+The lint guesses that a lone `bool` on the last byte of a 4-byte word may be
+the low byte of a `bool32`. The class methods in the EBOOT settle most of
+these warnings:
+
+| Class | Field | Game | Verdict |
+| --- | --- | --- | --- |
+| `0x24C PathFollower` | `0x547` | `lbz` in `PathFollower_Init` and `_v11` | A byte: `bool` is right. |
+| `0x35E` | `0x53` | `lbz` in `CarSpawner_Update` and `_v14` | A byte: `bool` is right. |
+| `0x55B ant_swarm` | `0x1D7` | `0x1D4` is a `u16` written by `Ant_swarm_55B_Init` (`sth`) | Not a `bool32`; `0x1D7` itself is not read by the class's methods. |
+| `0x668` | `0x157` | Not read by the class's methods | Unresolved. |
+
+For ACIT, the heuristic is wrong in the 3 cases the EBOOT can decide.
+
 ## Still to check in game
 
 Breakpoints in the RPCS3 debugger will confirm:
 
-- `Class_IsA`, `Class_SizeOf` and the three arrays: break on `Class_SizeOf` and
-  compare the returned size with the dump.
+- The three arrays and `Class_SizeOf`: `docs/procedures/acit-class-table.md`.
 - `0x2BA648` writing `0xD28` when a level calls `npc_vorselon_set_visible`.
 - The meaning of `0x54A`, `0x54C` and `0x550` in a level with a path follower.
