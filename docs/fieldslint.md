@@ -1,0 +1,88 @@
+# fieldslint: lint for ReLunacy's `.fields`
+
+Phase 1. `tools/fieldslint/` reads the `.fields` files of the pinned ReLunacy
+submodule (`external/relunacy`, `dev` @ `41abc8d`). Those files are the only
+source for class fields (rule 9), so headergen (phase 2) must never see a file
+the lint rejects.
+
+- `fields.py`: a strict reader with ReLunacy's grammar (`ClassFields.cs`,
+  `Parse` and `TypeOf`). ReLunacy itself is lenient: it skips unreadable lines,
+  lets a repeated class or field replace the earlier one, and takes any unknown
+  word for an enum. The reader accepts the same files but records each of these
+  cases. Headergen will reuse it.
+- `fieldslint.py`: the rules below and the command line.
+- `known-issues.txt`: errors in the pinned files, accepted until they are fixed
+  upstream. The `.fields` are never edited here (rule 3).
+
+## Running it
+
+```sh
+python3 tools/fieldslint/fieldslint.py \
+    --known tools/fieldslint/known-issues.txt \
+    external/relunacy/ReLunacy.Engine/Resources/Classes/*.fields
+```
+
+| Option | Effect |
+| --- | --- |
+| `--known FILE` | Errors listed in FILE don't fail the run. An entry that is no longer found fails it (stale list). |
+| `--werror` | Warnings fail the run. |
+| `-q` | Hide warnings and known issues. |
+| `--print-known` | Print the errors in the `known-issues.txt` format, to start or refresh the list after a submodule update. |
+
+Exit status: 0 clean, 1 new errors or stale known issues, 2 usage.
+
+CTest runs it as `fieldslint.relunacy` (plus the unit tests `host.test_fieldslint`).
+CI checks out the submodule for this.
+
+After bumping the submodule, run with `--print-known`, check every difference
+against the old list, then replace the list.
+
+## Rules
+
+Errors (ReLunacy would read the file wrongly, or the layout cannot be right):
+
+| Rule | Meaning |
+| --- | --- |
+| `syntax` | A line ReLunacy skips or misreads. |
+| `unknown-type` | A type that is neither built in nor a declared enum. |
+| `duplicate-class`, `duplicate-enum`, `duplicate-field` | Declared twice. ReLunacy silently keeps or merges one. |
+| `self-inheritance`, `cyclic-inheritance` | The parent chain loops. |
+| `undeclared-parent` | The parent class number is not declared in the file. |
+| `overlap` | Two fields of a class share bytes. A field inside a `component(size)` is a member of it and is fine. |
+| `component-crossing` | A field starts inside a component but ends past it. |
+| `parent-overlap` | A field overlaps an inherited field without starting at the same offset. |
+| `parent-retype` | A field redeclares an inherited offset with another type. |
+| `misaligned` | A 2- or 4-byte field (enums by their size) at an offset that isn't a multiple of its size. Components have no alignment requirement. |
+| `class-number` | A field in the first 4 bytes, where the class number is stored. |
+| `out-of-size` | A field ends past the class's `size`. |
+| `enum-entry` | An enum entry repeated or too large for the enum's size. |
+| `bad-default` | A `default` that does not fit the field's type, or isn't an entry of its enum. |
+
+Warnings:
+
+| Rule | Meaning |
+| --- | --- |
+| `parent-repeat` | A child redeclares an inherited field with the same type (harmless, but redundant). |
+| `undocumented-type` | A type missing from the "types:" block of the file header. A file saying "Same syntax as X.fields" is checked against X's header. |
+| `possible-bool32` | A `bool` at an offset ending in 3 (`0x…3`, `0x…7`, `0x…B`, `0x…F`) with nothing else in its 4-byte word: probably the low byte of a big-endian `bool32`. |
+
+## Known issues at `41abc8d` and proposed upstream fixes
+
+These are proposals for PRs to ReLunacy. None has been sent. Each must be
+checked against the game before it is applied.
+
+| File | Issue | Proposed fix |
+| --- | --- | --- |
+| ToolsOfDestruction, QuestForBooty | `class 0x66 MobyBaseUpdate : 0x66` inherits from itself | Remove `: 0x66`. |
+| QuestForBooty | `0x66` declared twice (lines 6 and 328) | Keep one declaration. |
+| ACrackInTime | Undeclared parents `0x149` (of `0x14A`), `0x274` (of `0x3C0`, `0x4DB`), `0x44B` (of `0x44C`), `0x522` (of `0x4E0`), `0x66C` (of `0x671`, `0x67B`) | Declare the parent classes (empty if their fields are unknown), or correct the parent numbers. |
+| ACrackInTime | `0x198` and `0x6B2` redeclare `[0xD24, u32] Visible` of `0x187` as `ref` / `Area` | Check in game which type is right. If the children really hold a reference there, `Visible` belongs to a sibling class, not to `0x187`. |
+| ACrackInTime | `0x553` redeclares `[0x11C, float] Speed` of `0x201` as `Volume` | Same check. |
+| ACrackInTime | `[0x54A, float] Far draw distance` in `0x24C` is not 4-byte aligned | Probably `0x548` or `0x54C`. Check in a level file. |
+| RFallOfMan | `0x224 ScriptElem_TN_BaseNugget` has `size 0x3C` but a field `[0x3C, NuggetOp]` | Probably `size 0x40`, like its sibling `0x223`. |
+
+These issues were described differently in the plan. Here is how they compare:
+
+- The plan's "24 overlaps within a single class" are fields inside a `component(...)`, such as `NPCBase` at `0x910`. They are members of the component, so they are not reported. Only a field crossing the component's edge would be.
+- The plan counted 5 conflicts with the parent class. The pinned commit has 4: 3 change the type (`parent-retype`, errors), and 1 repeats it (`0x35E` at `0xC`, a `parent-repeat` warning).
+- The `undocumented-type` warnings in Fall of Man (`mobyclass`, `ptr Element`, `ptr Variable`, `ptr Script`, `ptr String`) and the Tools of Destruction `possible-bool32` warnings are reported as warnings, not listed as known errors.

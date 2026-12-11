@@ -1,0 +1,27 @@
+# Issues in the pinned ReLunacy .fields (external/relunacy, dev @ 41abc8d),
+# accepted until fixed upstream (rule 3: never edited here). Proposed fixes:
+# docs/fieldslint.md. Format: <file> <rule> <key>. Refresh with
+#   tools/fieldslint/fieldslint.py --print-known external/relunacy/ReLunacy.Engine/Resources/Classes/*.fields
+
+# A Crack in Time: undeclared parents.
+ACrackInTime.fields undeclared-parent 0x14A:0x149
+ACrackInTime.fields undeclared-parent 0x3C0:0x274
+ACrackInTime.fields undeclared-parent 0x44C:0x44B
+ACrackInTime.fields undeclared-parent 0x4DB:0x274
+ACrackInTime.fields undeclared-parent 0x4E0:0x522
+ACrackInTime.fields undeclared-parent 0x671:0x66C
+ACrackInTime.fields undeclared-parent 0x67B:0x66C
+# A Crack in Time: children retyping an inherited field.
+ACrackInTime.fields parent-retype 0x198+0xD24
+ACrackInTime.fields parent-retype 0x553+0x11C
+ACrackInTime.fields parent-retype 0x6B2+0xD24
+# A Crack in Time: float at an odd offset.
+ACrackInTime.fields misaligned 0x24C+0x54A
+
+# Quest for Booty and Tools of Destruction: MobyBaseUpdate inherits from itself.
+QuestForBooty.fields duplicate-class 0x66
+QuestForBooty.fields self-inheritance 0x66
+ToolsOfDestruction.fields self-inheritance 0x66
+
+# Fall of Man: field past the declared class size.
+RFallOfMan.fields out-of-size 0x224+0x3C
