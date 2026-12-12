@@ -73,13 +73,17 @@ struct LUNA_NAMED Class_RegisterAll {
 /// index Moby_Table; the moby is returned only if its `handle` field still equals the whole
 /// handle. Not hookable: the game inlines the same test about 2300 times, so a hook would miss
 /// most lookups.
-/// Status: named. Evidence: Static analysis: bound check against Moby_Table.lastIndex, index *
-/// 0x180 into Moby_Table.mobies, compare with MobyInstance+0x44. The Lua binding is_valid does
-/// the same test.
+/// Status: verified. Evidence: Static analysis: bound check against Moby_Table.lastIndex, index
+/// * 0x180 into Moby_Table.mobies, compare with MobyInstance+0x44. The Lua binding is_valid
+/// does the same test. 2026-12-12, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step
+/// 6): breakpoint at the blr 0x4F9558, 3 hits from script_on_enter (0x227540) and
+/// script_deactivate (0x2284F0); each result is Moby_Table.mobies + (handle & 0xFFFF) * 0x180
+/// with the index within lastIndex and the handle at +0x44 (Ratchet's moby, a
+/// PromptTeleporter's moby).
 /// Callable, not hookable.
-struct LUNA_NAMED Moby_FromHandle {
+struct Moby_FromHandle {
     static constexpr const char* kName = "Moby_FromHandle";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = false;
     using Signature = Luna::Ptr32<MobyInstance>(Luna::Ptr32<std::uint32_t> handle);
 };

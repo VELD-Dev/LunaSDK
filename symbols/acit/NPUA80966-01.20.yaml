@@ -91,7 +91,7 @@ symbols:
     toc: 0x00D34770
     first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
     signature: "FBC1FFF0 83C20000/FFFF0000 81430000 794B0420"
-    status: named
+    status: verified
     evidence: "Static analysis: .opd descriptor {0x4F950C, TOC}"
   - name: Hero_Get
     kind: function

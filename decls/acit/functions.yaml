@@ -53,7 +53,7 @@ functions:
   # Phase 3: mobies, hero, level (static analysis 2026-12-11; in-game checks in
   # docs/procedures/acit-phase3-symbols.md).
   - name: Moby_FromHandle
-    status: named
+    status: verified
     signature: "MobyInstance* (u32* handle)"
     hookable: false
     doc: >-
@@ -65,6 +65,7 @@ functions:
       Static analysis: bound check against Moby_Table.lastIndex, index * 0x180
       into Moby_Table.mobies, compare with MobyInstance+0x44. The Lua binding
       is_valid does the same test.
+      2026-12-12, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 6): breakpoint at the blr 0x4F9558, 3 hits from script_on_enter (0x227540) and script_deactivate (0x2284F0); each result is Moby_Table.mobies + (handle & 0xFFFF) * 0x180 with the index within lastIndex and the handle at +0x44 (Ratchet's moby, a PromptTeleporter's moby).
 
   - name: Hero_Get
     status: verified
