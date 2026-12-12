@@ -9,6 +9,7 @@
 #include <luna/games/acit/globals.h>
 #include <luna/games/acit/unsafe.h>
 #include <luna/luna.h>
+#include <luna/games/acit/game.h>
 
 #include <type_traits>
 

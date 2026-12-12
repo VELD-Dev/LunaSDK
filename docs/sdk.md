@@ -98,6 +98,32 @@ auto moby = Luna::Call<Moby_FromHandle>(Luna::AddressOf(handle));
 functions that take one. `Luna::GameInfo()` describes the running game
 (title, version, EBOOT hash).
 
+## Game helpers and events (ACIT)
+
+`<luna/games/acit/game.h>`, written over the generated descriptors:
+
+```cpp
+using namespace Luna::Games::ACIT;
+auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null
+Level level = Game::CurrentLevel();   // Level_GetCurrent
+auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
+
+LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
+LUNA_ON_FRAME() { /* once per frame */ }
+```
+
+`LUNA_ON_LEVEL_LOAD` is a postfix of `Level_StartGameplay` (verified): once
+per level load, data loaded, before gameplay. `LUNA_ON_FRAME` is a postfix of
+`GameStates_Update` that runs only for the main loop's call: once per
+frame, in every state (menus, loading). `GameStates_Update` is still
+*named*: until docs/procedures/acit-phase6.md step 1 passes, a mod using
+`LUNA_ON_FRAME` gets a warning unless it defines `LUNA_ALLOW_NAMED`.
+A mod may define several of each; they are separate hooks.
+
+Resolve takes the handle a moby stores (`MobyInstance::handle`). Whether
+the `Handle<Ref::Moby>` fields of class settings hold the same kind of
+value is not established yet, so Resolve does not take them.
+
 ## Files
 
 Paths are relative to the mod's own folder (`USRDIR/mods/<folder>/`) or,
@@ -173,6 +199,7 @@ before an integer; none of the current hook or call tests has one.
 |---|---|
 | `sdk/include/luna/luna.h` | the API: `Call`, the hook macros, `Global`, `AddressOf`, `Log`, `OnLoad` |
 | `sdk/include/luna/files.h`, `json.h`, `config.h` | files, JSON, configuration |
+| `sdk/include/luna/games/acit/game.h` | ACIT helpers and events (hand-written; the rest of the folder is generated) |
 | `sdk/src/runtime.cpp` | `module_start`, hook registration, `Log`, name resolution |
 | `sdk/src/files.cpp`, `json.cpp`, `config.cpp` | their implementation (`json.cpp`, `config.cpp` host-tested: `tests/host/sdk`) |
 | `sdk/prx/prx.ld` | `.luna.hookreg` (hook records, between `__luna_hookreg_start` and `__luna_hookreg_end`) |

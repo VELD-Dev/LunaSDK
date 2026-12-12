@@ -118,6 +118,22 @@ struct Level_StartGameplay {
     using Signature = void();
 };
 
+/// Updates the game-state stack (front end, level, loading...): runs the current state's update
+/// once and adds the frame time step to the stack's clock (+0). The main loop calls it once per
+/// iteration with fromMainLoop = true; startup calls it with false until the first states are
+/// set up. A postfix with fromMainLoop = true is the per-frame event (OnFrame), in every state,
+/// menus and loading included.
+/// Status: named. Evidence: Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose loop
+/// is `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the only other caller,
+/// 0x669AAC (startup, from 0x329E18), loops on it with 0 until the stack settles. Not yet
+/// counted in game.
+struct LUNA_NAMED GameStates_Update {
+    static constexpr const char* kName = "GameStates_Update";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void(Luna::Ptr32<void> states, bool fromMainLoop);
+};
+
 /// Number of the current level (Level_Current). A 6-instruction getter: read the global instead
 /// of hooking it.
 /// Status: verified. Evidence: Static analysis: returns Level_Current; the Lua binding

@@ -95,6 +95,22 @@ functions:
       state 4 waits for the data; also called by the loader loop 0x217DB8.
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
 
+  - name: GameStates_Update
+    status: named
+    signature: "void (void* states, bool fromMainLoop)"
+    hookable: true
+    doc: >-
+      Updates the game-state stack (front end, level, loading...): runs the
+      current state's update once and adds the frame time step to the stack's
+      clock (+0). The main loop calls it once per iteration with
+      fromMainLoop = true; startup calls it with false until the first states
+      are set up. A postfix with fromMainLoop = true is the per-frame event
+      (OnFrame), in every state, menus and loading included.
+    evidence: >-
+      Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose loop is
+      `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the
+      only other caller, 0x669AAC (startup, from 0x329E18), loops on it with 0
+      until the stack settles. Not yet counted in game.
   - name: Level_GetCurrent
     status: verified
     signature: "Level ()"

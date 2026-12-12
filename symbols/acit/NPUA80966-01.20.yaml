@@ -113,6 +113,15 @@ symbols:
     status: verified
     evidence: "Static analysis: .opd descriptor {0x21703C, TOC}"
     verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
+  - name: GameStates_Update
+    kind: function
+    opd: 0x00D17C98
+    code: 0x00669840
+    toc: 0x00D34770
+    first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
+    signature: "F821FF71 7C0802A6 FBC10080 F80100A0 81030018"
+    status: named
+    evidence: "Static analysis: .opd descriptor {0x669840, TOC}; called by the main loop 0x4E14B4"
   - name: Level_GetCurrent
     kind: function
     opd: 0x00CD34C8

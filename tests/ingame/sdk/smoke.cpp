@@ -4,6 +4,7 @@
 // not exist, so the loader skips it.
 #define LUNA_ALLOW_NAMED
 #include <luna/games/acit/functions.h>
+#include <luna/games/acit/game.h>
 #include <luna/luna.h>
 
 using namespace Luna::Games::ACIT;
@@ -27,6 +28,26 @@ LUNA_POSTFIX(Level_StartGameplay, ()) { Luna::Log("level %u", static_cast<unsign
 
 // Float argument and result through a call (never run).
 float smoke_float(Luna::Ptr32<void> L) { return Luna::Call<tolua_tonumber>(L, 1, 0.5f); }
+
+// Events and helpers (luna/games/acit/game.h).
+LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", static_cast<int>(Game::CurrentLevel())); }
+LUNA_ON_FRAME() {
+    if (auto hero = Game::GetHero()) Luna::Log("hero %x", hero.address());
+}
+LUNA_ON_FRAME() {}   // a second one is a distinct hook
+
+// Files, JSON and config (never run).
+Luna::ConfigEntry<int> smoke_lives;
+void smoke_services() {
+    smoke_lives = Luna::ConfigManager::InitConfig().Bind("lives", 3, "Extra lives");
+    char text[256];
+    if (Luna::Files::ReadText("table.json", text, sizeof text) == LUNA_OK) {
+        Luna::Json::Document<16> doc;
+        if (doc.Parse(text)) Luna::Log("%d", static_cast<int>(doc.Root().Get("n").AsInt()));
+    }
+    std::uint32_t handle = 0x00010000;
+    Luna::Log("%x", Game::Resolve(handle).address());
+}
 
 void Luna::OnLoad() {
     auto hero = Luna::Call<Hero_Get>(0u);

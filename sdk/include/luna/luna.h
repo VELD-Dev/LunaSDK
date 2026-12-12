@@ -93,8 +93,9 @@ struct Abi<T, std::enable_if_t<IsWord<T>::value>> {
         return r;
     }
     static T from(type v) {
+        static_assert(sizeof(T) == 4 && std::is_trivially_copyable_v<T>, "a 4-byte word");
         T r;
-        __builtin_memcpy(&r, &v, 4);
+        __builtin_memcpy(static_cast<void*>(&r), &v, 4);   // void*: the wrapper is a plain word
         return r;
     }
 };
