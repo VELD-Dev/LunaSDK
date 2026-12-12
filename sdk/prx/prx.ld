@@ -47,6 +47,10 @@ SECTIONS
         *(.data .data.*)
         . = ALIGN(8);
         KEEP(*(.luna.lv2opd))
+        . = ALIGN(8);
+        PROVIDE(__luna_hookreg_start = .);   /* LUNA_HOOK records, sdk/src/runtime.cpp */
+        KEEP(*(.luna.hookreg))
+        PROVIDE(__luna_hookreg_end = .);
     } :data
     .opd    : { KEEP(*(.opd)) } :data
     .got    : { *(.got) *(.toc) } :data

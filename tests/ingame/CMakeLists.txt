@@ -59,3 +59,11 @@ add_custom_target(luna_test_broken_manifest ALL
 luna_add_mod(luna_test_hook_a GUID hook-a VERSION 1.0.0 GAMES ${_game} PRIORITY -2 SOURCES hooks/hook_a.c)
 luna_add_mod(luna_test_hook_b GUID hook-b VERSION 1.0.0 GAMES ${_game} PRIORITY -1
              SOURCES hooks/hook_b.c "${PROJECT_SOURCE_DIR}/loader/core/lv2_call.S")
+
+# Phase 6: build check of the C++ SDK (not an example mod: the example mod is
+# written by hand from sdk/template). Title NPXX00000 does not exist, so the
+# loader skips it if it is copied. Checks: the hook targets reach mod.json.
+luna_add_mod(luna_sdk_smoke GUID sdk-smoke VERSION 1.0.0 GAMES NPXX00000 SOURCES sdk/smoke.cpp)
+add_test(NAME ppu.sdk_smoke_hooks
+         COMMAND ${LUNA_PYTHON} -c "import json,sys; h=json.load(open(sys.argv[1]))['hooks']; sys.exit(h != ['Class_SizeOf','Hero_Get','Level_StartGameplay'])"
+                 "${LUNA_STAGE_DIR}/mods/sdk-smoke/mod.json")

@@ -110,8 +110,15 @@ function(luna_add_mod target)
 
     # The PRX module name is at most 27 characters.
     string(SUBSTRING "${MOD_GUID}" 0 27 _module_name)
-    luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_GUID}" SOURCES ${MOD_SOURCES})
+    # The SDK runtime (sdk/src/runtime.cpp: module_start, hooks, Luna::Log)
+    # and the loader's text formatter and memcpy/memset, compiled into each mod.
+    set(_runtime "${LUNA_SDK_ROOT}/sdk/src/runtime.cpp" "${LUNA_SDK_ROOT}/loader/core/text.cpp"
+                 "${LUNA_SDK_ROOT}/loader/core/rt.cpp")
+    luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_GUID}" SOURCES ${MOD_SOURCES} ${_runtime})
     target_include_directories(${target}_objects PRIVATE "${LUNA_SDK_ROOT}/sdk/include")
+    set_source_files_properties(${_runtime} TARGET_DIRECTORY ${target}_objects PROPERTIES
+                                INCLUDE_DIRECTORIES "${LUNA_SDK_ROOT}/loader/core")
+    target_compile_options(${target}_objects PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fno-threadsafe-statics>)
     luna_stage(${target} "mods/${MOD_GUID}")
 
     # mod.json
