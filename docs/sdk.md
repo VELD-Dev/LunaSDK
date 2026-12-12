@@ -133,6 +133,34 @@ Resolve takes the handle a moby stores (`MobyInstance::handle`). Whether
 the `Handle<Ref::Moby>` fields of class settings hold the same kind of
 value is not established yet, so Resolve does not take them.
 
+## Lua functions (ACIT)
+
+`<luna/games/acit/lua.h>` (generated from the decls `lua` key) calls the
+C++ function behind a Lua script function, under its exact Lua name:
+
+```cpp
+using namespace Luna::Games::ACIT;
+moby_handle hero = Lua::get_hero();
+std::int32_t n = Lua::get_num_in_pod(pod);       // pod: a pod_handle
+moby_handle m = Lua::pick_rand(pod);             // overloads: pick_rand(area_handle) too
+```
+
+Each wrapper is `Luna::Call` on the native's descriptor (`Functions::Lua_*`),
+so a hook on the native sees it. A module function is `Lua::Module::name`
+(`Lua::ProcGen::spawn_ammo_crate`), a usertype method
+`Lua::pod_handle::name(...)`. A Lua name with several natives gets one C++
+overload per parameter list. Not generated, listed at the end of the
+header with the reason: two natives with the same parameters (call
+`Functions::Lua_screen_out_1` / `_2`), names that are C++ keywords
+(`delete`), and natives taking a 12-byte `lua_vector` by value. The glues
+(the `lua_CFunction`s the Lua VM calls, `kLuaGlue`) are only in
+functions.h: they take a `lua_State*`.
+
+The natives are *named* (not verified in game): a mod using one gets the
+LUNA_NAMED warning unless it defines `LUNA_ALLOW_NAMED`. The handles
+(`moby_handle`, `pod_handle`...) are opaque values: pass on what a native
+returned.
+
 ## Files
 
 Paths are relative to the mod's own folder (`USRDIR/mods/<folder>/`) or,
@@ -238,7 +266,17 @@ function (plate comments are left alone) and a `LunaTrace` bookmark.
 
 Integers, enums, `bool`, `float`/`double` and the 4-byte Luna wrappers
 (`Ptr32`, `Handle`, `Id`, `RefList`) can be arguments and results. The
-wrappers cross as 32-bit words; the SDK converts them. Up to 8 arguments,
+wrappers cross as 32-bit words; the SDK converts them.
+
+Generated value types (types.h structs, such as the Lua handles): 4- and
+8-byte ones can be arguments, in one GPR holding their bytes; any size can
+be a result, returned through memory (the caller passes a buffer in r3 and
+the arguments move up one register; `Luna::Call` does this). Checked against
+the game's glues: `Lua_glue_get_hero` passes a buffer to `Lua_get_hero`,
+`Lua_glue_on_enter_1` passes two 4-byte handles as words and gets an
+`event_handle` back through memory, and `Lua_glue_get_num_in_pod` loads its
+8-byte `pod_handle` with one `ld r3`. Hooks on a function returning a value
+type are refused at compile time for now (`LUNA_UNSAFE_` raw hooks work). Up to 8 arguments,
 13 of them floating-point; no stack arguments, no variadic functions.
 
 Argument *i* is in GPR `r3+i` if it is an integer, else in the next free
@@ -257,6 +295,7 @@ before an integer; none of the current hook or call tests has one.
 | `sdk/include/luna/unsafe.h`, `sdk/src/unsafe.cpp` | Luna::Unsafe (the .cpp only in unsafe mods) |
 | `tools/ghidra/LunaTraceImport.java` | trace import into Ghidra |
 | `sdk/include/luna/games/acit/game.h` | ACIT helpers and events (hand-written; the rest of the folder is generated) |
+| `sdk/include/luna/games/acit/lua.h` | `Lua::<name>` wrappers (generated) |
 | `sdk/src/runtime.cpp` | `module_start`, hook registration, `Log`, name resolution |
 | `sdk/src/files.cpp`, `json.cpp`, `config.cpp` | their implementation (`json.cpp`, `config.cpp` host-tested: `tests/host/sdk`) |
 | `sdk/prx/prx.ld` | `.luna.hookreg` (hook records, between `__luna_hookreg_start` and `__luna_hookreg_end`) |

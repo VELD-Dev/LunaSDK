@@ -5,6 +5,8 @@ functions.h  one descriptor per verified / named function
 globals.h    one descriptor per verified / named global
 unsafe.h     the same for unknown declarations, plus the deprecated aliases of
              promoted functions, in Luna::Unsafe::Games::<GAME>
+lua.h        Lua::<name>(...): the natives of the Lua bindings under their Lua
+             names (decls `lua` key), as wrappers of the descriptors
 
 Descriptors hold no address: the loader resolves kName in the running game's
 symbol file (phase 4). Every declared function can be called by a mod; the
@@ -14,6 +16,7 @@ ones marked hookable can also be hooked.
 from __future__ import annotations
 
 import os
+import re
 import sys
 import textwrap
 
@@ -23,6 +26,17 @@ import decls as D  # noqa: E402
 
 STATUS = {"verified": "Luna::Status::Verified", "named": "Luna::Status::Named",
           "unknown": "Luna::Status::Unknown"}
+# Names a wrapper cannot take: C++ keywords and macros of the standard headers.
+CPP_RESERVED = frozenset("""
+alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t
+char32_t class compl concept const consteval constexpr constinit const_cast continue co_await
+co_return co_yield decltype default delete do double dynamic_cast else enum explicit export
+extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq
+nullptr operator or or_eq private protected public register reinterpret_cast requires return
+short signed sizeof static static_assert static_cast struct switch template this thread_local
+throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while
+xor xor_eq assert errno offsetof NULL EOF stdin stdout stderr min max
+""".split())
 ENUM_BASE = {1: "std::uint8_t", 2: "std::uint16_t", 4: "std::uint32_t"}
 
 
@@ -253,6 +267,92 @@ class DeclsGenerator:
         out += ["}  // namespace Globals", "", f"}}  // namespace Luna::Unsafe::Games::{self.ns}"]
         return self.tail("unsafe", out)
 
+    # Lua::<name>: the natives of the Lua bindings under their Lua names.
+    def lua_skip(self, f: D.Function) -> str | None:
+        """Why f gets no Lua:: wrapper, or None."""
+        parts = f.lua.split(".")
+        if not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", p) for p in parts):
+            return "not a C++ name"
+        bad = [p for p in parts if p in CPP_RESERVED]
+        if bad:
+            return f"'{bad[0]}' is a C++ keyword or standard macro"
+        structs = {st.name: st for st in self.d.structs}
+        for p in f.signature.params:
+            st = structs.get(p.type.base)
+            if st is not None and p.type.pointers == 0 and st.size not in (4, 8):
+                return (f"takes {p.type.base} ({hx(st.size)} bytes) by value; only 4- and 8-byte "
+                        f"value arguments are supported")
+        return None
+
+    def lua_h(self) -> str:
+        out = self.head("lua", [
+            "The natives of the game's Lua functions, under their exact Lua names:",
+            "Lua::get_hero() calls the C++ function the script function get_hero",
+            "ends up in (Functions::Lua_get_hero); Lua::Module::name() is a function",
+            "of a Lua module. Wrappers of named natives are LUNA_NAMED. A Lua name",
+            "with several natives gets C++ overloads; the natives left out are listed",
+            "at the end with the reason. Glues (lua_CFunction) are in functions.h.",
+        ], ["luna/decl.h", "luna/luna.h", f"luna/games/{self.d.game}/functions.h"])
+        q = f"::Luna::Games::{self.ns}::"
+        natives = [f for f in self.d.functions
+                   if f.lua and not f.glue and f.status != "unknown" and f.signature is not None]
+        skipped: list[str] = []
+        groups: dict[tuple, list[D.Function]] = {}
+        for f in natives:
+            why = self.lua_skip(f)
+            if why is not None:
+                skipped.append(f"{f.lua} ({f.name}): {why}")
+                continue
+            key = (f.lua, tuple(self.cpp(p.type, "param", self.qualified) for p in f.signature.params))
+            groups.setdefault(key, []).append(f)
+        tree: dict = {}          # {"": [functions], module: {...}}
+        for (lua, _), fs in groups.items():
+            if len(fs) > 1:      # C++ cannot tell them apart: call the descriptors
+                for f in fs:
+                    skipped.append(f"{lua} ({f.name}): same parameters as "
+                                   + ", ".join(g.name for g in fs if g is not f))
+                continue
+            node = tree
+            for m in lua.split(".")[:-1]:
+                node = node.setdefault(m, {})
+            node.setdefault("", []).append(fs[0])
+
+        def emit(node: dict, indent: str) -> None:
+            modules = sorted(k for k in node if k)
+            for f in node.get("", []):
+                leaf = f.lua.split(".")[-1]
+                if leaf in modules:
+                    skipped.append(f"{f.lua} ({f.name}): also the name of a Lua module")
+                    continue
+                params = ", ".join(f"{self.cpp(p.type, 'param', self.qualified)} {p.name}"
+                                   for p in f.signature.params)
+                args = ", ".join(p.name for p in f.signature.params)
+                ret = self.cpp(f.signature.ret, "return", self.qualified)
+                out.extend(doc_lines(([f.doc.strip()] if f.doc.strip() else [])
+                                     + [f"Calls Functions::{f.name}."], indent))
+                attr = "LUNA_NAMED " if f.status == "named" else ""
+                out.append(f"{indent}{attr}inline {ret} {leaf}({params}) {{")
+                out.append(f"{indent}    return ::Luna::Call<{q}Functions::{f.name}>({args});")
+                out.append(f"{indent}}}")
+                out.append("")
+            for m in modules:
+                out.extend([f"{indent}namespace {m} {{", ""])
+                emit(node[m], indent)
+                out.extend([f"{indent}}}  // namespace {m}", ""])
+
+        out += ["// The bodies use named descriptors: only a mod's own use of a named",
+                "// wrapper warns.",
+                "#pragma GCC diagnostic push",
+                "#pragma GCC diagnostic ignored \"-Wdeprecated-declarations\"",
+                "",
+                f"namespace Luna::Games::{self.ns}::Lua {{", ""]
+        emit(tree, "")
+        out += [f"}}  // namespace Luna::Games::{self.ns}::Lua", "", "#pragma GCC diagnostic pop"]
+        if skipped:
+            out += ["", "// Not generated (call the Functions:: descriptor instead):"]
+            out += [f"//   {x}" for x in sorted(set(skipped))]
+        return self.tail("lua", out)
+
     def generate(self) -> dict[str, str]:
         return {"types.h": self.types_h(), "functions.h": self.functions_h(),
-                "globals.h": self.globals_h(), "unsafe.h": self.unsafe_h()}
+                "globals.h": self.globals_h(), "unsafe.h": self.unsafe_h(), "lua.h": self.lua_h()}

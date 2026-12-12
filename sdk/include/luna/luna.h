@@ -67,6 +67,15 @@ template <class G> inline std::uint32_t g_global = 0;
 // enums and 4-byte Luna wrappers (Ptr32, Handle, Id, RefList) in GPRs,
 // floats in FPRs. A 4-byte struct would be returned through memory by the
 // mod's compiler, so the wrappers cross the boundary as std::uint32_t.
+//
+// Generated value types (the Lua usertypes moby_handle, event_handle...):
+// a 4- or 8-byte one is passed in one GPR holding its bytes (big-endian, so
+// the bytes in memory order), and any one is returned through memory (the
+// caller passes a buffer in r3, the arguments move up one register). That
+// is what the game's tolua++ glues do (Lua_glue_on_enter_1, Lua_glue_get_hero;
+// Lua_glue_get_num_in_pod loads its 8-byte pod_handle with one ld r3) and
+// what ppu-g++ does for a plain struct. Other sizes as arguments: not
+// checked, refused.
 
 template <class T> struct IsWord : std::false_type {};
 template <class T> struct IsWord<Ptr32<T>> : std::true_type {};
@@ -74,33 +83,60 @@ template <class T> struct IsWord<Handle<T>> : std::true_type {};
 template <class T> struct IsWord<RefList<T>> : std::true_type {};
 template <class T> struct IsWord<Id<T>> : std::true_type {};
 
+// A generated 4- or 8-byte value type (not a Luna wrapper): one GPR.
+template <class T>
+inline constexpr bool kStructReg = std::is_class_v<T> && !IsWord<T>::value &&
+                                   (sizeof(T) == 4 || sizeof(T) == 8) && std::is_trivially_copyable_v<T> &&
+                                   std::is_standard_layout_v<T>;
+// A result the game returns through memory (a buffer the caller passes in r3).
+template <class T>
+inline constexpr bool kMemoryResult = std::is_class_v<T> && !IsWord<T>::value;
+
 template <class T, class = void>
 struct Abi {
     static_assert(std::is_arithmetic_v<T> || std::is_enum_v<T> || std::is_pointer_v<T>,
-                  "this type cannot cross a game function boundary (supported: integers, enums, "
-                  "floats, pointers, Luna::Ptr32/Handle/Id/RefList)");
+                  "this type cannot cross a game function boundary as an argument (supported: integers, "
+                  "enums, floats, pointers, Luna::Ptr32/Handle/Id/RefList, 4- and 8-byte generated value types)");
     using type = T;
     static type to(T v) { return v; }
     static T from(type v) { return v; }
 };
 
 template <class T>
-struct Abi<T, std::enable_if_t<IsWord<T>::value>> {
-    using type = std::uint32_t;
+struct Abi<T, std::enable_if_t<IsWord<T>::value || kStructReg<T>>> {
+    using type = std::conditional_t<sizeof(T) == 8, std::uint64_t, std::uint32_t>;
     static type to(T v) {
         type r;
-        __builtin_memcpy(&r, &v, 4);
+        __builtin_memcpy(&r, &v, sizeof(r));
         return r;
     }
     static T from(type v) {
-        static_assert(sizeof(T) == 4 && std::is_trivially_copyable_v<T>, "a 4-byte word");
+        static_assert(sizeof(T) == sizeof(type) && std::is_trivially_copyable_v<T>, "a 4- or 8-byte value");
         T r;
-        __builtin_memcpy(static_cast<void*>(&r), &v, 4);   // void*: the wrapper is a plain word
+        __builtin_memcpy(static_cast<void*>(&r), &v, sizeof(r));   // void*: the wrapper is a plain word
         return r;
     }
 };
 
 template <class T> using AbiT = typename Abi<std::remove_cv_t<std::remove_reference_t<T>>>::type;
+
+// The result as the call declares it: memory results as themselves (the
+// mod's compiler passes the buffer), the others lowered like arguments.
+template <class R, class = void>
+struct AbiResult {
+    using type = AbiT<R>;
+    static R from(type v) { return Abi<R>::from(v); }
+};
+template <>
+struct AbiResult<void> {
+    using type = void;
+};
+template <class R>
+struct AbiResult<R, std::enable_if_t<kMemoryResult<R>>> {
+    static_assert(std::is_trivially_copyable_v<R>, "a value type");
+    using type = R;
+    static R from(R v) { return v; }
+};
 template <class T> using Plain = std::remove_cv_t<std::remove_reference_t<T>>;
 
 // Register of each argument (64-bit ELFv1, checked with ppu-g++): argument i
@@ -207,7 +243,7 @@ template <class Fn, class Sig = typename Fn::Signature> struct Function;
 template <class Fn, class R, class... A>
 struct Function<Fn, R(A...)> {
     static_assert(Layout<A...>::fits(), "too many register arguments for a game function call");
-    using Lowered = AbiT<R>(AbiT<A>...);
+    using Lowered = typename AbiResult<R>::type(AbiT<A>...);
 
     static R call(A... args) {
         GameDescriptor& d = g_descriptor<Fn>;
@@ -221,7 +257,7 @@ struct Function<Fn, R(A...)> {
         if constexpr (std::is_void_v<R>)
             fn(Abi<A>::to(args)...);
         else
-            return Abi<R>::from(fn(Abi<A>::to(args)...));
+            return AbiResult<R>::from(fn(Abi<A>::to(args)...));
     }
 };
 
@@ -339,6 +375,8 @@ template <class Fn, class Self, class R, class... A>
 struct Hook<Fn, Self, R(A...)> {
     static_assert(Fn::kHookable, "this function is not hookable (kHookable is false in functions.h)");
     static_assert(Layout<A...>::fits(), "too many register arguments to hook this function");
+    static_assert(!kMemoryResult<R>, "hooks on a function that returns a value type are not supported yet "
+                                     "(its result goes through memory); use a LUNA_UNSAFE_ raw hook");
     using Sig = R(A...);
 
     LunaHookContext* luna_ctx_;

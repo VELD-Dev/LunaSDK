@@ -361,6 +361,44 @@ class Generate(unittest.TestCase):
         self.assertIn("std::uint16_t ids[0x3];", t)
         self.assertIn("LUNA_FLAGS(MenuState)", t)
 
+    def lua_native(self, name: str, lua: str, sig: str, status: str = "named", glue: bool = False):
+        self.d.functions.append(D.Function(name, None, status, D.parse_signature(sig), False, "", "Test.",
+                                           [], lua=lua, glue=glue))
+
+    def test_lua_wrappers(self):
+        self.d.structs += [D.Struct("moby_handle", "named", 4, [], "", "Test."),
+                           D.Struct("pod_handle", "named", 8, [], "", "Test."),
+                           D.Struct("lua_vector", "named", 0xC, [], "", "Test.")]
+        self.lua_native("Lua_get_hero", "get_hero", "moby_handle ()")
+        self.lua_native("Lua_glue_get_hero", "get_hero", "s32 (void* L)", glue=True)
+        self.lua_native("Lua_hide_1", "hide", "void (moby_handle arg1)", status="verified")
+        self.lua_native("Lua_hide_2", "hide", "void (pod_handle arg1)")
+        self.lua_native("Lua_say_1", "say", "void (char* arg1)")
+        self.lua_native("Lua_say_2", "say", "void (char* arg1)")
+        self.lua_native("Lua_delete_1", "delete", "void (moby_handle arg1)")
+        self.lua_native("Lua_push", "push", "void (lua_vector arg1)")
+        self.lua_native("Lua_len", "lua_vector.len", "float (lua_vector* self)")
+        self.lua_native("Lua_vadd", "lua_vector..add", "void (lua_vector* self)")
+        self.lua_native("Lua_ui_open", "Ui.Menu.open", "bool (s32 id)")
+        lua = self.generator().generate()["lua.h"]
+        self.assertIn("LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle get_hero() {\n"
+                      "    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_hero>();", lua)
+        self.assertNotIn("Lua_glue_get_hero", lua)                     # glues stay in functions.h
+        self.assertIn("\ninline void hide(::Luna::Games::ACIT::moby_handle arg1) {", lua)   # verified: no warning
+        self.assertIn("LUNA_NAMED inline void hide(::Luna::Games::ACIT::pod_handle arg1) {", lua)
+        self.assertIn("namespace lua_vector {\n\n/// Calls Functions::Lua_len.", lua)
+        self.assertIn("inline float len(Luna::Ptr32<::Luna::Games::ACIT::lua_vector> self)", lua)
+        self.assertIn("namespace Ui {\n\nnamespace Menu {\n\n", lua)
+        self.assertIn("inline bool open(std::int32_t id)", lua)
+        for skipped in ["say (Lua_say_1): same parameters as Lua_say_2",
+                        "say (Lua_say_2): same parameters as Lua_say_1",
+                        "delete (Lua_delete_1): 'delete' is a C++ keyword",
+                        "push (Lua_push): takes lua_vector (0xC bytes) by value",
+                        "lua_vector..add (Lua_vadd): not a C++ name"]:
+            self.assertIn(f"//   {skipped}", lua)
+        self.assertNotIn(" say(", lua)
+        self.assertEqual(lua.count("inline "), 5)
+
     def test_invalid_decls_raise(self):
         self.d.functions[0].signature = D.parse_signature("Nope (u32 a)")
         with self.assertRaises(D.DeclsError):

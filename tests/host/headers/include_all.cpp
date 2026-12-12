@@ -10,6 +10,7 @@
 #include <luna/games/acit/unsafe.h>
 #include <luna/luna.h>
 #include <luna/games/acit/game.h>
+#include <luna/games/acit/lua.h>
 
 #include <type_traits>
 

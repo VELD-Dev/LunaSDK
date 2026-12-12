@@ -272,6 +272,7 @@ All headers live under `sdk/include/luna/games/<game>/`.
 | `functions.h` | One descriptor per `verified` / `named` function |
 | `globals.h` | One descriptor per `verified` / `named` global |
 | `unsafe.h` | The same for `unknown` declarations (slot functions also get `kSlot` and `kClasses`), in `Luna::Unsafe::Games::<GAME>`. Included only by mods that opt in |
+| `lua.h` | `Lua::<name>(...)` wrappers of the verified and named natives (`lua` set, `glue` false), under their Lua names, modules as namespaces, one overload per parameter list; skipped natives are listed at its end with the reason (docs/sdk.md, "Lua functions") |
 
 A function descriptor holds the name, status and signature as a type. It holds
 **no address**: the loader resolves the name in the running game's symbol file

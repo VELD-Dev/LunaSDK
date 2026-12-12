@@ -5,6 +5,7 @@
 #define LUNA_ALLOW_NAMED
 #include <luna/games/acit/functions.h>
 #include <luna/games/acit/game.h>
+#include <luna/games/acit/lua.h>
 #include <luna/luna.h>
 
 using namespace Luna::Games::ACIT;
@@ -48,6 +49,35 @@ void smoke_services() {
     std::uint32_t handle = 0x00010000;
     Luna::Log("%x", Game::Resolve(handle).address());
 }
+
+// Value types (never run): a memory result, 4-byte value arguments, void.
+std::uint32_t smoke_values(Luna::Ptr32<std::int32_t> out) {
+    moby_handle hero = Luna::Call<Lua_get_hero>();
+    volume_handle volume{};
+    event_handle e = Luna::Call<Lua_on_enter_1>(hero, volume, out);
+    Luna::Call<Level_StartGameplay>();
+    pod_handle pod{};
+    std::uint32_t w;
+    __builtin_memcpy(&w, &e, 4);
+    return w + static_cast<std::uint32_t>(Luna::Call<Lua_get_num_in_pod>(pod));
+}
+
+// Lua:: wrappers (never run): Lua names, overloads, a module. Named, so
+// they warn; the warning is the point of LUNA_NAMED, silenced here.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+std::int32_t smoke_lua() {
+    moby_handle hero = Lua::get_hero();
+    pod_handle pod{};
+    moby_handle any = Lua::pick_rand(pod);
+    area_handle area{};
+    volume_handle v = Lua::pick_rand(area);
+    (void)hero;
+    (void)any;
+    (void)v;
+    return Lua::get_num_in_pod(pod);
+}
+#pragma GCC diagnostic pop
 
 void Luna::OnLoad() {
     auto hero = Luna::Call<Hero_Get>(0u);
