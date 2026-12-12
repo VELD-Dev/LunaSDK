@@ -1,6 +1,7 @@
 {
-  "id": "broken-manifest",
+  "name": "Broken manifest",
+  "guid": "broken-manifest",
   "version": "1.0.0"
   "api": 1,
-  "games": ["acit"]
+  "games": ["NPUA80966"]
 }

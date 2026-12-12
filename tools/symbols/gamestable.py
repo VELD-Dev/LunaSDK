@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 
 CHECKS = 32
@@ -59,6 +60,10 @@ def generate(files: list[tuple[str, dict]]) -> str:
         for key in ("game", "title", "title_id", "app_ver", "eboot_sha1"):
             if not data.get(key):
                 raise SystemExit(f"gamestable: {path}: '{key}' is missing")
+        if not re.fullmatch(r"[A-Z]{4}[0-9]{5}", str(data["title_id"])):
+            raise SystemExit(f"gamestable: {path}: title_id '{data['title_id']}' is not a title ID")
+        if not re.fullmatch(r"[0-9]+(\.[0-9]+){0,3}", str(data["app_ver"])):
+            raise SystemExit(f"gamestable: {path}: app_ver '{data['app_ver']}' is not numbers separated by dots")
         words = check_words(data.get("symbols") or [])
         if not words:
             raise SystemExit(f"gamestable: {path}: no function with a first_insn to check")

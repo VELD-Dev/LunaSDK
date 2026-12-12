@@ -8,18 +8,21 @@
 #   Copies the target's .sprx to <build>/USRDIR/<subdirectory>/ after a build.
 #
 # luna_add_mod(<target>
-#              ID <mod id>                    letters, digits, '_', '.', '-'
-#              VERSION <x.y.z>
+#              GUID <guid>                    letters, digits, '_', '.', '-' (e.g. me.mymod)
+#              VERSION <semver>               e.g. 1.4.2 or 2.0.0-beta.1
+#              GAMES <TITLEID[:range]>...     e.g. "NPUA80966:[01.00,)"
 #              SOURCES <sources...>
-#              [NAME <display name>]          default: the id
-#              [GAMES <game or TITLEID-APPVER>...]   default: acit
+#              [NAME <display name>]          default: the guid
+#              [DESCRIPTION <text>]
 #              [API <minimum loader API>]     default: LUNA_API_VERSION
 #              [PRIORITY <integer>]           lower loads first; default 0
-#              [DEPENDS <id>=<min version>...]
+#              [UNSAFE]                       the mod uses Luna::Unsafe
+#              [DEPENDS <guid[:range]>...]    e.g. "me.lib:[1.0.0,2.0.0)"
 #              [ICON <png file>]
 #              [FILES <extra files...>])      copied next to the module
-#   Builds <id>.sprx, writes its mod.json and stages both, with the icon and
-#   the extra files, in <build>/USRDIR/mods/<id>/.
+#   Builds <guid>.sprx, writes its mod.json (docs/mod-manifest.md) and stages
+#   both, with the icon and the extra files, in <build>/USRDIR/mods/<guid>/.
+#   The loader checks the ranges; quote them in CMake.
 
 include_guard(GLOBAL)
 include("${CMAKE_CURRENT_LIST_DIR}/LunaPrx.cmake")
@@ -46,24 +49,55 @@ function(_luna_json_string out value)
     set(${out} "\"${value}\"" PARENT_SCOPE)
 endfunction()
 
+# A JSON array of the strings in `list`, each matching `regex`. Ranges such as
+# "[01.00,)" have unbalanced brackets, and CMake does not split a list at a
+# ';' inside brackets ("foreach(IN LISTS)" would merge entries): split by hand.
+function(_luna_json_array out list regex what)
+    set(_array "[]")
+    set(_i 0)
+    set(_rest "${list}")
+    while(NOT _rest STREQUAL "")
+        string(FIND "${_rest}" ";" _at)
+        if(_at EQUAL -1)
+            set(_e "${_rest}")
+            set(_rest "")
+        else()
+            string(SUBSTRING "${_rest}" 0 ${_at} _e)
+            math(EXPR _at "${_at} + 1")
+            string(SUBSTRING "${_rest}" ${_at} -1 _rest)
+        endif()
+        if(NOT _e MATCHES "${regex}")
+            message(FATAL_ERROR "luna_add_mod: ${what} '${_e}' is not valid")
+        endif()
+        _luna_json_string(_v "${_e}")
+        string(JSON _array SET "${_array}" ${_i} "${_v}")
+        math(EXPR _i "${_i} + 1")
+    endwhile()
+    set(${out} "${_array}" PARENT_SCOPE)
+endfunction()
+
 function(luna_add_mod target)
-    cmake_parse_arguments(MOD "" "ID;VERSION;NAME;API;PRIORITY;ICON" "SOURCES;GAMES;DEPENDS;FILES" ${ARGN})
-    foreach(_required ID VERSION SOURCES)
+    # PARSE_ARGV, not ${ARGN}: an unbalanced '[' in a range would swallow the
+    # following keywords.
+    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;API;PRIORITY;ICON"
+                          "SOURCES;GAMES;DEPENDS;FILES")
+    foreach(_required GUID VERSION GAMES SOURCES)
         if(NOT MOD_${_required})
             message(FATAL_ERROR "luna_add_mod(${target}): ${_required} is required")
         endif()
     endforeach()
-    if(NOT MOD_ID MATCHES "^[A-Za-z0-9_-][A-Za-z0-9_.-]*$")
-        message(FATAL_ERROR "luna_add_mod(${target}): ID '${MOD_ID}' may use letters, digits, '_', '.' and '-' only")
+    if(NOT MOD_GUID MATCHES "^[A-Za-z0-9_-][A-Za-z0-9_.-]*$")
+        message(FATAL_ERROR "luna_add_mod(${target}): GUID '${MOD_GUID}' may use letters, digits, '_', '.' and '-' only")
     endif()
-    if(NOT MOD_VERSION MATCHES "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?(\\.[0-9]+)?$")
-        message(FATAL_ERROR "luna_add_mod(${target}): VERSION '${MOD_VERSION}' must be numbers separated by dots")
+    if(NOT MOD_VERSION MATCHES "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$")
+        message(FATAL_ERROR "luna_add_mod(${target}): VERSION '${MOD_VERSION}' is not semver (MAJOR.MINOR.PATCH)")
     endif()
+    _luna_json_array(_games "${MOD_GAMES}" "^[A-Z][A-Z][A-Z][A-Z][0-9][0-9][0-9][0-9][0-9](:.+)?$"
+                     "GAMES entry (TITLEID or TITLEID:range)")
+    _luna_json_array(_deps "${MOD_DEPENDS}" "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(:.+)?$"
+                     "DEPENDS entry (guid or guid:range)")
     if(NOT MOD_NAME)
-        set(MOD_NAME "${MOD_ID}")
-    endif()
-    if(NOT MOD_GAMES)
-        set(MOD_GAMES acit)
+        set(MOD_NAME "${MOD_GUID}")
     endif()
     if(NOT DEFINED MOD_API)
         set(MOD_API ${LUNA_API_VERSION})
@@ -73,40 +107,32 @@ function(luna_add_mod target)
     endif()
 
     # The PRX module name is at most 27 characters.
-    string(SUBSTRING "${MOD_ID}" 0 27 _module_name)
-    luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_ID}" SOURCES ${MOD_SOURCES})
+    string(SUBSTRING "${MOD_GUID}" 0 27 _module_name)
+    luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_GUID}" SOURCES ${MOD_SOURCES})
     target_include_directories(${target}_objects PRIVATE "${LUNA_SDK_ROOT}/sdk/include")
-    luna_stage(${target} "mods/${MOD_ID}")
+    luna_stage(${target} "mods/${MOD_GUID}")
 
     # mod.json
     set(_json "{}")
-    foreach(_key ID NAME VERSION)
-        string(TOLOWER ${_key} _k)
-        _luna_json_string(_v "${MOD_${_key}}")
-        string(JSON _json SET "${_json}" ${_k} "${_v}")
+    foreach(_key NAME DESCRIPTION GUID VERSION)
+        if(DEFINED MOD_${_key})
+            string(TOLOWER ${_key} _k)
+            _luna_json_string(_v "${MOD_${_key}}")
+            string(JSON _json SET "${_json}" ${_k} "${_v}")
+        endif()
     endforeach()
     string(JSON _json SET "${_json}" api "${MOD_API}")
-    set(_games "[]")
-    set(_i 0)
-    foreach(_g IN LISTS MOD_GAMES)
-        _luna_json_string(_v "${_g}")
-        string(JSON _games SET "${_games}" ${_i} "${_v}")
-        math(EXPR _i "${_i} + 1")
-    endforeach()
-    string(JSON _json SET "${_json}" games "${_games}")
     string(JSON _json SET "${_json}" priority "${MOD_PRIORITY}")
+    if(MOD_UNSAFE)
+        string(JSON _json SET "${_json}" unsafe true)
+    else()
+        string(JSON _json SET "${_json}" unsafe false)
+    endif()
+    string(JSON _json SET "${_json}" games "${_games}")
     if(MOD_DEPENDS)
-        set(_deps "{}")
-        foreach(_d IN LISTS MOD_DEPENDS)
-            if(NOT _d MATCHES "^([A-Za-z0-9_.-]+)=([0-9.]+)$")
-                message(FATAL_ERROR "luna_add_mod(${target}): DEPENDS '${_d}' must be <id>=<min version>")
-            endif()
-            _luna_json_string(_v "${CMAKE_MATCH_2}")
-            string(JSON _deps SET "${_deps}" "${CMAKE_MATCH_1}" "${_v}")
-        endforeach()
         string(JSON _json SET "${_json}" dependencies "${_deps}")
     endif()
-    _luna_json_string(_v "${MOD_ID}.sprx")
+    _luna_json_string(_v "${MOD_GUID}.sprx")
     string(JSON _json SET "${_json}" module "${_v}")
     set(_extra ${MOD_FILES})
     if(MOD_ICON)
@@ -116,10 +142,10 @@ function(luna_add_mod target)
         list(APPEND _extra "${MOD_ICON}")
     endif()
 
-    set(_manifest "${CMAKE_CURRENT_BINARY_DIR}/${MOD_ID}.mod.json")
+    set(_manifest "${CMAKE_CURRENT_BINARY_DIR}/${MOD_GUID}.mod.json")
     file(WRITE "${_manifest}.tmp" "${_json}\n")
     file(COPY_FILE "${_manifest}.tmp" "${_manifest}" ONLY_IF_DIFFERENT)
-    set(_dir "${LUNA_STAGE_DIR}/mods/${MOD_ID}")
+    set(_dir "${LUNA_STAGE_DIR}/mods/${MOD_GUID}")
     set(_copies COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_manifest}" "${_dir}/mod.json")
     foreach(_f IN LISTS _extra)
         get_filename_component(_f "${_f}" ABSOLUTE)

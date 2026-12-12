@@ -10,6 +10,7 @@
 #include "manifest.h"
 #include "order.h"
 #include "text.h"
+#include "version.h"
 
 namespace luna {
 
@@ -168,7 +169,8 @@ void run() {
     std::size_t count = scan(mods_dir);
     sort_by_folder(g_mods, count);
     read_manifests(mods_dir, count);
-    Target t{Str(g.game), Str(g.title_id), Str(g.app_ver), LUNA_API_VERSION};
+    Target t{Str(g.title_id), AppVersion{}, LUNA_API_VERSION};
+    parse_app_version(Str(g.app_ver), t.app_ver);   // checked by gamestable.py
     std::size_t n = plan_load_order(g_mods, count, t, g_order);
     log::line("%u mod folders, %u to load", unsigned(count), unsigned(n));
     for (std::size_t i = 0; i < count; ++i)
@@ -181,13 +183,16 @@ void run() {
             log::line("skipped %s: %s", m.folder, m.reason);
             continue;
         }
-        log::line("loading %s %s (%s/%s)", m.manifest.id, m.manifest.version_text, m.folder, m.manifest.module);
+        log::line("loading %s %s (%s/%s)", m.manifest.guid, m.manifest.version_text, m.folder, m.manifest.module);
+        if (m.manifest.unsafe)
+            log::line("warning: %s uses unsafe features (Luna::Unsafe: raw addresses or unknown symbols)",
+                      m.manifest.guid);
         if (load(mods_dir, m)) {
             ++loaded;
-            log::line("loaded %s", m.manifest.id);
+            log::line("loaded %s", m.manifest.guid);
         } else {
             m.skipped = true;
-            log::line("failed %s: %s", m.manifest.id, m.reason);
+            log::line("failed %s: %s", m.manifest.guid, m.reason);
             skip_dependents(g_mods, count, g_order, k + 1, n, g_order[k]);
         }
     }

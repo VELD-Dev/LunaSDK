@@ -48,7 +48,7 @@ add_test(NAME host.headers_compile
 if(NOT LUNA_PPU)
     set(_luna_core "${PROJECT_SOURCE_DIR}/loader/core")
     add_executable(loader_core_tests loader_core/test_core.cpp
-                   ${_luna_core}/text.cpp ${_luna_core}/json.cpp ${_luna_core}/manifest.cpp
+                   ${_luna_core}/text.cpp ${_luna_core}/json.cpp ${_luna_core}/version.cpp ${_luna_core}/manifest.cpp
                    ${_luna_core}/order.cpp ${_luna_core}/detect.cpp)
     target_include_directories(loader_core_tests PRIVATE "${_luna_core}")
     target_compile_options(loader_core_tests PRIVATE -Wall -Wextra -Werror)

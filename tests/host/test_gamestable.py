@@ -52,6 +52,12 @@ class Generate(unittest.TestCase):
         with self.assertRaises(SystemExit):
             GT.generate([("x.yaml", data)])
 
+    def test_bad_formats(self):
+        for key, value in (("title_id", "NPUA8096"), ("app_ver", "1.2a")):
+            data = dict(self.DATA, **{key: value})
+            with self.assertRaises(SystemExit):
+                GT.generate([("x.yaml", data)])
+
     def test_real_symbols(self):
         path = ROOT / "symbols" / "acit" / "NPUA80966-01.20.yaml"
         with tempfile.TemporaryDirectory() as d:

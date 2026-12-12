@@ -4,23 +4,26 @@ namespace luna {
 
 namespace {
 
-void skip(Mod& m, const char* format, const char* a = nullptr, const char* b = nullptr) {
+void skip(Mod& m, const char* format, ...) {
     if (m.skipped) return;
     m.skipped = true;
     Buf r(m.reason, sizeof m.reason);
-    r.fmt(format, a, b);
+    va_list ap;
+    va_start(ap, format);
+    r.vfmt(format, ap);
+    va_end(ap);
 }
 
 // Index of the live (not skipped) mod with this id, or -1.
 long find(const Mod* mods, std::size_t count, Str id) {
     for (std::size_t i = 0; i < count; ++i)
-        if (mods[i].has_manifest && !mods[i].skipped && Str(mods[i].manifest.id) == id) return static_cast<long>(i);
+        if (mods[i].has_manifest && !mods[i].skipped && Str(mods[i].manifest.guid) == id) return static_cast<long>(i);
     return -1;
 }
 
 bool before(const Mod& a, const Mod& b) {
     if (a.manifest.priority != b.manifest.priority) return a.manifest.priority < b.manifest.priority;
-    return compare(Str(a.manifest.id), Str(b.manifest.id)) < 0;
+    return compare(Str(a.manifest.guid), Str(b.manifest.guid)) < 0;
 }
 
 }  // namespace
@@ -41,7 +44,6 @@ void sort_by_folder(Mod* mods, std::size_t count) {
 }
 
 std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::size_t* order) {
-    char num[2][16];
     // 1. Each mod on its own.
     for (std::size_t i = 0; i < count; ++i) {
         Mod& m = mods[i];
@@ -49,22 +51,18 @@ std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::
             m.skipped = true;
             continue;
         }
-        bool game = false;
-        for (std::size_t g = 0; g < m.manifest.game_count; ++g)
-            game = game || game_matches(Str(m.manifest.games[g]), t.game_key, t.title_id, t.app_ver);
-        if (!game) {
-            skip(m, "made for another game (manifest 'games')");
+        if (!targets(m.manifest, t.title_id, t.app_ver)) {
+            skip(m, "made for another game or version (manifest 'games')");
             continue;
         }
         if (m.manifest.api > t.api) {
-            Buf(num[0], sizeof num[0]).add_dec(m.manifest.api);
-            Buf(num[1], sizeof num[1]).add_dec(t.api);
-            skip(m, "needs loader API %s; this loader has API %s", num[0], num[1]);
+            skip(m, "needs loader API %d; this loader has API %d", static_cast<int>(m.manifest.api),
+                 static_cast<int>(t.api));
             continue;
         }
         for (std::size_t j = 0; j < i; ++j) {
-            if (mods[j].has_manifest && !mods[j].skipped && Str(mods[j].manifest.id) == Str(m.manifest.id)) {
-                skip(m, "id already used by the mod in folder '%s'", mods[j].folder);
+            if (mods[j].has_manifest && !mods[j].skipped && Str(mods[j].manifest.guid) == Str(m.manifest.guid)) {
+                skip(m, "guid already used by the mod in folder '%s'", mods[j].folder);
                 break;
             }
         }
@@ -78,15 +76,15 @@ std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::
             if (m.skipped) continue;
             for (std::size_t d = 0; d < m.manifest.dependency_count; ++d) {
                 const Dependency& dep = m.manifest.dependencies[d];
-                long k = find(mods, count, Str(dep.id));
+                long k = find(mods, count, Str(dep.guid));
                 if (k < 0) {
                     bool exists = false;
                     for (std::size_t j = 0; j < count; ++j)
-                        exists = exists || (mods[j].has_manifest && Str(mods[j].manifest.id) == Str(dep.id));
-                    skip(m, exists ? "dependency '%s' is skipped" : "dependency '%s' is not installed", dep.id);
-                } else if (compare(mods[k].manifest.version, dep.min) < 0) {
-                    skip(m, "dependency '%s' is version %s, older than required", dep.id,
-                         mods[k].manifest.version_text);
+                        exists = exists || (mods[j].has_manifest && Str(mods[j].manifest.guid) == Str(dep.guid));
+                    skip(m, exists ? "dependency '%s' is skipped" : "dependency '%s' is not installed", dep.guid);
+                } else if (!dep.versions.contains(mods[k].manifest.version)) {
+                    skip(m, "dependency '%s' is version %s, outside the required range %s", dep.guid,
+                         mods[k].manifest.version_text, dep.range_text);
                 }
                 if (m.skipped) {
                     changed = true;
@@ -95,7 +93,7 @@ std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::
             }
         }
     }
-    // 3. Topological order, smallest (priority, id) first among the ready mods.
+    // 3. Topological order, smallest (priority, guid) first among the ready mods.
     bool placed[kMaxMods] = {};
     std::size_t n = 0;
     while (true) {
@@ -105,7 +103,7 @@ std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::
             if (m.skipped || placed[i]) continue;
             bool ready = true;
             for (std::size_t d = 0; d < m.manifest.dependency_count && ready; ++d) {
-                long k = find(mods, count, Str(m.manifest.dependencies[d].id));
+                long k = find(mods, count, Str(m.manifest.dependencies[d].guid));
                 ready = k >= 0 && placed[k];
             }
             if (ready && (best < 0 || before(m, mods[best]))) best = static_cast<long>(i);
@@ -131,10 +129,10 @@ std::size_t skip_dependents(Mod* mods, std::size_t mod_count, const std::size_t*
         Mod& m = mods[order[k]];
         if (m.skipped) continue;
         for (std::size_t d = 0; d < m.manifest.dependency_count && !m.skipped; ++d) {
-            Str dep(m.manifest.dependencies[d].id);
+            Str dep(m.manifest.dependencies[d].guid);
             for (std::size_t j = 0; j < mod_count && j < kMaxMods; ++j) {
-                if (gone[j] && mods[j].has_manifest && Str(mods[j].manifest.id) == dep) {
-                    skip(m, "dependency '%s' failed to load", m.manifest.dependencies[d].id);
+                if (gone[j] && mods[j].has_manifest && Str(mods[j].manifest.guid) == dep) {
+                    skip(m, "dependency '%s' failed to load", m.manifest.dependencies[d].guid);
                     gone[order[k]] = true;
                     ++n;
                     break;

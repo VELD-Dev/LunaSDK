@@ -26,16 +26,27 @@ add_custom_target(update-fixtures
 # zz-first (priority -1), mm-plugin (priority -5, but needs zz-first),
 # aa-second (priority 0). broken-start fails in module_start, which also
 # skips broken-dependent; broken-manifest has an invalid mod.json.
+# (luna_add_mod is called directly: forwarding ranges through ${ARGN} breaks
+# on their unbalanced brackets, see sdk/cmake/LunaMod.cmake.)
 function(_luna_test_mod target id result)
-    luna_add_mod(${target} ID ${id} VERSION 1.0.0 SOURCES loader/test_mod.c ${ARGN})
     target_compile_definitions(${target}_objects PRIVATE "TEST_MOD_ID=\"${id}\"" TEST_MOD_RESULT=${result})
     target_include_directories(${target}_objects PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/loader")
 endfunction()
-_luna_test_mod(luna_test_first zz-first 0 PRIORITY -1)
-_luna_test_mod(luna_test_plugin mm-plugin 0 PRIORITY -5 DEPENDS zz-first=1.0)
+set(_src loader/test_mod.c)
+set(_game "NPUA80966:01.20")
+luna_add_mod(luna_test_first GUID zz-first VERSION 1.0.0 GAMES ${_game} PRIORITY -1 SOURCES ${_src})
+_luna_test_mod(luna_test_first zz-first 0)
+luna_add_mod(luna_test_plugin GUID mm-plugin VERSION 1.0.0 GAMES ${_game} PRIORITY -5
+             DEPENDS "zz-first:[1.0.0,2.0.0)" SOURCES ${_src})
+_luna_test_mod(luna_test_plugin mm-plugin 0)
+luna_add_mod(luna_test_second GUID aa-second VERSION 1.0.0 GAMES "NPUA80966:[01.00,)" "NPEA00453:(,01.20]"
+             SOURCES ${_src})
 _luna_test_mod(luna_test_second aa-second 0)
+luna_add_mod(luna_test_broken_start GUID broken-start VERSION 1.0.0 GAMES ${_game} SOURCES ${_src})
 _luna_test_mod(luna_test_broken_start broken-start -1)
-_luna_test_mod(luna_test_broken_dependent broken-dependent 0 DEPENDS broken-start=1.0)
+luna_add_mod(luna_test_broken_dependent GUID broken-dependent VERSION 1.0.0 GAMES ${_game}
+             DEPENDS broken-start SOURCES ${_src})
+_luna_test_mod(luna_test_broken_dependent broken-dependent 0)
 add_custom_target(luna_test_broken_manifest ALL
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${LUNA_STAGE_DIR}/mods/broken-manifest"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/loader/broken-manifest/mod.json"

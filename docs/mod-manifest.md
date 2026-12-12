@@ -7,9 +7,9 @@ Every mod is a folder in the game's `USRDIR/mods/`:
 ├── LunaModLoader.sprx
 ├── luna.log                   written by the loader at each boot
 └── mods/
-    └── better-camera/         one folder per mod (any name)
+    └── my-mod/              one folder per mod (any name)
         ├── mod.json           this file
-        ├── better-camera.sprx the module
+        ├── me.mymod.sprx      the module
         └── icon.png           optional, plus any other files of the mod
 ```
 
@@ -18,68 +18,113 @@ the mod's own.
 
 ## Format
 
-A JSON object, UTF-8, at most 16 KiB. Numbers are integers only.
+JSON, UTF-8, at most 16 KiB. Numbers are integers only. For hand-written
+files, the loader also accepts comments (`//` to the end of the line,
+`/* … */`) and a trailing comma after the last element of an array or
+object.
 
-```json
+```jsonc
 {
-  "id": "better-camera",
-  "name": "Better Camera",
+  "name": "Mod Name",
+  "description": "Description of my mod",
+  "guid": "me.mymod",
   "version": "1.4.2",
   "api": 1,
-  "games": ["acit"],
   "priority": 0,
-  "dependencies": { "luna-utils": "2.0" },
-  "module": "better-camera.sprx",
-  "icon": "icon.png"
+  "unsafe": false,                 // whether the mod uses Luna::Unsafe
+  "games": [
+    "NPUA80966:[01.00,)",          // 01.00 and higher
+    "NPEA00453:(,01.20]",          // up to 01.20 included
+    "BCUS98124:(01.00,)",          // strictly higher than 01.00
+    "BCES00748:(,01.20)",          // strictly lower than 01.20
+    "BCES00726:01.20",             // exactly 01.20
+    "NPUA00001"                    // any version
+  ],
+  "icon": "assets/icon.png",
+  "dependencies": [
+    "me.mylib:[1.0.0,2.0.0)",      // 1.0.0 included to 2.0.0 excluded
+    "other.mod"                    // any version
+  ]
 }
 ```
 
 | Key | Required | Meaning |
 |---|---|---|
-| `id` | yes | Unique id: letters, digits, `_`, `.`, `-`, at most 63 characters. Dependencies name mods by id. |
-| `name` | no | Display name. Default: the id. |
-| `version` | yes | Up to 4 numbers separated by dots (`1`, `1.4`, `1.4.2`). Missing parts count as 0. |
+| `name` | yes | Display name. |
+| `description` | no | For mod managers. The loader checks that it is a string and does nothing else with it. |
+| `guid` | yes | Unique id: letters, digits, `_`, `.`, `-`, at most 63 characters, e.g. reverse-DNS `me.mymod`. Dependencies name mods by guid. |
+| `version` | yes | [Semver 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally `-prerelease` and `+build` (`2.0.0-beta.1`). Compared by semver precedence: `1.0.0-beta` < `1.0.0`, and build metadata is ignored. |
 | `api` | yes | The oldest loader API the mod works with (`LUNA_API_VERSION`, `sdk/include/luna/version.h`). |
-| `games` | yes | The games the mod is made for: a game key (`acit`) for every version, or one exact version as `TITLEID-APPVER` (`NPUA80966-01.20`). Up to 8 entries. |
 | `priority` | no | Integer, default 0. Lower loads first. |
-| `dependencies` | no | Object: mod id → oldest accepted version. Up to 16 entries. |
-| `module` | no | The `.sprx` file in the folder. Default: `<id>.sprx`. |
-| `icon` | no | A `.png` file in the folder. The loader does not use it yet. A mod manager will. |
+| `unsafe` | no | `true` if the mod uses `Luna::Unsafe` (raw addresses, unknown symbols). Default `false`. The loader logs a warning for such mods. Phase 6 adds the other checks. |
+| `games` | yes | The game versions the mod is made for, as `TITLEID:range` or a bare `TITLEID` for any version. Up to 16 entries. |
+| `icon` | no | Path of an image (PNG) inside the mod's folder: `/` separates folders, and `..` is not allowed. The loader does not use it. Mod managers will. |
+| `dependencies` | no | `guid:range` or a bare `guid` for any version. Up to 16 entries, one per guid. |
+| `module` | no | The `.sprx` file in the folder. Default: `<guid>.sprx`. |
 
 Unknown keys are ignored, so later versions can add keys.
+
+### Version ranges
+
+Interval notation. `[` and `]` include the bound, `(` and `)` exclude it,
+and an open end takes `(` or `)`:
+
+| Range | Means |
+|---|---|
+| `01.20` | exactly 01.20 |
+| `[01.00,01.20]` | from 01.00 to 01.20, both included |
+| `[1.0.0,2.0.0)` | 1.0.0 included up to 2.0.0 excluded |
+| `[01.00,)` | 01.00 and higher |
+| `(,01.20]` | up to 01.20 included |
+| `(01.00,)` / `(,01.20)` | strictly higher than 01.00 / strictly lower than 01.20 |
+
+Game ranges compare the game's `APP_VER` (`01.20`) number by number, and
+leading zeros don't count (`01.20` = `1.20`). Dependency ranges compare
+semver versions, and their bounds are full semver versions (`1.0.0`, not
+`1.0`). In semver order a pre-release comes before its release, so
+`2.0.0-beta` is inside `[1.0.0,2.0.0)`.
 
 ## Which mods load, and in which order
 
 Folders are read in byte order of their names. A mod is **skipped** (logged
 with the reason) when:
 
-- `mod.json` is missing, too large or invalid (the log gives line and column);
-- `games` does not name the running game;
+- `mod.json` is missing, too large or invalid (the log gives the line and
+  column, or the key and the faulty entry);
+- `games` does not include the running game and version;
 - `api` is newer than the loader's API;
-- another mod in an earlier folder already has its id;
-- a dependency is not installed, is older than required, is skipped, or is
-  part of a dependency cycle;
+- another mod in an earlier folder already has its guid;
+- a dependency is not installed, has a version outside the range, is
+  skipped, or is part of a dependency cycle;
 - its module is missing, fails to load, or its `module_start` returns
   something other than 0 (stay resident) or 1 (done). The mods that depend
   on it are skipped too.
 
 The others load **dependencies first**. Among the mods whose dependencies
 are loaded, the one with the lowest `priority` goes next, then the one with
-the smallest `id` in byte order. The order is therefore deterministic. It
+the smallest `guid` in byte order. The order is therefore deterministic. It
 does not depend on how the file system lists the folders.
 
 ## Writing it
 
-Don't write it by hand. `luna_add_mod` (`sdk/cmake/LunaMod.cmake`) writes it
-from the build:
+`luna_add_mod` (`sdk/cmake/LunaMod.cmake`) writes it from the build:
 
 ```cmake
-luna_add_mod(better_camera
-    ID better-camera VERSION 1.4.2 NAME "Better Camera"
-    GAMES acit PRIORITY 0 DEPENDS luna-utils=2.0 ICON icon.png
-    SOURCES camera.cpp)
+luna_add_mod(my_mod
+    GUID me.mymod VERSION 1.4.2 NAME "Mod Name"
+    DESCRIPTION "Description of my mod"
+    GAMES "NPUA80966:[01.00,)"
+    DEPENDS "me.mylib:[1.0.0,2.0.0)"
+    ICON icon.png
+    SOURCES mod.cpp)
 ```
 
+Add `UNSAFE` if the mod uses `Luna::Unsafe`. Quote the ranges. One CMake
+pitfall: a range such as `[01.00,)` has an unbalanced bracket, and CMake
+doesn't split a list at a `;` inside brackets. So pass ranges to
+`luna_add_mod` directly, and not through a wrapper function's `${ARGN}`.
+`luna_add_mod` itself is written to handle them.
+
 The build stages the module, `mod.json` and the icon in
-`<build>/USRDIR/mods/better-camera/`. Copy the contents of `<build>/USRDIR/`
-into the game's `USRDIR` to install.
+`<build>/USRDIR/mods/me.mymod/`. Copy the contents of `<build>/USRDIR/` into
+the game's `USRDIR` to install.

@@ -19,11 +19,11 @@ holds:
 
 ```
 LunaModLoader.sprx
-mods/aa-second/        aa-second.sprx, mod.json
+mods/aa-second/        aa-second.sprx, mod.json          games NPUA80966:[01.00,) and NPEA00453:(,01.20]
 mods/broken-dependent/ broken-dependent.sprx, mod.json   needs broken-start
-mods/broken-manifest/  mod.json (invalid: missing comma on line 3)
+mods/broken-manifest/  mod.json (invalid: missing comma on line 4)
 mods/broken-start/     broken-start.sprx, mod.json       module_start returns -1
-mods/mm-plugin/        mm-plugin.sprx, mod.json          priority -5, needs zz-first
+mods/mm-plugin/        mm-plugin.sprx, mod.json          priority -5, needs zz-first:[1.0.0,2.0.0)
 mods/zz-first/         zz-first.sprx, mod.json           priority -1
 ```
 
@@ -53,7 +53,7 @@ may appear between them.
 [Luna] LunaModLoader 0.1.0 (API 1)
 [Luna] game: Ratchet & Clank Future: A Crack in Time (NPUA80966 01.20)
 [Luna] 6 mod folders, 5 to load
-[Luna] skipped broken-manifest: mod.json: line 4, column 3: ',' or '}' expected
+[Luna] skipped broken-manifest: mod.json: line 5, column 3: ',' or '}' expected
 [Luna] loading zz-first 1.0.0 (zz-first/zz-first.sprx)
 [LunaTest] module_start: zz-first
 [Luna] loaded zz-first
@@ -73,7 +73,7 @@ may appear between them.
 | # | Check | Proves |
 |---|---|---|
 | 1 | the first two lines | game detection from the compiled-in check words |
-| 2 | zz-first, then mm-plugin, then aa-second | order: priority (zz-first -1 before aa-second 0), dependency before priority (mm-plugin -5 waits for zz-first), id as tiebreak (aa-second before broken-start, both 0) |
+| 2 | zz-first, then mm-plugin, then aa-second | order: priority (zz-first -1 before aa-second 0), dependency before priority (mm-plugin -5 waits for zz-first, whose 1.0.0 is in its range), guid as tiebreak (aa-second before broken-start, both 0). aa-second also proves a range in `games` (`[01.00,)`) matches 01.20 |
 | 3 | the broken-manifest line | an invalid manifest is reported with its position and skipped |
 | 4 | the broken-start and broken-dependent lines | a mod that fails at start is reported and skipped, along with its dependents. The others are unaffected |
 | 5 | `luna.log` has the same `[Luna]` lines (not the `[LunaTest]` ones) | file logging |

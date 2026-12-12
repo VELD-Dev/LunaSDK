@@ -29,13 +29,6 @@ int compare(Str a, Str b);
 
 std::size_t cstrlen(const char* s);
 
-// A dotted version, "1.2.0": up to 4 numeric parts, missing parts are 0.
-struct Version {
-    std::uint32_t part[4] = {0, 0, 0, 0};
-};
-bool parse_version(Str s, Version& out);
-int compare(const Version& a, const Version& b);
-
 // A fixed-capacity text buffer; output past the capacity is dropped and
 // `truncated` is set. Always NUL-terminated.
 class Buf {

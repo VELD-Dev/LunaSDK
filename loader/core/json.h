@@ -1,6 +1,8 @@
 // A small JSON reader for mod manifests: no allocation, no C library.
 // Parses a mutable buffer in place (string escapes are decoded where they
 // stand) into a caller-provided node array. Numbers are integers only.
+// Accepts two extensions for hand-written files: comments (// and /* */)
+// and a trailing comma after the last element of an array or object.
 #ifndef LUNA_LOADER_CORE_JSON_H
 #define LUNA_LOADER_CORE_JSON_H
 

@@ -30,32 +30,6 @@ int compare(Str a, Str b) {
     return a.n == b.n ? 0 : (a.n < b.n ? -1 : 1);
 }
 
-bool parse_version(Str s, Version& out) {
-    out = Version{};
-    std::size_t i = 0;
-    int k = 0;
-    if (s.n == 0) return false;
-    while (true) {
-        if (k == 4 || i >= s.n || s[i] < '0' || s[i] > '9') return false;
-        std::uint64_t v = 0;
-        while (i < s.n && s[i] >= '0' && s[i] <= '9') {
-            v = v * 10 + static_cast<std::uint64_t>(s[i] - '0');
-            if (v > 0xFFFFFFFFu) return false;
-            ++i;
-        }
-        out.part[k++] = static_cast<std::uint32_t>(v);
-        if (i == s.n) return true;
-        if (s[i] != '.') return false;
-        ++i;
-    }
-}
-
-int compare(const Version& a, const Version& b) {
-    for (int k = 0; k < 4; ++k)
-        if (a.part[k] != b.part[k]) return a.part[k] < b.part[k] ? -1 : 1;
-    return 0;
-}
-
 Buf::Buf(char* storage, std::size_t capacity) : data_(storage), cap_(capacity) {
     if (cap_) data_[0] = '\0';
 }

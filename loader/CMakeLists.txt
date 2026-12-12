@@ -20,7 +20,7 @@ add_custom_command(
 
 set(_core "${CMAKE_CURRENT_SOURCE_DIR}/core")
 luna_add_prx(luna_loader NAME LunaModLoader OUTPUT_NAME LunaModLoader
-    SOURCES ${_core}/loader.cpp ${_core}/text.cpp ${_core}/json.cpp ${_core}/manifest.cpp
+    SOURCES ${_core}/loader.cpp ${_core}/text.cpp ${_core}/json.cpp ${_core}/version.cpp ${_core}/manifest.cpp
             ${_core}/order.cpp ${_core}/detect.cpp ${_core}/log.cpp ${_core}/lv2.cpp
             ${_core}/lv2_call.S ${_core}/rt.cpp "${_games}")
 target_include_directories(luna_loader_objects PRIVATE "${_core}" "${PROJECT_SOURCE_DIR}/sdk/include")

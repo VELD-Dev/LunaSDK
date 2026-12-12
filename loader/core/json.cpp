@@ -14,6 +14,7 @@ public:
         ws();
         if (value(0) < 0) return false;
         ws();
+        if (e_.message) return false;   // an unterminated comment
         if (i_ != n_) return fail("unexpected text after the value");
         return true;
     }
@@ -35,8 +36,29 @@ private:
         return false;
     }
 
+    // Whitespace and comments (// to the end of the line, /* ... */).
     void ws() {
-        while (i_ < n_ && (s_[i_] == ' ' || s_[i_] == '\t' || s_[i_] == '\n' || s_[i_] == '\r')) ++i_;
+        while (i_ < n_) {
+            char c = s_[i_];
+            if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+                ++i_;
+            } else if (c == '/' && i_ + 1 < n_ && s_[i_ + 1] == '/') {
+                while (i_ < n_ && s_[i_] != '\n') ++i_;
+            } else if (c == '/' && i_ + 1 < n_ && s_[i_ + 1] == '*') {
+                std::size_t start = i_;
+                i_ += 2;
+                while (i_ + 1 < n_ && !(s_[i_] == '*' && s_[i_ + 1] == '/')) ++i_;
+                if (i_ + 1 >= n_) {
+                    i_ = start;
+                    fail("unterminated comment");
+                    i_ = n_;
+                    return;
+                }
+                i_ += 2;
+            } else {
+                return;
+            }
+        }
     }
 
     std::int32_t alloc() {
@@ -208,6 +230,10 @@ private:
                 if (i_ < n_ && s_[i_] == ',') {
                     ++i_;
                     ws();
+                    if (i_ < n_ && s_[i_] == (obj ? '}' : ']')) {   // trailing comma
+                        ++i_;
+                        return me;
+                    }
                     continue;
                 }
                 if (i_ < n_ && s_[i_] == (obj ? '}' : ']')) {

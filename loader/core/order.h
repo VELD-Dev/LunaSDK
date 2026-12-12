@@ -1,11 +1,12 @@
 // Which mods load, and in which order.
 //
 // A mod is skipped, with the reason, when its manifest is missing or
-// invalid, it targets another game, it needs a newer API, its id is already
+// invalid, it targets another game, it needs a newer API, its guid is already
 // taken by a mod in an earlier folder (folders are read in name order), or a
-// dependency is missing, too old, skipped or in a cycle. The others load
+// dependency is missing, outside the required version range, skipped or in a
+// cycle. The others load
 // dependencies first; among the mods whose dependencies are met, the lowest
-// priority, then the smallest id (byte order), loads first.
+// priority, then the smallest guid (byte order), loads first.
 #ifndef LUNA_LOADER_CORE_ORDER_H
 #define LUNA_LOADER_CORE_ORDER_H
 
@@ -29,7 +30,8 @@ struct Mod {
 };
 
 struct Target {
-    Str game_key, title_id, app_ver;
+    Str title_id;                // "NPUA80966"
+    AppVersion app_ver;          // 01.20
     std::int32_t api;            // the loader's LUNA_API_VERSION
 };
 
