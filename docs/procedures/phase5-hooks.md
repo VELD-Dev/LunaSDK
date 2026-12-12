@@ -59,7 +59,9 @@ and its notes say "Hook stubs: 1."
 ## 3. Run
 
 Boot the game and load a save, so that you control Ratchet in a level.
-Play for about 30 seconds: walk with Ratchet and watch him freeze briefly.
+Play unpaused for about 30 seconds (Update is not called while paused, in
+cutscenes or loads, so the frame counts stop there). Around the `skipping`
+line, try a hyperstrike-type move.
 Then quit and read `~/.var/app/net.rpcs3.RPCS3/cache/rpcs3/TTY.log`.
 
 The first boot after the patch changes may spend longer compiling PPU
@@ -75,11 +77,11 @@ update object.
 [Luna] hook stubs in the Luna patch: 1
 [Luna] loading hook-a 1.0.0 (hook-a/hook-a.sprx)
 [Luna] hook-a hooks Class_SizeOf (priority 0)
-[Luna] hook-a hooks vtable slot 6 of class f7 (priority 0)
+[Luna] hook-a hooks vtable slot 6 of class 0xF7 (priority 0)
 [Luna] loaded hook-a
 [Luna] loading hook-b 1.0.0 (hook-b/hook-b.sprx)
 [Luna] hook-b hooks Class_SizeOf (priority 10)
-[Luna] hook-b hooks vtable slot 6 of class f7 (priority 10)
+[Luna] hook-b hooks vtable slot 6 of class 0xF7 (priority 10)
 [Luna] hook-b cannot hook Class_IsA: the function has no hook stub in the Luna RPCS3 patch: run `luna sync`
 [Luna] [hook-b] Class_IsA without a stub: result (expected 0xFFFFFFFD, LUNA_E_NO_STUB) 0xFFFFFFFD
 [Luna] loaded hook-b
@@ -91,20 +93,20 @@ update object.
 [Luna] [hook-b] Class_SizeOf(0x869) returned (expected 0x00001AC0): 0x00001AC0
 [Luna] [hook-a] Ratchet Update prefix: skipping the original (Ratchet freezes)
 [Luna] [hook-a] Ratchet Update prefix: original runs again
-[Luna] [hook-a] Ratchet Update prefix: removed itself, result 0x00000000
 [Luna] hook-a removed a hook
+[Luna] [hook-a] Ratchet Update prefix: removed itself, result 0x00000000
 [Luna] [hook-b] Ratchet Update postfix: still called at the 1200th frame
 ```
 
-(`hook-a removed a hook` is written when `unhook` returns, so it comes after
-hook-a's own line.)
+(`hook-a removed a hook` is written by the loader inside `unhook`, so it
+comes before hook-a's own line.)
 
 | # | Check | Proves |
 |---|---|---|
 | 1 | `hook stubs in the Luna patch: 1` | the patch's directory reaches the loader through the bootstrap |
 | 2 | the `hooks ...` lines, and the `Class_IsA` refusal with `0xFFFFFFFD` | hook installation; a code hook without a stub is refused alone, with the `luna sync` hint |
 | 3 | `first call`, then `still called at the 1200th frame` | table hook: the vtable entry reaches the loader every frame |
-| 4 | `skipping the original (Ratchet freezes)`, and Ratchet stops moving and animating for about 3 seconds, then `original runs again` and he moves normally | **a prefix that skips the original** (table hook) |
+| 4 | `skipping the original (Ratchet freezes)`, then `original runs again` 180 calls later; in between, part of Ratchet's behaviour stops (seen 2026-12-12: hyperstrike-type moves pause; walking still works, so slot 6 is not his whole movement update) | **a prefix that skips the original** (table hook) |
 | 5 | `result before +0x234: 0x00001000`, then `returned ... 0x00001234` | **a postfix that changes `r3`**, and the caller receives it; the code hook stub works under LLVM |
 | 6 | hook-a's prefix line before hook-b's postfix line, on the same call | **two mods chained on the same function**, in priority order; hook-a's prefix also skipped the original (code hook) |
 | 7 | `Class_SizeOf(0x869) ... 0x00001AC0` | an unchanged call runs the original through the stub (relocated first instruction, `r2`) and returns its result |
@@ -136,3 +138,4 @@ hook-b`. The last removal writes the patch with 0 hook stubs.
 
 | Date | RPCS3 | Result | Notes |
 |---|---|---|---|
+| 2026-12-12 | Flatpak, LLVM | Pass | All lines as expected. A pause at Update call 199 held the counters there (checked live with ps3mem), resumed fine. Skipping slot 6 for 180 calls paused Ratchet only during hyperstrikes and similar moves, not walking: the skip works, but `0x1705C4` is not his whole movement update. After hook-a removed itself, hook-b's postfix kept running (counter past 5600), vtable entry still the loader's. |
