@@ -63,6 +63,7 @@ object.
 | `icon` | no | Path of an image (PNG) inside the mod's folder: `/` separates folders, and `..` is not allowed. The loader does not use it. Mod managers will. |
 | `dependencies` | no | `guid:range` or a bare `guid` for any version. Up to 16 entries, one per guid. |
 | `module` | no | The `.sprx` file in the folder. Default: `<guid>.sprx`. |
+| `hooks` | no | Names of the game functions the mod code-hooks (`LUNA_CODE_HOOK_TARGET`). Written by the build (`luna_add_mod`), read by `luna sync` to give each one a stub in the RPCS3 patch (docs/hooks.md). The loader ignores it. |
 
 Unknown keys are ignored, so later versions can add keys.
 

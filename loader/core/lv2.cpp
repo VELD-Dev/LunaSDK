@@ -66,14 +66,15 @@ bool exists(const char* path) {
 
 std::int32_t prx_load(const char* path) { return s32(sc(kPrxLoadModule, p(path), 0, 0)); }
 
-std::int32_t prx_start(std::int32_t id, std::int32_t& result) {
+std::int32_t prx_start(std::int32_t id, std::int32_t& result, const void* argp) {
     // sys_prx_start_stop_module_option_t: size, cmd, entry, res, entry2.
     alignas(8) std::uint64_t opt[5] = {0x28, 1, 0, 0, 0};
     result = 0;
     std::int32_t r = s32(sc(kPrxStartModule, static_cast<std::uint64_t>(id), 0, p(opt)));
     if (r != 0) return r;
     if (opt[2] != ~std::uint64_t{0})
-        result = luna_lv2_call(reinterpret_cast<const void*>(static_cast<std::uintptr_t>(opt[2])), 0, 0);
+        result = luna_lv2_call(reinterpret_cast<const void*>(static_cast<std::uintptr_t>(opt[2])), 0,
+                              static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(argp)));
     opt[1] = 2;
     opt[3] = static_cast<std::uint32_t>(result);   // as liblv2 passes it (zero-extended s32)
     return s32(sc(kPrxStartModule, static_cast<std::uint64_t>(id), 0, p(opt)));

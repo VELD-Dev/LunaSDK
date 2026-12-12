@@ -52,3 +52,10 @@ add_custom_target(luna_test_broken_manifest ALL
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/loader/broken-manifest/mod.json"
             "${LUNA_STAGE_DIR}/mods/broken-manifest/"
     VERBATIM)
+
+# Phase 5: hook test mods (docs/procedures/phase5-hooks.md). hook-a loads
+# first (priority -2), hook-b after it (priority -1), both before the phase 4
+# mods. Their hook priorities (0, 10) are separate from the load priority.
+luna_add_mod(luna_test_hook_a GUID hook-a VERSION 1.0.0 GAMES ${_game} PRIORITY -2 SOURCES hooks/hook_a.c)
+luna_add_mod(luna_test_hook_b GUID hook-b VERSION 1.0.0 GAMES ${_game} PRIORITY -1
+             SOURCES hooks/hook_b.c "${PROJECT_SOURCE_DIR}/loader/core/lv2_call.S")

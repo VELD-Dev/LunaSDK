@@ -238,6 +238,10 @@ static bool manifest(const char* text, Manifest& m, std::string& error) {
 static void test_manifest() {
     Manifest m;
     std::string err;
+    // "hooks" (read by tools/luna, docs/hooks.md) is not the loader's: ignored.
+    CHECK(manifest(R"j({"name": "h", "guid": "h", "version": "1.0.0", "api": 1, "games": ["NPUA80966"],
+                        "hooks": ["Class_SizeOf", "Hero_Get"]})j", m, err));
+    CHECK(err.empty());
     // The documented example, comments and trailing commas included.
     CHECK(manifest(R"j({
         "name": "Mod Name",
@@ -447,8 +451,8 @@ static void test_order() {
 static const CheckWord kA[] = {{0x10000, 0x11111111}, {0x10004, 0x22222222}};
 static const CheckWord kB[] = {{0x10000, 0x11111111}, {0x10004, 0x33333333}};
 static const GameVersion kTable[] = {
-    {"g", "Game", "NPUA00001", "01.00", "", kA, 2},
-    {"g", "Game", "NPUA00001", "01.01", "", kB, 2},
+    {"g", "Game", "NPUA00001", "01.00", "", kA, 2, nullptr, 0, nullptr, 0},
+    {"g", "Game", "NPUA00001", "01.01", "", kB, 2, nullptr, 0, nullptr, 0},
 };
 
 static std::uint32_t g_mem_10004;

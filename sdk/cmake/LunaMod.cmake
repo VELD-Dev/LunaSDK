@@ -22,6 +22,8 @@
 #              [FILES <extra files...>])      copied next to the module
 #   Builds <guid>.sprx, writes its mod.json (docs/mod-manifest.md) and stages
 #   both, with the icon and the extra files, in <build>/USRDIR/mods/<guid>/.
+#   The functions the mod declares with LUNA_CODE_HOOK_TARGET are added to
+#   the staged mod.json as "hooks" after each build.
 #   The loader checks the ranges; quote them in CMake.
 
 include_guard(GLOBAL)
@@ -151,8 +153,13 @@ function(luna_add_mod target)
         get_filename_component(_f "${_f}" ABSOLUTE)
         list(APPEND _copies COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_f}" "${_dir}/")
     endforeach()
+    # The code hook targets declared with LUNA_CODE_HOOK_TARGET go into the
+    # staged mod.json ("hooks"), read by `luna sync` (docs/hooks.md).
+    get_target_property(_elf ${target} LUNA_ELF_FILE)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${_dir}"
         ${_copies}
+        COMMAND ${LUNA_PYTHON} "${LUNA_SDK_ROOT}/tools/luna/luna.py" hooks-from-elf
+                --elf "${_elf}" --manifest "${_dir}/mod.json"
         VERBATIM)
 endfunction()

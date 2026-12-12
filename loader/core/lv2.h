@@ -50,10 +50,10 @@ bool exists(const char* path);
 // Loads a PRX (syscall 480): its id, or a negative error.
 std::int32_t prx_load(const char* path);
 // Starts a loaded PRX the way liblv2 does: query its module_start, call it
-// with (0, NULL), report the result. Returns the syscall error (negative) or
+// with (0, argp), report the result. Returns the syscall error (negative) or
 // 0, and module_start's result in `result` (0 = resident, 1 = done, other =
 // error; 0 when the module has no module_start).
-std::int32_t prx_start(std::int32_t id, std::int32_t& result);
+std::int32_t prx_start(std::int32_t id, std::int32_t& result, const void* argp = nullptr);
 
 }  // namespace luna::lv2
 

@@ -15,6 +15,21 @@ struct CheckWord {
     std::uint32_t word;
 };
 
+// A function by name: the 64-bit FNV-1a hash of its name (hash_name), its
+// code address and its .opd descriptor (0 if none). Sorted by hash.
+struct FunctionEntry {
+    std::uint64_t hash;
+    std::uint32_t code;
+    std::uint32_t opd;
+};
+
+// A class's vtable in the EBOOT's static data. Sorted by class.
+struct VtableEntry {
+    std::uint16_t class_id;
+    std::uint16_t slots;
+    std::uint32_t address;
+};
+
 struct GameVersion {
     const char* game;       // decls/<game>: "acit"
     const char* title;      // "Ratchet & Clank Future: A Crack in Time"
@@ -23,7 +38,21 @@ struct GameVersion {
     const char* eboot_sha1;
     const CheckWord* checks;
     std::size_t check_count;
+    const FunctionEntry* functions;
+    std::size_t function_count;
+    const VtableEntry* vtables;
+    std::size_t vtable_count;
 };
+
+constexpr std::uint64_t hash_name(const char* s, std::size_t n) {
+    std::uint64_t h = 0xCBF29CE484222325ull;
+    for (std::size_t i = 0; i < n; ++i) h = (h ^ static_cast<unsigned char>(s[i])) * 0x100000001B3ull;
+    return h;
+}
+
+// nullptr if the version has no function or class of that name or number.
+const FunctionEntry* find_function(const GameVersion& g, std::uint64_t hash);
+const VtableEntry* find_vtable(const GameVersion& g, std::uint32_t class_id);
 
 extern const GameVersion kGameVersions[];
 extern const std::size_t kGameVersionCount;

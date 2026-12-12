@@ -75,10 +75,13 @@ class BootstrapPatch(unittest.TestCase):
         doc = yaml.safe_load(text)
         patch = doc[DB["rpcs3_ppu_hash"]]["LunaModLoader bootstrap"]
         entries = patch["Patch"]
-        self.assertEqual(entries[0], ["calloc", 0x10280, 4])
+        # blob, displaced instruction, branch over the directory, empty directory
+        self.assertEqual(entries[0], ["calloc", 0x10280, 9])
         self.assertEqual([e[2] for e in entries[1:]],
-                         [0x48000008, 0x2F646576, 0x60000000, 0x38400000])
+                         [0x48000008, 0x2F646576, 0x60000000, 0x38400000, 0x48000014,
+                          rpcs3patch.DIRECTORY_MAGIC, 1, 0, 0])
         self.assertTrue(all(e[0] == "be32" for e in entries[1:]))
+        self.assertNotIn("alloc,", text.replace("calloc,", ""))  # no table without hooks
 
     def test_refuses_branch_as_displaced_instruction(self):
         db = dict(DB, symbols=[{"name": "process_entry", "code": 0x10280, "first_insn": 0x48000115}])
@@ -97,6 +100,163 @@ class BootstrapPatch(unittest.TestCase):
     def test_refuses_unaligned_blob(self):
         with self.assertRaises(ValueError):
             rpcs3patch.bootstrap_patch(b"\0\0\0", DB)
+
+
+class Cpu:
+    """Just the instructions of a hook stub and its relocated entries."""
+
+    def __init__(self, mem: dict[int, int], pc: int, lr: int):
+        self.mem, self.pc, self.lr = mem, pc, lr
+        self.r = [0] * 32
+        self.ctr = 0
+        self.eq = False
+        self.trace = []
+
+    def step(self):
+        pc, insn = self.pc, self.mem[self.pc]
+        self.trace.append(pc)
+        op, rt, ra = insn >> 26, (insn >> 21) & 31, (insn >> 16) & 31
+        simm = insn & 0xFFFF
+        simm = simm - 0x10000 if simm & 0x8000 else simm
+        nxt = pc + 4
+        if insn & 0xFC1FFFFF == 0x7C0802A6:
+            self.r[rt] = self.lr
+        elif insn & 0xFC1FFFFF == 0x7C0803A6:
+            self.lr = self.r[rt]
+        elif insn & 0xFC1FFFFF == 0x7C0903A6:
+            self.ctr = self.r[rt]
+        elif op == 15:
+            self.r[rt] = (simm << 16) & 0xFFFFFFFF
+        elif op == 14:
+            self.r[rt] = ((self.r[ra] if ra else 0) + simm) & 0xFFFFFFFF
+        elif op == 24:
+            self.r[ra] = self.r[rt] | (insn & 0xFFFF)
+        elif op == 32:
+            self.r[rt] = self.mem.get((self.r[ra] if ra else 0) + simm, 0)
+        elif op == 11:
+            self.eq = self.r[ra] == simm
+        elif op == 16:
+            bo, bi = rt, ra
+            taken = bo == 20 or (bo == 12 and bi == 2 and self.eq)
+            if insn & 1:
+                self.lr = nxt
+            if taken:
+                nxt = pc + (simm & ~3)
+        elif op == 18:
+            disp = insn & 0x03FFFFFC
+            disp = disp - 0x04000000 if disp & 0x02000000 else disp
+            if insn & 1:
+                self.lr = nxt
+            nxt = pc + disp
+        elif insn in (0x4E800420, 0x4E800421):
+            if insn & 1:
+                self.lr = nxt
+            nxt = self.ctr
+        else:
+            raise AssertionError(f"0x{pc:x}: 0x{insn:08x} not simulated")
+        self.pc = nxt & 0xFFFFFFFF
+
+
+def place_stub(code, insn, slot, cave=0x2000000):
+    """The cave as RPCS3 lays it out: stub words, then a branch to code + 4."""
+    words = rpcs3patch.hook_stub(code, insn, slot)
+    mem = {cave + 4 * i: w for i, w in enumerate(words)}
+    back = code + 4 - (cave + 4 * len(words))
+    mem[cave + 4 * len(words)] = 0x48000000 | (back & 0x03FFFFFC)
+    return mem, words
+
+
+class HookStubs(unittest.TestCase):
+    CODE, CAVE, CALLER_LR = 0x1705C4, 0x2000000, 0x2A1E2C
+
+    def run_until(self, cpu, stop, limit=40):
+        for _ in range(limit):
+            if cpu.pc in stop:
+                return cpu.pc
+            cpu.step()
+        self.fail(f"did not reach {stop}")
+
+    def test_unhooked_runs_entry_then_function(self):
+        mem, words = place_stub(self.CODE, 0x7C0802A6, 3)      # mflr r0
+        cpu = Cpu(mem, self.CAVE, self.CALLER_LR)
+        mem[self.CODE + 4] = 0                                  # stop there
+        self.assertEqual(self.run_until(cpu, {self.CODE + 4}), self.CODE + 4)
+        self.assertEqual(cpu.r[0], self.CALLER_LR)              # the entry's mflr saw the caller's LR
+        self.assertEqual(cpu.lr, self.CALLER_LR)
+
+    def test_hooked_jumps_to_loader_with_r11_r12(self):
+        loader = 0x1230000
+        mem, words = place_stub(self.CODE, 0x7C0802A6, 3)
+        slot = rpcs3patch.HOOK_TABLE + 12
+        mem[slot] = loader
+        cpu = Cpu(mem, self.CAVE, self.CALLER_LR)
+        self.run_until(cpu, {loader})
+        self.assertEqual(cpu.r[12], slot)
+        self.assertEqual(cpu.lr, self.CALLER_LR)                # untouched: the loader returns to the caller
+        original = cpu.r[11] + rpcs3patch.R11_TO_ORIGINAL
+        self.assertEqual(original, self.CAVE + 44)
+        self.assertEqual(mem[original], 0x7C0802A6)
+        # The loader calls the original: entry instruction, then the function.
+        cpu2 = Cpu(mem, original, loader + 0x40)
+        mem[self.CODE + 4] = 0
+        self.run_until(cpu2, {self.CODE + 4})
+        self.assertEqual(cpu2.r[0], loader + 0x40)
+
+    def test_slot_address_high_half_adjusted(self):
+        # A slot past 0x8000 into the table needs @ha, not @h.
+        words = rpcs3patch.hook_stub(self.CODE, 0x60000000, 0x2100)
+        cpu = Cpu({self.CAVE + 4 * i: w for i, w in enumerate(words)}, self.CAVE + 16, 0)
+        cpu.step(); cpu.step()
+        self.assertEqual(cpu.r[12], rpcs3patch.HOOK_TABLE + 4 * 0x2100)
+
+    def test_entry_branch_relocated(self):
+        # b -0x100 and bl +0x2000 at the entry become absolute jumps.
+        for insn, target, link in ((0x4BFFFF00, self.CODE - 0x100, False),
+                                   (0x48002001, self.CODE + 0x2000, True)):
+            mem, words = place_stub(self.CODE, insn, 0)
+            self.assertEqual(len(words), 15)
+            cpu = Cpu(mem, self.CAVE, self.CALLER_LR)
+            self.run_until(cpu, {target})
+            if link:   # returns to the branch back, i.e. continues at code + 4
+                self.assertEqual(cpu.lr, self.CAVE + 4 * len(words))
+            else:
+                self.assertEqual(cpu.lr, self.CALLER_LR)
+
+    def test_relocation_rules(self):
+        self.assertEqual(rpcs3patch.relocate_entry(0x4E800020, 0x100), [0x4E800020])   # blr
+        self.assertEqual(rpcs3patch.relocate_entry(0x48000102, 0x100), [0x48000102])   # ba (absolute)
+        self.assertEqual(rpcs3patch.relocate_entry(0xF821FF91, 0x100), [0xF821FF91])   # stdu
+        with self.assertRaisesRegex(rpcs3patch.HookError, "conditional"):
+            rpcs3patch.relocate_entry(0x41820010, 0x100)                              # beq
+        with self.assertRaises(rpcs3patch.HookError):
+            rpcs3patch.hook_stub(0x100, 0x60000000, rpcs3patch.HOOK_MAX)
+
+    def test_patch_with_hooks(self):
+        db = dict(DB, symbols=DB["symbols"] + [
+            {"name": "B_func", "kind": "function", "code": 0x20000, "first_insn": 0x7C0802A6, "status": "named"},
+            {"name": "A_func", "kind": "function", "code": 0x30000, "first_insn": 0xF821FF91, "status": "verified"},
+            {"name": "U_func", "kind": "function", "code": 0x40000, "first_insn": 0x60000000, "status": "unknown"},
+            {"name": "C_func", "kind": "function", "code": 0x50000, "first_insn": 0x41820010, "status": "named"},
+        ])
+        blob = struct.pack(">I", 0x60000000)
+        text = rpcs3patch.bootstrap_patch(blob, db, hooks=["B_func", "A_func", "B_func"])
+        entries = yaml.safe_load(text)[DB["rpcs3_ppu_hash"]]["LunaModLoader bootstrap"]["Patch"]
+        self.assertEqual(entries[0], ["alloc", rpcs3patch.HOOK_TABLE | 3, rpcs3patch.HOOK_TABLE_SIZE])
+        self.assertEqual(entries[1], ["calloc", 0x10280, 1 + 2 + 6])
+        # Sorted by name: A_func is slot 0.
+        self.assertEqual(entries[4][2], 0x48000000 | 4 * 7)        # after the displaced word
+        self.assertEqual([e[2] for e in entries[5:11]],
+                         [rpcs3patch.DIRECTORY_MAGIC, 1, rpcs3patch.HOOK_TABLE, 2, 0x30000, 0x20000])
+        self.assertEqual(entries[11], ["calloc", 0x30000, 12])
+        self.assertEqual([e[2] for e in entries[12:24]], rpcs3patch.hook_stub(0x30000, 0xF821FF91, 0))
+        self.assertEqual(entries[24], ["calloc", 0x20000, 12])
+        self.assertIn("Hook stubs: 2.", text)
+        with self.assertRaisesRegex(ValueError, "U_func: status 'unknown'"):
+            rpcs3patch.bootstrap_patch(blob, db, hooks=["U_func"])
+        with self.assertRaisesRegex(ValueError, "C_func: .*conditional"):
+            rpcs3patch.bootstrap_patch(blob, db, hooks=["C_func"])
+        with self.assertRaises(KeyError):
+            rpcs3patch.bootstrap_patch(blob, db, hooks=["Missing"])
 
 
 class PilotSymbols(unittest.TestCase):

@@ -4,7 +4,9 @@
 // (docs/mod-manifest.md), logging to the TTY and USRDIR/luna.log.
 #include <luna/version.h>
 
+#include "api.h"
 #include "detect.h"
+#include "hook.h"
 #include "log.h"
 #include "lv2.h"
 #include "manifest.h"
@@ -20,6 +22,8 @@ constexpr std::size_t kPathMax = 256;
 constexpr std::size_t kManifestMax = 16 * 1024;
 
 Mod g_mods[kMaxMods];
+LunaMod g_luna_mods[kMaxMods];     // what each mod's API calls name it by
+LunaStart g_starts[kMaxMods];      // module_start's argp
 std::size_t g_order[kMaxMods];
 char g_manifest_text[kManifestMax];
 
@@ -114,7 +118,7 @@ void read_manifests(const char* mods_dir, std::size_t count) {
 }
 
 // Loads and starts one mod; false (with m.reason) on failure.
-bool load(const char* mods_dir, Mod& m) {
+bool load(const char* mods_dir, Mod& m, std::size_t index) {
     char path[kPathMax];
     Buf p(path, sizeof path);
     p.fmt("%s/%s/%s", mods_dir, m.folder, m.manifest.module);
@@ -133,7 +137,9 @@ bool load(const char* mods_dir, Mod& m) {
         return false;
     }
     std::int32_t result = 0;
-    std::int32_t r = lv2::prx_start(id, result);
+    g_luna_mods[index].guid = m.manifest.guid;
+    g_starts[index] = LunaStart{LUNA_START_MAGIC, sizeof(LunaStart), &api::table(), &g_luna_mods[index]};
+    std::int32_t r = lv2::prx_start(id, result, &g_starts[index]);
     // module_start: 0 = stays resident, 1 = done (and may be unloaded).
     // Anything else is a failure: lv2 unloads the module and returns the
     // result as the error of the second _sys_prx_start_module (RPCS3,
@@ -149,7 +155,7 @@ bool load(const char* mods_dir, Mod& m) {
     return true;
 }
 
-void run() {
+void run(const void* directory) {
     log::line("LunaModLoader %s (API %d)", LUNA_LOADER_VERSION, LUNA_API_VERSION);
     Detection d = detect(kGameVersions, kGameVersionCount, read_memory);
     if (!d.game) {
@@ -168,6 +174,11 @@ void run() {
     Buf(log_path, sizeof log_path).fmt("%s/luna.log", usrdir);
     log::open_file(log_path);
     log::line("game: %s (%s %s)", g.title, g.title_id, g.app_ver);
+    int stubs = hook::init(&g, static_cast<const std::uint32_t*>(directory));
+    if (stubs < 0)
+        log::line("no hook directory from the bootstrap (older Luna patch?): code hooks unavailable");
+    else
+        log::line("hook stubs in the Luna patch: %d", stubs);
 
     std::size_t count = scan(mods_dir);
     sort_by_folder(g_mods, count);
@@ -190,7 +201,7 @@ void run() {
         if (m.manifest.unsafe)
             log::line("warning: %s uses unsafe features (Luna::Unsafe: raw addresses or unknown symbols)",
                       m.manifest.guid);
-        if (load(mods_dir, m)) {
+        if (load(mods_dir, m, g_order[k])) {
             ++loaded;
             log::line("loaded %s", m.manifest.guid);
         } else {
@@ -207,8 +218,9 @@ void run() {
 
 }  // namespace luna
 
-extern "C" int module_start(std::uint64_t, void*) {
-    luna::run();
+// argp: the hook directory, from the bootstrap (docs/hooks.md).
+extern "C" int module_start(std::uint64_t, void* argp) {
+    luna::run(argp);
     return 0;   // stays resident: phase 5 hooks and phase 6 services live here
 }
 

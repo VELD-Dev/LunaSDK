@@ -1,6 +1,6 @@
 # Host tests: pure Python, no compiler needed; registered in both
 # configurations so `ctest` always covers them.
-foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind test_gamestable)
+foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind test_gamestable test_luna)
     add_test(NAME host.${module}
              COMMAND ${LUNA_PYTHON} -m unittest -v ${module}
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -53,4 +53,12 @@ if(NOT LUNA_PPU)
     target_include_directories(loader_core_tests PRIVATE "${_luna_core}")
     target_compile_options(loader_core_tests PRIVATE -Wall -Wextra -Werror)
     add_test(NAME host.loader_core COMMAND loader_core_tests)
+
+    # Phase 5: the hook engine's portable part (loader/hook/hook.cpp).
+    add_executable(loader_hook_tests loader_core/test_hook.cpp
+                   "${PROJECT_SOURCE_DIR}/loader/hook/hook.cpp" ${_luna_core}/detect.cpp)
+    target_include_directories(loader_hook_tests PRIVATE "${_luna_core}" "${PROJECT_SOURCE_DIR}/loader/hook"
+                               "${PROJECT_SOURCE_DIR}/sdk/include")
+    target_compile_options(loader_hook_tests PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME host.loader_hook COMMAND loader_hook_tests)
 endif()

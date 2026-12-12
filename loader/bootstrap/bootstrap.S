@@ -11,8 +11,10 @@
  * it with the two-step _sys_prx_start_module handshake (syscall 481) that
  * liblv2 normally performs (RPCS3 rpcs3/Emu/Cell/lv2/sys_prx.cpp):
  *   cmd 1 -> returns the module_start descriptor in opt.entry
- *   call module_start(0, NULL)
+ *   call module_start(0, directory)
  *   cmd 2 with opt.res = its result (0 = stay resident)
+ * `directory` lists the hook stubs of the patch (docs/hooks.md): the
+ * generator appends it after the displaced instruction, behind a branch.
  * On failure it writes one line to the TTY and lets the game boot normally.
  *
  * The displaced entry instruction is NOT here: tools/rpcs3patch appends it
@@ -101,7 +103,7 @@ here:
     cmpwi   %r3, 0
     bne     fail
 
-    /* res = module_start(0, NULL), skipped if the module has none (~0) */
+    /* res = module_start(0, directory), skipped if the module has none (~0) */
     li      %r3, 0
     ld      %r9, OPT + 0x10(%r1)
     cmpdi   %r9, -1
@@ -109,7 +111,7 @@ here:
     lwz     %r0, 0(%r9)             /* LV2 descriptor: { u32 code, u32 toc } */
     lwz     %r2, 4(%r9)
     mtctr   %r0
-    li      %r4, 0
+    addi    %r4, %r31, luna_bootstrap_end + 8 - here   /* hook directory */
     bctrl
     clrldi  %r3, %r3, 32            /* s32 result, as liblv2 passes it */
 report:
@@ -152,6 +154,7 @@ restore:
     ld      %r30, SAVE_R30(%r1)
     ld      %r31, SAVE_R31(%r1)
     addi    %r1, %r1, FRAME
-    /* The displaced entry instruction is appended here by the generator. */
+    /* Appended here by the generator: the displaced entry instruction, a
+       branch over the hook directory, the directory. */
     .globl luna_bootstrap_end
 luna_bootstrap_end:
