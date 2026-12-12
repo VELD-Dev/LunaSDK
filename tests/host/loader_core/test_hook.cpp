@@ -205,6 +205,55 @@ static void test_prefix_changes_arguments_and_calls_original() {
     CHECK(ctx.ret == 100);
 }
 
+// LUNA_HOOK-style wrappers: a prefix that runs the rest of the chain with
+// changed arguments, then changes the result, and skips the original after.
+struct Wrap {
+    const char* name;
+    std::uint64_t mul;   // argument multiplier before the rest
+    std::uint64_t add;   // added to the result after
+};
+
+static void wrap(LunaHookContext* ctx, void* user) {
+    Wrap* w = static_cast<Wrap*>(user);
+    g_events.push_back(std::string("in:") + w->name);
+    ctx->gpr[0] *= w->mul;
+    hook::call_original(ctx);
+    hook::call_original(ctx);   // a second call does nothing
+    ctx->ret += w->add;
+    ctx->skip_original = 1;
+    g_events.push_back(std::string("out:") + w->name);
+}
+
+static void test_wrappers_run_the_rest_of_the_chain() {
+    setup();
+    Wrap a{"a", 2, 1}, b{"b", 3, 10};
+    Tag p{"p"}, q{"q"};
+    q.add_ret = 100;
+    // Order by priority: a (0), p (5, plain prefix), b (10), then the postfix q.
+    CHECK(hook::hook_function(kMod1, "FuncA", wrap, nullptr, &a, 0, nullptr) == LUNA_OK);
+    CHECK(hook::hook_function(kMod2, "FuncA", wrap, nullptr, &b, 10, nullptr) == LUNA_OK);
+    CHECK(hook::hook_function(kMod2, "FuncA", prefix, postfix, &p, 5, nullptr) == LUNA_OK);
+    CHECK(hook::hook_function(kMod1, "FuncA", nullptr, postfix, &q, 20, nullptr) == LUNA_OK);
+    LunaHookContext ctx = call_code(1, 1);
+    CHECK(events() == "in:a pre:p in:b original out:b out:a post:p post:q");
+    CHECK(g_original_calls == 1);
+    CHECK(g_seen.gpr[0] == 6);                  // 1 * 2 (a) * 3 (b)
+    CHECK(ctx.ret == 6 * 2 + 10 + 1 + 100);     // original, then b, a, q
+}
+
+static void test_skip_stops_original_not_later_prefixes() {
+    setup();
+    Tag s{"s", true}, p{"p"};
+    Wrap w{"w", 1, 5};
+    CHECK(hook::hook_function(kMod1, "FuncA", prefix, nullptr, &s, 0, nullptr) == LUNA_OK);
+    CHECK(hook::hook_function(kMod1, "FuncA", wrap, nullptr, &w, 1, nullptr) == LUNA_OK);
+    CHECK(hook::hook_function(kMod1, "FuncA", prefix, nullptr, &p, 2, nullptr) == LUNA_OK);
+    LunaHookContext ctx = call_code(1, 1);
+    CHECK(events() == "pre:s in:w pre:p out:w");
+    CHECK(g_original_calls == 0);
+    CHECK(ctx.ret == 12);   // s's 7, then w's +5
+}
+
 static void test_unhook_middle_keeps_site() {
     setup();
     Tag a{"a"}, b{"b"};
@@ -293,6 +342,8 @@ int main() {
     test_order_by_priority_then_installation();
     test_prefix_changes_arguments_and_calls_original();
     test_unhook_middle_keeps_site();
+    test_wrappers_run_the_rest_of_the_chain();
+    test_skip_stops_original_not_later_prefixes();
     test_table_hook();
     test_table_restore_only_if_ours();
     test_capacity();

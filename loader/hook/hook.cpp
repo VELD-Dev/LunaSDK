@@ -21,10 +21,13 @@ static_assert(offsetof(LunaHookContext, fpr) == 0x40);
 static_assert(offsetof(LunaHookContext, ret) == 0xA8);
 static_assert(offsetof(LunaHookContext, fret) == 0xB0);
 static_assert(offsetof(LunaHookContext, skip_original) == 0xB8);
+static_assert(offsetof(LunaHookContext, _ran_from) == 0xBC);
 static_assert(offsetof(LunaHookContext, _site) == 0xC0);
 static_assert(offsetof(LunaHookContext, _orig_code) == 0xC4);
 static_assert(offsetof(LunaHookContext, _orig_toc) == 0xC8);
+static_assert(offsetof(LunaHookContext, _pos) == 0xCC);
 static_assert(sizeof(LunaHookContext) == 0xD0);
+
 
 namespace {
 
@@ -201,10 +204,36 @@ std::int32_t unhook(LunaHook* hook) {
     return LUNA_OK;
 }
 
+namespace {
+
+// The chain of the call being dispatched (ctx->_site), as seen at its start.
+LunaHook* chain_of(const LunaHookContext* ctx);
+
+// Runs the prefixes from position `from`, then the original.
+// ctx->_ran_from is the deepest position the rest of the chain was run from
+// (0: none). Each position's prefix runs at most once per call and nested
+// runs start deeper, so once the prefix at `pos` returns, _ran_from > pos
+// means the rest after it has run: the walk stops.
+void walk(LunaHookContext* ctx, std::uint32_t from) {
+    std::uint32_t pos = 0;
+    for (LunaHook* h = chain_of(ctx); h; h = h->next, ++pos) {
+        if (pos < from || !h->prefix) continue;
+        ctx->_pos = pos;
+        h->prefix(ctx, h->user);
+        if (ctx->_ran_from > pos) return;
+    }
+    if (!ctx->skip_original) platform::call(ctx);
+}
+
+}  // namespace
+
 void call_original(LunaHookContext* ctx) {
-    if (ctx->_called) return;
-    ctx->_called = 1;
-    platform::call(ctx);
+    std::uint32_t from = ctx->_pos + 1;
+    if (ctx->_ran_from >= from) return;   // already run from here
+    std::uint32_t pos = ctx->_pos;
+    ctx->_ran_from = from;
+    walk(ctx, from);
+    ctx->_pos = pos;
 }
 
 std::uint32_t resolve(const char* name) {
@@ -218,6 +247,15 @@ LunaMod* owner(const LunaHook* hook) { return hook ? hook->mod : nullptr; }
 }  // namespace luna::hook
 
 using namespace luna::hook;
+
+namespace luna::hook {
+namespace {
+LunaHook* chain_of(const LunaHookContext* ctx) {
+    if (ctx->_site >= kMaxSites) return nullptr;
+    return g_sites[ctx->_site].used ? g_sites[ctx->_site].chain : nullptr;
+}
+}  // namespace
+}  // namespace luna::hook
 
 extern "C" void luna_hook_dispatch(LunaHookContext* ctx, std::uint32_t kind) {
     Site* s = nullptr;
@@ -233,11 +271,11 @@ extern "C" void luna_hook_dispatch(LunaHookContext* ctx, std::uint32_t kind) {
     ctx->ret = 0;
     ctx->fret = 0;
     ctx->skip_original = 0;
-    ctx->_called = 0;
-    LunaHook* chain = s ? s->chain : nullptr;
-    for (LunaHook* h = chain; h; h = h->next)
-        if (h->prefix) h->prefix(ctx, h->user);
-    if (!ctx->skip_original) call_original(ctx);
-    for (LunaHook* h = chain; h; h = h->next)
+    ctx->_ran_from = 0;
+    ctx->_pos = 0;
+    // From here on _site is the site number (the walk finds the chain by it).
+    ctx->_site = s ? site_number(s) : kMaxSites;
+    walk(ctx, 0);
+    for (LunaHook* h = s ? s->chain : nullptr; h; h = h->next)
         if (h->postfix) h->postfix(ctx, h->user);
 }

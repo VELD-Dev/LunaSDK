@@ -97,11 +97,25 @@ loader's TOC and call `luna_hook_dispatch(ctx, kind)`:
 `luna_hook_dispatch` (`loader/hook/hook.cpp`) runs the site's chain:
 
 1. the prefixes, in priority order (lower first, then installation order).
-   They may change the arguments, set `skip_original`, set `ret`/`fret`, or
-   run the original early with `call_original`;
-2. the original, unless skipped or already run (`luna_call_original`: the
-   context's arguments, the original's r2);
+   They may change the arguments, set `skip_original`, or set `ret`/`fret`;
+2. the original, unless skipped (`luna_call_original`: the context's
+   arguments, the original's r2);
 3. the postfixes, same order. They see and may change `ret`/`fret`.
+
+`call_original(ctx)` from a prefix runs **the rest of the chain** at once:
+the prefixes after it, then the original (unless one of them set
+`skip_original`), and returns to the prefix, which can read the result.
+It runs at most once per prefix; the walk does not run those prefixes
+again afterwards. `skip_original` stops only the game function: the
+prefixes after the one that set it still run. Postfixes always run once,
+after the whole walk. This is what `LUNA_HOOK`'s `original(...)` calls
+(docs/sdk.md): with hooks A then B on a function, A's `original` runs B,
+and B's runs the game function.
+
+The loader keeps its walk state in the context (`_pos`, the running
+prefix's position; `_ran_from`, the deepest position the rest ran from).
+Host tests: `test_wrappers_run_the_rest_of_the_chain`,
+`test_skip_stops_original_not_later_prefixes`.
 
 The entry returns `ctx->ret` in r3 and `ctx->fret` in f1.
 

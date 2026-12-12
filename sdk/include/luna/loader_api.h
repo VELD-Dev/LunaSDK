@@ -10,8 +10,13 @@
  *     - prefixes run first, in priority order (lower first, then load order);
  *       they may change the arguments (ctx->gpr, ctx->fpr), set
  *       ctx->skip_original, and set the result (ctx->ret, ctx->fret);
- *     - the original runs unless a prefix set skip_original, or a prefix
- *       already ran it with call_original;
+ *     - a prefix may also call call_original(ctx): that runs the rest of
+ *       the chain at once (the later prefixes, then the original) with
+ *       ctx's arguments, and returns with its result in ctx. This is how a
+ *       hook wraps the call (LUNA_HOOK's original()). The rest of the chain
+ *       runs once: after a prefix that ran it, the walk stops;
+ *     - the original runs at the end of the prefixes, unless a prefix set
+ *       skip_original (the later prefixes still run);
  *     - postfixes run last, same order; they may change the result.
  *   Two kinds of target:
  *     - hook_function(name): a code hook, every call of the function. In
@@ -49,11 +54,11 @@ typedef struct LunaHookContext {
     uint64_t ret;           /* 0xA8 r3 on return */
     double fret;            /* 0xB0 f1 on return */
     uint32_t skip_original; /* 0xB8 set by a prefix: do not run the original */
-    uint32_t _called;       /* 0xBC loader: the original already ran */
+    uint32_t _ran_from;     /* 0xBC loader: deepest position the rest of the chain ran from */
     uint32_t _site;         /* 0xC0 loader */
     uint32_t _orig_code;    /* 0xC4 loader */
     uint32_t _orig_toc;     /* 0xC8 loader */
-    uint32_t _pad;          /* 0xCC */
+    uint32_t _pos;          /* 0xCC loader: position of the running prefix in the chain */
 } LunaHookContext;
 
 typedef void (*LunaHookFn)(LunaHookContext* ctx, void* user);
@@ -74,8 +79,9 @@ typedef struct LunaApi {
     /* Removes the hook; the function behaves as before once no hook is left. */
     int32_t (*unhook)(LunaHook* hook);
 
-    /* From a prefix: run the original now, with ctx's arguments; its result
-       goes to ctx->ret / ctx->fret and it does not run again afterwards. */
+    /* From a prefix: run the rest of the chain now (the later prefixes, then
+       the original unless skipped), with ctx's arguments; the result is in
+       ctx->ret / ctx->fret on return. Once per prefix call. */
     void (*call_original)(LunaHookContext* ctx);
 
     /* Address of the lv2 descriptor {u32 code, u32 toc} of the verified or
