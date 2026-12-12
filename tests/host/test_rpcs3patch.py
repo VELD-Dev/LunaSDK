@@ -258,6 +258,25 @@ class HookStubs(unittest.TestCase):
         with self.assertRaises(KeyError):
             rpcs3patch.bootstrap_patch(blob, db, hooks=["Missing"])
 
+    def test_raw_stubs(self):
+        # Unsafe targets come with their code and first instruction (luna sync
+        # checks them); they follow the named stubs, by address.
+        db = dict(DB, symbols=DB["symbols"] + [
+            {"name": "A_func", "kind": "function", "code": 0x30000, "first_insn": 0xF821FF91, "status": "verified"},
+        ])
+        blob = struct.pack(">I", 0x60000000)
+        text = rpcs3patch.bootstrap_patch(blob, db, hooks=["A_func"],
+                                          raw=[("0x00060000", 0x60000, 0x7C0802A6), ("sub_40000", 0x40000, 0x60000000)])
+        entries = yaml.safe_load(text)[DB["rpcs3_ppu_hash"]]["LunaModLoader bootstrap"]["Patch"]
+        self.assertEqual([e[2] for e in entries[5:12]],
+                         [rpcs3patch.DIRECTORY_MAGIC, 1, rpcs3patch.HOOK_TABLE, 3, 0x30000, 0x40000, 0x60000])
+        self.assertIn("Hook stubs: 3.", text)
+        self.assertIn([ "calloc", 0x40000, 12], entries)
+        with self.assertRaisesRegex(ValueError, "same function"):
+            rpcs3patch.bootstrap_patch(blob, db, hooks=["A_func"], raw=[("0x00030000", 0x30000, 0xF821FF91)])
+        with self.assertRaisesRegex(ValueError, "0x00050000: .*conditional"):
+            rpcs3patch.bootstrap_patch(blob, db, raw=[("0x00050000", 0x50000, 0x41820010)])
+
 
 class PilotSymbols(unittest.TestCase):
     def test_pilot_symbol_file_is_complete(self):

@@ -67,3 +67,11 @@ luna_add_mod(luna_sdk_smoke GUID sdk-smoke VERSION 1.0.0 GAMES NPXX00000 SOURCES
 add_test(NAME ppu.sdk_smoke_hooks
          COMMAND ${LUNA_PYTHON} -c "import json,sys; h=json.load(open(sys.argv[1]))['hooks']; sys.exit(h != ['Class_SizeOf','GameStates_Update','Hero_Get','Level_StartGameplay'])"
                  "${LUNA_STAGE_DIR}/mods/sdk-smoke/mod.json")
+
+# Luna::Unsafe build check: raw hooks by unknown descriptor and by address,
+# traces; the manifest is unsafe with the EBOOT hash.
+luna_add_mod(luna_sdk_smoke_unsafe GUID sdk-smoke-unsafe VERSION 1.0.0 GAMES NPXX00000 UNSAFE
+             EBOOT_SHA1 4bd056916d41d060ea784c9bfd6790af56c71ed3 SOURCES sdk/smoke_unsafe.cpp)
+add_test(NAME ppu.sdk_smoke_unsafe_manifest
+         COMMAND ${LUNA_PYTHON} -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(not (m['unsafe'] and m['eboot_sha1'] == '4bd056916d41d060ea784c9bfd6790af56c71ed3' and m['hooks'] == ['0x0021703C','0x00669840','sub_21D45C','sub_4FB5C']))"
+                 "${LUNA_STAGE_DIR}/mods/sdk-smoke-unsafe/mod.json")

@@ -179,6 +179,52 @@ default as `//` comments (the loader's parser reads them; strict JSON tools
 do not). Keys in the file that the mod no longer binds are kept if they are
 plain values. At most 64 keys, 47 characters each; the file at most 16 KiB.
 
+## Luna::Unsafe
+
+For reverse engineering and mods tied to one EBOOT. Only a mod built with
+`luna_add_mod(... UNSAFE)` can include `<luna/unsafe.h>`; its manifest says
+`"unsafe": true` with the EBOOT's SHA-1, the loader lists it at startup and
+loads it only on that EBOOT, and refuses the unsafe API to every other mod.
+The unknown declarations are in `<luna/games/acit/unsafe.h>`
+(`Luna::Unsafe::Games::ACIT::Functions::sub_<address>`).
+
+```cpp
+#include <luna/unsafe.h>
+#include <luna/games/acit/unsafe.h>
+using namespace Luna::Unsafe::Games::ACIT::Functions;
+
+// Calls: an unknown descriptor (the argument types are those you pass,
+// the result r3 as a raw word unless you name R), or any code address.
+std::uint64_t r = Luna::Unsafe::Call<sub_4FB5C>(L, 1);
+float f = Luna::Unsafe::CallAt<float(std::uint32_t)>(0x123450, 7u);
+
+// Memory: fields not declared yet, raw reads, writes through the loader.
+Luna::Unsafe::View<float>(hero, 0x1A0) = 2.0f;
+auto w = Luna::Unsafe::Read<std::uint32_t>(0xF70E44);
+Luna::Unsafe::Write(0xF70E44, w);
+
+// Raw hooks: the body gets the registers (r3-r10 in gpr, f1-f13 in fpr).
+LUNA_UNSAFE_PREFIX(sub_4FB5C, ctx) { Luna::Unsafe::Dump(ctx, "sub_4FB5C"); }
+LUNA_UNSAFE_POSTFIX_AT(0x669840, ctx) { ctx.ret = 0; }
+
+// Traces: count, registers and results of the first and the latest calls.
+LUNA_UNSAFE_TRACE(sub_21D45C);
+```
+
+A raw prefix may set `ctx.skip_original` (and `ctx.ret` / `ctx.fret`); a
+raw postfix may change `ctx.ret` / `ctx.fret`. `_PRIO` variants take a
+priority. Hooks on an unknown descriptor go by its code address, which its
+`sub_<address>` name gives (`Luna::Unsafe::CodeOf<Fn>()`). Addresses must be
+function starts (docs/hooks.md: `luna sync`).
+
+`LUNA_UNSAFE_TRACE(Fn)` / `LUNA_UNSAFE_TRACE_AT(address)` write
+`traces/<name>.json` (`traces/at_<address>.json`) in the mod's folder at the
+1st, 16th, 256th, 4096th... call and on `Luna::Unsafe::SaveTraces()`. Each
+holds the call count and, for the first 8 and the 8 most recent calls,
+r3-r10, f1-f4 and the results. Import them into Ghidra with
+`tools/ghidra/LunaTraceImport.java <traces folder>`: a pre comment on each
+function (plate comments are left alone) and a `LunaTrace` bookmark.
+
 ## Types across the boundary
 
 Integers, enums, `bool`, `float`/`double` and the 4-byte Luna wrappers
@@ -199,8 +245,10 @@ before an integer; none of the current hook or call tests has one.
 |---|---|
 | `sdk/include/luna/luna.h` | the API: `Call`, the hook macros, `Global`, `AddressOf`, `Log`, `OnLoad` |
 | `sdk/include/luna/files.h`, `json.h`, `config.h` | files, JSON, configuration |
+| `sdk/include/luna/unsafe.h`, `sdk/src/unsafe.cpp` | Luna::Unsafe (the .cpp only in unsafe mods) |
+| `tools/ghidra/LunaTraceImport.java` | trace import into Ghidra |
 | `sdk/include/luna/games/acit/game.h` | ACIT helpers and events (hand-written; the rest of the folder is generated) |
 | `sdk/src/runtime.cpp` | `module_start`, hook registration, `Log`, name resolution |
 | `sdk/src/files.cpp`, `json.cpp`, `config.cpp` | their implementation (`json.cpp`, `config.cpp` host-tested: `tests/host/sdk`) |
 | `sdk/prx/prx.ld` | `.luna.hookreg` (hook records, between `__luna_hookreg_start` and `__luna_hookreg_end`) |
-| `tests/ingame/sdk/smoke.cpp` | build check of every macro (not an example mod) |
+| `tests/ingame/sdk/smoke.cpp`, `smoke_unsafe.cpp` | build checks of every macro (not example mods) |

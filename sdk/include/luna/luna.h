@@ -232,6 +232,8 @@ struct HookRecord {
     LunaHookFn prefix;
     LunaHookFn postfix;
     std::int32_t priority;
+    std::uint32_t code;   // Luna::Unsafe: hooked by code address (hook_address); 0: by name
+    void* user;
 };
 
 // The hook's target name in .luna.hooks (non-allocated: read by the build,
@@ -456,7 +458,7 @@ detail::SkipWith<T> Skip(T value) {
 
 #define LUNA_DETAIL_REGISTER(Id, Fn, Prio, Prefix, Postfix)                                          \
     [[gnu::used, gnu::section(".luna.hookreg")]] const ::Luna::detail::HookRecord Id##_record{       \
-        Fn::kName, Prefix, Postfix, Prio};                                                           \
+        Fn::kName, Prefix, Postfix, Prio, 0, nullptr};                                                           \
     [[gnu::used, gnu::section(LUNA_DETAIL_HOOKS_SECTION)]] constexpr auto Id##_target =              \
         ::Luna::detail::hook_name<Fn>();
 

@@ -80,6 +80,16 @@ writes the name into the mod's non-allocated `.luna.hooks` section.
 `luna_add_mod` runs `tools/luna/luna.py hooks-from-elf` after each build,
 which copies the names into the staged `mod.json` as `"hooks"`.
 
+Unsafe mods (`Luna::Unsafe`, docs/sdk.md) may also name unknown functions
+of the symbol file (`sub_<address>`) and code addresses (`"0x0012ABCD"`).
+`luna sync` gives them stubs only if the mod's `eboot_sha1` is the symbol
+file's. An address needs its first instruction: from the symbol file if a
+function starts there, else from `--elf <decrypted EBOOT>` (the EBOOT the
+symbol file names; checked by SHA-1). A target whose first instruction
+cannot be relocated is reported and skipped, like any other target the
+patch cannot hook; the other mods' stubs are still written. A function
+hooked both by name and by address gets one stub.
+
 ## Calling a hook
 
 Both entries are in `loader/hook/hook_entry.S`. They build a
@@ -151,6 +161,7 @@ tools/luna/luna.py -t NPUA80966 install <mod folder>   # copy into USRDIR/mods/,
 tools/luna/luna.py -t NPUA80966 remove <guid>          # delete its folder, then sync
 tools/luna/luna.py -t NPUA80966 list
 tools/luna/luna.py -t NPUA80966 sync                   # regenerate the patch
+tools/luna/luna.py -t NPUA80966 --elf EBOOT.elf sync   # unsafe hooks at addresses outside the symbol file
 ```
 
 `--rpcs3 DIR` sets RPCS3's configuration folder (default: the Flatpak one,

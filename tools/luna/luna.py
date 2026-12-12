@@ -4,7 +4,7 @@
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] list
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] install <mod folder>
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] remove <guid>
-  luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] sync
+  luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] [--elf EBOOT.elf] sync
   luna.py hooks-from-elf --elf <mod.elf> --manifest <mod.json>      (build step)
 
 install copies a mod folder (mod.json, module, files) into
@@ -16,6 +16,12 @@ hook stub for every function the installed mods declare in their mod.json
 "hooks" (docs/hooks.md). The patch entry keeps its name, so it stays ticked
 in RPCS3's Patch Manager. Needed only when that set of functions changes;
 the loader names any code hook that has no stub.
+
+Unsafe mods ("unsafe": true, built against this EBOOT's eboot_sha1) may
+also hook unknown functions of the symbol file and code addresses
+("0x0012ABCD"). An address must be the start of a function of the symbol
+file, or, with --elf (the decrypted EBOOT the symbol file names), any
+function start whose first instruction can be relocated.
 
 hooks-from-elf copies the names a mod declared with LUNA_CODE_HOOK_TARGET
 (section .luna.hooks of its ELF) into its mod.json "hooks"; luna_add_mod
@@ -44,6 +50,11 @@ import rpcs3patch  # noqa: E402
 HOOKS_SECTION = ".luna.hooks"
 PATCH_ENTRY = "LunaModLoader bootstrap"   # tools/rpcs3patch
 NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+ADDRESS_RE = re.compile(r"0x[0-9A-F]{8}")   # Luna::Unsafe *_AT targets
+
+
+def is_target(h: object) -> bool:
+    return isinstance(h, str) and bool(NAME_RE.fullmatch(h) or ADDRESS_RE.fullmatch(h))
 
 
 class LunaError(Exception):
@@ -90,8 +101,8 @@ def read_manifest(path: pathlib.Path) -> dict:
 
 def manifest_hooks(path: pathlib.Path, data: dict) -> list[str]:
     hooks = data.get("hooks", [])
-    if not isinstance(hooks, list) or not all(isinstance(h, str) and NAME_RE.fullmatch(h) for h in hooks):
-        raise LunaError(f"{path}: 'hooks' must be an array of function names")
+    if not isinstance(hooks, list) or not all(is_target(h) for h in hooks):
+        raise LunaError(f"{path}: 'hooks' must be an array of function names or 0x%08X code addresses")
     return hooks
 
 
@@ -118,8 +129,8 @@ def elf_hooks(elf_bytes: bytes) -> list[str]:
         return []
     names = [n.decode("utf-8") for n in raw.split(b"\0") if n]
     for n in names:
-        if not NAME_RE.fullmatch(n):
-            raise LunaError(f"{HOOKS_SECTION}: '{n}' is not a function name")
+        if not is_target(n):
+            raise LunaError(f"{HOOKS_SECTION}: '{n}' is not a function name or code address")
     return sorted(set(names))
 
 
@@ -127,6 +138,11 @@ def hooks_from_elf(elf_path: str, manifest_path: str) -> None:
     hooks = elf_hooks(pathlib.Path(elf_path).read_bytes())
     path = pathlib.Path(manifest_path)
     data = read_manifest(path)
+    if data.get("unsafe") is not True:
+        unsafe_only = [h for h in hooks if ADDRESS_RE.fullmatch(h)]
+        if unsafe_only:
+            raise LunaError(f"{elf_path}: hooks by address ({', '.join(unsafe_only)}) need an unsafe mod "
+                            f"(luna_add_mod(... UNSAFE))")
     if hooks:
         data["hooks"] = hooks
     else:
@@ -158,6 +174,7 @@ class Game:
         if len(found) != 1:
             raise LunaError(f"{title_id}: expected one symbol file in symbols/, found {len(found)}")
         self.symbols = found[0]
+        self.eboot: pathlib.Path | None = None   # --elf
 
     def installed(self) -> list[tuple[pathlib.Path, dict | None, str | None]]:
         """(folder, manifest or None, error or None) of each mod folder."""
@@ -190,27 +207,82 @@ def foreign_patches(text: str) -> list[str]:
     return sorted(set(names))
 
 
-def sync(game: Game, out=sys.stdout) -> list[str]:
+def load_eboot(path: pathlib.Path, db: dict):
+    sys.path.insert(0, str(ROOT / "tools" / "symbols"))
+    import lunasym
+    elf, sha1 = lunasym.load_elf(str(path))
+    if sha1 != db.get("eboot_sha1"):
+        raise LunaError(f"{path}: SHA-1 {sha1}, but the symbol file is for {db.get('eboot_sha1')}")
+    return lambda address: lunasym.read_word(elf, address)
+
+
+def sync(game: Game, out=sys.stdout, eboot: pathlib.Path | None = None) -> list[str]:
     import yaml
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     db = yaml.load(game.symbols.read_text(encoding="utf-8"), Loader=loader)
-    names = {s["name"]: s for s in db.get("symbols", []) if s.get("kind") == "function"}
-    hooks: dict[str, list[str]] = {}
+    functions = [s for s in db.get("symbols", []) if s.get("kind") == "function"]
+    names = {s["name"]: s for s in functions}
+    by_code = {int(s["code"]): s for s in functions if s.get("code") is not None and s.get("first_insn") is not None}
+    eboot = eboot or game.eboot
+    read_word = load_eboot(eboot, db) if eboot else None
+    hooks: dict[str, list[str]] = {}                  # verified or named, by name
+    raw: dict[int, tuple[str, int, list[str]]] = {}   # unsafe: code -> (label, first insn, folders)
     for folder, data, error in game.installed():
         if data is None:
             print(f"warning: {folder.name}: {error}; its hooks are not counted", file=out)
             continue
-        for h in manifest_hooks(folder / "mod.json", data):
-            sym = names.get(h)
-            if sym is None or sym.get("status") not in ("verified", "named"):
-                print(f"warning: {folder.name}: '{h}' is not a verified or named function of "
-                      f"{game.title_id}; no stub", file=out)
+        unsafe = data.get("unsafe") is True
+        targets = manifest_hooks(folder / "mod.json", data)
+        if unsafe and targets and data.get("eboot_sha1") != db.get("eboot_sha1"):
+            print(f"warning: {folder.name}: unsafe mod built against another EBOOT (eboot_sha1 "
+                  f"{data.get('eboot_sha1')}); the loader skips it, no stubs", file=out)
+            continue
+        for h in targets:
+            def skip(why: str) -> None:
+                print(f"warning: {folder.name}: '{h}' {why}; no stub", file=out)
+            if ADDRESS_RE.fullmatch(h):
+                if not unsafe:
+                    skip("is a code address: only unsafe mods hook by address")
+                    continue
+                code = int(h, 16)
+                sym = by_code.get(code)
+                if sym is not None:
+                    label, insn = sym["name"], int(sym["first_insn"])
+                elif read_word is not None and read_word(code) is not None:
+                    label, insn = h, read_word(code)
+                else:
+                    skip("is not the start of a function of the symbol file (pass --elf EBOOT.elf to "
+                         "read its first instruction from the EBOOT)" if read_word is None
+                         else "is not in the EBOOT's loaded code")
+                    continue
+            else:
+                sym = names.get(h)
+                if sym is None or sym.get("code") is None or sym.get("first_insn") is None:
+                    skip(f"is not a function of {game.title_id}")
+                    continue
+                if sym.get("status") in ("verified", "named"):
+                    hooks.setdefault(h, []).append(folder.name)
+                    continue
+                if not unsafe:
+                    skip(f"is {sym.get('status')}: only unsafe mods hook unknown functions")
+                    continue
+                code, label, insn = int(sym["code"]), h, int(sym["first_insn"])
+            try:
+                rpcs3patch.hook_stub(code, insn, 0)
+            except rpcs3patch.HookError as exc:
+                skip(f"cannot be hooked ({exc})")
                 continue
-            hooks.setdefault(h, []).append(folder.name)
+            raw.setdefault(code, (label, insn, []))[2].append(folder.name)
+    # A raw target that is also hooked by name shares its stub.
+    for h in hooks:
+        code = int(names[h]["code"])
+        if code in raw:
+            hooks[h] += raw.pop(code)[2]
     if not game.bootstrap.is_file():
         raise LunaError(f"{game.bootstrap} not found: build the SDK (cmake --build) or pass --build")
     try:
-        text = rpcs3patch.bootstrap_patch(game.bootstrap.read_bytes(), db, hooks=sorted(hooks))
+        text = rpcs3patch.bootstrap_patch(game.bootstrap.read_bytes(), db, hooks=sorted(hooks),
+                                          raw=[(label, code, insn) for code, (label, insn, _) in raw.items()])
     except (KeyError, ValueError) as exc:
         raise LunaError(f"cannot generate the patch: {exc}") from None
     game.patch.parent.mkdir(parents=True, exist_ok=True)
@@ -222,12 +294,14 @@ def sync(game: Game, out=sys.stdout) -> list[str]:
                             f"move them to patch.yml or imported_patch.yml, then run sync again")
     if old != text:
         game.patch.write_text(text, encoding="utf-8")
-        print(f"wrote {game.patch} ({len(hooks)} hook stubs)", file=out)
+        print(f"wrote {game.patch} ({len(hooks) + len(raw)} hook stubs)", file=out)
     else:
-        print(f"{game.patch} is up to date ({len(hooks)} hook stubs)", file=out)
+        print(f"{game.patch} is up to date ({len(hooks) + len(raw)} hook stubs)", file=out)
     for h in sorted(hooks):
-        print(f"  {h}: {', '.join(hooks[h])}", file=out)
-    return sorted(hooks)
+        print(f"  {h}: {', '.join(sorted(set(hooks[h])))}", file=out)
+    for code, (label, _, folders) in sorted(raw.items()):
+        print(f"  {label} (unsafe, 0x{code:08X}): {', '.join(sorted(set(folders)))}", file=out)
+    return sorted(hooks) + [label for _, (label, _, _) in sorted(raw.items())]
 
 
 def install(game: Game, src: pathlib.Path, out=sys.stdout) -> None:
@@ -260,6 +334,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-t", "--title")
     ap.add_argument("--rpcs3", type=pathlib.Path)
     ap.add_argument("--build", type=pathlib.Path, default=ROOT / "build" / "ppu-local")
+    ap.add_argument("--elf", dest="eboot", type=pathlib.Path,
+                    help="decrypted EBOOT (sync): first instructions of unsafe hooks by address")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
     sub.add_parser("sync")
@@ -278,6 +354,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.title:
             raise LunaError("-t TITLE_ID is required")
         game = Game(args.title, args.rpcs3 or default_rpcs3(), args.build)
+        game.eboot = args.eboot
         if args.cmd == "list":
             for folder, data, error in game.installed():
                 if data is None:

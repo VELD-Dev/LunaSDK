@@ -142,7 +142,10 @@ def find_symbol(db: dict, name: str) -> dict:
 
 
 def bootstrap_patch(blob: bytes, db: dict, loader_path: str | None = None,
-                    hooks: list[str] | None = None) -> str:
+                    hooks: list[str] | None = None, raw: list[tuple[str, int, int]] | None = None) -> str:
+    """The RPCS3 patch: the bootstrap, and a hook stub for each function in
+    `hooks` (verified or named symbols) and in `raw` ((label, code address,
+    first instruction): targets of unsafe mods, checked by the caller)."""
     if len(blob) % 4:
         raise ValueError("bootstrap size is not a multiple of 4")
     if loader_path is not None and loader_path.encode() + b"\0" not in blob:
@@ -150,10 +153,11 @@ def bootstrap_patch(blob: bytes, db: dict, loader_path: str | None = None,
     notes = (f"Loads {loader_path} before the game starts." if loader_path
              else "Loads LunaModLoader before the game starts.")
     hooks = sorted(set(hooks or []))
-    if len(hooks) > HOOK_MAX:
-        raise ValueError(f"{len(hooks)} hooked functions, at most {HOOK_MAX}")
-    if hooks:
-        notes += f" Hook stubs: {len(hooks)}."
+    raw = sorted(raw or [], key=lambda r: r[1])
+    if len(hooks) + len(raw) > HOOK_MAX:
+        raise ValueError(f"{len(hooks) + len(raw)} hooked functions, at most {HOOK_MAX}")
+    if hooks or raw:
+        notes += f" Hook stubs: {len(hooks) + len(raw)}."
     entry = find_symbol(db, "process_entry")
     code, insn = int(entry["code"]), int(entry["first_insn"])
     if is_pc_relative(insn):
@@ -171,6 +175,14 @@ def bootstrap_patch(blob: bytes, db: dict, loader_path: str | None = None,
             stubs.append((name, f_code, hook_stub(f_code, f_insn, slot)))
         except HookError as exc:
             raise ValueError(f"{name}: {exc}") from None
+    for label, f_code, f_insn in raw:
+        try:
+            stubs.append((label, f_code, hook_stub(f_code, f_insn, len(stubs))))
+        except HookError as exc:
+            raise ValueError(f"{label}: {exc}") from None
+    codes = [c for _, c, _ in stubs]
+    if len(set(codes)) != len(codes):
+        raise ValueError("two hook stubs for the same function")
 
     dir_words = directory([c for _, c, _ in stubs], HOOK_TABLE if stubs else 0)
     # After the displaced instruction: a branch over the directory, to the

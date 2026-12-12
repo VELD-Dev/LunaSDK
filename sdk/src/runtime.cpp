@@ -72,8 +72,12 @@ extern "C" __attribute__((weak)) int module_start(std::uint64_t, void* argp) {
     g_self = s->mod;
     // Each failure is logged by the loader with the reason; the mod's other
     // hooks still work.
-    for (const auto* r = __luna_hookreg_start; r < __luna_hookreg_end; ++r)
-        g_api->hook_function(g_self, r->name, r->prefix, r->postfix, nullptr, r->priority, nullptr);
+    for (const auto* r = __luna_hookreg_start; r < __luna_hookreg_end; ++r) {
+        if (r->code)   // Luna::Unsafe (unsafe mods only; the loader refuses the others)
+            g_api->hook_address(g_self, r->code, r->prefix, r->postfix, r->user, r->priority, nullptr);
+        else
+            g_api->hook_function(g_self, r->name, r->prefix, r->postfix, r->user, r->priority, nullptr);
+    }
     Luna::OnLoad();
     Luna::detail::config_after_load();
     return 0;   // resident

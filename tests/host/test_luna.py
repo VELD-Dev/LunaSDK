@@ -62,6 +62,18 @@ class ElfHooks(unittest.TestCase):
         with self.assertRaises(L.LunaError):
             L.elf_hooks(elf_with_section(".luna.hooks", b"not a name\0"))
 
+    def test_address_targets_need_an_unsafe_mod(self):
+        with tempfile.TemporaryDirectory() as d:
+            elf = pathlib.Path(d) / "m.elf"
+            man = pathlib.Path(d) / "mod.json"
+            elf.write_bytes(elf_with_section(".luna.hooks", b"0x00669840\0sub_4FB5C\0"))
+            man.write_text('{"guid": "m"}')
+            with self.assertRaises(L.LunaError):
+                L.hooks_from_elf(str(elf), str(man))
+            man.write_text('{"guid": "m", "unsafe": true}')
+            L.hooks_from_elf(str(elf), str(man))
+            self.assertEqual(json.loads(man.read_text())["hooks"], ["0x00669840", "sub_4FB5C"])
+
     def test_manifest_update(self):
         with tempfile.TemporaryDirectory() as d:
             elf = pathlib.Path(d) / "m.elf"
@@ -93,10 +105,10 @@ class InstallSync(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def mod(self, folder, guid, hooks=None):
+    def mod(self, folder, guid, hooks=None, **extra):
         d = self.src / folder
         d.mkdir(parents=True)
-        data = {"guid": guid, "version": "1.0.0"}
+        data = {"guid": guid, "version": "1.0.0", **extra}
         if hooks is not None:
             data["hooks"] = hooks
         (d / "mod.json").write_text(json.dumps(data))
@@ -122,7 +134,37 @@ class InstallSync(unittest.TestCase):
     def test_unknown_and_unnamed_targets_get_no_stub(self):
         L.install(self.game, self.mod("a", "a", ["No_Such_Function"]), self.out)
         self.assertEqual(self.stubs(), 0)
-        self.assertIn("'No_Such_Function' is not a verified or named function", self.out.getvalue())
+        self.assertIn("'No_Such_Function' is not a function of NPUA80966", self.out.getvalue())
+
+    # Luna::Unsafe targets: unknown functions and code addresses, unsafe mods only.
+    SHA1 = "4bd056916d41d060ea784c9bfd6790af56c71ed3"
+
+    def test_unknown_function_needs_an_unsafe_mod(self):
+        L.install(self.game, self.mod("a", "a", ["sub_4FB5C"]), self.out)
+        self.assertEqual(self.stubs(), 0)
+        self.assertIn("'sub_4FB5C' is unknown: only unsafe mods hook unknown functions", self.out.getvalue())
+        L.install(self.game, self.mod("u", "u", ["sub_4FB5C"], unsafe=True, eboot_sha1=self.SHA1), self.out)
+        self.assertEqual(self.stubs(), 1)
+        self.assertIn("sub_4FB5C (unsafe, 0x0004FB5C): u", self.out.getvalue())
+
+    def test_address_targets(self):
+        # Level_StartGameplay's code, by address (unsafe) and by name (safe): one stub.
+        L.install(self.game, self.mod("u", "u", ["0x0021703C"], unsafe=True, eboot_sha1=self.SHA1), self.out)
+        L.install(self.game, self.mod("a", "a", ["Level_StartGameplay"]), self.out)
+        self.assertEqual(self.stubs(), 1)
+        self.assertIn("Level_StartGameplay: a, u", self.out.getvalue())
+        # Not a function start of the symbol file, and no --elf.
+        L.install(self.game, self.mod("v", "v", ["0x0021704C"], unsafe=True, eboot_sha1=self.SHA1), self.out)
+        self.assertEqual(self.stubs(), 1)
+        self.assertIn("'0x0021704C' is not the start of a function of the symbol file", self.out.getvalue())
+        # Safe mods never hook by address.
+        L.install(self.game, self.mod("s", "s", ["0x00669840"]), self.out)
+        self.assertIn("'0x00669840' is a code address: only unsafe mods hook by address", self.out.getvalue())
+
+    def test_unsafe_mod_for_another_eboot_gets_no_stub(self):
+        L.install(self.game, self.mod("u", "u", ["sub_4FB5C"], unsafe=True, eboot_sha1="0" * 40), self.out)
+        self.assertEqual(self.stubs(), 0)
+        self.assertIn("unsafe mod built against another EBOOT", self.out.getvalue())
 
     def test_same_guid_elsewhere_refused(self):
         L.install(self.game, self.mod("a", "a"), self.out)

@@ -121,6 +121,9 @@ function(luna_add_mod target)
                  "${LUNA_SDK_ROOT}/sdk/src/json.cpp" "${LUNA_SDK_ROOT}/sdk/src/config.cpp"
                  "${LUNA_SDK_ROOT}/loader/core/text.cpp"
                  "${LUNA_SDK_ROOT}/loader/core/rt.cpp")
+    if(MOD_UNSAFE)
+        list(APPEND _runtime "${LUNA_SDK_ROOT}/sdk/src/unsafe.cpp")   # Luna::Unsafe: dumps, traces
+    endif()
     luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_GUID}" SOURCES ${MOD_SOURCES} ${_runtime})
     target_include_directories(${target}_objects PRIVATE "${LUNA_SDK_ROOT}/sdk/include")
     set_source_files_properties(${_runtime} TARGET_DIRECTORY ${target}_objects PROPERTIES
