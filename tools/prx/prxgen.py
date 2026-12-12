@@ -309,6 +309,39 @@ def absolute_reloc(segments: list[Segment], loc: Segment, va: int, prx_type: int
     return PrxReloc(va - loc.vaddr, target.index, loc.index, prx_type, value - target.vaddr)
 
 
+BRANCHES = {R_PPC64_REL24, R_PPC64_REL14, R_PPC64_REL14_BRTAKEN, R_PPC64_REL14_BRNTAKEN}
+
+
+def branch_displacement(insn: int, rtype: int) -> int:
+    """The displacement a linked b/bl (REL24) or bc (REL14) jumps by."""
+    if insn & 2:
+        raise PrxError(f"absolute branch 0x{insn:08x} (AA=1) cannot be relocated")
+    if rtype == R_PPC64_REL24:
+        disp = insn & 0x03FFFFFC
+        return disp - (1 << 26) if disp & (1 << 25) else disp
+    disp = insn & 0xFFFC
+    return disp - (1 << 16) if disp & (1 << 15) else disp
+
+
+def branch_target(elf: Elf, loc: Segment, va: int, rtype: int, s_plus_a: int, where: str) -> int:
+    """Where the linked branch at ``va`` really goes.
+
+    ELFv1: a function symbol is its .opd descriptor, and ld points a call to
+    the code the descriptor names, not to S+A. Re-applying S+A would send the
+    call into data (seen in RPCS3: bl into .opd, access violation). Accept the
+    linked target when it is S+A or the code of the descriptor at S+A."""
+    target = va + branch_displacement(read_be(loc, va, 4), rtype)
+    if target == s_plus_a:
+        return target
+    opd = elf.section(".opd")
+    if opd is not None and opd.addr <= s_plus_a < opd.addr + opd.size:
+        seg = segment_of(elf.segments, s_plus_a, allow_end=False)
+        if seg is not None and read_be(seg, s_plus_a, 8) == target:
+            return target
+    raise PrxError(f"{where}: branch goes to 0x{target:x}, but its symbol is 0x{s_plus_a:x} "
+                   f"(neither that address nor the code of a descriptor there)")
+
+
 def convert_relocations(elf: Elf) -> list[PrxReloc]:
     segments = elf.segments
     mtoc = module_toc(elf)
@@ -347,6 +380,8 @@ def convert_relocations(elf: Elf) -> list[PrxReloc]:
                                       mtoc if rel.type == R_PPC64_TOC else None, null))
 
         elif rel.type in PC_RELATIVE:
+            if rel.type in BRANCHES:
+                s_plus_a = branch_target(elf, loc, rel.offset, rel.type, s_plus_a, where)
             target = segment_of(segments, s_plus_a)
             if target is loc:
                 continue  # moves with its segment

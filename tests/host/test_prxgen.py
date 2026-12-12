@@ -170,6 +170,7 @@ class FakeElf:
             prxgen.Section(1, ".text", 1, prxgen.SHF_ALLOC, 0, 0, 0x100, 0, 0, 0),
             prxgen.Section(2, ".got", 1, prxgen.SHF_ALLOC, got, 0, 8, 0, 0, 0),
             prxgen.Section(3, ".note", 1, 0, 0, 0, 0, 0, 0, 0),
+            prxgen.Section(4, ".opd", 1, prxgen.SHF_ALLOC, 0x10080, 0, 0x30, 0, 0, 0),
         ]
         self._relocs = relocs
 
@@ -178,6 +179,11 @@ class FakeElf:
 
     def relocations(self):
         return self._relocs
+
+
+def link_branch(elf, site, target, opcode=0x48000001):
+    """Writes the linked branch at `site` (default: bl) to `target`."""
+    elf.segments[0].data[site:site + 4] = (opcode | ((target - site) & 0x03FFFFFC)).to_bytes(4, "big")
 
 
 def sym(value, shndx=1):
@@ -207,7 +213,37 @@ class Conversion(unittest.TestCase):
 
     def test_rel24_same_segment_needs_nothing(self):
         elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL24, sym(0x40), 0)])
+        link_branch(elf, 0x10, 0x40)
         self.assertEqual(prxgen.convert_relocations(elf), [])
+
+    def test_call_through_descriptor_uses_linked_target(self):
+        # ELFv1: the symbol is the .opd descriptor (0x10080, in the data
+        # segment); ld points the bl at the code it names (0x40). S+A would
+        # send the call into data (RPCS3 access violation, 2026-12-12).
+        elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL24, sym(0x10080, 4), 0)])
+        elf.segments[1].data[0x80:0x88] = (0x40).to_bytes(8, "big")
+        link_branch(elf, 0x10, 0x40)
+        self.assertEqual(prxgen.convert_relocations(elf), [])
+
+    def test_branch_elsewhere_than_symbol_is_rejected(self):
+        elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL24, sym(0x10080, 4), 0)])
+        elf.segments[1].data[0x80:0x88] = (0x40).to_bytes(8, "big")
+        link_branch(elf, 0x10, 0x44)
+        with self.assertRaisesRegex(prxgen.PrxError, "branch goes to 0x44"):
+            prxgen.convert_relocations(elf)
+
+    def test_absolute_branch_is_rejected(self):
+        elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL24, sym(0x40), 0)])
+        link_branch(elf, 0x10, 0x40, opcode=0x48000003)
+        with self.assertRaisesRegex(prxgen.PrxError, "absolute branch"):
+            prxgen.convert_relocations(elf)
+
+    def test_rel14_backward(self):
+        elf = FakeElf([prxgen.Reloc(".text", 0x40, prxgen.R_PPC64_REL14, sym(0x10), 0)])
+        elf.segments[0].data[0x40:0x44] = (0x40820000 | ((0x10 - 0x40) & 0xFFFC)).to_bytes(4, "big")
+        self.assertEqual(prxgen.convert_relocations(elf), [])
+        self.assertEqual(prxgen.branch_displacement(0x4082FFD0, prxgen.R_PPC64_REL14), -0x30)
+        self.assertEqual(prxgen.branch_displacement(0x4BFFFFF1, prxgen.R_PPC64_REL24), -0x10)
 
     def test_rel32_across_segments_is_rejected(self):
         elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL32, sym(0x10010), 0)])
@@ -216,6 +252,7 @@ class Conversion(unittest.TestCase):
 
     def test_rel24_across_segments_is_kept(self):
         elf = FakeElf([prxgen.Reloc(".text", 0x10, prxgen.R_PPC64_REL24, sym(0x10010), 0)])
+        link_branch(elf, 0x10, 0x10010)
         self.assertEqual(prxgen.convert_relocations(elf),
                          [prxgen.PrxReloc(0x10, 1, 0, prxgen.R_PPC64_REL24, 0x10)])
 
