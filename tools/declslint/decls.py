@@ -44,7 +44,9 @@ SCALARS = {
     "s32": ("std::int32_t", 4, 4), "s64": ("std::int64_t", 8, 8),
     "float": ("float", 4, 4), "double": ("double", 8, 8),
     "bool8": ("std::uint8_t", 1, 1), "bool32": ("std::uint32_t", 4, 4),
+    "char": ("char", 1, 1),
 }
+LUA_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.\.?[A-Za-z_][A-Za-z0-9_]*)*")
 PTR_SIZE = 4   # every game pointer is 4 bytes (Luna::Ptr32)
 
 TYPE_RE = re.compile(r"\s*([A-Za-z_][A-Za-z0-9_]*)\s*((?:\*\s*)*)(?:\[\s*(0[xX][0-9A-Fa-f]+|[0-9]+)\s*\])?\s*")
@@ -102,6 +104,7 @@ class Function:
     aliases: list[str]
     slot: int | None = None         # vtable slot this function fills
     classes: list[int] = dataclasses.field(default_factory=list)   # ... in these classes' vtables
+    lua: str | None = None          # the Lua function it implements (tolua++ binding)
 
     @property
     def symbol(self) -> str:
@@ -318,7 +321,7 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
         where = f"{rel}/functions.yaml: {e.get('name', f'#{i}')}"
         name, status, doc, evidence = r.common(
             where, e, {"name", "class", "status", "signature", "hookable", "doc", "evidence", "aliases",
-                       "slot", "classes"},
+                       "slot", "classes", "lua"},
             {"name", "status", "signature"})
         cls = e.get("class")
         if cls is not None and (not isinstance(cls, str) or not IDENT.fullmatch(cls)):
@@ -360,7 +363,11 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
                 in_classes = [c for c in in_classes if c is not None]
             if cls:
                 r.issue(where, "a slot function has no 'class': it belongs to every class in 'classes'", "slot")
-        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases, slot, in_classes))
+        lua = e.get("lua")
+        if lua is not None and (not isinstance(lua, str) or not LUA_NAME.fullmatch(lua)):
+            r.issue(where, f"lua {lua!r} must be a Lua name (module.function)", "lua")
+            lua = None
+        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases, slot, in_classes, lua))
 
     globals_ = []
     for i, e in enumerate(gdata["globals"]):

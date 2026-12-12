@@ -212,6 +212,17 @@ class Check(unittest.TestCase):
             """)
         self.assertEqual(rules(issues), ["alias", "clash", "clash", "duplicate", "duplicate", "enum-entry", "name"])
 
+    def test_lua_names(self):
+        d, issues = load(functions="""\
+            game: acit
+            functions:
+              - { name: Lua_a, status: named, doc: x, evidence: y, signature: "void ()", lua: on_enter }
+              - { name: Lua_b, status: named, doc: x, evidence: y, signature: "void ()", lua: ProcGen.spawn_moby }
+              - { name: Lua_c, status: named, doc: x, evidence: y, signature: "void ()", lua: lua_vector..add }
+              - { name: Lua_d, status: named, doc: x, evidence: y, signature: "void ()", lua: "not a name" }
+            """)
+        self.assertEqual(rules(issues), ["lua"])
+
     def test_struct_layout(self):
         _, issues = load(functions="game: acit", types="""\
             game: acit

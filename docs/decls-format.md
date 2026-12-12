@@ -48,6 +48,7 @@ exist, plus a few more:
 | `u8` `u16` `u32` `u64` `s8` `s16` `s32` `s64` | `std::uint8_t` … `std::int64_t` | |
 | `float` `double` | `float` `double` | |
 | `bool` | `bool` | In a signature (returned in a register) |
+| `char` | `char` | A character; `char*` is a C string (game pointer) |
 | `bool8` `bool32` | `std::uint8_t` `std::uint32_t` | In memory: a 1- or 4-byte flag, as in the `.fields` |
 | `T*` | `Luna::Ptr32<T>` | A game pointer, always 4 bytes. `T` is any type here, a `types.yaml` type, or a class as `<Name>Settings` |
 | `T[N]` | `T[N]` | Fixed array; `N` decimal or hex |
@@ -102,6 +103,19 @@ functions:
 
   ```yaml
   - { name: sub_527E6C, status: unknown, signature: raw, slot: 6, classes: [0x337] }
+  ```
+- **`lua`** (optional) is the exact name under which the game's Lua scripts
+  call the function, as tolua++ registers it (`module.name` inside a module,
+  `class..op` for an operator). The function is that binding's native: Lua
+  calls it with the arguments shown. One Lua name can have several natives
+  (C++ overloads); headergen gives each a `kLuaName`. These entries come from
+  `tools/symbols/luabind.py decls`: see [luabind.md](luabind.md).
+
+  ```yaml
+  - name: Lua_on_enter_1
+    status: named
+    lua: on_enter
+    signature: "event_handle (moby_handle arg1, volume_handle arg2, s32* arg3)"
   ```
 - **Promotion.** When an `unknown` function gets a real name, its old
   `sub_…` name moves to `aliases`. Mods that used it still compile, with a

@@ -39,6 +39,104 @@ structs:
       Static analysis: cleared as a 0x80-byte block with lastIndex = -1;
       Moby_FromHandle rejects an index greater than lastIndex.
       2026-12-11, RPCS3 memory viewer (docs/procedures/acit-phase3-symbols.md, step 1): array 0x49620D00, last index 0x57F; mobies 0-2 have handles 0x00010000, 0x00020001, 0x00030002 at +0x44; their +0x40 objects are class 0x337 (SimplePathFollower) with vtable 0xC45230 as in the class table, and +0x14 points back to each moby.
+  - name: area_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype area_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: clue_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype clue_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: controller_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype controller_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: event_handle
+    status: named
+    size: 0x8
+    doc: "The Lua usertype event_handle, by value: 8 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: lua_vector
+    status: named
+    size: 0xc
+    doc: "The Lua usertype lua_vector, by value: 12 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: moby_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype moby_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: music_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype music_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: path_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype path_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: pfx_node_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype pfx_node_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: pod_handle
+    status: named
+    size: 0x8
+    doc: "The Lua usertype pod_handle, by value: 8 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: scent_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype scent_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: snd_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype snd_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: vo_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype vo_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
+  - name: volume_handle
+    status: named
+    size: 0x4
+    doc: "The Lua usertype volume_handle, by value: 4 bytes, contents not declared."
+    evidence: >-
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+
 
 # Skeletons of the classes of the class table that the .fields miss
 # (docs/decls-format.md). Appended by tools/symbols/skeletons.py classes from

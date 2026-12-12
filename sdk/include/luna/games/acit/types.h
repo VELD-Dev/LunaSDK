@@ -19,6 +19,20 @@ namespace Luna::Games::ACIT {
 
 struct MobyInstance;
 struct MobyTable;
+struct area_handle;
+struct clue_handle;
+struct controller_handle;
+struct event_handle;
+struct lua_vector;
+struct moby_handle;
+struct music_handle;
+struct path_handle;
+struct pfx_node_handle;
+struct pod_handle;
+struct scent_handle;
+struct snd_handle;
+struct vo_handle;
+struct volume_handle;
 
 /// A moby: an object placed in the level. Only the link to its update object and its handle are
 /// declared so far.
@@ -67,6 +81,146 @@ static_assert(offsetof(MobyTable, mobies) == 0x0, "MobyTable::mobies");
 static_assert(offsetof(MobyTable, lastIndex) == 0x18, "MobyTable::lastIndex");
 static_assert(sizeof(MobyTable) == 0x80, "MobyTable size");
 static_assert(std::is_standard_layout<MobyTable>::value, "MobyTable standard layout");
+
+/// The Lua usertype area_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct area_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(area_handle) == 0x4, "area_handle size");
+static_assert(std::is_standard_layout<area_handle>::value, "area_handle standard layout");
+
+/// The Lua usertype clue_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct clue_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(clue_handle) == 0x4, "clue_handle size");
+static_assert(std::is_standard_layout<clue_handle>::value, "clue_handle standard layout");
+
+/// The Lua usertype controller_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct controller_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(controller_handle) == 0x4, "controller_handle size");
+static_assert(std::is_standard_layout<controller_handle>::value, "controller_handle standard layout");
+
+/// The Lua usertype event_handle, by value: 8 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct event_handle {
+    std::uint8_t _pad_0x0[0x8];
+};
+static_assert(sizeof(event_handle) == 0x8, "event_handle size");
+static_assert(std::is_standard_layout<event_handle>::value, "event_handle standard layout");
+
+/// The Lua usertype lua_vector, by value: 12 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct lua_vector {
+    std::uint8_t _pad_0x0[0xC];
+};
+static_assert(sizeof(lua_vector) == 0xC, "lua_vector size");
+static_assert(std::is_standard_layout<lua_vector>::value, "lua_vector standard layout");
+
+/// The Lua usertype moby_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct moby_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(moby_handle) == 0x4, "moby_handle size");
+static_assert(std::is_standard_layout<moby_handle>::value, "moby_handle standard layout");
+
+/// The Lua usertype music_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct music_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(music_handle) == 0x4, "music_handle size");
+static_assert(std::is_standard_layout<music_handle>::value, "music_handle standard layout");
+
+/// The Lua usertype path_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct path_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(path_handle) == 0x4, "path_handle size");
+static_assert(std::is_standard_layout<path_handle>::value, "path_handle standard layout");
+
+/// The Lua usertype pfx_node_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct pfx_node_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(pfx_node_handle) == 0x4, "pfx_node_handle size");
+static_assert(std::is_standard_layout<pfx_node_handle>::value, "pfx_node_handle standard layout");
+
+/// The Lua usertype pod_handle, by value: 8 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct pod_handle {
+    std::uint8_t _pad_0x0[0x8];
+};
+static_assert(sizeof(pod_handle) == 0x8, "pod_handle size");
+static_assert(std::is_standard_layout<pod_handle>::value, "pod_handle standard layout");
+
+/// The Lua usertype scent_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct scent_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(scent_handle) == 0x4, "scent_handle size");
+static_assert(std::is_standard_layout<scent_handle>::value, "scent_handle standard layout");
+
+/// The Lua usertype snd_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct snd_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(snd_handle) == 0x4, "snd_handle size");
+static_assert(std::is_standard_layout<snd_handle>::value, "snd_handle standard layout");
+
+/// The Lua usertype vo_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct vo_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(vo_handle) == 0x4, "vo_handle size");
+static_assert(std::is_standard_layout<vo_handle>::value, "vo_handle standard layout");
+
+/// The Lua usertype volume_handle, by value: 4 bytes, contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value.
+struct volume_handle {
+    std::uint8_t _pad_0x0[0x4];
+};
+static_assert(sizeof(volume_handle) == 0x4, "volume_handle size");
+static_assert(std::is_standard_layout<volume_handle>::value, "volume_handle standard layout");
 
 }  // namespace Luna::Games::ACIT
 

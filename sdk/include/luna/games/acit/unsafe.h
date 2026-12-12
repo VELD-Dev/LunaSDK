@@ -92519,6 +92519,824 @@ struct sub_9606D8 {
     using Signature = Luna::RawSignature;
 };
 
+/// Native of the Lua function `FixTimeGameConfig.GetValueForLevel`; signature not read: r3
+/// points to the glue's frame but no copy of it is pushed.
+/// Status: unknown.
+/// Lua name: `FixTimeGameConfig.GetValueForLevel`.
+/// Callable, not hookable.
+struct sub_4FB5C {
+    static constexpr const char* kName = "sub_4FB5C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "FixTimeGameConfig.GetValueForLevel";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `patch_set_f32v12`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `patch_set_f32v12`.
+/// Callable, not hookable.
+struct sub_21D45C {
+    static constexpr const char* kName = "sub_21D45C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "patch_set_f32v12";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `patch_set_f32v16`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `patch_set_f32v16`.
+/// Callable, not hookable.
+struct sub_21D304 {
+    static constexpr const char* kName = "sub_21D304";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "patch_set_f32v16";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `patch_get_lua_vector`; signature not read: Lua argument 2:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `patch_get_lua_vector` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_21D5DC {
+    static constexpr const char* kName = "sub_21D5DC";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "patch_get_lua_vector";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `on_interact`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `on_interact`.
+/// Callable, not hookable.
+struct sub_22762C {
+    static constexpr const char* kName = "sub_22762C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "on_interact";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `on_disengage`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `on_disengage`.
+/// Callable, not hookable.
+struct sub_2275AC {
+    static constexpr const char* kName = "sub_2275AC";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "on_disengage";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_cannon_spawn`; signature not read: Lua argument 5:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `queue_cannon_spawn` (overload 1 of 4).
+/// Callable, not hookable.
+struct sub_2270D0 {
+    static constexpr const char* kName = "sub_2270D0";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_cannon_spawn`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `queue_cannon_spawn` (overload 2 of 4).
+/// Callable, not hookable.
+struct sub_226F24 {
+    static constexpr const char* kName = "sub_226F24";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_cannon_spawn`; signature not read: r3 points to the glue's
+/// frame but no copy of it is pushed.
+/// Status: unknown.
+/// Lua name: `queue_cannon_spawn` (overload 3 of 4).
+/// Callable, not hookable.
+struct sub_226F94 {
+    static constexpr const char* kName = "sub_226F94";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_cannon_spawn`; signature not read: r3 points to the glue's
+/// frame but no copy of it is pushed.
+/// Status: unknown.
+/// Lua name: `queue_cannon_spawn` (overload 4 of 4).
+/// Callable, not hookable.
+struct sub_226DD4 {
+    static constexpr const char* kName = "sub_226DD4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_spinner_sprinter`; signature not read: r3 points to the
+/// glue's frame but no copy of it is pushed.
+/// Status: unknown.
+/// Lua name: `queue_spinner_sprinter`.
+/// Callable, not hookable.
+struct sub_226CB8 {
+    static constexpr const char* kName = "sub_226CB8";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_spinner_sprinter";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `help`; signature not read: more than 8 parameter registers.
+/// Status: unknown.
+/// Lua name: `help`.
+/// Callable, not hookable.
+struct sub_21F04C {
+    static constexpr const char* kName = "sub_21F04C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "help";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `camera_shake`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `camera_shake` (overload 1 of 3).
+/// Callable, not hookable.
+struct sub_21C528 {
+    static constexpr const char* kName = "sub_21C528";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "camera_shake";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `register_fx_slave`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `register_fx_slave`.
+/// Callable, not hookable.
+struct sub_2244C0 {
+    static constexpr const char* kName = "sub_2244C0";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "register_fx_slave";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `hero_give_gold_bolt`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `hero_give_gold_bolt`.
+/// Callable, not hookable.
+struct sub_2330BC {
+    static constexpr const char* kName = "sub_2330BC";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hero_give_gold_bolt";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `hero_look_at_moby`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `hero_look_at_moby`.
+/// Callable, not hookable.
+struct sub_241208 {
+    static constexpr const char* kName = "sub_241208";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hero_look_at_moby";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `is_cranking`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `is_cranking`.
+/// Callable, not hookable.
+struct sub_240D84 {
+    static constexpr const char* kName = "sub_240D84";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "is_cranking";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `is_using_jump_pad`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `is_using_jump_pad`.
+/// Callable, not hookable.
+struct sub_2409F0 {
+    static constexpr const char* kName = "sub_2409F0";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "is_using_jump_pad";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `hoverboot_band`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `hoverboot_band`.
+/// Callable, not hookable.
+struct sub_22A4D4 {
+    static constexpr const char* kName = "sub_22A4D4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hoverboot_band";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `head_lookat`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `head_lookat` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_22A300 {
+    static constexpr const char* kName = "sub_22A300";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "head_lookat";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `spawn_hydra_tank`; signature not read: Lua argument 4: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `spawn_hydra_tank`.
+/// Callable, not hookable.
+struct sub_2258C8 {
+    static constexpr const char* kName = "sub_2258C8";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "spawn_hydra_tank";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `spawn_toreshi_war_grok`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `spawn_toreshi_war_grok`.
+/// Callable, not hookable.
+struct sub_225648 {
+    static constexpr const char* kName = "sub_225648";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "spawn_toreshi_war_grok";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `boss_register_cam`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `boss_register_cam`.
+/// Callable, not hookable.
+struct sub_23EC3C {
+    static constexpr const char* kName = "sub_23EC3C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "boss_register_cam";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `boss_unregister_cam`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `boss_unregister_cam`.
+/// Callable, not hookable.
+struct sub_23EAD0 {
+    static constexpr const char* kName = "sub_23EAD0";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "boss_unregister_cam";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `vx99_attack_path`; signature not read: Lua argument 3: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `vx99_attack_path`.
+/// Callable, not hookable.
+struct sub_23E690 {
+    static constexpr const char* kName = "sub_23E690";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "vx99_attack_path";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `nefarious_follow_lawrence`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `nefarious_follow_lawrence`.
+/// Callable, not hookable.
+struct sub_23D770 {
+    static constexpr const char* kName = "sub_23D770";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nefarious_follow_lawrence";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `nefarious_spawn_swarmers`; signature not read: Lua argument 4:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `nefarious_spawn_swarmers`.
+/// Callable, not hookable.
+struct sub_229ECC {
+    static constexpr const char* kName = "sub_229ECC";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nefarious_spawn_swarmers";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `skydive_init`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `skydive_init`.
+/// Callable, not hookable.
+struct sub_225558 {
+    static constexpr const char* kName = "sub_225558";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_init";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `skydive_spawn_missile`; signature not read: more than 8
+/// parameter registers.
+/// Status: unknown.
+/// Lua name: `skydive_spawn_missile`.
+/// Callable, not hookable.
+struct sub_229DD4 {
+    static constexpr const char* kName = "sub_229DD4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_spawn_missile";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `skydive_spawn_radial_mine`; signature not read: more than 8
+/// parameter registers.
+/// Status: unknown.
+/// Lua name: `skydive_spawn_radial_mine`.
+/// Callable, not hookable.
+struct sub_229CD4 {
+    static constexpr const char* kName = "sub_229CD4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_spawn_radial_mine";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `npc_interact`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `npc_interact`.
+/// Callable, not hookable.
+struct sub_23D0E0 {
+    static constexpr const char* kName = "sub_23D0E0";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_interact";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `npc_set_target`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `npc_set_target` (overload 1 of 3).
+/// Callable, not hookable.
+struct sub_23CC60 {
+    static constexpr const char* kName = "sub_23CC60";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_set_target";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `sigmund_set_clone_pad`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `sigmund_set_clone_pad`.
+/// Callable, not hookable.
+struct sub_23C6C8 {
+    static constexpr const char* kName = "sub_23C6C8";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "sigmund_set_clone_pad";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `npc_set_face_moby`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `npc_set_face_moby`.
+/// Callable, not hookable.
+struct sub_23C0E8 {
+    static constexpr const char* kName = "sub_23C0E8";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_set_face_moby";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `swarm_set_override_target`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `swarm_set_override_target` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_23906C {
+    static constexpr const char* kName = "sub_23906C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "swarm_set_override_target";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `nef_swarmer_fill_template`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `nef_swarmer_fill_template`.
+/// Callable, not hookable.
+struct sub_21DE6C {
+    static constexpr const char* kName = "sub_21DE6C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nef_swarmer_fill_template";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_settarget`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `ally_settarget`.
+/// Callable, not hookable.
+struct sub_27B68 {
+    static constexpr const char* kName = "sub_27B68";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_settarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_addtarget`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `ally_addtarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_27A88 {
+    static constexpr const char* kName = "sub_27A88";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_addtarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_removetarget`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `ally_removetarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_276C4 {
+    static constexpr const char* kName = "sub_276C4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_removetarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_skydive`; signature not read: Lua argument 3: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `ally_skydive` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_25D98 {
+    static constexpr const char* kName = "sub_25D98";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_skydive";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_bombingrun`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `ally_bombingrun`.
+/// Callable, not hookable.
+struct sub_27004 {
+    static constexpr const char* kName = "sub_27004";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_bombingrun";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_setcollisionignore`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `ally_setcollisionignore`.
+/// Callable, not hookable.
+struct sub_26CA4 {
+    static constexpr const char* kName = "sub_26CA4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_setcollisionignore";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_interact`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `ally_interact`.
+/// Callable, not hookable.
+struct sub_2677C {
+    static constexpr const char* kName = "sub_2677C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_interact";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `azimuth_backstab`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `azimuth_backstab`.
+/// Callable, not hookable.
+struct sub_2755C {
+    static constexpr const char* kName = "sub_2755C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "azimuth_backstab";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `azimuth_set_chase_distance`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `azimuth_set_chase_distance`.
+/// Callable, not hookable.
+struct sub_271E8 {
+    static constexpr const char* kName = "sub_271E8";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "azimuth_set_chase_distance";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_ally_settarget`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `queue_ally_settarget`.
+/// Callable, not hookable.
+struct sub_25D50 {
+    static constexpr const char* kName = "sub_25D50";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_settarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_ally_addtarget`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `queue_ally_addtarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_25D54 {
+    static constexpr const char* kName = "sub_25D54";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_addtarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `queue_ally_removetarget`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `queue_ally_removetarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct sub_25D64 {
+    static constexpr const char* kName = "sub_25D64";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_removetarget";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ally_set_face_moby`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `ally_set_face_moby`.
+/// Callable, not hookable.
+struct sub_26130 {
+    static constexpr const char* kName = "sub_26130";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_set_face_moby";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `attach_battery_bot`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `attach_battery_bot`.
+/// Callable, not hookable.
+struct sub_236F10 {
+    static constexpr const char* kName = "sub_236F10";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "attach_battery_bot";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `restore_orvus_chamber`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `restore_orvus_chamber`.
+/// Callable, not hookable.
+struct sub_230C70 {
+    static constexpr const char* kName = "sub_230C70";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "restore_orvus_chamber";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `clone_pad_set_reset_pod`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `clone_pad_set_reset_pod`.
+/// Callable, not hookable.
+struct sub_230160 {
+    static constexpr const char* kName = "sub_230160";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "clone_pad_set_reset_pod";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `clank_station_warp`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `clank_station_warp`.
+/// Callable, not hookable.
+struct sub_22FD18 {
+    static constexpr const char* kName = "sub_22FD18";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "clank_station_warp";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `qwark_start_smashers`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `qwark_start_smashers`.
+/// Callable, not hookable.
+struct sub_236A1C {
+    static constexpr const char* kName = "sub_236A1C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "qwark_start_smashers";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `space_grab_junk`; signature not read: Lua argument 1: usertype
+/// of unknown name.
+/// Status: unknown.
+/// Lua name: `space_grab_junk`.
+/// Callable, not hookable.
+struct sub_22BB1C {
+    static constexpr const char* kName = "sub_22BB1C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "space_grab_junk";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `space_match_aphelions`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `space_match_aphelions`.
+/// Callable, not hookable.
+struct sub_228B44 {
+    static constexpr const char* kName = "sub_228B44";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "space_match_aphelions";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `blob_scripted_combine`; signature not read: Lua argument 1:
+/// usertype of unknown name.
+/// Status: unknown.
+/// Lua name: `blob_scripted_combine`.
+/// Callable, not hookable.
+struct sub_22B28C {
+    static constexpr const char* kName = "sub_22B28C";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "blob_scripted_combine";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ProcGen.spawn_floor`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `ProcGen.spawn_floor`.
+/// Callable, not hookable.
+struct sub_243A50 {
+    static constexpr const char* kName = "sub_243A50";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_floor";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ProcGen.spawn_blink`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `ProcGen.spawn_blink`.
+/// Callable, not hookable.
+struct sub_244A70 {
+    static constexpr const char* kName = "sub_244A70";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_blink";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ProcGen.spawn_wall`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `ProcGen.spawn_wall`.
+/// Callable, not hookable.
+struct sub_2448F4 {
+    static constexpr const char* kName = "sub_2448F4";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_wall";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ProcGen.spawn_wlat`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `ProcGen.spawn_wlat`.
+/// Callable, not hookable.
+struct sub_244770 {
+    static constexpr const char* kName = "sub_244770";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_wlat";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `ProcGen.spawn_moving`; signature not read: more than 8 parameter
+/// registers.
+/// Status: unknown.
+/// Lua name: `ProcGen.spawn_moving`.
+/// Callable, not hookable.
+struct sub_244F98 {
+    static constexpr const char* kName = "sub_244F98";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_moving";
+    using Signature = Luna::RawSignature;
+};
+
+/// Native of the Lua function `get_dist`; signature not read: Lua argument 1: usertype of
+/// unknown name.
+/// Status: unknown.
+/// Lua name: `get_dist`.
+/// Callable, not hookable.
+struct sub_4FB458 {
+    static constexpr const char* kName = "sub_4FB458";
+    static constexpr Luna::Status kStatus = Luna::Status::Unknown;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "get_dist";
+    using Signature = Luna::RawSignature;
+};
+
 }  // namespace Functions
 
 namespace Globals {

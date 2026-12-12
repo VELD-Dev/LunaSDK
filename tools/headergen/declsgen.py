@@ -87,6 +87,10 @@ class DeclsGenerator:
         if f.slot is not None:
             out += doc_lines([f"Vtable slot {f.slot} (+{hx(4 * f.slot)}) of class(es) "
                               + ", ".join(hx(c) for c in f.classes) + ", not inherited from their parent."], indent)
+        if f.lua:
+            same = [g for g in self.d.functions if g.lua == f.lua]
+            what = f" (overload {same.index(f) + 1} of {len(same)})" if len(same) > 1 else ""
+            out += doc_lines([f"Lua name: `{f.lua}`{what}."], indent)
         if not f.hookable:
             out += doc_lines(["Callable, not hookable."], indent)
         attr = "LUNA_NAMED " if f.status == "named" else ""
@@ -96,6 +100,8 @@ class DeclsGenerator:
         out.append(f"{indent}    static constexpr bool kHookable = {'true' if f.hookable else 'false'};")
         if f.cls:
             out.append(f"{indent}    static constexpr ClassNumber kClass = ClassNumber::{f.cls};")
+        if f.lua:
+            out.append(f"{indent}    static constexpr const char* kLuaName = \"{f.lua}\";")
         if f.slot is not None:
             out.append(f"{indent}    static constexpr std::uint32_t kSlot = {f.slot};")
             out.append(f"{indent}    static constexpr std::uint32_t kClasses[] = {{"
