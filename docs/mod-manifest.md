@@ -44,7 +44,8 @@ object.
   "dependencies": [
     "me.mylib:[1.0.0,2.0.0)",      // 1.0.0 included to 2.0.0 excluded
     "other.mod",                   // any version
-    "third.mod:^2.1.0"             // 2.1.0 or later 2.x, pre-releases included
+    "third.mod:^2.1.0",            // 2.1.0 or later 2.x, pre-releases included
+    "fourth.mod:~1.4.0"            // 1.4.0 or later 1.4.x
   ]
 }
 ```
@@ -79,6 +80,7 @@ and an open end takes `(` or `)`:
 | `(,01.20]` | up to 01.20 included |
 | `(01.00,)` / `(,01.20)` | strictly higher than 01.00 / strictly lower than 01.20 |
 | `^1.2.0` | mods only: 1.2.0 or any later 1.x, pre-releases included (`1.3.0-beta`); not 2.0.0 or its pre-releases |
+| `~1.2.0` | mods only: 1.2.0 or a later patch, 1.2.x; not 1.3.0 or its pre-releases |
 
 Game ranges compare the game's `APP_VER` (`01.20`) number by number, and
 leading zeros don't count (`01.20` = `1.20`). Dependency ranges compare
@@ -99,6 +101,18 @@ non-zero part stays fixed, as in npm:
 `-0` is the lowest possible pre-release, so the upper bound excludes the
 next major version's pre-releases too. To include 1.2.0's own pre-releases,
 start from one (`^1.2.0-0`).
+
+**Tilde (`~`)**, for dependencies only: "same minor version". Later patches
+only:
+
+| Tilde | Same as | Accepts |
+|---|---|---|
+| `~1.2.0` | `[1.2.0,1.3.0-0)` | 1.2.0, 1.2.9, 1.2.10-beta; not 1.3.0-alpha, 1.3.0 |
+| `~0.2.3` | `[0.2.3,0.3.0-0)` | 0.2.3 to 0.2.x |
+| `~0.0.3` | `[0.0.3,0.1.0-0)` | 0.0.3 to 0.0.x (looser than `^0.0.3`) |
+
+Which one to use: `^` when the dependency follows semver (new minor
+versions only add things), `~` to accept bug fixes only.
 
 ## Which mods load, and in which order
 

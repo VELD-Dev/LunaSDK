@@ -144,8 +144,22 @@ static void test_versions() {
     CHECK(!parse_range("^4294967295.0.0", s, e));
     CHECK_STR(e, "version too large for '^'");
     CHECK(!parse_range("^[1.0.0,)", s, e));
+    CHECK(parse_range("^1.4294967295.0", s, e));   // only the major is raised: 2.0.0-0
+    CHECK(!parse_range("^0.4294967295.0", s, e));
+    CHECK(!parse_range("^0.0.4294967295", s, e));
+
+    // Tilde.
+    CHECK(parse_range("~1.2.0", s, e));
+    CHECK(s.contains(sv("1.2.0")) && s.contains(sv("1.2.9")) && s.contains(sv("1.2.10-beta")));
+    CHECK(!s.contains(sv("1.3.0-alpha")) && !s.contains(sv("1.3.0")) && !s.contains(sv("1.1.9")));
+    CHECK(parse_range("~0.2.3", s, e) && s.contains(sv("0.2.5")) && !s.contains(sv("0.3.0")));
+    CHECK(parse_range("~0.0.3", s, e) && s.contains(sv("0.0.7")) && !s.contains(sv("0.1.0")));
+    CHECK(!parse_range("~1.2", s, e));
+    CHECK(!parse_range("~1.4294967295.0", s, e));
+    CHECK_STR(e, "version too large for '~'");
     Range<AppVersion> ga;
     CHECK(!parse_range("^01.20", ga, e));   // not for game versions
+    CHECK(!parse_range("~01.20", ga, e));
 }
 
 // ---- JSON ------------------------------------------------------------------
@@ -246,6 +260,7 @@ static void test_manifest() {
             "me.lib:[1.0.0,2.0.0)",
             "other.mod",
             "third.mod:^2.1.0",
+            "fourth.mod:~1.4.0",
         ],
     })j", m, err));
     CHECK_STR(err, "");
@@ -256,7 +271,8 @@ static void test_manifest() {
     CHECK(m.api == 1 && m.priority == -5 && m.unsafe);
     CHECK(m.game_count == 6);
     CHECK_STR(m.games[1].title_id, "NPEA00453");
-    CHECK(m.dependency_count == 3);
+    CHECK(m.dependency_count == 4);
+    CHECK(m.dependencies[3].versions.contains(sv("1.4.7")) && !m.dependencies[3].versions.contains(sv("1.5.0")));
     CHECK(m.dependencies[2].versions.contains(sv("2.5.0")) && !m.dependencies[2].versions.contains(sv("3.0.0-rc.1")));
     CHECK_STR(m.dependencies[0].guid, "me.lib");
     CHECK_STR(m.dependencies[0].range_text, "[1.0.0,2.0.0)");
