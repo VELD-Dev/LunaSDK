@@ -37,7 +37,8 @@ Supported games: `acit` (A Crack in Time, namespace `Luna::Games::ACIT`).
   - `static_assert(offsetof(...))` on every member, and `sizeof` on the
     struct. `offsetof` on a class with a base is "conditionally supported";
     GCC and Clang support it for this kind of inheritance, and the header
-    silences their `-Winvalid-offsetof` warning.
+    silences their `-Winvalid-offsetof` warning. A mod that uses `offsetof` on
+    a class with a parent gets that warning in its own code (standard C++).
 
 Until 2026-12-12 the parent was embedded as a first member `base`, to keep a
 standard layout. It became a base class so that class functions can be

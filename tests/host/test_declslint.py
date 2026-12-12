@@ -233,6 +233,37 @@ class Check(unittest.TestCase):
                                          "struct-cycle"])
 
 
+class Skeletons(unittest.TestCase):
+    def test_parse_and_lint(self):
+        known = D.Known(enums={}, classes={}, class_names=set(), class_numbers={0x10})
+        types = TYPES + textwrap.dedent("""\
+            classes:
+              - { number: 0x11, status: unknown, parent: 0x10, size: 0x20 }
+              - { number: 0x12, status: unknown, parent: 0x11, size: 0x30 }
+              - { number: 0x13, status: unknown, size: 0x8 }
+            """)
+        d, issues = load(types=types, known=known)
+        issues = [i for i in issues if i.rule not in ("unknown-type",)]
+        self.assertEqual([i for i in issues if "class" in i.where], [])
+        self.assertEqual([(k.number, k.name, k.parent) for k in d.classes],
+                         [(0x11, "Class_0x11", 0x10), (0x12, "Class_0x12", 0x11), (0x13, "Class_0x13", None)])
+
+    def test_errors(self):
+        known = D.Known(enums={}, classes={}, class_names=set(), class_numbers={0x10})
+        types = TYPES + textwrap.dedent("""\
+            classes:
+              - { number: 0x10, status: unknown, size: 0x20 }
+              - { number: 0x14, status: unknown, parent: 0x99, size: 0x20 }
+              - { number: 0x14, status: unknown, size: 0x20 }
+              - { number: 0x15, status: named, size: 0 }
+            """)
+        _, issues = load(types=types, known=known)
+        got = sorted((i.where.split(": ")[-1], i.rule) for i in issues if "class" in i.where)
+        self.assertEqual(got, [("class 0x10", "clash"), ("class 0x14", "duplicate"), ("class 0x14", "parent"),
+                               ("class 0x15", "doc"), ("class 0x15", "evidence"), ("class 0x15", "name"),
+                               ("class 0x15", "size")])
+
+
 class Symbols(unittest.TestCase):
     def check(self, symbols: str):
         with tempfile.TemporaryDirectory() as tmp:

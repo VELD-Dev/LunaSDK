@@ -191,9 +191,15 @@ class Layout:
 
 class Generator:
     def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str,
-                 names: dict[int, str] | None = None):
+                 names: dict[int, str] | None = None, skeletons: list[D.Skeleton] | None = None):
         self.ff = ff
         self.names = names or {}
+        self.fields_numbers = set(ff.classes)
+        # Skeletons (decls/<game>/types.yaml) join the .fields classes, so that
+        # .fields classes can inherit from them; their body is opaque.
+        self.skeletons = {k.number: k for k in skeletons or [] if k.number not in ff.classes}
+        for k in self.skeletons.values():
+            ff.classes[k.number] = F.Class(k.number, "", k.parent, 0, size=k.size)
         self.namespace = namespace
         self.title = title
         self.source = source
@@ -213,6 +219,8 @@ class Generator:
                 name = f"{base}_{hx(cls.number)}Settings"
             used[name] = cls.number
             names[cls.number] = name
+        for k in self.skeletons.values():
+            names[k.number] = f"{k.name}Settings"
         return names
 
     # Types.
@@ -300,6 +308,8 @@ class Generator:
             note, parent = f"parent {hx(cls.parent)} is not in the .fields; its bytes are padding", None
         p = self.layout(parent) if parent is not None else None
         parent_size = p.size if p else 0
+        if number in self.skeletons:
+            return self.skeleton_layout(number, cls, p, parent_size, note)
         used: set[str] = {"base"}
 
         comps = [f for f in cls.fields if f.is_component]
@@ -343,6 +353,25 @@ class Generator:
         size = -(-end // align) * align or 1   # an empty struct has sizeof 1 (_empty)
         lay = Layout(self.struct_names[number], cls, p.struct if p else None, parent_size,
                      members, comp_structs, omitted, size, align, note)
+        self.layouts[number] = lay
+        return lay
+
+    def skeleton_layout(self, number: int, cls: F.Class, p: Layout | None, parent_size: int,
+                        note: str | None) -> Layout:
+        """Parent as base, then the rest of the class table's size as one
+        opaque array: nothing of the body is known (decls-format.md)."""
+        k = self.skeletons[number]
+        members = []
+        if k.size > parent_size:
+            members.append(Member(parent_size, k.size - parent_size, 1, f"std::uint8_t[{hx(k.size - parent_size)}]",
+                                  "unk", None, [f"Not understood yet: bytes {hx(parent_size)} to {hx(k.size)}."]))
+        elif k.size < parent_size:
+            note = (note + "; " if note else "") + f"size {hx(k.size)} is smaller than its parent's ({hx(parent_size)})"
+        size = max(k.size, parent_size, 1)
+        align = p.align if p else 1
+        size = -(-size // align) * align
+        lay = Layout(self.struct_names[number], cls, p.struct if p else None, parent_size,
+                     members, [], [], size, align, note)
         self.layouts[number] = lay
         return lay
 
@@ -391,8 +420,16 @@ class Generator:
 
     def emit_class(self, lay: Layout, out: list[str]) -> None:
         cls = lay.cls
-        doc = [f"Class {hx(cls.number)}" + (f" \"{cls.name}\"" if cls.name else " (unnamed in the .fields)")
-               + (f", parent {hx(cls.parent)}." if cls.parent is not None else ", no parent.")]
+        k = self.skeletons.get(cls.number)
+        if k:
+            doc = [f"Class {hx(cls.number)}, skeleton (decls/types.yaml, status {k.status}): no .fields entry; "
+                   f"size {hx(k.size)} and parent from the class table"
+                   + (f", parent {hx(cls.parent)}." if cls.parent is not None else ", no parent.")]
+            if k.doc:
+                doc.append(k.doc)
+        else:
+            doc = [f"Class {hx(cls.number)}" + (f" \"{cls.name}\"" if cls.name else " (unnamed in the .fields)")
+                   + (f", parent {hx(cls.parent)}." if cls.parent is not None else ", no parent.")]
         if cls.label:
             doc.append(f"Editor label: {cls.label}.")
         if lay.note:
@@ -480,6 +517,9 @@ class Generator:
             f"// Game: {self.title}.",
             "//",
             "// One struct per class: the settings data of a class object, at the game's",
+            "// offsets. Classes missing from the .fields are skeletons from decls/<game>/types.yaml:",
+            "// parent and size from the class table, body opaque (docs/decls-format.md).",
+            "//",
             "// offsets. A class's parent is its C++ base class; fields that cannot be placed are",
             "// listed as \"Omitted\" with the reason (see docs/headergen.md).",
             "",
@@ -504,7 +544,7 @@ class Generator:
         ]
         for e in self.ff.enums.values():
             self.emit_enum(e, out)
-        out.append("/// Class numbers of the classes declared in the .fields.")
+        out.append("/// Class numbers of the classes declared in the .fields, and of the skeletons.")
         out.append("enum class ClassNumber : std::uint32_t {")
         for lay in sorted(layouts, key=lambda l: l.cls.number):
             out.append(f"    {lay.struct[:-len('Settings')]} = {hx(lay.cls.number)},")
@@ -541,22 +581,25 @@ def known_from(gen: Generator) -> D.Known:
     return D.Known(
         enums={gen.enum_names[e.name]: e.size for e in gen.ff.enums.values()},
         classes={lay.struct: (lay.size, lay.align) for lay in gen.layouts.values()},
-        class_names={lay.struct[:-len("Settings")] for lay in gen.layouts.values()})
+        class_names={lay.struct[:-len("Settings")] for lay in gen.layouts.values()},
+        class_numbers=set(gen.fields_numbers))
 
 
-def class_generator(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None) -> Generator:
+def class_generator(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None,
+                    decls_dir: str | None = None) -> Generator:
     info = GAMES[game]
     path = os.path.join(classes_dir, info["fields"])
     ff = F.load(path)
     names = load_names(os.path.join(NAMES_DIR, f"{game}.csv"), ff)
-    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names)
+    d, _ = D.load(decls_dir or os.path.join(ROOT, "decls", game))   # errors: reported by generate_game
+    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names, d.classes)
 
 
 def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None,
                   decls_dir: str | None = None) -> dict[str, str]:
     """Every header of the game, by file name. Raises D.DeclsError if decls/
     has errors (tools/declslint reports the same ones)."""
-    gen = class_generator(game, classes_dir, source)
+    gen = class_generator(game, classes_dir, source, decls_dir)
     out = {"classes.h": gen.generate()}
     d, issues = D.load(decls_dir or os.path.join(ROOT, "decls", game))
     if issues:

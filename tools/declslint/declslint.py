@@ -16,6 +16,8 @@ files symbols/<game>/*.yaml, reports (docs/decls-format.md, "Lint"):
   class                                    parses; class functions take `self`
   misaligned, overlap, out-of-size,        struct layouts
   size, struct-cycle
+  parent                                   a skeleton's parent is a .fields
+                                           class or a skeleton
   missing-symbol, symbol-kind,             every declared function has opd,
   symbol-field, unknown-name               code and toc in every version (a mod
                                            can call it), plus first_insn if

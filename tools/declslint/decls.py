@@ -151,6 +151,18 @@ class Struct:
 
 
 @dataclasses.dataclass
+class Skeleton:
+    """A class of the game's class table with no .fields entry (phase 3)."""
+    number: int
+    name: str                       # generated Class_0xNNN unless proven
+    status: str
+    parent: int | None
+    size: int
+    doc: str
+    evidence: str
+
+
+@dataclasses.dataclass
 class Decls:
     game: str
     directory: str
@@ -158,6 +170,7 @@ class Decls:
     globals: list[Global]
     enums: list[Enum]
     structs: list[Struct]
+    classes: list[Skeleton] = dataclasses.field(default_factory=list)
 
 
 @dataclasses.dataclass
@@ -166,6 +179,7 @@ class Known:
     enums: dict[str, int]                   # C++ enum name -> size
     classes: dict[str, tuple[int, int]]     # <Name>Settings -> (size, align)
     class_names: set[str]                   # ClassNumber enumerators
+    class_numbers: set[int] = dataclasses.field(default_factory=set)   # .fields classes only
 
 
 def parse_type(text: str) -> TypeRef | None:
@@ -282,7 +296,7 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
     r = _Reader(directory, rel)
     fdata = r.file("functions.yaml", ("functions",))
     gdata = r.file("globals.yaml", ("globals",))
-    tdata = r.file("types.yaml", ("enums", "structs"))
+    tdata = r.file("types.yaml", ("enums", "structs", "classes"))
 
     functions = []
     for i, e in enumerate(fdata["functions"]):
@@ -392,7 +406,31 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
             fields.append(StructField(offset, t, fname, str(f.get("doc", ""))))
         structs.append(Struct(name, status, size, fields, doc, evidence))
 
-    return Decls(os.path.basename(directory), rel, functions, globals_, enums, structs), r.issues
+    classes = []
+    for i, e in enumerate(tdata["classes"]):
+        number = _int(e.get("number"))
+        where = f"{rel}/types.yaml: class {number:#x}" if number is not None else f"{rel}/types.yaml: classes #{i}"
+        if number is None or number < 0:
+            r.issue(where, "number must be a non-negative integer", "syntax")
+            continue
+        e = dict(e)
+        if "name" not in e and e.get("status") in ("verified", "named"):
+            r.issue(where, f"a {e['status']} class needs a real name, not the generated one", "name")
+        e.setdefault("name", f"Class_{number:#X}".replace("0X", "0x"))
+        name, status, doc, evidence = r.common(
+            where, e, {"number", "name", "status", "parent", "size", "doc", "evidence"},
+            {"number", "status", "size"})
+        parent = _int(e["parent"]) if "parent" in e else None
+        if "parent" in e and (parent is None or parent < 0):
+            r.issue(where, "parent must be a class number (leave it out for none)", "syntax")
+            parent = None
+        size = _int(e.get("size"))
+        if size is None or size <= 0:
+            r.issue(where, "size must be a positive integer", "size")
+            size = 1
+        classes.append(Skeleton(number, name, status, parent, size, doc, evidence))
+
+    return Decls(os.path.basename(directory), rel, functions, globals_, enums, structs, classes), r.issues
 
 
 @dataclasses.dataclass
@@ -558,6 +596,19 @@ class Checker:
             self.resolve(g.type, where, "global")
         for s in d.structs:
             self.layout(s)
+        numbers: set[int] = set()
+        for k in d.classes:
+            where = f"{rel}/types.yaml: class {k.number:#x}"
+            if k.number in numbers:
+                self.issue(where, "class declared twice", "duplicate")
+            elif self.known.class_numbers and k.number in self.known.class_numbers:
+                self.issue(where, "class is in the .fields: they describe it, not a skeleton", "clash")
+            numbers.add(k.number)
+        for k in d.classes:
+            if k.parent is not None and self.known.class_numbers \
+                    and k.parent not in numbers and k.parent not in self.known.class_numbers:
+                self.issue(f"{rel}/types.yaml: class {k.number:#x}",
+                           f"parent {k.parent:#x} is neither a .fields class nor a skeleton", "parent")
         return self.issues
 
 

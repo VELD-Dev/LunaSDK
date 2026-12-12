@@ -4,6 +4,9 @@
 // Game: Ratchet & Clank Future: A Crack in Time.
 //
 // One struct per class: the settings data of a class object, at the game's
+// offsets. Classes missing from the .fields are skeletons from decls/<game>/types.yaml:
+// parent and size from the class table, body opaque (docs/decls-format.md).
+//
 // offsets. A class's parent is its C++ base class; fields that cannot be placed are
 // listed as "Omitted" with the reason (see docs/headergen.md).
 
@@ -92,357 +95,1614 @@ enum class SpawnRule : std::uint32_t {
     ReplayUnlessBroken = 0x7,
 };
 
-/// Class numbers of the classes declared in the .fields.
+/// Class numbers of the classes declared in the .fields, and of the skeletons.
 enum class ClassNumber : std::uint32_t {
+    Class_0x0 = 0x0,
+    Class_0x1 = 0x1,
+    Class_0x2 = 0x2,
+    Class_0x3 = 0x3,
+    Class_0x4 = 0x4,
+    Class_0x5 = 0x5,
     IGGGameObjectUpdate = 0x6,
+    Class_0x7 = 0x7,
+    Class_0x8 = 0x8,
+    Class_0x9 = 0x9,
+    Class_0xA = 0xA,
+    Class_0xB = 0xB,
+    Class_0xC = 0xC,
+    Class_0xD = 0xD,
+    Class_0xE = 0xE,
+    Class_0xF = 0xF,
+    Class_0x10 = 0x10,
+    Class_0x11 = 0x11,
+    Class_0x13 = 0x13,
+    Class_0x14 = 0x14,
+    Class_0x15 = 0x15,
+    Class_0x16 = 0x16,
+    Class_0x17 = 0x17,
+    Class_0x18 = 0x18,
+    Class_0x19 = 0x19,
+    Class_0x1A = 0x1A,
+    Class_0x1B = 0x1B,
+    Class_0x25 = 0x25,
+    Class_0x26 = 0x26,
+    Class_0x27 = 0x27,
+    Class_0x28 = 0x28,
+    Class_0x29 = 0x29,
+    Class_0x2A = 0x2A,
+    Class_0x2B = 0x2B,
+    Class_0x2D = 0x2D,
+    Class_0x2E = 0x2E,
+    Class_0x2F = 0x2F,
+    Class_0x30 = 0x30,
+    Class_0x31 = 0x31,
+    Class_0x32 = 0x32,
+    Class_0x33 = 0x33,
+    Class_0x34 = 0x34,
+    Class_0x35 = 0x35,
+    Class_0x36 = 0x36,
+    Class_0x37 = 0x37,
+    Class_0x38 = 0x38,
+    Class_0x39 = 0x39,
+    Class_0x3A = 0x3A,
+    Class_0x3B = 0x3B,
+    Class_0x3C = 0x3C,
+    Class_0x3D = 0x3D,
+    Class_0x3E = 0x3E,
+    Class_0x3F = 0x3F,
+    Class_0x40 = 0x40,
+    Class_0x41 = 0x41,
+    Class_0x42 = 0x42,
+    Class_0x43 = 0x43,
+    Class_0x44 = 0x44,
+    Class_0x45 = 0x45,
+    Class_0x46 = 0x46,
     MobyBaseUpdate = 0x47,
+    Class_0x48 = 0x48,
+    Class_0x49 = 0x49,
+    Class_0x4A = 0x4A,
+    Class_0x4B = 0x4B,
+    Class_0x4C = 0x4C,
     PlatformGrappleBase = 0x4D,
+    Class_0x4E = 0x4E,
     PlatformGrappleCatapult = 0x4F,
+    Class_0x50 = 0x50,
+    Class_0x51 = 0x51,
     Class_0x52 = 0x52,
+    Class_0x53 = 0x53,
+    Class_0x54 = 0x54,
+    Class_0x55 = 0x55,
+    Class_0x59 = 0x59,
+    Class_0x5A = 0x5A,
+    Class_0x5B = 0x5B,
+    Class_0x5C = 0x5C,
+    Class_0x5D = 0x5D,
+    Class_0x5E = 0x5E,
+    Class_0x5F = 0x5F,
+    Class_0x60 = 0x60,
+    Class_0x61 = 0x61,
+    Class_0x62 = 0x62,
+    Class_0x63 = 0x63,
+    Class_0x64 = 0x64,
+    Class_0x65 = 0x65,
+    Class_0x66 = 0x66,
+    Class_0x67 = 0x67,
+    Class_0x68 = 0x68,
+    Class_0x69 = 0x69,
+    Class_0x6A = 0x6A,
+    Class_0x6B = 0x6B,
+    Class_0x6C = 0x6C,
+    Class_0x6D = 0x6D,
+    Class_0x6E = 0x6E,
+    Class_0x6F = 0x6F,
+    Class_0x70 = 0x70,
+    Class_0x71 = 0x71,
+    Class_0x72 = 0x72,
+    Class_0x73 = 0x73,
+    Class_0x74 = 0x74,
+    Class_0x75 = 0x75,
+    Class_0x76 = 0x76,
+    Class_0x77 = 0x77,
+    Class_0x78 = 0x78,
+    Class_0x79 = 0x79,
+    Class_0x7A = 0x7A,
+    Class_0x7C = 0x7C,
+    Class_0x7D = 0x7D,
+    Class_0x7E = 0x7E,
+    Class_0x7F = 0x7F,
+    Class_0x80 = 0x80,
+    Class_0x81 = 0x81,
+    Class_0x82 = 0x82,
+    Class_0x83 = 0x83,
+    Class_0x84 = 0x84,
+    Class_0x85 = 0x85,
+    Class_0x86 = 0x86,
+    Class_0x87 = 0x87,
+    Class_0x88 = 0x88,
+    Class_0x89 = 0x89,
+    Class_0x8A = 0x8A,
+    Class_0x8B = 0x8B,
+    Class_0x8C = 0x8C,
+    Class_0x8D = 0x8D,
+    Class_0x8E = 0x8E,
+    Class_0x8F = 0x8F,
+    Class_0x90 = 0x90,
+    Class_0x91 = 0x91,
+    Class_0x92 = 0x92,
+    Class_0x93 = 0x93,
+    Class_0x94 = 0x94,
+    Class_0x95 = 0x95,
+    Class_0x96 = 0x96,
+    Class_0x97 = 0x97,
+    Class_0x98 = 0x98,
+    Class_0x99 = 0x99,
+    Class_0x9A = 0x9A,
+    Class_0x9B = 0x9B,
+    Class_0x9C = 0x9C,
+    Class_0x9D = 0x9D,
+    Class_0x9E = 0x9E,
+    Class_0x9F = 0x9F,
+    Class_0xA0 = 0xA0,
+    Class_0xA1 = 0xA1,
+    Class_0xA2 = 0xA2,
+    Class_0xA3 = 0xA3,
+    Class_0xA4 = 0xA4,
+    Class_0xA5 = 0xA5,
+    Class_0xA6 = 0xA6,
+    Class_0xA7 = 0xA7,
+    Class_0xA8 = 0xA8,
+    Class_0xA9 = 0xA9,
+    Class_0xAA = 0xAA,
+    Class_0xAB = 0xAB,
+    Class_0xAC = 0xAC,
+    Class_0xAD = 0xAD,
+    Class_0xAE = 0xAE,
+    Class_0xAF = 0xAF,
+    Class_0xB0 = 0xB0,
+    Class_0xB1 = 0xB1,
+    Class_0xB2 = 0xB2,
+    Class_0xB3 = 0xB3,
+    Class_0xB4 = 0xB4,
+    Class_0xB5 = 0xB5,
+    Class_0xB6 = 0xB6,
+    Class_0xB7 = 0xB7,
+    Class_0xB8 = 0xB8,
+    Class_0xB9 = 0xB9,
+    Class_0xBA = 0xBA,
+    Class_0xBB = 0xBB,
+    Class_0xBC = 0xBC,
+    Class_0xBD = 0xBD,
+    Class_0xBE = 0xBE,
+    Class_0xBF = 0xBF,
+    Class_0xC0 = 0xC0,
+    Class_0xC1 = 0xC1,
+    Class_0xC2 = 0xC2,
+    Class_0xC3 = 0xC3,
+    Class_0xC4 = 0xC4,
+    Class_0xC5 = 0xC5,
+    Class_0xC6 = 0xC6,
+    Class_0xC7 = 0xC7,
+    Class_0xC8 = 0xC8,
+    Class_0xC9 = 0xC9,
+    Class_0xCA = 0xCA,
+    Class_0xCB = 0xCB,
+    Class_0xCC = 0xCC,
+    Class_0xCD = 0xCD,
+    Class_0xCE = 0xCE,
     ControllerBaseUpdate = 0xCF,
+    Class_0xD0 = 0xD0,
     CamArg = 0xD1,
     CamArgFollowPath = 0xD2,
+    Class_0xD3 = 0xD3,
+    Class_0xD4 = 0xD4,
+    Class_0xD5 = 0xD5,
+    Class_0xD6 = 0xD6,
     PickupBase = 0xD7,
     PickupSpecialBase = 0xD8,
+    Class_0xD9 = 0xD9,
+    Class_0xDA = 0xDA,
+    Class_0xDB = 0xDB,
+    Class_0xDC = 0xDC,
+    Class_0xDD = 0xDD,
+    Class_0xDE = 0xDE,
+    Class_0xDF = 0xDF,
+    Class_0xE0 = 0xE0,
+    Class_0xE1 = 0xE1,
+    Class_0xE2 = 0xE2,
+    Class_0xE3 = 0xE3,
+    Class_0xE4 = 0xE4,
     HEROHeroBase = 0xE5,
+    Class_0xE7 = 0xE7,
+    Class_0xE8 = 0xE8,
+    Class_0xE9 = 0xE9,
+    Class_0xEA = 0xEA,
+    Class_0xEB = 0xEB,
+    Class_0xEC = 0xEC,
+    Class_0xED = 0xED,
+    Class_0xF0 = 0xF0,
+    Class_0xF2 = 0xF2,
+    Class_0xF4 = 0xF4,
+    Class_0xF5 = 0xF5,
     HEROHeroCharacter = 0xF6,
     Ratchet = 0xF7,
+    Class_0xF8 = 0xF8,
+    Class_0xF9 = 0xF9,
+    Class_0xFA = 0xFA,
+    Class_0xFB = 0xFB,
+    Class_0xFC = 0xFC,
+    Class_0xFD = 0xFD,
+    Class_0xFE = 0xFE,
+    Class_0xFF = 0xFF,
+    Class_0x100 = 0x100,
+    Class_0x101 = 0x101,
+    Class_0x102 = 0x102,
+    Class_0x10D = 0x10D,
+    Class_0x10E = 0x10E,
+    Class_0x10F = 0x10F,
+    Class_0x110 = 0x110,
+    Class_0x111 = 0x111,
+    Class_0x112 = 0x112,
+    Class_0x113 = 0x113,
+    Class_0x114 = 0x114,
+    Class_0x115 = 0x115,
+    Class_0x116 = 0x116,
+    Class_0x117 = 0x117,
+    Class_0x118 = 0x118,
+    Class_0x119 = 0x119,
+    Class_0x11A = 0x11A,
+    Class_0x11B = 0x11B,
+    Class_0x11C = 0x11C,
     ClueBase = 0x11D,
     ClueGravity = 0x11E,
+    Class_0x11F = 0x11F,
     ClueGrindRail = 0x120,
     ClueWind = 0x121,
     ClueLedgeGrab = 0x122,
     ClueWater = 0x123,
+    Class_0x124 = 0x124,
     ClueQuicksand = 0x125,
     ClueLava = 0x126,
     ClueFallToDeath = 0x127,
+    Class_0x128 = 0x128,
     ClueDeath = 0x129,
+    Class_0x12A = 0x12A,
+    Class_0x12B = 0x12B,
+    Class_0x12C = 0x12C,
+    Class_0x12D = 0x12D,
     ClueSwingshotEquip = 0x12E,
+    Class_0x12F = 0x12F,
     ClueHudMap = 0x130,
+    Class_0x131 = 0x131,
+    Class_0x132 = 0x132,
+    Class_0x133 = 0x133,
+    Class_0x134 = 0x134,
+    Class_0x136 = 0x136,
+    Class_0x137 = 0x137,
+    Class_0x138 = 0x138,
+    Class_0x139 = 0x139,
     AlarmController = 0x13A,
+    Class_0x13B = 0x13B,
+    Class_0x13C = 0x13C,
+    Class_0x13D = 0x13D,
+    Class_0x13E = 0x13E,
+    Class_0x13F = 0x13F,
+    Class_0x140 = 0x140,
     Class_0x141 = 0x141,
+    Class_0x142 = 0x142,
+    Class_0x144 = 0x144,
+    Class_0x145 = 0x145,
+    Class_0x147 = 0x147,
     Class_0x148 = 0x148,
+    Class_0x149 = 0x149,
     Class_0x14A = 0x14A,
+    Class_0x14B = 0x14B,
+    Class_0x14C = 0x14C,
+    Class_0x14D = 0x14D,
+    Class_0x14E = 0x14E,
+    Class_0x14F = 0x14F,
+    Class_0x150 = 0x150,
+    Class_0x151 = 0x151,
+    Class_0x152 = 0x152,
+    Class_0x153 = 0x153,
     WeaponBase = 0x154,
+    Class_0x157 = 0x157,
+    Class_0x15A = 0x15A,
+    Class_0x15B = 0x15B,
     SimpleAnimated = 0x15C,
+    Class_0x15D = 0x15D,
+    Class_0x15E = 0x15E,
+    Class_0x15F = 0x15F,
     CharacterBase = 0x160,
+    Class_0x16F = 0x16F,
+    Class_0x170 = 0x170,
     EnemyBattlefieldController = 0x171,
+    Class_0x172 = 0x172,
     EnemyFirepointController = 0x173,
+    Class_0x174 = 0x174,
+    Class_0x175 = 0x175,
+    Class_0x17F = 0x17F,
+    Class_0x180 = 0x180,
     EnemyBase = 0x181,
     EnemyBurrowerBeetle = 0x182,
+    Class_0x183 = 0x183,
+    Class_0x184 = 0x184,
     RotaterBase = 0x185,
+    Class_0x186 = 0x186,
     NPCBase = 0x187,
+    Class_0x18B = 0x18B,
+    Class_0x18C = 0x18C,
+    Class_0x18D = 0x18D,
     Class_0x18E = 0x18E,
+    Class_0x190 = 0x190,
+    Class_0x191 = 0x191,
     Clank = 0x192,
+    Class_0x195 = 0x195,
     Class_0x196 = 0x196,
+    Class_0x197 = 0x197,
     Smuggler = 0x198,
+    Class_0x199 = 0x199,
     SwampFlyerWasp = 0x19A,
     MonitorBase = 0x19F,
+    Class_0x1A0 = 0x1A0,
+    Class_0x1A1 = 0x1A1,
+    Class_0x1A2 = 0x1A2,
+    Class_0x1A3 = 0x1A3,
+    Class_0x1A4 = 0x1A4,
+    Class_0x1A5 = 0x1A5,
+    Class_0x1A6 = 0x1A6,
+    Class_0x1A7 = 0x1A7,
+    Class_0x1A8 = 0x1A8,
+    Class_0x1A9 = 0x1A9,
+    Class_0x1AA = 0x1AA,
+    Class_0x1AB = 0x1AB,
+    Class_0x1AC = 0x1AC,
+    Class_0x1AD = 0x1AD,
+    Class_0x1AE = 0x1AE,
+    Class_0x1AF = 0x1AF,
+    Class_0x1B0 = 0x1B0,
+    Class_0x1B1 = 0x1B1,
+    Class_0x1B2 = 0x1B2,
+    Class_0x1B3 = 0x1B3,
+    Class_0x1B4 = 0x1B4,
+    Class_0x1B5 = 0x1B5,
+    Class_0x1B6 = 0x1B6,
+    Class_0x1B7 = 0x1B7,
+    Class_0x1B8 = 0x1B8,
+    Class_0x1B9 = 0x1B9,
+    Class_0x1BA = 0x1BA,
+    Class_0x1BB = 0x1BB,
+    Class_0x1BC = 0x1BC,
+    Class_0x1BD = 0x1BD,
+    Class_0x1BE = 0x1BE,
+    Class_0x1BF = 0x1BF,
+    Class_0x1C0 = 0x1C0,
+    Class_0x1C1 = 0x1C1,
+    Class_0x1C2 = 0x1C2,
+    Class_0x1C3 = 0x1C3,
+    Class_0x1C4 = 0x1C4,
+    Class_0x1C5 = 0x1C5,
+    Class_0x1C6 = 0x1C6,
+    Class_0x1C7 = 0x1C7,
+    Class_0x1C8 = 0x1C8,
+    Class_0x1C9 = 0x1C9,
+    Class_0x1CA = 0x1CA,
+    Class_0x1CB = 0x1CB,
+    Class_0x1CC = 0x1CC,
+    Class_0x1CD = 0x1CD,
+    Class_0x1CE = 0x1CE,
+    Class_0x1CF = 0x1CF,
+    Class_0x1D0 = 0x1D0,
+    Class_0x1D1 = 0x1D1,
+    Class_0x1D2 = 0x1D2,
+    Class_0x1D3 = 0x1D3,
+    Class_0x1D4 = 0x1D4,
+    Class_0x1D5 = 0x1D5,
+    Class_0x1D6 = 0x1D6,
+    Class_0x1D7 = 0x1D7,
+    Class_0x1D8 = 0x1D8,
+    Class_0x1D9 = 0x1D9,
+    Class_0x1DA = 0x1DA,
+    Class_0x1DB = 0x1DB,
+    Class_0x1DC = 0x1DC,
+    Class_0x1DD = 0x1DD,
+    Class_0x1DE = 0x1DE,
+    Class_0x1DF = 0x1DF,
+    Class_0x1E0 = 0x1E0,
+    Class_0x1E1 = 0x1E1,
+    Class_0x1E2 = 0x1E2,
+    Class_0x1E3 = 0x1E3,
+    Class_0x1E4 = 0x1E4,
+    Class_0x1E5 = 0x1E5,
+    Class_0x1E6 = 0x1E6,
+    Class_0x1E7 = 0x1E7,
+    Class_0x1E8 = 0x1E8,
+    Class_0x1E9 = 0x1E9,
+    Class_0x1EA = 0x1EA,
+    Class_0x1EB = 0x1EB,
+    Class_0x1EC = 0x1EC,
+    Class_0x1ED = 0x1ED,
+    Class_0x1EE = 0x1EE,
+    Class_0x1EF = 0x1EF,
+    Class_0x1F0 = 0x1F0,
+    Class_0x1F1 = 0x1F1,
+    Class_0x1F2 = 0x1F2,
+    Class_0x1F3 = 0x1F3,
+    Class_0x1F4 = 0x1F4,
+    Class_0x1F5 = 0x1F5,
+    Class_0x1F6 = 0x1F6,
+    Class_0x1F7 = 0x1F7,
+    Class_0x1F8 = 0x1F8,
+    Class_0x1F9 = 0x1F9,
+    Class_0x1FA = 0x1FA,
     Class_0x1FD = 0x1FD,
     PlatformBase = 0x201,
     SoundEnvironment = 0x202,
+    Class_0x203 = 0x203,
+    Class_0x204 = 0x204,
+    Class_0x205 = 0x205,
+    Class_0x206 = 0x206,
+    Class_0x207 = 0x207,
+    Class_0x208 = 0x208,
+    Class_0x209 = 0x209,
+    Class_0x20A = 0x20A,
+    Class_0x20B = 0x20B,
     Class_0x20C = 0x20C,
+    Class_0x20D = 0x20D,
     Class_0x20E = 0x20E,
+    Class_0x20F = 0x20F,
     PickupGoldBolt = 0x210,
     MoveGameObjectController = 0x211,
     ButtonPressure = 0x213,
+    Class_0x214 = 0x214,
+    Class_0x215 = 0x215,
+    Class_0x218 = 0x218,
+    Class_0x219 = 0x219,
+    Class_0x21A = 0x21A,
     PickupBolt = 0x21B,
+    Class_0x21C = 0x21C,
     PlatformBuoyant = 0x21D,
+    Class_0x21E = 0x21E,
+    Class_0x21F = 0x21F,
     VendorBase = 0x220,
     VendorArmor = 0x221,
+    Class_0x222 = 0x222,
+    Class_0x223 = 0x223,
+    Class_0x224 = 0x224,
     BridgeBase = 0x225,
+    Class_0x226 = 0x226,
+    Class_0x227 = 0x227,
     CamArgFixedZoom = 0x22E,
+    Class_0x234 = 0x234,
     SpaceObjectBase = 0x238,
+    Class_0x23A = 0x23A,
+    Class_0x23B = 0x23B,
+    Class_0x23C = 0x23C,
+    Class_0x23D = 0x23D,
+    Class_0x23E = 0x23E,
+    Class_0x23F = 0x23F,
+    Class_0x240 = 0x240,
+    Class_0x242 = 0x242,
+    Class_0x244 = 0x244,
     ShotTargetBase = 0x245,
     ShotTargetSwing = 0x246,
+    Class_0x247 = 0x247,
+    Class_0x249 = 0x249,
+    Class_0x24A = 0x24A,
+    Class_0x24B = 0x24B,
     PathFollower = 0x24C,
     Taxi = 0x24D,
+    Class_0x24E = 0x24E,
+    Class_0x24F = 0x24F,
+    Class_0x251 = 0x251,
+    Class_0x252 = 0x252,
+    Class_0x253 = 0x253,
+    Class_0x255 = 0x255,
+    Class_0x256 = 0x256,
+    Class_0x257 = 0x257,
+    Class_0x258 = 0x258,
+    Class_0x259 = 0x259,
     Class_0x25A = 0x25A,
     PlatformGrappleExtending = 0x25B,
     CamArgIndexedPath = 0x260,
+    Class_0x261 = 0x261,
+    Class_0x262 = 0x262,
     Class_0x263 = 0x263,
     Class_0x264 = 0x264,
+    Class_0x265 = 0x265,
+    Class_0x266 = 0x266,
+    Class_0x267 = 0x267,
+    Class_0x268 = 0x268,
     ArenaCrateSpawner = 0x269,
+    Class_0x26A = 0x26A,
+    Class_0x26B = 0x26B,
+    Class_0x26C = 0x26C,
+    Class_0x26D = 0x26D,
     SimpleElevator = 0x26E,
+    Class_0x271 = 0x271,
+    Class_0x272 = 0x272,
     Class_0x273 = 0x273,
+    Class_0x274 = 0x274,
+    Class_0x275 = 0x275,
+    Class_0x276 = 0x276,
+    Class_0x277 = 0x277,
+    Class_0x279 = 0x279,
+    Class_0x27A = 0x27A,
+    Class_0x27B = 0x27B,
+    Class_0x27C = 0x27C,
+    Class_0x27F = 0x27F,
+    Class_0x280 = 0x280,
+    Class_0x281 = 0x281,
+    Class_0x282 = 0x282,
+    Class_0x284 = 0x284,
+    Class_0x285 = 0x285,
+    Class_0x286 = 0x286,
     Class_0x287 = 0x287,
+    Class_0x289 = 0x289,
+    Class_0x28A = 0x28A,
+    Class_0x28C = 0x28C,
+    Class_0x28D = 0x28D,
+    Class_0x28E = 0x28E,
     AphelionShipHero = 0x28F,
     StationaryLaser = 0x290,
     BreakableCrateBase = 0x291,
     BreakableBombCrate = 0x292,
+    Class_0x295 = 0x295,
     ActorBase = 0x296,
+    Class_0x297 = 0x297,
+    Class_0x298 = 0x298,
+    Class_0x299 = 0x299,
+    Class_0x29A = 0x29A,
+    Class_0x29B = 0x29B,
+    Class_0x29D = 0x29D,
+    Class_0x2A0 = 0x2A0,
+    Class_0x2A1 = 0x2A1,
     PadBase = 0x2B6,
+    Class_0x2B8 = 0x2B8,
+    Class_0x2B9 = 0x2B9,
+    Class_0x2BA = 0x2BA,
+    Class_0x2BB = 0x2BB,
+    Class_0x2BC = 0x2BC,
+    Class_0x2BD = 0x2BD,
+    Class_0x2BE = 0x2BE,
+    Class_0x2BF = 0x2BF,
+    Class_0x2C0 = 0x2C0,
+    Class_0x2C1 = 0x2C1,
+    Class_0x2C2 = 0x2C2,
+    Class_0x2C3 = 0x2C3,
+    Class_0x2C4 = 0x2C4,
     ShotTargetHook = 0x2C5,
+    Class_0x2C6 = 0x2C6,
+    Class_0x2C7 = 0x2C7,
+    Class_0x2C8 = 0x2C8,
     AphelionZoni = 0x2C9,
+    Class_0x2CA = 0x2CA,
+    Class_0x2CB = 0x2CB,
+    Class_0x2CD = 0x2CD,
+    Class_0x2CE = 0x2CE,
+    Class_0x2CF = 0x2CF,
     CameraSwayController = 0x2D0,
+    Class_0x2D1 = 0x2D1,
     PlatformFloating = 0x2D3,
     BreakableMetalCrate = 0x2D4,
+    Class_0x2D5 = 0x2D5,
+    Class_0x2D6 = 0x2D6,
+    Class_0x2D9 = 0x2D9,
+    Class_0x2DA = 0x2DA,
+    Class_0x2DB = 0x2DB,
+    Class_0x2DD = 0x2DD,
+    Class_0x2E1 = 0x2E1,
     CamArgGravTube = 0x2E2,
+    Class_0x2E6 = 0x2E6,
     BreakableAmmoCrate = 0x2E7,
+    Class_0x2E8 = 0x2E8,
+    Class_0x2E9 = 0x2E9,
     MachineBurner = 0x2EC,
+    Class_0x2ED = 0x2ED,
+    Class_0x2EF = 0x2EF,
+    Class_0x2F2 = 0x2F2,
+    Class_0x2F3 = 0x2F3,
+    Class_0x2F5 = 0x2F5,
+    Class_0x2F6 = 0x2F6,
+    Class_0x2FA = 0x2FA,
+    Class_0x2FC = 0x2FC,
+    Class_0x2FD = 0x2FD,
+    Class_0x2FE = 0x2FE,
+    Class_0x2FF = 0x2FF,
+    Class_0x300 = 0x300,
+    Class_0x301 = 0x301,
+    Class_0x302 = 0x302,
+    Class_0x303 = 0x303,
+    Class_0x304 = 0x304,
+    Class_0x305 = 0x305,
+    Class_0x306 = 0x306,
     Class_0x308 = 0x308,
+    Class_0x309 = 0x309,
     Class_0x30C = 0x30C,
     Class_0x30D = 0x30D,
+    Class_0x30E = 0x30E,
+    Class_0x311 = 0x311,
+    Class_0x314 = 0x314,
     Class_0x315 = 0x315,
     HazardFlameColumn = 0x316,
+    Class_0x317 = 0x317,
     Class_0x318 = 0x318,
     GrindRailElectroRing = 0x319,
+    Class_0x31A = 0x31A,
+    Class_0x31B = 0x31B,
     Class_0x31C = 0x31C,
+    Class_0x31D = 0x31D,
+    Class_0x31E = 0x31E,
+    Class_0x31F = 0x31F,
+    Class_0x320 = 0x320,
+    Class_0x323 = 0x323,
+    Class_0x326 = 0x326,
+    Class_0x327 = 0x327,
+    Class_0x329 = 0x329,
+    Class_0x32E = 0x32E,
+    Class_0x330 = 0x330,
+    Class_0x331 = 0x331,
+    Class_0x332 = 0x332,
     CamArgOpeningView = 0x333,
+    Class_0x336 = 0x336,
     SimplePathFollower = 0x337,
+    Class_0x339 = 0x339,
     Class_0x33A = 0x33A,
     Class_0x33B = 0x33B,
     Class_0x33D = 0x33D,
+    Class_0x33E = 0x33E,
+    Class_0x33F = 0x33F,
+    Class_0x340 = 0x340,
+    Class_0x341 = 0x341,
+    Class_0x343 = 0x343,
+    Class_0x345 = 0x345,
+    Class_0x346 = 0x346,
+    Class_0x347 = 0x347,
+    Class_0x348 = 0x348,
+    Class_0x349 = 0x349,
+    Class_0x34A = 0x34A,
+    Class_0x34B = 0x34B,
+    Class_0x34C = 0x34C,
+    Class_0x34D = 0x34D,
     Class_0x34E = 0x34E,
+    Class_0x34F = 0x34F,
+    Class_0x350 = 0x350,
     TjAgoArenaCrowd = 0x358,
+    Class_0x359 = 0x359,
     Class_0x35B = 0x35B,
+    Class_0x35C = 0x35C,
+    Class_0x35D = 0x35D,
     CarSpawner = 0x35E,
+    Class_0x35F = 0x35F,
     CamArgFixed = 0x360,
+    Class_0x361 = 0x361,
+    Class_0x362 = 0x362,
+    Class_0x363 = 0x363,
+    Class_0x364 = 0x364,
+    Class_0x365 = 0x365,
     TurretBase = 0x366,
+    Class_0x368 = 0x368,
     SoundEmitter = 0x369,
+    Class_0x36B = 0x36B,
     Class_0x36C = 0x36C,
+    Class_0x36D = 0x36D,
+    Class_0x36E = 0x36E,
     PlatformGrappleTwoAxis = 0x36F,
+    Class_0x370 = 0x370,
     EnemyGroupController = 0x371,
+    Class_0x372 = 0x372,
     TempCollisionDisable = 0x373,
+    Class_0x376 = 0x376,
+    Class_0x377 = 0x377,
+    Class_0x379 = 0x379,
+    Class_0x37A = 0x37A,
+    Class_0x37B = 0x37B,
+    Class_0x37D = 0x37D,
+    Class_0x37E = 0x37E,
+    Class_0x37F = 0x37F,
+    Class_0x380 = 0x380,
     PlatformBoltCrank = 0x384,
+    Class_0x385 = 0x385,
+    Class_0x386 = 0x386,
     ShakingPlant = 0x388,
+    Class_0x389 = 0x389,
+    Class_0x38D = 0x38D,
+    Class_0x38F = 0x38F,
+    Class_0x390 = 0x390,
     SimpleMotion = 0x391,
+    Class_0x392 = 0x392,
+    Class_0x393 = 0x393,
+    Class_0x394 = 0x394,
+    Class_0x396 = 0x396,
+    Class_0x397 = 0x397,
+    Class_0x399 = 0x399,
+    Class_0x39E = 0x39E,
+    Class_0x39F = 0x39F,
+    Class_0x3A3 = 0x3A3,
+    Class_0x3A4 = 0x3A4,
+    Class_0x3A5 = 0x3A5,
+    Class_0x3A6 = 0x3A6,
     PromptTeleporter = 0x3A7,
+    Class_0x3A8 = 0x3A8,
+    Class_0x3A9 = 0x3A9,
+    Class_0x3AA = 0x3AA,
+    Class_0x3AB = 0x3AB,
+    Class_0x3AC = 0x3AC,
+    Class_0x3AD = 0x3AD,
+    Class_0x3AF = 0x3AF,
     PadFling = 0x3B0,
     SpawnerBase = 0x3B1,
     VendorWeapon = 0x3B2,
+    Class_0x3B3 = 0x3B3,
+    Class_0x3B4 = 0x3B4,
+    Class_0x3B5 = 0x3B5,
+    Class_0x3B7 = 0x3B7,
     Class_0x3B8 = 0x3B8,
     DoorSlide = 0x3BB,
+    Class_0x3BD = 0x3BD,
+    Class_0x3BF = 0x3BF,
     Class_0x3C0 = 0x3C0,
+    Class_0x3C1 = 0x3C1,
+    Class_0x3C3 = 0x3C3,
+    Class_0x3C5 = 0x3C5,
+    Class_0x3C7 = 0x3C7,
     DropShipBase = 0x3C8,
+    Class_0x3CA = 0x3CA,
     SwingCam = 0x3CC,
     ShotTargetHang = 0x3CD,
+    Class_0x3CF = 0x3CF,
     FxController = 0x3D0,
+    Class_0x3D1 = 0x3D1,
+    Class_0x3D2 = 0x3D2,
+    Class_0x3D3 = 0x3D3,
+    Class_0x3D4 = 0x3D4,
+    Class_0x3D5 = 0x3D5,
+    Class_0x3D6 = 0x3D6,
+    Class_0x3D7 = 0x3D7,
+    Class_0x3D8 = 0x3D8,
+    Class_0x3D9 = 0x3D9,
+    Class_0x3DB = 0x3DB,
+    Class_0x3DC = 0x3DC,
+    Class_0x3DD = 0x3DD,
+    Class_0x3DF = 0x3DF,
+    Class_0x3E0 = 0x3E0,
+    Class_0x3E1 = 0x3E1,
+    Class_0x3E2 = 0x3E2,
+    Class_0x3E3 = 0x3E3,
+    Class_0x3E4 = 0x3E4,
+    Class_0x3E5 = 0x3E5,
+    Class_0x3E6 = 0x3E6,
     PhysicsObject = 0x3E7,
+    Class_0x3EA = 0x3EA,
+    Class_0x3EB = 0x3EB,
+    Class_0x3EC = 0x3EC,
     PlatformMoving = 0x3ED,
     WeatherController = 0x3EF,
+    Class_0x3F2 = 0x3F2,
+    Class_0x3F6 = 0x3F6,
+    Class_0x3F7 = 0x3F7,
+    Class_0x3F8 = 0x3F8,
+    Class_0x3F9 = 0x3F9,
+    Class_0x3FA = 0x3FA,
     PlatformGrappleSliding = 0x400,
+    Class_0x401 = 0x401,
     CamArgFixedFollow = 0x402,
+    Class_0x403 = 0x403,
     SimpleRotated = 0x404,
+    Class_0x406 = 0x406,
+    Class_0x408 = 0x408,
+    Class_0x40A = 0x40A,
+    Class_0x40B = 0x40B,
     Class_0x40C = 0x40C,
+    Class_0x40D = 0x40D,
+    Class_0x40E = 0x40E,
+    Class_0x410 = 0x410,
+    Class_0x411 = 0x411,
     Class_0x412 = 0x412,
+    Class_0x413 = 0x413,
+    Class_0x417 = 0x417,
+    Class_0x418 = 0x418,
+    Class_0x419 = 0x419,
+    Class_0x41A = 0x41A,
+    Class_0x41B = 0x41B,
+    Class_0x41C = 0x41C,
+    Class_0x41D = 0x41D,
+    Class_0x41E = 0x41E,
+    Class_0x41F = 0x41F,
+    Class_0x420 = 0x420,
+    Class_0x421 = 0x421,
+    Class_0x422 = 0x422,
+    Class_0x423 = 0x423,
     BoltCrankBase = 0x425,
     Class_0x426 = 0x426,
+    Class_0x427 = 0x427,
+    Class_0x428 = 0x428,
+    Class_0x429 = 0x429,
+    Class_0x42C = 0x42C,
+    Class_0x42D = 0x42D,
+    Class_0x42F = 0x42F,
+    Class_0x430 = 0x430,
+    Class_0x431 = 0x431,
+    Class_0x433 = 0x433,
     Class_0x435 = 0x435,
+    Class_0x436 = 0x436,
     Class_0x437 = 0x437,
+    Class_0x438 = 0x438,
+    Class_0x439 = 0x439,
     BreakableBoltCrate = 0x43B,
+    Class_0x43C = 0x43C,
+    Class_0x43D = 0x43D,
+    Class_0x43E = 0x43E,
+    Class_0x43F = 0x43F,
+    Class_0x440 = 0x440,
+    Class_0x441 = 0x441,
+    Class_0x443 = 0x443,
+    Class_0x444 = 0x444,
+    Class_0x445 = 0x445,
+    Class_0x446 = 0x446,
+    Class_0x447 = 0x447,
     Class_0x448 = 0x448,
+    Class_0x44A = 0x44A,
+    Class_0x44B = 0x44B,
     Class_0x44C = 0x44C,
+    Class_0x44D = 0x44D,
+    Class_0x450 = 0x450,
+    Class_0x451 = 0x451,
+    Class_0x452 = 0x452,
+    Class_0x453 = 0x453,
+    Class_0x454 = 0x454,
+    Class_0x459 = 0x459,
+    Class_0x45A = 0x45A,
+    Class_0x45B = 0x45B,
+    Class_0x45C = 0x45C,
+    Class_0x45D = 0x45D,
+    Class_0x45F = 0x45F,
+    Class_0x460 = 0x460,
+    Class_0x461 = 0x461,
     Class_0x462 = 0x462,
+    Class_0x463 = 0x463,
+    Class_0x464 = 0x464,
+    Class_0x465 = 0x465,
+    Class_0x466 = 0x466,
+    Class_0x46A = 0x46A,
     BreakableHealthCrate = 0x46B,
+    Class_0x46C = 0x46C,
+    Class_0x46D = 0x46D,
+    Class_0x46E = 0x46E,
+    Class_0x46F = 0x46F,
     PlatformGrappleSpring = 0x470,
+    Class_0x471 = 0x471,
     VerticalFogController = 0x472,
     RotaterConstant = 0x474,
+    Class_0x475 = 0x475,
+    Class_0x476 = 0x476,
     Class_0x477 = 0x477,
+    Class_0x478 = 0x478,
+    Class_0x479 = 0x479,
+    Class_0x47B = 0x47B,
+    Class_0x47C = 0x47C,
+    Class_0x47D = 0x47D,
+    Class_0x47E = 0x47E,
+    Class_0x480 = 0x480,
+    Class_0x481 = 0x481,
+    Class_0x483 = 0x483,
+    Class_0x484 = 0x484,
+    Class_0x487 = 0x487,
+    Class_0x488 = 0x488,
+    Class_0x48A = 0x48A,
+    Class_0x48C = 0x48C,
+    Class_0x48D = 0x48D,
+    Class_0x48E = 0x48E,
+    Class_0x48F = 0x48F,
     Class_0x490 = 0x490,
+    Class_0x491 = 0x491,
+    Class_0x492 = 0x492,
     Class_0x493 = 0x493,
+    Class_0x494 = 0x494,
+    Class_0x497 = 0x497,
     Class_0x498 = 0x498,
+    Class_0x49D = 0x49D,
+    Class_0x49E = 0x49E,
+    Class_0x49F = 0x49F,
+    Class_0x4A0 = 0x4A0,
+    Class_0x4A1 = 0x4A1,
+    Class_0x4A2 = 0x4A2,
+    Class_0x4A3 = 0x4A3,
+    Class_0x4A4 = 0x4A4,
+    Class_0x4A5 = 0x4A5,
+    Class_0x4A6 = 0x4A6,
+    Class_0x4A7 = 0x4A7,
+    Class_0x4A8 = 0x4A8,
+    Class_0x4A9 = 0x4A9,
+    Class_0x4AA = 0x4AA,
+    Class_0x4AC = 0x4AC,
+    Class_0x4AD = 0x4AD,
+    Class_0x4AE = 0x4AE,
+    Class_0x4AF = 0x4AF,
+    Class_0x4B0 = 0x4B0,
+    Class_0x4B1 = 0x4B1,
+    Class_0x4B2 = 0x4B2,
+    Class_0x4B3 = 0x4B3,
+    Class_0x4B4 = 0x4B4,
+    Class_0x4B5 = 0x4B5,
+    Class_0x4B6 = 0x4B6,
+    Class_0x4B7 = 0x4B7,
+    Class_0x4B8 = 0x4B8,
+    Class_0x4B9 = 0x4B9,
+    Class_0x4BA = 0x4BA,
+    Class_0x4BB = 0x4BB,
     SpaceMoon = 0x4BC,
+    Class_0x4BD = 0x4BD,
     SpinnerBot = 0x4BF,
+    Class_0x4C0 = 0x4C0,
     SpacePlanet = 0x4C2,
     SpaceNPC = 0x4C4,
+    Class_0x4C6 = 0x4C6,
     Azimuth = 0x4C7,
+    Class_0x4C8 = 0x4C8,
+    Class_0x4C9 = 0x4C9,
+    Class_0x4CA = 0x4CA,
+    Class_0x4CB = 0x4CB,
+    Class_0x4CC = 0x4CC,
+    Class_0x4CD = 0x4CD,
+    Class_0x4CE = 0x4CE,
+    Class_0x4CF = 0x4CF,
+    Class_0x4D0 = 0x4D0,
+    Class_0x4D1 = 0x4D1,
+    Class_0x4D2 = 0x4D2,
     NavClueNavPoint = 0x4D3,
     NavClueNavNetwork = 0x4D4,
+    Class_0x4D5 = 0x4D5,
     ClueSuperSoakerFillup = 0x4D6,
+    Class_0x4D7 = 0x4D7,
+    Class_0x4D8 = 0x4D8,
     ClueFirePoint = 0x4D9,
+    Class_0x4DA = 0x4DA,
     Class_0x4DB = 0x4DB,
+    Class_0x4DD = 0x4DD,
+    Class_0x4DE = 0x4DE,
+    Class_0x4DF = 0x4DF,
     Class_0x4E0 = 0x4E0,
     AgorianWarrior = 0x4E1,
+    Class_0x4E2 = 0x4E2,
+    Class_0x4E3 = 0x4E3,
+    Class_0x4E4 = 0x4E4,
+    Class_0x4E5 = 0x4E5,
+    Class_0x4E6 = 0x4E6,
+    Class_0x4E7 = 0x4E7,
+    Class_0x4E8 = 0x4E8,
+    Class_0x4E9 = 0x4E9,
+    Class_0x4EA = 0x4EA,
+    Class_0x4EB = 0x4EB,
+    Class_0x4EC = 0x4EC,
+    Class_0x4ED = 0x4ED,
+    Class_0x4EE = 0x4EE,
     Class_0x4EF = 0x4EF,
+    Class_0x4F0 = 0x4F0,
+    Class_0x4FD = 0x4FD,
+    Class_0x4FE = 0x4FE,
+    Class_0x4FF = 0x4FF,
+    Class_0x508 = 0x508,
+    Class_0x50A = 0x50A,
+    Class_0x50B = 0x50B,
+    Class_0x50C = 0x50C,
+    Class_0x50D = 0x50D,
+    Class_0x50E = 0x50E,
+    Class_0x50F = 0x50F,
+    Class_0x510 = 0x510,
+    Class_0x511 = 0x511,
+    Class_0x512 = 0x512,
+    Class_0x513 = 0x513,
+    Class_0x514 = 0x514,
+    Class_0x515 = 0x515,
+    Class_0x517 = 0x517,
+    Class_0x518 = 0x518,
+    Class_0x519 = 0x519,
+    Class_0x51A = 0x51A,
+    Class_0x51B = 0x51B,
     Class_0x51C = 0x51C,
     KbGreatClockTimeRecordPad = 0x51E,
+    Class_0x51F = 0x51F,
+    Class_0x520 = 0x520,
     Class_0x521 = 0x521,
+    Class_0x522 = 0x522,
+    Class_0x523 = 0x523,
+    Class_0x524 = 0x524,
+    Class_0x525 = 0x525,
+    Class_0x526 = 0x526,
+    Class_0x527 = 0x527,
+    Class_0x528 = 0x528,
+    Class_0x529 = 0x529,
+    Class_0x52B = 0x52B,
+    Class_0x52C = 0x52C,
+    Class_0x52D = 0x52D,
     PlayerBase = 0x52E,
+    Class_0x52F = 0x52F,
+    Class_0x530 = 0x530,
+    Class_0x531 = 0x531,
+    Class_0x532 = 0x532,
+    Class_0x533 = 0x533,
+    Class_0x534 = 0x534,
+    Class_0x535 = 0x535,
+    Class_0x537 = 0x537,
+    Class_0x539 = 0x539,
+    Class_0x53A = 0x53A,
+    Class_0x53B = 0x53B,
+    Class_0x53C = 0x53C,
+    Class_0x53D = 0x53D,
+    Class_0x53E = 0x53E,
+    Class_0x53F = 0x53F,
     Button = 0x541,
+    Class_0x543 = 0x543,
     BurningTorch = 0x544,
     ConveyorBelt = 0x545,
+    Class_0x546 = 0x546,
+    Class_0x547 = 0x547,
     Door = 0x548,
+    Class_0x549 = 0x549,
     DoorAnimated = 0x54A,
+    Class_0x54B = 0x54B,
+    Class_0x54C = 0x54C,
     PlatformRotating = 0x54D,
     BatteryBot = 0x54E,
     Class_0x54F = 0x54F,
     Class_0x550 = 0x550,
+    Class_0x551 = 0x551,
     Class_0x552 = 0x552,
     PlatformProcedural = 0x553,
+    Class_0x554 = 0x554,
+    Class_0x555 = 0x555,
     SpaceAsteroid = 0x556,
+    Class_0x559 = 0x559,
+    Class_0x55A = 0x55A,
     AntSwarm = 0x55B,
+    Class_0x55C = 0x55C,
+    Class_0x55D = 0x55D,
+    Class_0x55E = 0x55E,
     ConveyorJunk = 0x55F,
+    Class_0x560 = 0x560,
+    Class_0x561 = 0x561,
+    Class_0x562 = 0x562,
+    Class_0x563 = 0x563,
     Class_0x564 = 0x564,
+    Class_0x565 = 0x565,
     Class_0x566 = 0x566,
+    Class_0x567 = 0x567,
+    Class_0x568 = 0x568,
     Damageable = 0x569,
     Breakable = 0x56A,
+    Class_0x56B = 0x56B,
     Class_0x56C = 0x56C,
+    Class_0x56D = 0x56D,
     Destructible = 0x56E,
+    Class_0x56F = 0x56F,
     HydroPlant = 0x570,
     Class_0x571 = 0x571,
+    Class_0x572 = 0x572,
     AmbrosiaPlant = 0x573,
     HoverbootRampKickPad = 0x577,
+    Class_0x578 = 0x578,
+    Class_0x579 = 0x579,
+    Class_0x57A = 0x57A,
+    Class_0x57B = 0x57B,
+    Class_0x57D = 0x57D,
+    Class_0x57E = 0x57E,
+    Class_0x57F = 0x57F,
+    Class_0x580 = 0x580,
+    Class_0x581 = 0x581,
+    Class_0x582 = 0x582,
+    Class_0x583 = 0x583,
+    Class_0x584 = 0x584,
+    Class_0x585 = 0x585,
     Class_0x586 = 0x586,
+    Class_0x587 = 0x587,
+    Class_0x588 = 0x588,
     PlatformGrappleWinding = 0x589,
+    Class_0x58A = 0x58A,
+    Class_0x58B = 0x58B,
+    Class_0x58C = 0x58C,
+    Class_0x58D = 0x58D,
+    Class_0x58E = 0x58E,
     AgorianBattlebot = 0x590,
     GenericPrompt = 0x591,
+    Class_0x592 = 0x592,
+    Class_0x593 = 0x593,
+    Class_0x594 = 0x594,
+    Class_0x595 = 0x595,
+    Class_0x596 = 0x596,
+    Class_0x597 = 0x597,
     LvAntSwarmSpawner = 0x598,
+    Class_0x599 = 0x599,
+    Class_0x59A = 0x59A,
+    Class_0x59B = 0x59B,
+    Class_0x59C = 0x59C,
     ClueSwarmBridge = 0x59D,
+    Class_0x59E = 0x59E,
+    Class_0x59F = 0x59F,
     PlatformGrappleAutoSpring = 0x5A0,
     Class_0x5A2 = 0x5A2,
     CustomPistol = 0x5A3,
     CustomShotgun = 0x5A4,
     Class_0x5A5 = 0x5A5,
+    Class_0x5A6 = 0x5A6,
+    Class_0x5A7 = 0x5A7,
+    Class_0x5A8 = 0x5A8,
+    Class_0x5A9 = 0x5A9,
+    Class_0x5AA = 0x5AA,
+    Class_0x5AB = 0x5AB,
     BatteryBotSocket = 0x5AC,
+    Class_0x5AD = 0x5AD,
+    Class_0x5AE = 0x5AE,
     ConveyorSmasher = 0x5AF,
     JunkTrader = 0x5B0,
+    Class_0x5B1 = 0x5B1,
+    Class_0x5B2 = 0x5B2,
+    Class_0x5B3 = 0x5B3,
+    Class_0x5B4 = 0x5B4,
+    Class_0x5B5 = 0x5B5,
+    Class_0x5B6 = 0x5B6,
     WebtacleWall = 0x5B7,
+    Class_0x5B8 = 0x5B8,
+    Class_0x5B9 = 0x5B9,
+    Class_0x5BA = 0x5BA,
+    Class_0x5BB = 0x5BB,
+    Class_0x5BC = 0x5BC,
+    Class_0x5BD = 0x5BD,
     Hydra = 0x5BE,
     Class_0x5BF = 0x5BF,
     Class_0x5C0 = 0x5C0,
+    Class_0x5C1 = 0x5C1,
+    Class_0x5C2 = 0x5C2,
+    Class_0x5C3 = 0x5C3,
+    Class_0x5C4 = 0x5C4,
+    Class_0x5C5 = 0x5C5,
     PlatformGrappleJunkDoor = 0x5C6,
+    Class_0x5C7 = 0x5C7,
+    Class_0x5C8 = 0x5C8,
+    Class_0x5C9 = 0x5C9,
+    Class_0x5CA = 0x5CA,
+    Class_0x5CB = 0x5CB,
+    Class_0x5CC = 0x5CC,
+    Class_0x5CD = 0x5CD,
+    Class_0x5CE = 0x5CE,
+    Class_0x5CF = 0x5CF,
+    Class_0x5D0 = 0x5D0,
+    Class_0x5D1 = 0x5D1,
     HoverbootBoltCrank = 0x5D2,
     Zoni = 0x5D3,
+    Class_0x5D4 = 0x5D4,
+    Class_0x5D5 = 0x5D5,
     PanelHydroid = 0x5D6,
     Class_0x5D7 = 0x5D7,
+    Class_0x5D8 = 0x5D8,
+    Class_0x5D9 = 0x5D9,
     GrindVineSeed = 0x5DA,
+    Class_0x5DB = 0x5DB,
     ClueGrindvinePatch = 0x5DC,
+    Class_0x5DD = 0x5DD,
+    Class_0x5DE = 0x5DE,
+    Class_0x5DF = 0x5DF,
     Fongoid = 0x5E0,
+    Class_0x5E1 = 0x5E1,
+    Class_0x5E2 = 0x5E2,
+    Class_0x5E3 = 0x5E3,
     DropshipAAgorian = 0x5E4,
     Class_0x5E5 = 0x5E5,
+    Class_0x5E6 = 0x5E6,
+    Class_0x5E7 = 0x5E7,
     SpawnerCannon = 0x5E8,
+    Class_0x5E9 = 0x5E9,
+    Class_0x5EA = 0x5EA,
     Class_0x5EC = 0x5EC,
     ZoniVessel = 0x5EE,
+    Class_0x5EF = 0x5EF,
+    Class_0x5F0 = 0x5F0,
     Class_0x5F1 = 0x5F1,
+    Class_0x5F2 = 0x5F2,
+    Class_0x5F3 = 0x5F3,
+    Class_0x5F4 = 0x5F4,
     GeneralShip = 0x5F5,
+    Class_0x5F6 = 0x5F6,
+    Class_0x5F7 = 0x5F7,
+    Class_0x5F8 = 0x5F8,
+    Class_0x5F9 = 0x5F9,
+    Class_0x5FA = 0x5FA,
+    Class_0x5FB = 0x5FB,
+    Class_0x5FC = 0x5FC,
+    Class_0x5FD = 0x5FD,
+    Class_0x5FE = 0x5FE,
+    Class_0x5FF = 0x5FF,
+    Class_0x600 = 0x600,
+    Class_0x601 = 0x601,
+    Class_0x602 = 0x602,
+    Class_0x603 = 0x603,
     Class_0x604 = 0x604,
+    Class_0x605 = 0x605,
+    Class_0x606 = 0x606,
     Class_0x607 = 0x607,
+    Class_0x608 = 0x608,
     FirstTBridge = 0x60A,
     CollisionSticker = 0x60B,
+    Class_0x60D = 0x60D,
     HangarTurret = 0x60E,
+    Class_0x610 = 0x610,
     Class_0x611 = 0x611,
+    Class_0x612 = 0x612,
     AgorianStrafer = 0x613,
     Class_0x614 = 0x614,
     Class_0x615 = 0x615,
     ParkingArm = 0x616,
+    Class_0x617 = 0x617,
+    Class_0x618 = 0x618,
+    Class_0x619 = 0x619,
+    Class_0x61A = 0x61A,
+    Class_0x61B = 0x61B,
     DestructibleJunkPile = 0x61C,
     Class_0x61D = 0x61D,
+    Class_0x61E = 0x61E,
     DamageDistributerVolleyInfo = 0x622,
     DamageDistributer = 0x623,
+    Class_0x624 = 0x624,
+    Class_0x625 = 0x625,
     HazardSwampGasJet = 0x626,
     Class_0x627 = 0x627,
+    Class_0x629 = 0x629,
+    Class_0x62A = 0x62A,
+    Class_0x62B = 0x62B,
+    Class_0x62C = 0x62C,
     CamArgPathTraveler = 0x62D,
+    Class_0x62E = 0x62E,
+    Class_0x62F = 0x62F,
     TbGcClankSubTilePlatform = 0x630,
     Class_0x631 = 0x631,
+    Class_0x632 = 0x632,
+    Class_0x633 = 0x633,
+    Class_0x634 = 0x634,
+    Class_0x635 = 0x635,
+    Class_0x636 = 0x636,
+    Class_0x637 = 0x637,
+    Class_0x638 = 0x638,
+    Class_0x639 = 0x639,
+    Class_0x63A = 0x63A,
     PrizedJunkPickup = 0x63D,
     MachineSawbladeHazard = 0x63F,
     Flare = 0x643,
+    Class_0x644 = 0x644,
     ConfirmPrompt = 0x645,
     Qwark = 0x646,
     DeathBeamAsteroid = 0x647,
     PlatformAnimated = 0x648,
+    Class_0x649 = 0x649,
+    Class_0x64A = 0x64A,
     Class_0x64B = 0x64B,
     Class_0x64D = 0x64D,
+    Class_0x64E = 0x64E,
+    Class_0x64F = 0x64F,
+    Class_0x650 = 0x650,
+    Class_0x651 = 0x651,
     Class_0x653 = 0x653,
+    Class_0x654 = 0x654,
+    Class_0x655 = 0x655,
+    Class_0x657 = 0x657,
+    Class_0x659 = 0x659,
+    Class_0x65A = 0x65A,
     CrankDrivenPlatform = 0x65B,
     PlanetGameC = 0x65C,
+    Class_0x65D = 0x65D,
+    Class_0x65E = 0x65E,
+    Class_0x65F = 0x65F,
+    Class_0x660 = 0x660,
+    Class_0x661 = 0x661,
+    Class_0x662 = 0x662,
+    Class_0x663 = 0x663,
+    Class_0x664 = 0x664,
     WinchCrank = 0x665,
+    Class_0x666 = 0x666,
     Class_0x667 = 0x667,
     BlasterGame = 0x668,
     QwarkDoor = 0x669,
     Blob = 0x66A,
+    Class_0x66B = 0x66B,
+    Class_0x66C = 0x66C,
+    Class_0x66D = 0x66D,
+    Class_0x66E = 0x66E,
+    Class_0x66F = 0x66F,
+    Class_0x670 = 0x670,
     Class_0x671 = 0x671,
+    Class_0x672 = 0x672,
     Class_0x674 = 0x674,
+    Class_0x675 = 0x675,
+    Class_0x676 = 0x676,
+    Class_0x677 = 0x677,
     KbGreatClockPressurePad = 0x678,
+    Class_0x679 = 0x679,
+    Class_0x67A = 0x67A,
     Class_0x67B = 0x67B,
+    Class_0x67C = 0x67C,
     SpaceDriftingObjectBase = 0x67D,
+    Class_0x67E = 0x67E,
+    Class_0x67F = 0x67F,
+    Class_0x680 = 0x680,
     Class_0x681 = 0x681,
+    Class_0x682 = 0x682,
     NPCStateGotoPoint = 0x683,
+    Class_0x684 = 0x684,
+    Class_0x685 = 0x685,
+    Class_0x686 = 0x686,
+    Class_0x687 = 0x687,
+    Class_0x688 = 0x688,
+    Class_0x689 = 0x689,
+    Class_0x68A = 0x68A,
+    Class_0x68B = 0x68B,
+    Class_0x68C = 0x68C,
+    Class_0x68D = 0x68D,
+    Class_0x68E = 0x68E,
+    Class_0x68F = 0x68F,
+    Class_0x690 = 0x690,
+    Class_0x691 = 0x691,
+    Class_0x692 = 0x692,
+    Class_0x693 = 0x693,
     Class_0x694 = 0x694,
+    Class_0x696 = 0x696,
+    Class_0x697 = 0x697,
+    Class_0x698 = 0x698,
     NefariousSwarmer = 0x699,
     NefariousTrooper = 0x69A,
+    Class_0x69B = 0x69B,
+    Class_0x69C = 0x69C,
     EnemyStateFollowTargetDebugData = 0x69D,
+    Class_0x69E = 0x69E,
     ClueAzimuthShip = 0x69F,
     AzimuthTankBStrafe = 0x6A0,
+    Class_0x6A1 = 0x6A1,
+    Class_0x6A2 = 0x6A2,
     DiceCrate = 0x6A3,
     CamoCrate = 0x6A4,
+    Class_0x6A5 = 0x6A5,
+    Class_0x6A6 = 0x6A6,
+    Class_0x6A7 = 0x6A7,
+    Class_0x6A8 = 0x6A8,
     Orvus = 0x6A9,
+    Class_0x6AB = 0x6AB,
+    Class_0x6AC = 0x6AC,
+    Class_0x6AD = 0x6AD,
+    Class_0x6AE = 0x6AE,
     GasRoomPad = 0x6AF,
+    Class_0x6B0 = 0x6B0,
+    Class_0x6B1 = 0x6B1,
     Terachnoid = 0x6B2,
+    Class_0x6B3 = 0x6B3,
+    Class_0x6B5 = 0x6B5,
+    Class_0x6B6 = 0x6B6,
+    Class_0x6B7 = 0x6B7,
+    Class_0x6B8 = 0x6B8,
+    Class_0x6B9 = 0x6B9,
+    Class_0x6BA = 0x6BA,
+    Class_0x6BB = 0x6BB,
+    Class_0x6BC = 0x6BC,
     BlobSpawner = 0x6BD,
+    Class_0x6BE = 0x6BE,
+    Class_0x6BF = 0x6BF,
     Class_0x6C0 = 0x6C0,
+    Class_0x6C1 = 0x6C1,
+    Class_0x6C2 = 0x6C2,
+    Class_0x6C3 = 0x6C3,
+    Class_0x6C4 = 0x6C4,
+    Class_0x6C5 = 0x6C5,
+    Class_0x6C6 = 0x6C6,
     SubconMiniQwark = 0x6C7,
+    Class_0x6C8 = 0x6C8,
+    Class_0x6C9 = 0x6C9,
     ClueAllyJumpspot = 0x6CA,
+    Class_0x6CB = 0x6CB,
+    Class_0x6CC = 0x6CC,
     NefariousLargeTrooper = 0x6CD,
     FongoidStaffPanel = 0x6CE,
+    Class_0x6CF = 0x6CF,
     StellarLeviathan = 0x6D0,
+    Class_0x6D1 = 0x6D1,
+    Class_0x6D2 = 0x6D2,
+    Class_0x6D3 = 0x6D3,
     TimedFloatingPlatform = 0x6D4,
     SoakerRefillTank = 0x6D5,
+    Class_0x6D6 = 0x6D6,
     VacuumPadTransportTube = 0x6D7,
+    Class_0x6D8 = 0x6D8,
+    Class_0x6D9 = 0x6D9,
+    Class_0x6DA = 0x6DA,
     ZolarBridgeChunks = 0x6DC,
+    Class_0x6DD = 0x6DD,
+    Class_0x6DF = 0x6DF,
     NefariousDropship = 0x6E0,
+    Class_0x6E1 = 0x6E1,
     SpaceAsteroidField = 0x6E3,
     Sigmund = 0x6E7,
     HbsBoss = 0x6E8,
+    Class_0x6E9 = 0x6E9,
+    Class_0x6EA = 0x6EA,
+    Class_0x6EB = 0x6EB,
+    Class_0x6EC = 0x6EC,
     GalactonFirst = 0x6ED,
+    Class_0x6EE = 0x6EE,
+    Class_0x6EF = 0x6EF,
+    Class_0x6F0 = 0x6F0,
+    Class_0x6F1 = 0x6F1,
+    Class_0x6F2 = 0x6F2,
+    Class_0x6F3 = 0x6F3,
+    Class_0x6F4 = 0x6F4,
+    Class_0x6F5 = 0x6F5,
     Class_0x6F6 = 0x6F6,
+    Class_0x6F7 = 0x6F7,
+    Class_0x6F8 = 0x6F8,
+    Class_0x6F9 = 0x6F9,
     VersaBolt = 0x6FC,
+    Class_0x6FD = 0x6FD,
+    Class_0x6FE = 0x6FE,
+    Class_0x6FF = 0x6FF,
+    Class_0x700 = 0x700,
+    Class_0x701 = 0x701,
+    Class_0x702 = 0x702,
+    Class_0x703 = 0x703,
+    Class_0x704 = 0x704,
+    Class_0x705 = 0x705,
     ArmorPad = 0x706,
+    Class_0x707 = 0x707,
     TbGCRingA = 0x708,
+    Class_0x709 = 0x709,
+    Class_0x70B = 0x70B,
     AxiomCargo = 0x70D,
+    Class_0x70E = 0x70E,
     Class_0x70F = 0x70F,
+    Class_0x710 = 0x710,
+    Class_0x711 = 0x711,
+    Class_0x712 = 0x712,
     Zapper = 0x713,
     SpaceAttackController = 0x714,
+    Class_0x715 = 0x715,
     CustomWeaponPartPickup = 0x719,
     RotatingMagbootLaserEmitters = 0x71A,
+    Class_0x71E = 0x71E,
+    Class_0x71F = 0x71F,
     SrGreatClockElevatorStandard = 0x720,
+    Class_0x721 = 0x721,
     Class_0x722 = 0x722,
+    Class_0x723 = 0x723,
+    Class_0x724 = 0x724,
+    Class_0x725 = 0x725,
+    Class_0x726 = 0x726,
+    Class_0x727 = 0x727,
+    Class_0x728 = 0x728,
+    Class_0x72A = 0x72A,
     PoisonFog = 0x72B,
     LandingPadBeam = 0x72C,
+    Class_0x72D = 0x72D,
+    Class_0x72F = 0x72F,
     ATarget = 0x730,
+    Class_0x731 = 0x731,
+    Class_0x732 = 0x732,
+    Class_0x733 = 0x733,
+    Class_0x734 = 0x734,
+    Class_0x735 = 0x735,
+    Class_0x736 = 0x736,
+    Class_0x737 = 0x737,
+    Class_0x738 = 0x738,
     OccularScanner = 0x739,
+    Class_0x73A = 0x73A,
     ElectricArcMaster = 0x73B,
+    Class_0x73C = 0x73C,
     WaterTowerA = 0x73D,
+    Class_0x73E = 0x73E,
     Class_0x73F = 0x73F,
     PingPongGearsMachine = 0x740,
     KbGcPowerCordStraightM = 0x741,
+    Class_0x742 = 0x742,
+    Class_0x743 = 0x743,
     PuzzleFancyDoor = 0x744,
     LawrenceHolo = 0x745,
     Class_0x746 = 0x746,
     Class_0x747 = 0x747,
+    Class_0x748 = 0x748,
     BossTrooper = 0x749,
+    Class_0x74A = 0x74A,
     Class_0x74B = 0x74B,
     TumblerPuzzle = 0x74C,
     SwarmBlock = 0x74D,
+    Class_0x74E = 0x74E,
+    Class_0x74F = 0x74F,
+    Class_0x750 = 0x750,
     Class_0x751 = 0x751,
+    Class_0x752 = 0x752,
     Class_0x753 = 0x753,
+    Class_0x754 = 0x754,
+    Class_0x755 = 0x755,
+    Class_0x756 = 0x756,
     DerelictShip = 0x757,
+    Class_0x758 = 0x758,
+    Class_0x759 = 0x759,
+    Class_0x75A = 0x75A,
+    Class_0x75B = 0x75B,
+    Class_0x75C = 0x75C,
     SpaceAttackControllerAgorian = 0x75D,
     SpaceAttackControllerNefarious = 0x75E,
     SpaceDefenseSatellite = 0x75F,
     Class_0x760 = 0x760,
+    Class_0x761 = 0x761,
     JnAxmPlanterBreakable = 0x762,
+    Class_0x763 = 0x763,
+    Class_0x764 = 0x764,
     VorselonsShip = 0x765,
+    Class_0x766 = 0x766,
+    Class_0x767 = 0x767,
+    Class_0x768 = 0x768,
+    Class_0x769 = 0x769,
+    Class_0x76A = 0x76A,
+    Class_0x76B = 0x76B,
+    Class_0x76C = 0x76C,
     SpaceShockwaveMine = 0x76D,
     Class_0x76E = 0x76E,
+    Class_0x772 = 0x772,
     ClueHBSAmbientMovement = 0x773,
     ClueHBSBounce = 0x774,
     HsbAmbient = 0x775,
+    Class_0x776 = 0x776,
+    Class_0x777 = 0x777,
+    Class_0x778 = 0x778,
+    Class_0x779 = 0x779,
+    Class_0x77A = 0x77A,
     BossAzimuth = 0x77B,
+    Class_0x77C = 0x77C,
+    Class_0x77D = 0x77D,
+    Class_0x77F = 0x77F,
+    Class_0x780 = 0x780,
+    Class_0x786 = 0x786,
+    Class_0x787 = 0x787,
     BossCassy = 0x788,
     CamGcbSubconPuzzleChamButton = 0x789,
+    Class_0x78B = 0x78B,
+    Class_0x78C = 0x78C,
+    Class_0x78D = 0x78D,
+    Class_0x78E = 0x78E,
     TbGcClankSubZoniScreen = 0x78F,
     GcbSubconTube = 0x790,
+    Class_0x791 = 0x791,
+    Class_0x792 = 0x792,
+    Class_0x793 = 0x793,
+    Class_0x794 = 0x794,
+    Class_0x795 = 0x795,
     SpaceMissionShip = 0x796,
+    Class_0x797 = 0x797,
+    Class_0x798 = 0x798,
+    Class_0x799 = 0x799,
+    Class_0x79A = 0x79A,
     KbGcFixableSconceB = 0x79B,
     SigmundSquawkBox = 0x79C,
     Class_0x79D = 0x79D,
     DialogueFongoidPast = 0x79E,
+    Class_0x79F = 0x79F,
+    Class_0x7A0 = 0x7A0,
+    Class_0x7A2 = 0x7A2,
     HangarChunk = 0x7A3,
+    Class_0x7A4 = 0x7A4,
     SpaceJumpingFireball = 0x7A5,
+    Class_0x7A6 = 0x7A6,
+    Class_0x7A7 = 0x7A7,
+    Class_0x7A8 = 0x7A8,
+    Class_0x7A9 = 0x7A9,
+    Class_0x7AA = 0x7AA,
     Class_0x7AB = 0x7AB,
+    Class_0x7AC = 0x7AC,
+    Class_0x7AD = 0x7AD,
+    Class_0x7AE = 0x7AE,
+    Class_0x7AF = 0x7AF,
     KbGcPlatformGunHazard = 0x7B0,
+    Class_0x7B1 = 0x7B1,
+    Class_0x7B2 = 0x7B2,
+    Class_0x7B3 = 0x7B3,
+    Class_0x7B4 = 0x7B4,
+    Class_0x7B5 = 0x7B5,
+    Class_0x7B6 = 0x7B6,
+    Class_0x7B7 = 0x7B7,
+    Class_0x7B8 = 0x7B8,
+    Class_0x7B9 = 0x7B9,
     SpaceComet = 0x7BB,
     Class_0x7BC = 0x7BC,
     Class_0x7BD = 0x7BD,
@@ -450,74 +1710,311 @@ enum class ClassNumber : std::uint32_t {
     BossNefarious = 0x7BF,
     BossShipInSpace = 0x7C0,
     Class_0x7C1 = 0x7C1,
+    Class_0x7C2 = 0x7C2,
+    Class_0x7C3 = 0x7C3,
+    Class_0x7C4 = 0x7C4,
+    Class_0x7C5 = 0x7C5,
+    Class_0x7C6 = 0x7C6,
+    Class_0x7C7 = 0x7C7,
+    Class_0x7C8 = 0x7C8,
+    Class_0x7C9 = 0x7C9,
+    Class_0x7CA = 0x7CA,
+    Class_0x7CB = 0x7CB,
+    Class_0x7CC = 0x7CC,
+    Class_0x7CD = 0x7CD,
+    Class_0x7CE = 0x7CE,
+    Class_0x7D0 = 0x7D0,
+    Class_0x7D1 = 0x7D1,
+    Class_0x7D2 = 0x7D2,
+    Class_0x7D3 = 0x7D3,
+    Class_0x7D4 = 0x7D4,
+    Class_0x7D5 = 0x7D5,
+    Class_0x7D6 = 0x7D6,
+    Class_0x7D7 = 0x7D7,
+    Class_0x7D8 = 0x7D8,
+    Class_0x7D9 = 0x7D9,
+    Class_0x7DA = 0x7DA,
+    Class_0x7DB = 0x7DB,
+    Class_0x7DC = 0x7DC,
+    Class_0x7DD = 0x7DD,
+    Class_0x7DE = 0x7DE,
+    Class_0x7DF = 0x7DF,
+    Class_0x7E0 = 0x7E0,
+    Class_0x7E1 = 0x7E1,
     Class_0x7E2 = 0x7E2,
     TimePortal = 0x7E3,
+    Class_0x7E4 = 0x7E4,
     Class_0x7E5 = 0x7E5,
+    Class_0x7E6 = 0x7E6,
+    Class_0x7E7 = 0x7E7,
+    Class_0x7E8 = 0x7E8,
     BombEmitter = 0x7E9,
+    Class_0x7EA = 0x7EA,
     TjValBombPlateC = 0x7EB,
     MlTombliForceFieldEmitter = 0x7ED,
+    Class_0x7EE = 0x7EE,
+    Class_0x7EF = 0x7EF,
+    Class_0x7F0 = 0x7F0,
+    Class_0x7F1 = 0x7F1,
+    Class_0x7F2 = 0x7F2,
     TjValFloorRingC = 0x7F3,
     BreakingFloor = 0x7F4,
+    Class_0x7F5 = 0x7F5,
+    Class_0x7F6 = 0x7F6,
+    Class_0x7F7 = 0x7F7,
     TimeSlowController = 0x7F8,
+    Class_0x7F9 = 0x7F9,
+    Class_0x7FA = 0x7FA,
+    Class_0x7FB = 0x7FB,
     Class_0x7FC = 0x7FC,
+    Class_0x7FD = 0x7FD,
+    Class_0x7FE = 0x7FE,
+    Class_0x7FF = 0x7FF,
     SecurityModule = 0x800,
+    Class_0x801 = 0x801,
     Class_0x802 = 0x802,
+    Class_0x803 = 0x803,
     OrvusStaffChamber = 0x804,
+    Class_0x805 = 0x805,
     OrvusStaffPickup = 0x806,
+    Class_0x807 = 0x807,
+    Class_0x808 = 0x808,
+    Class_0x809 = 0x809,
+    Class_0x80A = 0x80A,
     TbGimlickGrindvineSpikeMoby = 0x80B,
+    Class_0x80C = 0x80C,
+    Class_0x80D = 0x80D,
+    Class_0x80E = 0x80E,
+    Class_0x80F = 0x80F,
     LargeBreakableCrate = 0x810,
     PollenPlant = 0x811,
+    Class_0x812 = 0x812,
     CombatModifierExplodingBarrel = 0x813,
     RedMistTank = 0x814,
     DeathBeamTurret = 0x815,
     Blueprint = 0x816,
+    Class_0x817 = 0x817,
     LagoonBird = 0x818,
+    Class_0x81A = 0x81A,
+    Class_0x81B = 0x81B,
+    Class_0x81C = 0x81C,
     SpaceAttackControllerValkyrie = 0x81D,
+    Class_0x81E = 0x81E,
+    Class_0x81F = 0x81F,
+    Class_0x820 = 0x820,
+    Class_0x821 = 0x821,
+    Class_0x822 = 0x822,
+    Class_0x823 = 0x823,
     OrvusDoor = 0x824,
+    Class_0x825 = 0x825,
+    Class_0x826 = 0x826,
+    Class_0x827 = 0x827,
+    Class_0x828 = 0x828,
     ZfGearHazard = 0x829,
+    Class_0x82A = 0x82A,
+    Class_0x82B = 0x82B,
+    Class_0x82C = 0x82C,
+    Class_0x82F = 0x82F,
     Class_0x830 = 0x830,
+    Class_0x831 = 0x831,
+    Class_0x832 = 0x832,
+    Class_0x833 = 0x833,
     Lawrence = 0x834,
+    Class_0x835 = 0x835,
     GccClankBooth = 0x836,
     Emitter = 0x837,
+    Class_0x838 = 0x838,
+    Class_0x839 = 0x839,
+    Class_0x83A = 0x83A,
+    Class_0x83B = 0x83B,
+    Class_0x83C = 0x83C,
+    Class_0x83D = 0x83D,
+    Class_0x83E = 0x83E,
     GrindvineTree = 0x83F,
+    Class_0x840 = 0x840,
+    Class_0x841 = 0x841,
     SpaceFlotsam = 0x842,
+    Class_0x843 = 0x843,
+    Class_0x844 = 0x844,
     SrGcBossGlassOuter = 0x845,
+    Class_0x846 = 0x846,
+    Class_0x847 = 0x847,
+    Class_0x848 = 0x848,
+    Class_0x849 = 0x849,
+    Class_0x84A = 0x84A,
     TestAzMonitor = 0x84B,
+    Class_0x84C = 0x84C,
+    Class_0x84D = 0x84D,
+    Class_0x84E = 0x84E,
+    Class_0x84F = 0x84F,
+    Class_0x850 = 0x850,
+    Class_0x851 = 0x851,
+    Class_0x852 = 0x852,
+    Class_0x853 = 0x853,
+    Class_0x854 = 0x854,
+    Class_0x855 = 0x855,
+    Class_0x856 = 0x856,
     Class_0x857 = 0x857,
     CrashFire = 0x858,
     Class_0x859 = 0x859,
     Class_0x85A = 0x85A,
     ClueNoLedgeGrab = 0x85B,
+    Class_0x85C = 0x85C,
     KbGcCPedestalA = 0x85D,
     LowerTower = 0x85E,
+    Class_0x85F = 0x85F,
     ClueDuncanHoverbootHack = 0x860,
+    Class_0x862 = 0x862,
     BurnerPlatform = 0x863,
+    Class_0x864 = 0x864,
+    Class_0x865 = 0x865,
+    Class_0x866 = 0x866,
+    Class_0x867 = 0x867,
+    Class_0x868 = 0x868,
     RatchetRcfSimple = 0x869,
+    Class_0x86A = 0x86A,
     DcsGalactonTeaseGalacton = 0x86B,
+    Class_0x86C = 0x86C,
+    Class_0x86D = 0x86D,
     SrGcMnemonicChamberLowerArmBroken = 0x86E,
     NefariousSecurityCard = 0x86F,
+    Class_0x870 = 0x870,
+    Class_0x872 = 0x872,
+    Class_0x873 = 0x873,
     CassyNpcTrap = 0x874,
+    Class_0x875 = 0x875,
+    Class_0x876 = 0x876,
+    Class_0x877 = 0x877,
+    Class_0x878 = 0x878,
+    Class_0x879 = 0x879,
+    Class_0x87A = 0x87A,
     NefTrooperPingpong = 0x87B,
+    Class_0x87C = 0x87C,
+    Class_0x87D = 0x87D,
+    Class_0x87E = 0x87E,
+    Class_0x87F = 0x87F,
+    Class_0x880 = 0x880,
     MoonHillCrater = 0x882,
     Planter = 0x883,
+    Class_0x884 = 0x884,
     Fishnet = 0x885,
+    Class_0x886 = 0x886,
+    Class_0x887 = 0x887,
+    Class_0x888 = 0x888,
+    Class_0x889 = 0x889,
     ForcefieldDoors = 0x88A,
+    Class_0x88B = 0x88B,
+    Class_0x88C = 0x88C,
+    Class_0x88D = 0x88D,
+    Class_0x88E = 0x88E,
+    Class_0x88F = 0x88F,
+    Class_0x890 = 0x890,
+    Class_0x891 = 0x891,
+    Class_0x892 = 0x892,
     SecurityPlatform = 0x893,
+    Class_0x894 = 0x894,
+    Class_0x895 = 0x895,
+    Class_0x896 = 0x896,
     SimpleIdleCharacter = 0x897,
+    Class_0x898 = 0x898,
     AgorianSatelliteChampionShip = 0x899,
     SpaceValkyrieBossLibra = 0x89A,
     SpaceValkyrieBossCarina = 0x89B,
+    Class_0x89C = 0x89C,
+    Class_0x89D = 0x89D,
+    Class_0x89E = 0x89E,
     Class_0x89F = 0x89F,
+    Class_0x8A0 = 0x8A0,
+    Class_0x8A1 = 0x8A1,
     PaSpeaker = 0x8A2,
     NavClueAzimuthBackstab = 0x8A3,
+    Class_0x8A4 = 0x8A4,
     BucketOfWinTimePuzzle = 0x8A5,
+    Class_0x8A6 = 0x8A6,
+    Class_0x8A7 = 0x8A7,
     SpaceBillboard = 0x8A8,
     InfoController = 0x8A9,
+    Class_0x8AA = 0x8AA,
+    Class_0x8AB = 0x8AB,
+    Class_0x8AC = 0x8AC,
+    Class_0x8AD = 0x8AD,
+    Class_0x8AE = 0x8AE,
+    Class_0x8AF = 0x8AF,
+    Class_0x8B0 = 0x8B0,
+    Class_0x8B1 = 0x8B1,
+    Class_0x8B2 = 0x8B2,
+    Class_0x8B3 = 0x8B3,
+    Class_0x8B4 = 0x8B4,
+    Class_0x8B5 = 0x8B5,
     ClueNoWater = 0x8B6,
+    Class_0x8B7 = 0x8B7,
     ControllerNefariousDisguise = 0x8B8,
     LightningPillar = 0x8B9,
+    Class_0x8BA = 0x8BA,
+    Class_0x8BB = 0x8BB,
+    Class_0x8BC = 0x8BC,
+    Class_0x8BD = 0x8BD,
     SpaceMissionNPC = 0x8BE,
 };
+
+/// Class 0x0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x0;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x0Settings, unk) == 0x0, "Class_0x0Settings::unk");
+static_assert(sizeof(Class_0x0Settings) == 0x14, "Class_0x0Settings size");
+
+/// Class 0x1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x1Settings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1Settings, unk) == 0x14, "Class_0x1Settings::unk");
+static_assert(sizeof(Class_0x1Settings) == 0x18, "Class_0x1Settings size");
+
+/// Class 0x2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x1.
+struct Class_0x2Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2;
+    using Parent = Class_0x1Settings;
+
+};
+static_assert(sizeof(Class_0x2Settings) == 0x18, "Class_0x2Settings size");
+
+/// Class 0x3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x3Settings, unk) == 0x0, "Class_0x3Settings::unk");
+static_assert(sizeof(Class_0x3Settings) == 0xC, "Class_0x3Settings size");
+
+/// Class 0x4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x4Settings, unk) == 0x0, "Class_0x4Settings::unk");
+static_assert(sizeof(Class_0x4Settings) == 0x1, "Class_0x4Settings size");
+
+/// Class 0x5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x5Settings, unk) == 0x0, "Class_0x5Settings::unk");
+static_assert(sizeof(Class_0x5Settings) == 0x8, "Class_0x5Settings size");
 
 /// Class 0x6 "IGG_GameObjectUpdate", no parent.
 struct IGGGameObjectUpdateSettings {
@@ -530,6 +2027,534 @@ struct IGGGameObjectUpdateSettings {
 };
 static_assert(offsetof(IGGGameObjectUpdateSettings, classNumber) == 0x4, "IGGGameObjectUpdateSettings::classNumber");
 static_assert(sizeof(IGGGameObjectUpdateSettings) == 0x8, "IGGGameObjectUpdateSettings size");
+
+/// Class 0x7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x5.
+struct Class_0x7Settings : Class_0x5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7;
+    using Parent = Class_0x5Settings;
+
+};
+static_assert(sizeof(Class_0x7Settings) == 0x8, "Class_0x7Settings size");
+
+/// Class 0x8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x8Settings, unk) == 0x0, "Class_0x8Settings::unk");
+static_assert(sizeof(Class_0x8Settings) == 0x50, "Class_0x8Settings size");
+
+/// Class 0x9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x9;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x9Settings, unk) == 0x0, "Class_0x9Settings::unk");
+static_assert(sizeof(Class_0x9Settings) == 0x10, "Class_0x9Settings size");
+
+/// Class 0xA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0xASettings {
+    static constexpr std::uint32_t kClassNumber = 0xA;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0xASettings, unk) == 0x0, "Class_0xASettings::unk");
+static_assert(sizeof(Class_0xASettings) == 0x50, "Class_0xASettings size");
+
+/// Class 0xB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0xA.
+struct Class_0xBSettings : Class_0xASettings {
+    static constexpr std::uint32_t kClassNumber = 0xB;
+    using Parent = Class_0xASettings;
+
+    /// Not understood yet: bytes 0x50 to 0xA0.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0xBSettings, unk) == 0x50, "Class_0xBSettings::unk");
+static_assert(sizeof(Class_0xBSettings) == 0xA0, "Class_0xBSettings size");
+
+/// Class 0xC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0xCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xC;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0xCSettings, unk) == 0x0, "Class_0xCSettings::unk");
+static_assert(sizeof(Class_0xCSettings) == 0x1C, "Class_0xCSettings size");
+
+/// Class 0xD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xDSettings {
+    static constexpr std::uint32_t kClassNumber = 0xD;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xDSettings, unk) == 0x0, "Class_0xDSettings::unk");
+static_assert(sizeof(Class_0xDSettings) == 0x10, "Class_0xDSettings size");
+
+/// Class 0xE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xESettings {
+    static constexpr std::uint32_t kClassNumber = 0xE;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xESettings, unk) == 0x0, "Class_0xESettings::unk");
+static_assert(sizeof(Class_0xESettings) == 0x8, "Class_0xESettings size");
+
+/// Class 0xF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xFSettings {
+    static constexpr std::uint32_t kClassNumber = 0xF;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xFSettings, unk) == 0x0, "Class_0xFSettings::unk");
+static_assert(sizeof(Class_0xFSettings) == 0x10, "Class_0xFSettings size");
+
+/// Class 0x10, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x10Settings {
+    static constexpr std::uint32_t kClassNumber = 0x10;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x10Settings, unk) == 0x0, "Class_0x10Settings::unk");
+static_assert(sizeof(Class_0x10Settings) == 0x4, "Class_0x10Settings size");
+
+/// Class 0x11, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x11Settings {
+    static constexpr std::uint32_t kClassNumber = 0x11;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x11Settings, unk) == 0x0, "Class_0x11Settings::unk");
+static_assert(sizeof(Class_0x11Settings) == 0x4, "Class_0x11Settings size");
+
+/// Class 0x13, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x13Settings {
+    static constexpr std::uint32_t kClassNumber = 0x13;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x13Settings, unk) == 0x0, "Class_0x13Settings::unk");
+static_assert(sizeof(Class_0x13Settings) == 0x18, "Class_0x13Settings size");
+
+/// Class 0x14, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x14Settings {
+    static constexpr std::uint32_t kClassNumber = 0x14;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x14Settings, unk) == 0x0, "Class_0x14Settings::unk");
+static_assert(sizeof(Class_0x14Settings) == 0x8, "Class_0x14Settings size");
+
+/// Class 0x15, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x15Settings {
+    static constexpr std::uint32_t kClassNumber = 0x15;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x15Settings, unk) == 0x0, "Class_0x15Settings::unk");
+static_assert(sizeof(Class_0x15Settings) == 0x30, "Class_0x15Settings size");
+
+/// Class 0x16, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x15.
+struct Class_0x16Settings : Class_0x15Settings {
+    static constexpr std::uint32_t kClassNumber = 0x16;
+    using Parent = Class_0x15Settings;
+
+};
+static_assert(sizeof(Class_0x16Settings) == 0x30, "Class_0x16Settings size");
+
+/// Class 0x17, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x17Settings {
+    static constexpr std::uint32_t kClassNumber = 0x17;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x17Settings, unk) == 0x0, "Class_0x17Settings::unk");
+static_assert(sizeof(Class_0x17Settings) == 0x100, "Class_0x17Settings size");
+
+/// Class 0x18, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x7.
+struct Class_0x18Settings : Class_0x7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x18;
+    using Parent = Class_0x7Settings;
+
+};
+static_assert(sizeof(Class_0x18Settings) == 0x8, "Class_0x18Settings size");
+
+/// Class 0x19, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, parent 0x8.
+struct Class_0x19Settings : Class_0x8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x19;
+    using Parent = Class_0x8Settings;
+
+    /// Not understood yet: bytes 0x50 to 0x180.
+    std::uint8_t unk[0x130];
+};
+static_assert(offsetof(Class_0x19Settings, unk) == 0x50, "Class_0x19Settings::unk");
+static_assert(sizeof(Class_0x19Settings) == 0x180, "Class_0x19Settings size");
+
+/// Class 0x1A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x1ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1A;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x1ASettings, unk) == 0x0, "Class_0x1ASettings::unk");
+static_assert(sizeof(Class_0x1ASettings) == 0x50, "Class_0x1ASettings size");
+
+/// Class 0x1B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x1BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1B;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x1BSettings, unk) == 0x0, "Class_0x1BSettings::unk");
+static_assert(sizeof(Class_0x1BSettings) == 0xA0, "Class_0x1BSettings size");
+
+/// Class 0x25, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x25Settings {
+    static constexpr std::uint32_t kClassNumber = 0x25;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x25Settings, unk) == 0x0, "Class_0x25Settings::unk");
+static_assert(sizeof(Class_0x25Settings) == 0x4, "Class_0x25Settings size");
+
+/// Class 0x26, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x26;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x26Settings, unk) == 0x0, "Class_0x26Settings::unk");
+static_assert(sizeof(Class_0x26Settings) == 0x18, "Class_0x26Settings size");
+
+/// Class 0x27, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x27Settings {
+    static constexpr std::uint32_t kClassNumber = 0x27;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x27Settings, unk) == 0x0, "Class_0x27Settings::unk");
+static_assert(sizeof(Class_0x27Settings) == 0x1C, "Class_0x27Settings size");
+
+/// Class 0x28, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x28Settings {
+    static constexpr std::uint32_t kClassNumber = 0x28;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x28Settings, unk) == 0x0, "Class_0x28Settings::unk");
+static_assert(sizeof(Class_0x28Settings) == 0x20, "Class_0x28Settings size");
+
+/// Class 0x29, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x26.
+struct Class_0x29Settings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x29;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x29Settings, unk) == 0x18, "Class_0x29Settings::unk");
+static_assert(sizeof(Class_0x29Settings) == 0x30, "Class_0x29Settings size");
+
+/// Class 0x2A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4C and parent from the class table, parent 0x26.
+struct Class_0x2ASettings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2A;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x4C.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x2ASettings, unk) == 0x18, "Class_0x2ASettings::unk");
+static_assert(sizeof(Class_0x2ASettings) == 0x4C, "Class_0x2ASettings size");
+
+/// Class 0x2B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2B;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2BSettings, unk) == 0x0, "Class_0x2BSettings::unk");
+static_assert(sizeof(Class_0x2BSettings) == 0x10, "Class_0x2BSettings size");
+
+/// Class 0x2D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x2DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2D;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x2DSettings, unk) == 0x0, "Class_0x2DSettings::unk");
+static_assert(sizeof(Class_0x2DSettings) == 0x50, "Class_0x2DSettings size");
+
+/// Class 0x2E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x2E;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2ESettings, unk) == 0x0, "Class_0x2ESettings::unk");
+static_assert(sizeof(Class_0x2ESettings) == 0x10, "Class_0x2ESettings size");
+
+/// Class 0x2F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2F;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2FSettings, unk) == 0x0, "Class_0x2FSettings::unk");
+static_assert(sizeof(Class_0x2FSettings) == 0x10, "Class_0x2FSettings size");
+
+/// Class 0x30, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x30Settings {
+    static constexpr std::uint32_t kClassNumber = 0x30;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x30Settings, unk) == 0x0, "Class_0x30Settings::unk");
+static_assert(sizeof(Class_0x30Settings) == 0x10, "Class_0x30Settings size");
+
+/// Class 0x31, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x31Settings {
+    static constexpr std::uint32_t kClassNumber = 0x31;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x31Settings, unk) == 0x0, "Class_0x31Settings::unk");
+static_assert(sizeof(Class_0x31Settings) == 0x40, "Class_0x31Settings size");
+
+/// Class 0x32, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x32Settings {
+    static constexpr std::uint32_t kClassNumber = 0x32;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x32Settings, unk) == 0x0, "Class_0x32Settings::unk");
+static_assert(sizeof(Class_0x32Settings) == 0x10, "Class_0x32Settings size");
+
+/// Class 0x33, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x33Settings {
+    static constexpr std::uint32_t kClassNumber = 0x33;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x33Settings, unk) == 0x0, "Class_0x33Settings::unk");
+static_assert(sizeof(Class_0x33Settings) == 0x10, "Class_0x33Settings size");
+
+/// Class 0x34, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x34Settings {
+    static constexpr std::uint32_t kClassNumber = 0x34;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x34Settings, unk) == 0x0, "Class_0x34Settings::unk");
+static_assert(sizeof(Class_0x34Settings) == 0x10, "Class_0x34Settings size");
+
+/// Class 0x35, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x35Settings {
+    static constexpr std::uint32_t kClassNumber = 0x35;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x35Settings, unk) == 0x0, "Class_0x35Settings::unk");
+static_assert(sizeof(Class_0x35Settings) == 0x30, "Class_0x35Settings size");
+
+/// Class 0x36, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x36Settings {
+    static constexpr std::uint32_t kClassNumber = 0x36;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x36Settings, unk) == 0x0, "Class_0x36Settings::unk");
+static_assert(sizeof(Class_0x36Settings) == 0x10, "Class_0x36Settings size");
+
+/// Class 0x37, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x37Settings {
+    static constexpr std::uint32_t kClassNumber = 0x37;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x37Settings, unk) == 0x0, "Class_0x37Settings::unk");
+static_assert(sizeof(Class_0x37Settings) == 0x10, "Class_0x37Settings size");
+
+/// Class 0x38, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x38Settings {
+    static constexpr std::uint32_t kClassNumber = 0x38;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x38Settings, unk) == 0x0, "Class_0x38Settings::unk");
+static_assert(sizeof(Class_0x38Settings) == 0x10, "Class_0x38Settings size");
+
+/// Class 0x39, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x39Settings {
+    static constexpr std::uint32_t kClassNumber = 0x39;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x39Settings, unk) == 0x0, "Class_0x39Settings::unk");
+static_assert(sizeof(Class_0x39Settings) == 0x10, "Class_0x39Settings size");
+
+/// Class 0x3A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x3ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3A;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3ASettings, unk) == 0x0, "Class_0x3ASettings::unk");
+static_assert(sizeof(Class_0x3ASettings) == 0x10, "Class_0x3ASettings size");
+
+/// Class 0x3B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x3BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3B;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3BSettings, unk) == 0x0, "Class_0x3BSettings::unk");
+static_assert(sizeof(Class_0x3BSettings) == 0x10, "Class_0x3BSettings size");
+
+/// Class 0x3C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x3CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3C;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3CSettings, unk) == 0x0, "Class_0x3CSettings::unk");
+static_assert(sizeof(Class_0x3CSettings) == 0x10, "Class_0x3CSettings size");
+
+/// Class 0x3D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x3DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3D;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x3DSettings, unk) == 0x0, "Class_0x3DSettings::unk");
+static_assert(sizeof(Class_0x3DSettings) == 0x80, "Class_0x3DSettings size");
+
+/// Class 0x3E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x3ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x3E;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x3ESettings, unk) == 0x0, "Class_0x3ESettings::unk");
+static_assert(sizeof(Class_0x3ESettings) == 0x20, "Class_0x3ESettings size");
+
+/// Class 0x3F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, no parent.
+struct Class_0x3FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3F;
+
+    /// Not understood yet: bytes 0x0 to 0x48.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0x3FSettings, unk) == 0x0, "Class_0x3FSettings::unk");
+static_assert(sizeof(Class_0x3FSettings) == 0x48, "Class_0x3FSettings size");
+
+/// Class 0x40, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x40Settings {
+    static constexpr std::uint32_t kClassNumber = 0x40;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x40Settings, unk) == 0x0, "Class_0x40Settings::unk");
+static_assert(sizeof(Class_0x40Settings) == 0x10, "Class_0x40Settings size");
+
+/// Class 0x41, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x41Settings {
+    static constexpr std::uint32_t kClassNumber = 0x41;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x41Settings, unk) == 0x0, "Class_0x41Settings::unk");
+static_assert(sizeof(Class_0x41Settings) == 0x4, "Class_0x41Settings size");
+
+/// Class 0x42, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x42Settings {
+    static constexpr std::uint32_t kClassNumber = 0x42;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x42Settings, unk) == 0x0, "Class_0x42Settings::unk");
+static_assert(sizeof(Class_0x42Settings) == 0x20, "Class_0x42Settings size");
+
+/// Class 0x43, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, no parent.
+struct Class_0x43Settings {
+    static constexpr std::uint32_t kClassNumber = 0x43;
+
+    /// Not understood yet: bytes 0x0 to 0x48.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0x43Settings, unk) == 0x0, "Class_0x43Settings::unk");
+static_assert(sizeof(Class_0x43Settings) == 0x48, "Class_0x43Settings size");
+
+/// Class 0x44, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x44Settings {
+    static constexpr std::uint32_t kClassNumber = 0x44;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x44Settings, unk) == 0x0, "Class_0x44Settings::unk");
+static_assert(sizeof(Class_0x44Settings) == 0x8, "Class_0x44Settings size");
+
+/// Class 0x45, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0x45Settings {
+    static constexpr std::uint32_t kClassNumber = 0x45;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x45Settings, unk) == 0x0, "Class_0x45Settings::unk");
+static_assert(sizeof(Class_0x45Settings) == 0x38, "Class_0x45Settings size");
+
+/// Class 0x46, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x46Settings {
+    static constexpr std::uint32_t kClassNumber = 0x46;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x46Settings, unk) == 0x0, "Class_0x46Settings::unk");
+static_assert(sizeof(Class_0x46Settings) == 0x50, "Class_0x46Settings size");
 
 /// Class 0x47 "MobyBaseUpdate", parent 0x6.
 struct MobyBaseUpdateSettings : IGGGameObjectUpdateSettings {
@@ -572,6 +2597,59 @@ static_assert(offsetof(MobyBaseUpdateSettings, startDeactivated) == 0x59, "MobyB
 static_assert(offsetof(MobyBaseUpdateSettings, initialised) == 0x5A, "MobyBaseUpdateSettings::initialised");
 static_assert(sizeof(MobyBaseUpdateSettings) == 0x5C, "MobyBaseUpdateSettings size");
 
+/// Class 0x48, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x48Settings {
+    static constexpr std::uint32_t kClassNumber = 0x48;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x48Settings, unk) == 0x0, "Class_0x48Settings::unk");
+static_assert(sizeof(Class_0x48Settings) == 0x8, "Class_0x48Settings size");
+
+/// Class 0x49, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x4.
+struct Class_0x49Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x49;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x70.
+    std::uint8_t unk[0x6F];
+};
+static_assert(offsetof(Class_0x49Settings, unk) == 0x1, "Class_0x49Settings::unk");
+static_assert(sizeof(Class_0x49Settings) == 0x70, "Class_0x49Settings size");
+
+/// Class 0x4A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x4.
+struct Class_0x4ASettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x60.
+    std::uint8_t unk[0x5F];
+};
+static_assert(offsetof(Class_0x4ASettings, unk) == 0x1, "Class_0x4ASettings::unk");
+static_assert(sizeof(Class_0x4ASettings) == 0x60, "Class_0x4ASettings size");
+
+/// Class 0x4B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x4BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4B;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x4BSettings, unk) == 0x0, "Class_0x4BSettings::unk");
+static_assert(sizeof(Class_0x4BSettings) == 0x90, "Class_0x4BSettings size");
+
+/// Class 0x4C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x300 and parent from the class table, parent 0x4.
+struct Class_0x4CSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4C;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x300.
+    std::uint8_t unk[0x2FF];
+};
+static_assert(offsetof(Class_0x4CSettings, unk) == 0x1, "Class_0x4CSettings::unk");
+static_assert(sizeof(Class_0x4CSettings) == 0x300, "Class_0x4CSettings size");
+
 /// Class 0x4D "PlatformGrappleBase", parent 0x47.
 struct PlatformGrappleBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D;
@@ -579,6 +2657,17 @@ struct PlatformGrappleBaseSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(PlatformGrappleBaseSettings) == 0x5C, "PlatformGrappleBaseSettings size");
+
+/// Class 0x4E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, parent 0x4.
+struct Class_0x4ESettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x10.
+    std::uint8_t unk[0xF];
+};
+static_assert(offsetof(Class_0x4ESettings, unk) == 0x1, "Class_0x4ESettings::unk");
+static_assert(sizeof(Class_0x4ESettings) == 0x10, "Class_0x4ESettings size");
 
 /// Class 0x4F "PlatformGrappleCatapult", parent 0x4D.
 struct PlatformGrappleCatapultSettings : PlatformGrappleBaseSettings {
@@ -602,6 +2691,27 @@ static_assert(offsetof(PlatformGrappleCatapultSettings, flightTuning) == 0x470, 
 static_assert(offsetof(PlatformGrappleCatapultSettings, camera) == 0x48C, "PlatformGrappleCatapultSettings::camera");
 static_assert(sizeof(PlatformGrappleCatapultSettings) == 0x490, "PlatformGrappleCatapultSettings size");
 
+/// Class 0x50, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x50Settings {
+    static constexpr std::uint32_t kClassNumber = 0x50;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x50Settings, unk) == 0x0, "Class_0x50Settings::unk");
+static_assert(sizeof(Class_0x50Settings) == 0x10, "Class_0x50Settings size");
+
+/// Class 0x51, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x4.
+struct Class_0x51Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x51;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x100.
+    std::uint8_t unk[0xFF];
+};
+static_assert(offsetof(Class_0x51Settings, unk) == 0x1, "Class_0x51Settings::unk");
+static_assert(sizeof(Class_0x51Settings) == 0x100, "Class_0x51Settings size");
+
 /// Class 0x52 (unnamed in the .fields), parent 0x47.
 struct Class_0x52Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52;
@@ -614,6 +2724,1208 @@ struct Class_0x52Settings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x52Settings, timer) == 0x174, "Class_0x52Settings::timer");
 static_assert(sizeof(Class_0x52Settings) == 0x178, "Class_0x52Settings size");
+
+/// Class 0x53, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x53Settings {
+    static constexpr std::uint32_t kClassNumber = 0x53;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x53Settings, unk) == 0x0, "Class_0x53Settings::unk");
+static_assert(sizeof(Class_0x53Settings) == 0x10, "Class_0x53Settings size");
+
+/// Class 0x54, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x54Settings {
+    static constexpr std::uint32_t kClassNumber = 0x54;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x54Settings, unk) == 0x0, "Class_0x54Settings::unk");
+static_assert(sizeof(Class_0x54Settings) == 0xC, "Class_0x54Settings size");
+
+/// Class 0x55, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x55Settings {
+    static constexpr std::uint32_t kClassNumber = 0x55;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x55Settings, unk) == 0x0, "Class_0x55Settings::unk");
+static_assert(sizeof(Class_0x55Settings) == 0x30, "Class_0x55Settings size");
+
+/// Class 0x59, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x59Settings {
+    static constexpr std::uint32_t kClassNumber = 0x59;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x59Settings, unk) == 0x0, "Class_0x59Settings::unk");
+static_assert(sizeof(Class_0x59Settings) == 0x4, "Class_0x59Settings size");
+
+/// Class 0x5A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x5ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x5A;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5ASettings, unk) == 0x0, "Class_0x5ASettings::unk");
+static_assert(sizeof(Class_0x5ASettings) == 0x4, "Class_0x5ASettings size");
+
+/// Class 0x5B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x5BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5B;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x5BSettings, unk) == 0x0, "Class_0x5BSettings::unk");
+static_assert(sizeof(Class_0x5BSettings) == 0x10, "Class_0x5BSettings size");
+
+/// Class 0x5C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, no parent.
+struct Class_0x5CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5C;
+
+    /// Not understood yet: bytes 0x0 to 0xF0.
+    std::uint8_t unk[0xF0];
+};
+static_assert(offsetof(Class_0x5CSettings, unk) == 0x0, "Class_0x5CSettings::unk");
+static_assert(sizeof(Class_0x5CSettings) == 0xF0, "Class_0x5CSettings size");
+
+/// Class 0x5D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x5DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5D;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x5DSettings, unk) == 0x0, "Class_0x5DSettings::unk");
+static_assert(sizeof(Class_0x5DSettings) == 0x40, "Class_0x5DSettings size");
+
+/// Class 0x5E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x5ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x5E;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x5ESettings, unk) == 0x0, "Class_0x5ESettings::unk");
+static_assert(sizeof(Class_0x5ESettings) == 0x14, "Class_0x5ESettings size");
+
+/// Class 0x5F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x5FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5F;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x5FSettings, unk) == 0x0, "Class_0x5FSettings::unk");
+static_assert(sizeof(Class_0x5FSettings) == 0xC, "Class_0x5FSettings size");
+
+/// Class 0x60, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, no parent.
+struct Class_0x60Settings {
+    static constexpr std::uint32_t kClassNumber = 0x60;
+
+    /// Not understood yet: bytes 0x0 to 0x2C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x60Settings, unk) == 0x0, "Class_0x60Settings::unk");
+static_assert(sizeof(Class_0x60Settings) == 0x2C, "Class_0x60Settings size");
+
+/// Class 0x61, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x61Settings {
+    static constexpr std::uint32_t kClassNumber = 0x61;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x61Settings, unk) == 0x0, "Class_0x61Settings::unk");
+static_assert(sizeof(Class_0x61Settings) == 0x28, "Class_0x61Settings size");
+
+/// Class 0x62, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x62Settings {
+    static constexpr std::uint32_t kClassNumber = 0x62;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x62Settings, unk) == 0x0, "Class_0x62Settings::unk");
+static_assert(sizeof(Class_0x62Settings) == 0x8, "Class_0x62Settings size");
+
+/// Class 0x63, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x63Settings {
+    static constexpr std::uint32_t kClassNumber = 0x63;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x63Settings, unk) == 0x0, "Class_0x63Settings::unk");
+static_assert(sizeof(Class_0x63Settings) == 0x20, "Class_0x63Settings size");
+
+/// Class 0x64, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x64Settings {
+    static constexpr std::uint32_t kClassNumber = 0x64;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x64Settings, unk) == 0x0, "Class_0x64Settings::unk");
+static_assert(sizeof(Class_0x64Settings) == 0x20, "Class_0x64Settings size");
+
+/// Class 0x65, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x65Settings {
+    static constexpr std::uint32_t kClassNumber = 0x65;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x65Settings, unk) == 0x0, "Class_0x65Settings::unk");
+static_assert(sizeof(Class_0x65Settings) == 0xC, "Class_0x65Settings size");
+
+/// Class 0x66, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2D0 and parent from the class table, no parent.
+struct Class_0x66Settings {
+    static constexpr std::uint32_t kClassNumber = 0x66;
+
+    /// Not understood yet: bytes 0x0 to 0x2D0.
+    std::uint8_t unk[0x2D0];
+};
+static_assert(offsetof(Class_0x66Settings, unk) == 0x0, "Class_0x66Settings::unk");
+static_assert(sizeof(Class_0x66Settings) == 0x2D0, "Class_0x66Settings size");
+
+/// Class 0x67, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x67Settings {
+    static constexpr std::uint32_t kClassNumber = 0x67;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x67Settings, unk) == 0x0, "Class_0x67Settings::unk");
+static_assert(sizeof(Class_0x67Settings) == 0x40, "Class_0x67Settings size");
+
+/// Class 0x68, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x68Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x68Settings, unk) == 0x0, "Class_0x68Settings::unk");
+static_assert(sizeof(Class_0x68Settings) == 0x30, "Class_0x68Settings size");
+
+/// Class 0x69, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0x69Settings {
+    static constexpr std::uint32_t kClassNumber = 0x69;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x69Settings, unk) == 0x0, "Class_0x69Settings::unk");
+static_assert(sizeof(Class_0x69Settings) == 0x24, "Class_0x69Settings size");
+
+/// Class 0x6A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x6ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x6A;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x6ASettings, unk) == 0x0, "Class_0x6ASettings::unk");
+static_assert(sizeof(Class_0x6ASettings) == 0x8, "Class_0x6ASettings size");
+
+/// Class 0x6B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x7C and parent from the class table, no parent.
+struct Class_0x6BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6B;
+
+    /// Not understood yet: bytes 0x0 to 0x7C.
+    std::uint8_t unk[0x7C];
+};
+static_assert(offsetof(Class_0x6BSettings, unk) == 0x0, "Class_0x6BSettings::unk");
+static_assert(sizeof(Class_0x6BSettings) == 0x7C, "Class_0x6BSettings size");
+
+/// Class 0x6C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x618 and parent from the class table, no parent.
+struct Class_0x6CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6C;
+
+    /// Not understood yet: bytes 0x0 to 0x618.
+    std::uint8_t unk[0x618];
+};
+static_assert(offsetof(Class_0x6CSettings, unk) == 0x0, "Class_0x6CSettings::unk");
+static_assert(sizeof(Class_0x6CSettings) == 0x618, "Class_0x6CSettings size");
+
+/// Class 0x6D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x200 and parent from the class table, no parent.
+struct Class_0x6DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6D;
+
+    /// Not understood yet: bytes 0x0 to 0x200.
+    std::uint8_t unk[0x200];
+};
+static_assert(offsetof(Class_0x6DSettings, unk) == 0x0, "Class_0x6DSettings::unk");
+static_assert(sizeof(Class_0x6DSettings) == 0x200, "Class_0x6DSettings size");
+
+/// Class 0x6E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x6ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6E;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x6ESettings, unk) == 0x0, "Class_0x6ESettings::unk");
+static_assert(sizeof(Class_0x6ESettings) == 0x8, "Class_0x6ESettings size");
+
+/// Class 0x6F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x6FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x6FSettings, unk) == 0x0, "Class_0x6FSettings::unk");
+static_assert(sizeof(Class_0x6FSettings) == 0x30, "Class_0x6FSettings size");
+
+/// Class 0x70, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x114 and parent from the class table, no parent.
+struct Class_0x70Settings {
+    static constexpr std::uint32_t kClassNumber = 0x70;
+
+    /// Not understood yet: bytes 0x0 to 0x114.
+    std::uint8_t unk[0x114];
+};
+static_assert(offsetof(Class_0x70Settings, unk) == 0x0, "Class_0x70Settings::unk");
+static_assert(sizeof(Class_0x70Settings) == 0x114, "Class_0x70Settings size");
+
+/// Class 0x71, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x71Settings {
+    static constexpr std::uint32_t kClassNumber = 0x71;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x71Settings, unk) == 0x0, "Class_0x71Settings::unk");
+static_assert(sizeof(Class_0x71Settings) == 0x14, "Class_0x71Settings size");
+
+/// Class 0x72, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF4 and parent from the class table, no parent.
+struct Class_0x72Settings {
+    static constexpr std::uint32_t kClassNumber = 0x72;
+
+    /// Not understood yet: bytes 0x0 to 0xF4.
+    std::uint8_t unk[0xF4];
+};
+static_assert(offsetof(Class_0x72Settings, unk) == 0x0, "Class_0x72Settings::unk");
+static_assert(sizeof(Class_0x72Settings) == 0xF4, "Class_0x72Settings size");
+
+/// Class 0x73, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x73Settings {
+    static constexpr std::uint32_t kClassNumber = 0x73;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x73Settings, unk) == 0x0, "Class_0x73Settings::unk");
+static_assert(sizeof(Class_0x73Settings) == 0x4, "Class_0x73Settings size");
+
+/// Class 0x74, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x74Settings {
+    static constexpr std::uint32_t kClassNumber = 0x74;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x74Settings, unk) == 0x0, "Class_0x74Settings::unk");
+static_assert(sizeof(Class_0x74Settings) == 0x14, "Class_0x74Settings size");
+
+/// Class 0x75, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x75Settings {
+    static constexpr std::uint32_t kClassNumber = 0x75;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x75Settings, unk) == 0x0, "Class_0x75Settings::unk");
+static_assert(sizeof(Class_0x75Settings) == 0x4, "Class_0x75Settings size");
+
+/// Class 0x76, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1F4 and parent from the class table, no parent.
+struct Class_0x76Settings {
+    static constexpr std::uint32_t kClassNumber = 0x76;
+
+    /// Not understood yet: bytes 0x0 to 0x1F4.
+    std::uint8_t unk[0x1F4];
+};
+static_assert(offsetof(Class_0x76Settings, unk) == 0x0, "Class_0x76Settings::unk");
+static_assert(sizeof(Class_0x76Settings) == 0x1F4, "Class_0x76Settings size");
+
+/// Class 0x77, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x77Settings {
+    static constexpr std::uint32_t kClassNumber = 0x77;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x77Settings, unk) == 0x0, "Class_0x77Settings::unk");
+static_assert(sizeof(Class_0x77Settings) == 0x4, "Class_0x77Settings size");
+
+/// Class 0x78, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, no parent.
+struct Class_0x78Settings {
+    static constexpr std::uint32_t kClassNumber = 0x78;
+
+    /// Not understood yet: bytes 0x0 to 0x34.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x78Settings, unk) == 0x0, "Class_0x78Settings::unk");
+static_assert(sizeof(Class_0x78Settings) == 0x34, "Class_0x78Settings size");
+
+/// Class 0x79, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x79Settings {
+    static constexpr std::uint32_t kClassNumber = 0x79;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x79Settings, unk) == 0x0, "Class_0x79Settings::unk");
+static_assert(sizeof(Class_0x79Settings) == 0x4, "Class_0x79Settings size");
+
+/// Class 0x7A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x54 and parent from the class table, no parent.
+struct Class_0x7ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7A;
+
+    /// Not understood yet: bytes 0x0 to 0x54.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x7ASettings, unk) == 0x0, "Class_0x7ASettings::unk");
+static_assert(sizeof(Class_0x7ASettings) == 0x54, "Class_0x7ASettings size");
+
+/// Class 0x7C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x7CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7C;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7CSettings, unk) == 0x0, "Class_0x7CSettings::unk");
+static_assert(sizeof(Class_0x7CSettings) == 0x4, "Class_0x7CSettings size");
+
+/// Class 0x7D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, no parent.
+struct Class_0x7DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D;
+
+    /// Not understood yet: bytes 0x0 to 0x34.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x7DSettings, unk) == 0x0, "Class_0x7DSettings::unk");
+static_assert(sizeof(Class_0x7DSettings) == 0x34, "Class_0x7DSettings size");
+
+/// Class 0x7E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x7ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7E;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7ESettings, unk) == 0x0, "Class_0x7ESettings::unk");
+static_assert(sizeof(Class_0x7ESettings) == 0x4, "Class_0x7ESettings size");
+
+/// Class 0x7F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x6C0 and parent from the class table, no parent.
+struct Class_0x7FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7F;
+
+    /// Not understood yet: bytes 0x0 to 0x6C0.
+    std::uint8_t unk[0x6C0];
+};
+static_assert(offsetof(Class_0x7FSettings, unk) == 0x0, "Class_0x7FSettings::unk");
+static_assert(sizeof(Class_0x7FSettings) == 0x6C0, "Class_0x7FSettings size");
+
+/// Class 0x80, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x80Settings {
+    static constexpr std::uint32_t kClassNumber = 0x80;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x80Settings, unk) == 0x0, "Class_0x80Settings::unk");
+static_assert(sizeof(Class_0x80Settings) == 0x100, "Class_0x80Settings size");
+
+/// Class 0x81, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x81Settings {
+    static constexpr std::uint32_t kClassNumber = 0x81;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x81Settings, unk) == 0x0, "Class_0x81Settings::unk");
+static_assert(sizeof(Class_0x81Settings) == 0x28, "Class_0x81Settings size");
+
+/// Class 0x82, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x82Settings {
+    static constexpr std::uint32_t kClassNumber = 0x82;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x82Settings, unk) == 0x0, "Class_0x82Settings::unk");
+static_assert(sizeof(Class_0x82Settings) == 0x30, "Class_0x82Settings size");
+
+/// Class 0x83, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xAC and parent from the class table, no parent.
+struct Class_0x83Settings {
+    static constexpr std::uint32_t kClassNumber = 0x83;
+
+    /// Not understood yet: bytes 0x0 to 0xAC.
+    std::uint8_t unk[0xAC];
+};
+static_assert(offsetof(Class_0x83Settings, unk) == 0x0, "Class_0x83Settings::unk");
+static_assert(sizeof(Class_0x83Settings) == 0xAC, "Class_0x83Settings size");
+
+/// Class 0x84, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x26.
+struct Class_0x84Settings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x84;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x28.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x84Settings, unk) == 0x18, "Class_0x84Settings::unk");
+static_assert(sizeof(Class_0x84Settings) == 0x28, "Class_0x84Settings size");
+
+/// Class 0x85, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x85Settings {
+    static constexpr std::uint32_t kClassNumber = 0x85;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x85Settings, unk) == 0x0, "Class_0x85Settings::unk");
+static_assert(sizeof(Class_0x85Settings) == 0xC, "Class_0x85Settings size");
+
+/// Class 0x86, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x26.
+struct Class_0x86Settings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x86;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x28.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x86Settings, unk) == 0x18, "Class_0x86Settings::unk");
+static_assert(sizeof(Class_0x86Settings) == 0x28, "Class_0x86Settings size");
+
+/// Class 0x87, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x87Settings {
+    static constexpr std::uint32_t kClassNumber = 0x87;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x87Settings, unk) == 0x0, "Class_0x87Settings::unk");
+static_assert(sizeof(Class_0x87Settings) == 0x40, "Class_0x87Settings size");
+
+/// Class 0x88, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x58 and parent from the class table, parent 0x26.
+struct Class_0x88Settings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x88;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x58.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x88Settings, unk) == 0x18, "Class_0x88Settings::unk");
+static_assert(sizeof(Class_0x88Settings) == 0x58, "Class_0x88Settings size");
+
+/// Class 0x89, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x89Settings {
+    static constexpr std::uint32_t kClassNumber = 0x89;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x89Settings, unk) == 0x0, "Class_0x89Settings::unk");
+static_assert(sizeof(Class_0x89Settings) == 0x8, "Class_0x89Settings size");
+
+/// Class 0x8A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x8ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x8A;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x8ASettings, unk) == 0x0, "Class_0x8ASettings::unk");
+static_assert(sizeof(Class_0x8ASettings) == 0x10, "Class_0x8ASettings size");
+
+/// Class 0x8B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x26.
+struct Class_0x8BSettings : Class_0x26Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8B;
+    using Parent = Class_0x26Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x70.
+    std::uint8_t unk[0x58];
+};
+static_assert(offsetof(Class_0x8BSettings, unk) == 0x18, "Class_0x8BSettings::unk");
+static_assert(sizeof(Class_0x8BSettings) == 0x70, "Class_0x8BSettings size");
+
+/// Class 0x8C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x7.
+struct Class_0x8CSettings : Class_0x7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8C;
+    using Parent = Class_0x7Settings;
+
+};
+static_assert(sizeof(Class_0x8CSettings) == 0x8, "Class_0x8CSettings size");
+
+/// Class 0x8D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x8DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8D;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x8DSettings, unk) == 0x0, "Class_0x8DSettings::unk");
+static_assert(sizeof(Class_0x8DSettings) == 0x10, "Class_0x8DSettings size");
+
+/// Class 0x8E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x8ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x8E;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x8ESettings, unk) == 0x0, "Class_0x8ESettings::unk");
+static_assert(sizeof(Class_0x8ESettings) == 0x18, "Class_0x8ESettings size");
+
+/// Class 0x8F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x8FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8F;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x8FSettings, unk) == 0x0, "Class_0x8FSettings::unk");
+static_assert(sizeof(Class_0x8FSettings) == 0x14, "Class_0x8FSettings size");
+
+/// Class 0x90, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x90Settings {
+    static constexpr std::uint32_t kClassNumber = 0x90;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x90Settings, unk) == 0x0, "Class_0x90Settings::unk");
+static_assert(sizeof(Class_0x90Settings) == 0x10, "Class_0x90Settings size");
+
+/// Class 0x91, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x91Settings {
+    static constexpr std::uint32_t kClassNumber = 0x91;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x91Settings, unk) == 0x0, "Class_0x91Settings::unk");
+static_assert(sizeof(Class_0x91Settings) == 0x14, "Class_0x91Settings size");
+
+/// Class 0x92, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x92Settings {
+    static constexpr std::uint32_t kClassNumber = 0x92;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x92Settings, unk) == 0x0, "Class_0x92Settings::unk");
+static_assert(sizeof(Class_0x92Settings) == 0xC, "Class_0x92Settings size");
+
+/// Class 0x93, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x93Settings {
+    static constexpr std::uint32_t kClassNumber = 0x93;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x93Settings, unk) == 0x0, "Class_0x93Settings::unk");
+static_assert(sizeof(Class_0x93Settings) == 0x10, "Class_0x93Settings size");
+
+/// Class 0x94, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x94Settings {
+    static constexpr std::uint32_t kClassNumber = 0x94;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x94Settings, unk) == 0x0, "Class_0x94Settings::unk");
+static_assert(sizeof(Class_0x94Settings) == 0xC, "Class_0x94Settings size");
+
+/// Class 0x95, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x95Settings {
+    static constexpr std::uint32_t kClassNumber = 0x95;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x95Settings, unk) == 0x0, "Class_0x95Settings::unk");
+static_assert(sizeof(Class_0x95Settings) == 0x28, "Class_0x95Settings size");
+
+/// Class 0x96, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x96Settings {
+    static constexpr std::uint32_t kClassNumber = 0x96;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x96Settings, unk) == 0x0, "Class_0x96Settings::unk");
+static_assert(sizeof(Class_0x96Settings) == 0xC, "Class_0x96Settings size");
+
+/// Class 0x97, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x97Settings {
+    static constexpr std::uint32_t kClassNumber = 0x97;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x97Settings, unk) == 0x0, "Class_0x97Settings::unk");
+static_assert(sizeof(Class_0x97Settings) == 0x28, "Class_0x97Settings size");
+
+/// Class 0x98, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x98Settings {
+    static constexpr std::uint32_t kClassNumber = 0x98;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x98Settings, unk) == 0x0, "Class_0x98Settings::unk");
+static_assert(sizeof(Class_0x98Settings) == 0xC, "Class_0x98Settings size");
+
+/// Class 0x99, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x99Settings {
+    static constexpr std::uint32_t kClassNumber = 0x99;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x99Settings, unk) == 0x0, "Class_0x99Settings::unk");
+static_assert(sizeof(Class_0x99Settings) == 0x10, "Class_0x99Settings size");
+
+/// Class 0x9A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x9ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x9A;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x9ASettings, unk) == 0x0, "Class_0x9ASettings::unk");
+static_assert(sizeof(Class_0x9ASettings) == 0x14, "Class_0x9ASettings size");
+
+/// Class 0x9B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x9BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x9B;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x9BSettings, unk) == 0x0, "Class_0x9BSettings::unk");
+static_assert(sizeof(Class_0x9BSettings) == 0x10, "Class_0x9BSettings size");
+
+/// Class 0x9C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x9CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x9C;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x9CSettings, unk) == 0x0, "Class_0x9CSettings::unk");
+static_assert(sizeof(Class_0x9CSettings) == 0xC, "Class_0x9CSettings size");
+
+/// Class 0x9D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x9DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x9D;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x9DSettings, unk) == 0x0, "Class_0x9DSettings::unk");
+static_assert(sizeof(Class_0x9DSettings) == 0x10, "Class_0x9DSettings size");
+
+/// Class 0x9E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x9ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x9E;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x9ESettings, unk) == 0x0, "Class_0x9ESettings::unk");
+static_assert(sizeof(Class_0x9ESettings) == 0x20, "Class_0x9ESettings size");
+
+/// Class 0x9F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x9FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x9F;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x9FSettings, unk) == 0x0, "Class_0x9FSettings::unk");
+static_assert(sizeof(Class_0x9FSettings) == 0x10, "Class_0x9FSettings size");
+
+/// Class 0xA0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0xA0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA0;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0xA0Settings, unk) == 0x0, "Class_0xA0Settings::unk");
+static_assert(sizeof(Class_0xA0Settings) == 0xC, "Class_0xA0Settings size");
+
+/// Class 0xA1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xA1Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA1;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xA1Settings, unk) == 0x0, "Class_0xA1Settings::unk");
+static_assert(sizeof(Class_0xA1Settings) == 0x10, "Class_0xA1Settings size");
+
+/// Class 0xA2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0xA2Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA2;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0xA2Settings, unk) == 0x0, "Class_0xA2Settings::unk");
+static_assert(sizeof(Class_0xA2Settings) == 0xC, "Class_0xA2Settings size");
+
+/// Class 0xA3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0xA3Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA3;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0xA3Settings, unk) == 0x0, "Class_0xA3Settings::unk");
+static_assert(sizeof(Class_0xA3Settings) == 0x1C, "Class_0xA3Settings size");
+
+/// Class 0xA4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xEC and parent from the class table, no parent.
+struct Class_0xA4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA4;
+
+    /// Not understood yet: bytes 0x0 to 0xEC.
+    std::uint8_t unk[0xEC];
+};
+static_assert(offsetof(Class_0xA4Settings, unk) == 0x0, "Class_0xA4Settings::unk");
+static_assert(sizeof(Class_0xA4Settings) == 0xEC, "Class_0xA4Settings size");
+
+/// Class 0xA5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, no parent.
+struct Class_0xA5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA5;
+
+    /// Not understood yet: bytes 0x0 to 0x3C.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0xA5Settings, unk) == 0x0, "Class_0xA5Settings::unk");
+static_assert(sizeof(Class_0xA5Settings) == 0x3C, "Class_0xA5Settings size");
+
+/// Class 0xA6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xA6Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA6;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xA6Settings, unk) == 0x0, "Class_0xA6Settings::unk");
+static_assert(sizeof(Class_0xA6Settings) == 0x20, "Class_0xA6Settings size");
+
+/// Class 0xA7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0xA7Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA7;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0xA7Settings, unk) == 0x0, "Class_0xA7Settings::unk");
+static_assert(sizeof(Class_0xA7Settings) == 0x24, "Class_0xA7Settings size");
+
+/// Class 0xA8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xA8Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA8;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xA8Settings, unk) == 0x0, "Class_0xA8Settings::unk");
+static_assert(sizeof(Class_0xA8Settings) == 0x10, "Class_0xA8Settings size");
+
+/// Class 0xA9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD4 and parent from the class table, no parent.
+struct Class_0xA9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xA9;
+
+    /// Not understood yet: bytes 0x0 to 0xD4.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0xA9Settings, unk) == 0x0, "Class_0xA9Settings::unk");
+static_assert(sizeof(Class_0xA9Settings) == 0xD4, "Class_0xA9Settings size");
+
+/// Class 0xAA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0xAASettings {
+    static constexpr std::uint32_t kClassNumber = 0xAA;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0xAASettings, unk) == 0x0, "Class_0xAASettings::unk");
+static_assert(sizeof(Class_0xAASettings) == 0x38, "Class_0xAASettings size");
+
+/// Class 0xAB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0xABSettings {
+    static constexpr std::uint32_t kClassNumber = 0xAB;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0xABSettings, unk) == 0x0, "Class_0xABSettings::unk");
+static_assert(sizeof(Class_0xABSettings) == 0x1C, "Class_0xABSettings size");
+
+/// Class 0xAC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0xACSettings {
+    static constexpr std::uint32_t kClassNumber = 0xAC;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0xACSettings, unk) == 0x0, "Class_0xACSettings::unk");
+static_assert(sizeof(Class_0xACSettings) == 0x50, "Class_0xACSettings size");
+
+/// Class 0xAD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x150 and parent from the class table, no parent.
+struct Class_0xADSettings {
+    static constexpr std::uint32_t kClassNumber = 0xAD;
+
+    /// Not understood yet: bytes 0x0 to 0x150.
+    std::uint8_t unk[0x150];
+};
+static_assert(offsetof(Class_0xADSettings, unk) == 0x0, "Class_0xADSettings::unk");
+static_assert(sizeof(Class_0xADSettings) == 0x150, "Class_0xADSettings size");
+
+/// Class 0xAE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5 and parent from the class table, no parent.
+struct Class_0xAESettings {
+    static constexpr std::uint32_t kClassNumber = 0xAE;
+
+    /// Not understood yet: bytes 0x0 to 0x5.
+    std::uint8_t unk[0x5];
+};
+static_assert(offsetof(Class_0xAESettings, unk) == 0x0, "Class_0xAESettings::unk");
+static_assert(sizeof(Class_0xAESettings) == 0x5, "Class_0xAESettings size");
+
+/// Class 0xAF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0xAFSettings {
+    static constexpr std::uint32_t kClassNumber = 0xAF;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0xAFSettings, unk) == 0x0, "Class_0xAFSettings::unk");
+static_assert(sizeof(Class_0xAFSettings) == 0x50, "Class_0xAFSettings size");
+
+/// Class 0xB0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x174 and parent from the class table, no parent.
+struct Class_0xB0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB0;
+
+    /// Not understood yet: bytes 0x0 to 0x174.
+    std::uint8_t unk[0x174];
+};
+static_assert(offsetof(Class_0xB0Settings, unk) == 0x0, "Class_0xB0Settings::unk");
+static_assert(sizeof(Class_0xB0Settings) == 0x174, "Class_0xB0Settings size");
+
+/// Class 0xB1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5 and parent from the class table, no parent.
+struct Class_0xB1Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB1;
+
+    /// Not understood yet: bytes 0x0 to 0x5.
+    std::uint8_t unk[0x5];
+};
+static_assert(offsetof(Class_0xB1Settings, unk) == 0x0, "Class_0xB1Settings::unk");
+static_assert(sizeof(Class_0xB1Settings) == 0x5, "Class_0xB1Settings size");
+
+/// Class 0xB2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x54 and parent from the class table, no parent.
+struct Class_0xB2Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB2;
+
+    /// Not understood yet: bytes 0x0 to 0x54.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0xB2Settings, unk) == 0x0, "Class_0xB2Settings::unk");
+static_assert(sizeof(Class_0xB2Settings) == 0x54, "Class_0xB2Settings size");
+
+/// Class 0xB3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x178 and parent from the class table, no parent.
+struct Class_0xB3Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB3;
+
+    /// Not understood yet: bytes 0x0 to 0x178.
+    std::uint8_t unk[0x178];
+};
+static_assert(offsetof(Class_0xB3Settings, unk) == 0x0, "Class_0xB3Settings::unk");
+static_assert(sizeof(Class_0xB3Settings) == 0x178, "Class_0xB3Settings size");
+
+/// Class 0xB4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, no parent.
+struct Class_0xB4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB4;
+
+    /// Not understood yet: bytes 0x0 to 0x44.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0xB4Settings, unk) == 0x0, "Class_0xB4Settings::unk");
+static_assert(sizeof(Class_0xB4Settings) == 0x44, "Class_0xB4Settings size");
+
+/// Class 0xB5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x150 and parent from the class table, no parent.
+struct Class_0xB5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB5;
+
+    /// Not understood yet: bytes 0x0 to 0x150.
+    std::uint8_t unk[0x150];
+};
+static_assert(offsetof(Class_0xB5Settings, unk) == 0x0, "Class_0xB5Settings::unk");
+static_assert(sizeof(Class_0xB5Settings) == 0x150, "Class_0xB5Settings size");
+
+/// Class 0xB6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD4 and parent from the class table, no parent.
+struct Class_0xB6Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB6;
+
+    /// Not understood yet: bytes 0x0 to 0xD4.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0xB6Settings, unk) == 0x0, "Class_0xB6Settings::unk");
+static_assert(sizeof(Class_0xB6Settings) == 0xD4, "Class_0xB6Settings size");
+
+/// Class 0xB7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC8 and parent from the class table, no parent.
+struct Class_0xB7Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB7;
+
+    /// Not understood yet: bytes 0x0 to 0xC8.
+    std::uint8_t unk[0xC8];
+};
+static_assert(offsetof(Class_0xB7Settings, unk) == 0x0, "Class_0xB7Settings::unk");
+static_assert(sizeof(Class_0xB7Settings) == 0xC8, "Class_0xB7Settings size");
+
+/// Class 0xB8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0xB8Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB8;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0xB8Settings, unk) == 0x0, "Class_0xB8Settings::unk");
+static_assert(sizeof(Class_0xB8Settings) == 0x1C, "Class_0xB8Settings size");
+
+/// Class 0xB9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xB9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xB9;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xB9Settings, unk) == 0x0, "Class_0xB9Settings::unk");
+static_assert(sizeof(Class_0xB9Settings) == 0x8, "Class_0xB9Settings size");
+
+/// Class 0xBA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xBASettings {
+    static constexpr std::uint32_t kClassNumber = 0xBA;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xBASettings, unk) == 0x0, "Class_0xBASettings::unk");
+static_assert(sizeof(Class_0xBASettings) == 0x8, "Class_0xBASettings size");
+
+/// Class 0xBB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0xBBSettings {
+    static constexpr std::uint32_t kClassNumber = 0xBB;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0xBBSettings, unk) == 0x0, "Class_0xBBSettings::unk");
+static_assert(sizeof(Class_0xBBSettings) == 0x38, "Class_0xBBSettings size");
+
+/// Class 0xBC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xBCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xBC;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xBCSettings, unk) == 0x0, "Class_0xBCSettings::unk");
+static_assert(sizeof(Class_0xBCSettings) == 0x20, "Class_0xBCSettings size");
+
+/// Class 0xBD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xBDSettings {
+    static constexpr std::uint32_t kClassNumber = 0xBD;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xBDSettings, unk) == 0x0, "Class_0xBDSettings::unk");
+static_assert(sizeof(Class_0xBDSettings) == 0x20, "Class_0xBDSettings size");
+
+/// Class 0xBE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0xBESettings {
+    static constexpr std::uint32_t kClassNumber = 0xBE;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0xBESettings, unk) == 0x0, "Class_0xBESettings::unk");
+static_assert(sizeof(Class_0xBESettings) == 0x24, "Class_0xBESettings size");
+
+/// Class 0xBF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x250 and parent from the class table, no parent.
+struct Class_0xBFSettings {
+    static constexpr std::uint32_t kClassNumber = 0xBF;
+
+    /// Not understood yet: bytes 0x0 to 0x250.
+    std::uint8_t unk[0x250];
+};
+static_assert(offsetof(Class_0xBFSettings, unk) == 0x0, "Class_0xBFSettings::unk");
+static_assert(sizeof(Class_0xBFSettings) == 0x250, "Class_0xBFSettings size");
+
+/// Class 0xC0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x248 and parent from the class table, no parent.
+struct Class_0xC0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC0;
+
+    /// Not understood yet: bytes 0x0 to 0x248.
+    std::uint8_t unk[0x248];
+};
+static_assert(offsetof(Class_0xC0Settings, unk) == 0x0, "Class_0xC0Settings::unk");
+static_assert(sizeof(Class_0xC0Settings) == 0x248, "Class_0xC0Settings size");
+
+/// Class 0xC1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x260 and parent from the class table, no parent.
+struct Class_0xC1Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC1;
+
+    /// Not understood yet: bytes 0x0 to 0x260.
+    std::uint8_t unk[0x260];
+};
+static_assert(offsetof(Class_0xC1Settings, unk) == 0x0, "Class_0xC1Settings::unk");
+static_assert(sizeof(Class_0xC1Settings) == 0x260, "Class_0xC1Settings size");
+
+/// Class 0xC2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x250 and parent from the class table, no parent.
+struct Class_0xC2Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC2;
+
+    /// Not understood yet: bytes 0x0 to 0x250.
+    std::uint8_t unk[0x250];
+};
+static_assert(offsetof(Class_0xC2Settings, unk) == 0x0, "Class_0xC2Settings::unk");
+static_assert(sizeof(Class_0xC2Settings) == 0x250, "Class_0xC2Settings size");
+
+/// Class 0xC3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x254 and parent from the class table, no parent.
+struct Class_0xC3Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC3;
+
+    /// Not understood yet: bytes 0x0 to 0x254.
+    std::uint8_t unk[0x254];
+};
+static_assert(offsetof(Class_0xC3Settings, unk) == 0x0, "Class_0xC3Settings::unk");
+static_assert(sizeof(Class_0xC3Settings) == 0x254, "Class_0xC3Settings size");
+
+/// Class 0xC4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD4 and parent from the class table, no parent.
+struct Class_0xC4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC4;
+
+    /// Not understood yet: bytes 0x0 to 0xD4.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0xC4Settings, unk) == 0x0, "Class_0xC4Settings::unk");
+static_assert(sizeof(Class_0xC4Settings) == 0xD4, "Class_0xC4Settings size");
+
+/// Class 0xC5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x258 and parent from the class table, no parent.
+struct Class_0xC5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC5;
+
+    /// Not understood yet: bytes 0x0 to 0x258.
+    std::uint8_t unk[0x258];
+};
+static_assert(offsetof(Class_0xC5Settings, unk) == 0x0, "Class_0xC5Settings::unk");
+static_assert(sizeof(Class_0xC5Settings) == 0x258, "Class_0xC5Settings size");
+
+/// Class 0xC6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x254 and parent from the class table, no parent.
+struct Class_0xC6Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC6;
+
+    /// Not understood yet: bytes 0x0 to 0x254.
+    std::uint8_t unk[0x254];
+};
+static_assert(offsetof(Class_0xC6Settings, unk) == 0x0, "Class_0xC6Settings::unk");
+static_assert(sizeof(Class_0xC6Settings) == 0x254, "Class_0xC6Settings size");
+
+/// Class 0xC7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x270 and parent from the class table, no parent.
+struct Class_0xC7Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC7;
+
+    /// Not understood yet: bytes 0x0 to 0x270.
+    std::uint8_t unk[0x270];
+};
+static_assert(offsetof(Class_0xC7Settings, unk) == 0x0, "Class_0xC7Settings::unk");
+static_assert(sizeof(Class_0xC7Settings) == 0x270, "Class_0xC7Settings size");
+
+/// Class 0xC8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD4 and parent from the class table, no parent.
+struct Class_0xC8Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC8;
+
+    /// Not understood yet: bytes 0x0 to 0xD4.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0xC8Settings, unk) == 0x0, "Class_0xC8Settings::unk");
+static_assert(sizeof(Class_0xC8Settings) == 0xD4, "Class_0xC8Settings size");
+
+/// Class 0xC9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xC9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xC9;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xC9Settings, unk) == 0x0, "Class_0xC9Settings::unk");
+static_assert(sizeof(Class_0xC9Settings) == 0x20, "Class_0xC9Settings size");
+
+/// Class 0xCA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0xCASettings {
+    static constexpr std::uint32_t kClassNumber = 0xCA;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0xCASettings, unk) == 0x0, "Class_0xCASettings::unk");
+static_assert(sizeof(Class_0xCASettings) == 0xC, "Class_0xCASettings size");
+
+/// Class 0xCB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, no parent.
+struct Class_0xCBSettings {
+    static constexpr std::uint32_t kClassNumber = 0xCB;
+
+    /// Not understood yet: bytes 0x0 to 0x2C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0xCBSettings, unk) == 0x0, "Class_0xCBSettings::unk");
+static_assert(sizeof(Class_0xCBSettings) == 0x2C, "Class_0xCBSettings size");
+
+/// Class 0xCC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0xCCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xCC;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0xCCSettings, unk) == 0x0, "Class_0xCCSettings::unk");
+static_assert(sizeof(Class_0xCCSettings) == 0x18, "Class_0xCCSettings size");
+
+/// Class 0xCD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x148 and parent from the class table, no parent.
+struct Class_0xCDSettings {
+    static constexpr std::uint32_t kClassNumber = 0xCD;
+
+    /// Not understood yet: bytes 0x0 to 0x148.
+    std::uint8_t unk[0x148];
+};
+static_assert(offsetof(Class_0xCDSettings, unk) == 0x0, "Class_0xCDSettings::unk");
+static_assert(sizeof(Class_0xCDSettings) == 0x148, "Class_0xCDSettings size");
+
+/// Class 0xCE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x380 and parent from the class table, no parent.
+struct Class_0xCESettings {
+    static constexpr std::uint32_t kClassNumber = 0xCE;
+
+    /// Not understood yet: bytes 0x0 to 0x380.
+    std::uint8_t unk[0x380];
+};
+static_assert(offsetof(Class_0xCESettings, unk) == 0x0, "Class_0xCESettings::unk");
+static_assert(sizeof(Class_0xCESettings) == 0x380, "Class_0xCESettings size");
 
 /// Class 0xCF "ControllerBaseUpdate", parent 0x6.
 struct ControllerBaseUpdateSettings : IGGGameObjectUpdateSettings {
@@ -628,6 +3940,16 @@ struct ControllerBaseUpdateSettings : IGGGameObjectUpdateSettings {
 };
 static_assert(offsetof(ControllerBaseUpdateSettings, range) == 0xC, "ControllerBaseUpdateSettings::range");
 static_assert(sizeof(ControllerBaseUpdateSettings) == 0x10, "ControllerBaseUpdateSettings size");
+
+/// Class 0xD0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xD0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xD0;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xD0Settings, unk) == 0x0, "Class_0xD0Settings::unk");
+static_assert(sizeof(Class_0xD0Settings) == 0x20, "Class_0xD0Settings size");
 
 /// Class 0xD1 "CamArg", parent 0xCF.
 struct CamArgSettings : ControllerBaseUpdateSettings {
@@ -723,6 +4045,45 @@ static_assert(offsetof(CamArgFollowPathSettings, fieldOfView) == 0x90, "CamArgFo
 static_assert(offsetof(CamArgFollowPathSettings, valueB) == 0xA4, "CamArgFollowPathSettings::valueB");
 static_assert(sizeof(CamArgFollowPathSettings) == 0xA8, "CamArgFollowPathSettings size");
 
+/// Class 0xD3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xD3Settings {
+    static constexpr std::uint32_t kClassNumber = 0xD3;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xD3Settings, unk) == 0x0, "Class_0xD3Settings::unk");
+static_assert(sizeof(Class_0xD3Settings) == 0x10, "Class_0xD3Settings size");
+
+/// Class 0xD4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x290 and parent from the class table, no parent.
+struct Class_0xD4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xD4;
+
+    /// Not understood yet: bytes 0x0 to 0x290.
+    std::uint8_t unk[0x290];
+};
+static_assert(offsetof(Class_0xD4Settings, unk) == 0x0, "Class_0xD4Settings::unk");
+static_assert(sizeof(Class_0xD4Settings) == 0x290, "Class_0xD4Settings size");
+
+/// Class 0xD5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x47.
+struct Class_0xD5Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0xD5;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0xD5Settings, unk) == 0x5C, "Class_0xD5Settings::unk");
+static_assert(sizeof(Class_0xD5Settings) == 0x78, "Class_0xD5Settings size");
+
+/// Class 0xD6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0xD5.
+struct Class_0xD6Settings : Class_0xD5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xD6;
+    using Parent = Class_0xD5Settings;
+
+};
+static_assert(sizeof(Class_0xD6Settings) == 0x78, "Class_0xD6Settings size");
+
 /// Class 0xD7 "PickupBase", parent 0x47.
 struct PickupBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD7;
@@ -805,6 +4166,128 @@ static_assert(offsetof(PickupSpecialBaseSettings, revealCamera) == 0xE0, "Pickup
 static_assert(offsetof(PickupSpecialBaseSettings, pickupTrigger) == 0xE4, "PickupSpecialBaseSettings::pickupTrigger");
 static_assert(sizeof(PickupSpecialBaseSettings) == 0xE8, "PickupSpecialBaseSettings size");
 
+/// Class 0xD9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0xD9Settings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xD9;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0xD9Settings, unk) == 0x14, "Class_0xD9Settings::unk");
+static_assert(sizeof(Class_0xD9Settings) == 0x18, "Class_0xD9Settings size");
+
+/// Class 0xDA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xD9.
+struct Class_0xDASettings : Class_0xD9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xDA;
+    using Parent = Class_0xD9Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0xDASettings, unk) == 0x18, "Class_0xDASettings::unk");
+static_assert(sizeof(Class_0xDASettings) == 0x1C, "Class_0xDASettings size");
+
+/// Class 0xDB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0xDA.
+struct Class_0xDBSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0xDB;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xD0.
+    std::uint8_t unk[0xB4];
+};
+static_assert(offsetof(Class_0xDBSettings, unk) == 0x1C, "Class_0xDBSettings::unk");
+static_assert(sizeof(Class_0xDBSettings) == 0xD0, "Class_0xDBSettings size");
+
+/// Class 0xDC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xDCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xDC;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xDCSettings, unk) == 0x0, "Class_0xDCSettings::unk");
+static_assert(sizeof(Class_0xDCSettings) == 0x8, "Class_0xDCSettings size");
+
+/// Class 0xDD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0xDC.
+struct Class_0xDDSettings : Class_0xDCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xDD;
+    using Parent = Class_0xDCSettings;
+
+    /// Not understood yet: bytes 0x8 to 0x50.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0xDDSettings, unk) == 0x8, "Class_0xDDSettings::unk");
+static_assert(sizeof(Class_0xDDSettings) == 0x50, "Class_0xDDSettings size");
+
+/// Class 0xDE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xDESettings {
+    static constexpr std::uint32_t kClassNumber = 0xDE;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xDESettings, unk) == 0x0, "Class_0xDESettings::unk");
+static_assert(sizeof(Class_0xDESettings) == 0x20, "Class_0xDESettings size");
+
+/// Class 0xDF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0xDFSettings {
+    static constexpr std::uint32_t kClassNumber = 0xDF;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0xDFSettings, unk) == 0x0, "Class_0xDFSettings::unk");
+static_assert(sizeof(Class_0xDFSettings) == 0x40, "Class_0xDFSettings size");
+
+/// Class 0xE0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0xE0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE0;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0xE0Settings, unk) == 0x0, "Class_0xE0Settings::unk");
+static_assert(sizeof(Class_0xE0Settings) == 0x18, "Class_0xE0Settings size");
+
+/// Class 0xE1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xE1Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE1;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xE1Settings, unk) == 0x0, "Class_0xE1Settings::unk");
+static_assert(sizeof(Class_0xE1Settings) == 0x8, "Class_0xE1Settings size");
+
+/// Class 0xE2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, no parent.
+struct Class_0xE2Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE2;
+
+    /// Not understood yet: bytes 0x0 to 0x88.
+    std::uint8_t unk[0x88];
+};
+static_assert(offsetof(Class_0xE2Settings, unk) == 0x0, "Class_0xE2Settings::unk");
+static_assert(sizeof(Class_0xE2Settings) == 0x88, "Class_0xE2Settings size");
+
+/// Class 0xE3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0xE3Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE3;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0xE3Settings, unk) == 0x0, "Class_0xE3Settings::unk");
+static_assert(sizeof(Class_0xE3Settings) == 0xC, "Class_0xE3Settings size");
+
+/// Class 0xE4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x5.
+struct Class_0xE4Settings : Class_0x5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE4;
+    using Parent = Class_0x5Settings;
+
+};
+static_assert(sizeof(Class_0xE4Settings) == 0x8, "Class_0xE4Settings size");
+
 /// Class 0x52E "PlayerBase", parent 0x47.
 struct PlayerBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52E;
@@ -829,6 +4312,127 @@ struct HEROHeroBaseSettings : PlayerBaseSettings {
 };
 static_assert(offsetof(HEROHeroBaseSettings, unk_0x6C) == 0x6C, "HEROHeroBaseSettings::unk_0x6C");
 static_assert(sizeof(HEROHeroBaseSettings) == 0x70, "HEROHeroBaseSettings size");
+
+/// Class 0xE7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0xE7Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE7;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0xE7Settings, unk) == 0x0, "Class_0xE7Settings::unk");
+static_assert(sizeof(Class_0xE7Settings) == 0x40, "Class_0xE7Settings size");
+
+/// Class 0xE8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0xE8Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE8;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0xE8Settings, unk) == 0x0, "Class_0xE8Settings::unk");
+static_assert(sizeof(Class_0xE8Settings) == 0x30, "Class_0xE8Settings size");
+
+/// Class 0xE9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0xE9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xE9;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0xE9Settings, unk) == 0x0, "Class_0xE9Settings::unk");
+static_assert(sizeof(Class_0xE9Settings) == 0x20, "Class_0xE9Settings size");
+
+/// Class 0xEA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0xEASettings {
+    static constexpr std::uint32_t kClassNumber = 0xEA;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0xEASettings, unk) == 0x0, "Class_0xEASettings::unk");
+static_assert(sizeof(Class_0xEASettings) == 0x28, "Class_0xEASettings size");
+
+/// Class 0xEB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xEBSettings {
+    static constexpr std::uint32_t kClassNumber = 0xEB;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xEBSettings, unk) == 0x0, "Class_0xEBSettings::unk");
+static_assert(sizeof(Class_0xEBSettings) == 0x10, "Class_0xEBSettings size");
+
+/// Class 0xEC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0xECSettings {
+    static constexpr std::uint32_t kClassNumber = 0xEC;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0xECSettings, unk) == 0x0, "Class_0xECSettings::unk");
+static_assert(sizeof(Class_0xECSettings) == 0x10, "Class_0xECSettings size");
+
+/// Class 0xED, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0xEDSettings {
+    static constexpr std::uint32_t kClassNumber = 0xED;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0xEDSettings, unk) == 0x0, "Class_0xEDSettings::unk");
+static_assert(sizeof(Class_0xEDSettings) == 0x14, "Class_0xEDSettings size");
+
+/// Class 0xF0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, no parent.
+struct Class_0xF0Settings {
+    static constexpr std::uint32_t kClassNumber = 0xF0;
+
+    /// Not understood yet: bytes 0x0 to 0xF0.
+    std::uint8_t unk[0xF0];
+};
+static_assert(offsetof(Class_0xF0Settings, unk) == 0x0, "Class_0xF0Settings::unk");
+static_assert(sizeof(Class_0xF0Settings) == 0xF0, "Class_0xF0Settings size");
+
+/// Class 0xFC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x128 and parent from the class table, no parent.
+struct Class_0xFCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xFC;
+
+    /// Not understood yet: bytes 0x0 to 0x128.
+    std::uint8_t unk[0x128];
+};
+static_assert(offsetof(Class_0xFCSettings, unk) == 0x0, "Class_0xFCSettings::unk");
+static_assert(sizeof(Class_0xFCSettings) == 0x128, "Class_0xFCSettings size");
+
+/// Class 0xF2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x190 and parent from the class table, parent 0xFC.
+struct Class_0xF2Settings : Class_0xFCSettings {
+    static constexpr std::uint32_t kClassNumber = 0xF2;
+    using Parent = Class_0xFCSettings;
+
+    /// Not understood yet: bytes 0x128 to 0x190.
+    std::uint8_t unk[0x68];
+};
+static_assert(offsetof(Class_0xF2Settings, unk) == 0x128, "Class_0xF2Settings::unk");
+static_assert(sizeof(Class_0xF2Settings) == 0x190, "Class_0xF2Settings size");
+
+/// Class 0xF4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0xF4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xF4;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0xF4Settings, unk) == 0x0, "Class_0xF4Settings::unk");
+static_assert(sizeof(Class_0xF4Settings) == 0x50, "Class_0xF4Settings size");
+
+/// Class 0xF5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xF5Settings {
+    static constexpr std::uint32_t kClassNumber = 0xF5;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xF5Settings, unk) == 0x0, "Class_0xF5Settings::unk");
+static_assert(sizeof(Class_0xF5Settings) == 0x8, "Class_0xF5Settings size");
 
 /// Class 0xF6 "HERO_HeroCharacter", parent 0xE5.
 struct HEROHeroCharacterSettings : HEROHeroBaseSettings {
@@ -938,6 +4542,272 @@ static_assert(offsetof(RatchetSettings, unk_0x2920) == 0x2920, "RatchetSettings:
 static_assert(offsetof(RatchetSettings, lawrenceHologramPod) == 0x2938, "RatchetSettings::lawrenceHologramPod");
 static_assert(sizeof(RatchetSettings) == 0x293C, "RatchetSettings size");
 
+/// Class 0xF8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x208 and parent from the class table, parent 0x4.
+struct Class_0xF8Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xF8;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x208.
+    std::uint8_t unk[0x207];
+};
+static_assert(offsetof(Class_0xF8Settings, unk) == 0x1, "Class_0xF8Settings::unk");
+static_assert(sizeof(Class_0xF8Settings) == 0x208, "Class_0xF8Settings size");
+
+/// Class 0xF9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0xF9Settings {
+    static constexpr std::uint32_t kClassNumber = 0xF9;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0xF9Settings, unk) == 0x0, "Class_0xF9Settings::unk");
+static_assert(sizeof(Class_0xF9Settings) == 0x8, "Class_0xF9Settings size");
+
+/// Class 0xFA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0xFASettings {
+    static constexpr std::uint32_t kClassNumber = 0xFA;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0xFASettings, unk) == 0x0, "Class_0xFASettings::unk");
+static_assert(sizeof(Class_0xFASettings) == 0x30, "Class_0xFASettings size");
+
+/// Class 0xFB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, parent 0x4.
+struct Class_0xFBSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0xFB;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xC.
+    std::uint8_t unk[0xB];
+};
+static_assert(offsetof(Class_0xFBSettings, unk) == 0x1, "Class_0xFBSettings::unk");
+static_assert(sizeof(Class_0xFBSettings) == 0xC, "Class_0xFBSettings size");
+
+/// Class 0xFD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0xFDSettings {
+    static constexpr std::uint32_t kClassNumber = 0xFD;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0xFDSettings, unk) == 0x0, "Class_0xFDSettings::unk");
+static_assert(sizeof(Class_0xFDSettings) == 0x18, "Class_0xFDSettings size");
+
+/// Class 0xFE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x22C and parent from the class table, no parent.
+struct Class_0xFESettings {
+    static constexpr std::uint32_t kClassNumber = 0xFE;
+
+    /// Not understood yet: bytes 0x0 to 0x22C.
+    std::uint8_t unk[0x22C];
+};
+static_assert(offsetof(Class_0xFESettings, unk) == 0x0, "Class_0xFESettings::unk");
+static_assert(sizeof(Class_0xFESettings) == 0x22C, "Class_0xFESettings size");
+
+/// Class 0xFF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0xFFSettings {
+    static constexpr std::uint32_t kClassNumber = 0xFF;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0xFFSettings, unk) == 0x0, "Class_0xFFSettings::unk");
+static_assert(sizeof(Class_0xFFSettings) == 0x40, "Class_0xFFSettings size");
+
+/// Class 0x100, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x100Settings {
+    static constexpr std::uint32_t kClassNumber = 0x100;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x100Settings, unk) == 0x0, "Class_0x100Settings::unk");
+static_assert(sizeof(Class_0x100Settings) == 0x30, "Class_0x100Settings size");
+
+/// Class 0x101, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, no parent.
+struct Class_0x101Settings {
+    static constexpr std::uint32_t kClassNumber = 0x101;
+
+    /// Not understood yet: bytes 0x0 to 0xF0.
+    std::uint8_t unk[0xF0];
+};
+static_assert(offsetof(Class_0x101Settings, unk) == 0x0, "Class_0x101Settings::unk");
+static_assert(sizeof(Class_0x101Settings) == 0xF0, "Class_0x101Settings size");
+
+/// Class 0x102, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x4.
+struct Class_0x102Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x102;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x50.
+    std::uint8_t unk[0x4F];
+};
+static_assert(offsetof(Class_0x102Settings, unk) == 0x1, "Class_0x102Settings::unk");
+static_assert(sizeof(Class_0x102Settings) == 0x50, "Class_0x102Settings size");
+
+/// Class 0x10D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2 and parent from the class table, no parent.
+struct Class_0x10DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x10D;
+
+    /// Not understood yet: bytes 0x0 to 0x2.
+    std::uint8_t unk[0x2];
+};
+static_assert(offsetof(Class_0x10DSettings, unk) == 0x0, "Class_0x10DSettings::unk");
+static_assert(sizeof(Class_0x10DSettings) == 0x2, "Class_0x10DSettings size");
+
+/// Class 0x10E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, no parent.
+struct Class_0x10ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x10E;
+
+    /// Not understood yet: bytes 0x0 to 0x48.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0x10ESettings, unk) == 0x0, "Class_0x10ESettings::unk");
+static_assert(sizeof(Class_0x10ESettings) == 0x48, "Class_0x10ESettings size");
+
+/// Class 0x10F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x10FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x10F;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x10FSettings, unk) == 0x0, "Class_0x10FSettings::unk");
+static_assert(sizeof(Class_0x10FSettings) == 0x40, "Class_0x10FSettings size");
+
+/// Class 0x110, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x110Settings {
+    static constexpr std::uint32_t kClassNumber = 0x110;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x110Settings, unk) == 0x0, "Class_0x110Settings::unk");
+static_assert(sizeof(Class_0x110Settings) == 0x50, "Class_0x110Settings size");
+
+/// Class 0x111, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, parent 0x10F.
+struct Class_0x111Settings : Class_0x10FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x111;
+    using Parent = Class_0x10FSettings;
+
+    /// Not understood yet: bytes 0x40 to 0x44.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x111Settings, unk) == 0x40, "Class_0x111Settings::unk");
+static_assert(sizeof(Class_0x111Settings) == 0x44, "Class_0x111Settings size");
+
+/// Class 0x112, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x11A0 and parent from the class table, no parent.
+struct Class_0x112Settings {
+    static constexpr std::uint32_t kClassNumber = 0x112;
+
+    /// Not understood yet: bytes 0x0 to 0x11A0.
+    std::uint8_t unk[0x11A0];
+};
+static_assert(offsetof(Class_0x112Settings, unk) == 0x0, "Class_0x112Settings::unk");
+static_assert(sizeof(Class_0x112Settings) == 0x11A0, "Class_0x112Settings size");
+
+/// Class 0x113, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x4.
+struct Class_0x113Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x113;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x14.
+    std::uint8_t unk[0x13];
+};
+static_assert(offsetof(Class_0x113Settings, unk) == 0x1, "Class_0x113Settings::unk");
+static_assert(sizeof(Class_0x113Settings) == 0x14, "Class_0x113Settings size");
+
+/// Class 0x114, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x114Settings {
+    static constexpr std::uint32_t kClassNumber = 0x114;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x114Settings, unk) == 0x0, "Class_0x114Settings::unk");
+static_assert(sizeof(Class_0x114Settings) == 0x30, "Class_0x114Settings size");
+
+/// Class 0x115, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x115Settings {
+    static constexpr std::uint32_t kClassNumber = 0x115;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x115Settings, unk) == 0x0, "Class_0x115Settings::unk");
+static_assert(sizeof(Class_0x115Settings) == 0x14, "Class_0x115Settings size");
+
+/// Class 0x116, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x116Settings {
+    static constexpr std::uint32_t kClassNumber = 0x116;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x116Settings, unk) == 0x0, "Class_0x116Settings::unk");
+static_assert(sizeof(Class_0x116Settings) == 0x90, "Class_0x116Settings size");
+
+/// Class 0x117, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x117Settings {
+    static constexpr std::uint32_t kClassNumber = 0x117;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x117Settings, unk) == 0x0, "Class_0x117Settings::unk");
+static_assert(sizeof(Class_0x117Settings) == 0x40, "Class_0x117Settings size");
+
+/// Class 0x118, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x118Settings {
+    static constexpr std::uint32_t kClassNumber = 0x118;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x118Settings, unk) == 0x0, "Class_0x118Settings::unk");
+static_assert(sizeof(Class_0x118Settings) == 0x50, "Class_0x118Settings size");
+
+/// Class 0x119, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, no parent.
+struct Class_0x119Settings {
+    static constexpr std::uint32_t kClassNumber = 0x119;
+
+    /// Not understood yet: bytes 0x0 to 0xB0.
+    std::uint8_t unk[0xB0];
+};
+static_assert(offsetof(Class_0x119Settings, unk) == 0x0, "Class_0x119Settings::unk");
+static_assert(sizeof(Class_0x119Settings) == 0xB0, "Class_0x119Settings size");
+
+/// Class 0x11A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x160 and parent from the class table, parent 0x4.
+struct Class_0x11ASettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x11A;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x160.
+    std::uint8_t unk[0x15F];
+};
+static_assert(offsetof(Class_0x11ASettings, unk) == 0x1, "Class_0x11ASettings::unk");
+static_assert(sizeof(Class_0x11ASettings) == 0x160, "Class_0x11ASettings size");
+
+/// Class 0x11B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x11BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x11B;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x11BSettings, unk) == 0x0, "Class_0x11BSettings::unk");
+static_assert(sizeof(Class_0x11BSettings) == 0x8, "Class_0x11BSettings size");
+
+/// Class 0x11C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x33 and parent from the class table, no parent.
+struct Class_0x11CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x11C;
+
+    /// Not understood yet: bytes 0x0 to 0x33.
+    std::uint8_t unk[0x33];
+};
+static_assert(offsetof(Class_0x11CSettings, unk) == 0x0, "Class_0x11CSettings::unk");
+static_assert(sizeof(Class_0x11CSettings) == 0x33, "Class_0x11CSettings size");
+
 /// Class 0x11D "ClueBase", no parent.
 struct ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x11D;
@@ -993,6 +4863,17 @@ static_assert(offsetof(ClueGravitySettings, inverted) == 0x21, "ClueGravitySetti
 static_assert(offsetof(ClueGravitySettings, onAnyGround) == 0x22, "ClueGravitySettings::onAnyGround");
 static_assert(sizeof(ClueGravitySettings) == 0x24, "ClueGravitySettings size");
 
+/// Class 0x11F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x11D.
+struct Class_0x11FSettings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x11F;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x1C.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x11FSettings, unk) == 0x14, "Class_0x11FSettings::unk");
+static_assert(sizeof(Class_0x11FSettings) == 0x1C, "Class_0x11FSettings size");
+
 /// Class 0x120 "ClueGrindRail", parent 0x11D.
 struct ClueGrindRailSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x120;
@@ -1044,6 +4925,17 @@ struct ClueWaterSettings : ClueBaseSettings {
 };
 static_assert(sizeof(ClueWaterSettings) == 0x14, "ClueWaterSettings size");
 
+/// Class 0x124, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x11D.
+struct Class_0x124Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x124;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x28.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x124Settings, unk) == 0x14, "Class_0x124Settings::unk");
+static_assert(sizeof(Class_0x124Settings) == 0x28, "Class_0x124Settings size");
+
 /// Class 0x125 "ClueQuicksand", parent 0x11D.
 struct ClueQuicksandSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x125;
@@ -1072,6 +4964,17 @@ struct ClueFallToDeathSettings : ClueBaseSettings {
 };
 static_assert(sizeof(ClueFallToDeathSettings) == 0x14, "ClueFallToDeathSettings size");
 
+/// Class 0x128, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x11D.
+struct Class_0x128Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x128;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x1C.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x128Settings, unk) == 0x14, "Class_0x128Settings::unk");
+static_assert(sizeof(Class_0x128Settings) == 0x1C, "Class_0x128Settings size");
+
 /// Class 0x129 "ClueDeath", parent 0x11D.
 struct ClueDeathSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x129;
@@ -1083,6 +4986,47 @@ struct ClueDeathSettings : ClueBaseSettings {
 static_assert(offsetof(ClueDeathSettings, unk_0x14) == 0x14, "ClueDeathSettings::unk_0x14");
 static_assert(sizeof(ClueDeathSettings) == 0x18, "ClueDeathSettings size");
 
+/// Class 0x12A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x11D.
+struct Class_0x12ASettings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x12A;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x24.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x12ASettings, unk) == 0x14, "Class_0x12ASettings::unk");
+static_assert(sizeof(Class_0x12ASettings) == 0x24, "Class_0x12ASettings size");
+
+/// Class 0x12B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x11D.
+struct Class_0x12BSettings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x12B;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x28.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x12BSettings, unk) == 0x14, "Class_0x12BSettings::unk");
+static_assert(sizeof(Class_0x12BSettings) == 0x28, "Class_0x12BSettings size");
+
+/// Class 0x12C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x12CSettings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x12C;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x12CSettings) == 0x14, "Class_0x12CSettings size");
+
+/// Class 0x12D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x11D.
+struct Class_0x12DSettings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x12D;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x12DSettings, unk) == 0x14, "Class_0x12DSettings::unk");
+static_assert(sizeof(Class_0x12DSettings) == 0x18, "Class_0x12DSettings size");
+
 /// Class 0x12E "ClueSwingshotEquip", parent 0x11D.
 struct ClueSwingshotEquipSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12E;
@@ -1090,6 +5034,16 @@ struct ClueSwingshotEquipSettings : ClueBaseSettings {
 
 };
 static_assert(sizeof(ClueSwingshotEquipSettings) == 0x14, "ClueSwingshotEquipSettings size");
+
+/// Class 0x12F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x12FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x12F;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x12FSettings, unk) == 0x0, "Class_0x12FSettings::unk");
+static_assert(sizeof(Class_0x12FSettings) == 0x18, "Class_0x12FSettings size");
 
 /// Class 0x130 "ClueHudMap", parent 0x11D.
 struct ClueHudMapSettings : ClueBaseSettings {
@@ -1119,6 +5073,87 @@ static_assert(offsetof(ClueHudMapSettings, height) == 0x40, "ClueHudMapSettings:
 static_assert(offsetof(ClueHudMapSettings, unk_0x44) == 0x44, "ClueHudMapSettings::unk_0x44");
 static_assert(sizeof(ClueHudMapSettings) == 0x48, "ClueHudMapSettings size");
 
+/// Class 0x131, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x11D.
+struct Class_0x131Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x131;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x1C.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x131Settings, unk) == 0x14, "Class_0x131Settings::unk");
+static_assert(sizeof(Class_0x131Settings) == 0x1C, "Class_0x131Settings size");
+
+/// Class 0x132, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD4 and parent from the class table, parent 0x11D.
+struct Class_0x132Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x132;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0xD4.
+    std::uint8_t unk[0xC0];
+};
+static_assert(offsetof(Class_0x132Settings, unk) == 0x14, "Class_0x132Settings::unk");
+static_assert(sizeof(Class_0x132Settings) == 0xD4, "Class_0x132Settings size");
+
+/// Class 0x133, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x133Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x133;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x133Settings) == 0x14, "Class_0x133Settings size");
+
+/// Class 0x134, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x134Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x134;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x134Settings) == 0x14, "Class_0x134Settings size");
+
+/// Class 0x136, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4D0 and parent from the class table, parent 0x11A.
+struct Class_0x136Settings : Class_0x11ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x136;
+    using Parent = Class_0x11ASettings;
+
+    /// Not understood yet: bytes 0x160 to 0x4D0.
+    std::uint8_t unk[0x370];
+};
+static_assert(offsetof(Class_0x136Settings, unk) == 0x160, "Class_0x136Settings::unk");
+static_assert(sizeof(Class_0x136Settings) == 0x4D0, "Class_0x136Settings size");
+
+/// Class 0x137, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x4.
+struct Class_0x137Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x137;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x24.
+    std::uint8_t unk[0x23];
+};
+static_assert(offsetof(Class_0x137Settings, unk) == 0x1, "Class_0x137Settings::unk");
+static_assert(sizeof(Class_0x137Settings) == 0x24, "Class_0x137Settings size");
+
+/// Class 0x138, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x560 and parent from the class table, parent 0x47.
+struct Class_0x138Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x138;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x560.
+    std::uint8_t unk[0x504];
+};
+static_assert(offsetof(Class_0x138Settings, unk) == 0x5C, "Class_0x138Settings::unk");
+static_assert(sizeof(Class_0x138Settings) == 0x560, "Class_0x138Settings size");
+
+/// Class 0x139, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x139Settings {
+    static constexpr std::uint32_t kClassNumber = 0x139;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x139Settings, unk) == 0x0, "Class_0x139Settings::unk");
+static_assert(sizeof(Class_0x139Settings) == 0x18, "Class_0x139Settings size");
+
 /// Class 0x13A "AlarmController", parent 0xCF.
 struct AlarmControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x13A;
@@ -1133,6 +5168,69 @@ struct AlarmControllerSettings : ControllerBaseUpdateSettings {
 static_assert(offsetof(AlarmControllerSettings, unk_0x14) == 0x14, "AlarmControllerSettings::unk_0x14");
 static_assert(offsetof(AlarmControllerSettings, unk_0x18) == 0x18, "AlarmControllerSettings::unk_0x18");
 static_assert(sizeof(AlarmControllerSettings) == 0x1C, "AlarmControllerSettings size");
+
+/// Class 0x13B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xDA.
+struct Class_0x13BSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x13B;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x13BSettings, unk) == 0x1C, "Class_0x13BSettings::unk");
+static_assert(sizeof(Class_0x13BSettings) == 0x30, "Class_0x13BSettings size");
+
+/// Class 0x13C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x13CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x13C;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x13CSettings, unk) == 0x0, "Class_0x13CSettings::unk");
+static_assert(sizeof(Class_0x13CSettings) == 0x8, "Class_0x13CSettings size");
+
+/// Class 0x13D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C and parent from the class table, parent 0x4.
+struct Class_0x13DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x13D;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x5C.
+    std::uint8_t unk[0x5B];
+};
+static_assert(offsetof(Class_0x13DSettings, unk) == 0x1, "Class_0x13DSettings::unk");
+static_assert(sizeof(Class_0x13DSettings) == 0x5C, "Class_0x13DSettings size");
+
+/// Class 0x13E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x13ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x13E;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x13ESettings, unk) == 0x0, "Class_0x13ESettings::unk");
+static_assert(sizeof(Class_0x13ESettings) == 0x60, "Class_0x13ESettings size");
+
+/// Class 0x13F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C0 and parent from the class table, parent 0x11A.
+struct Class_0x13FSettings : Class_0x11ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x13F;
+    using Parent = Class_0x11ASettings;
+
+    /// Not understood yet: bytes 0x160 to 0x2C0.
+    std::uint8_t unk[0x160];
+};
+static_assert(offsetof(Class_0x13FSettings, unk) == 0x160, "Class_0x13FSettings::unk");
+static_assert(sizeof(Class_0x13FSettings) == 0x2C0, "Class_0x13FSettings size");
+
+/// Class 0x140, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x140Settings {
+    static constexpr std::uint32_t kClassNumber = 0x140;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x140Settings, unk) == 0x0, "Class_0x140Settings::unk");
+static_assert(sizeof(Class_0x140Settings) == 0xC, "Class_0x140Settings size");
 
 /// Class 0x160 "CharacterBase", parent 0x47.
 struct CharacterBaseSettings : MobyBaseUpdateSettings {
@@ -1349,6 +5447,44 @@ static_assert(offsetof(Class_0x141Settings, hoverSpeedScale) == 0x1144, "Class_0
 static_assert(offsetof(Class_0x141Settings, faceMoby) == 0x1148, "Class_0x141Settings::faceMoby");
 static_assert(sizeof(Class_0x141Settings) == 0x114C, "Class_0x141Settings size");
 
+/// Class 0x142, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C0 and parent from the class table, parent 0x13F.
+struct Class_0x142Settings : Class_0x13FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x142;
+    using Parent = Class_0x13FSettings;
+
+};
+static_assert(sizeof(Class_0x142Settings) == 0x2C0, "Class_0x142Settings size");
+
+/// Class 0x144, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x144Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x144;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x144Settings) == 0x1C, "Class_0x144Settings size");
+
+/// Class 0x145, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x144.
+struct Class_0x145Settings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x145;
+    using Parent = Class_0x144Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x145Settings, unk) == 0x1C, "Class_0x145Settings::unk");
+static_assert(sizeof(Class_0x145Settings) == 0x2C, "Class_0x145Settings size");
+
+/// Class 0x147, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDA.
+struct Class_0x147Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x147;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x147Settings, unk) == 0x1C, "Class_0x147Settings::unk");
+static_assert(sizeof(Class_0x147Settings) == 0x20, "Class_0x147Settings size");
+
 /// Class 0x148 (unnamed in the .fields), parent 0x47.
 struct Class_0x148Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x148;
@@ -1372,12 +5508,23 @@ static_assert(offsetof(Class_0x148Settings, vector) == 0x80, "Class_0x148Setting
 static_assert(offsetof(Class_0x148Settings, damage) == 0x98, "Class_0x148Settings::damage");
 static_assert(sizeof(Class_0x148Settings) == 0x9C, "Class_0x148Settings size");
 
-/// Class 0x14A (unnamed in the .fields), parent 0x149.
-/// Note: parent 0x149 is not in the .fields; its bytes are padding.
-struct Class_0x14ASettings {
-    static constexpr std::uint32_t kClassNumber = 0x14A;
+/// Class 0x149, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x148.
+struct Class_0x149Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x149;
+    using Parent = Class_0x148Settings;
 
-    std::uint8_t _pad_0x0[0xE0];
+    /// Not understood yet: bytes 0x9C to 0xB0.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x149Settings, unk) == 0x9C, "Class_0x149Settings::unk");
+static_assert(sizeof(Class_0x149Settings) == 0xB0, "Class_0x149Settings size");
+
+/// Class 0x14A (unnamed in the .fields), parent 0x149.
+struct Class_0x14ASettings : Class_0x149Settings {
+    static constexpr std::uint32_t kClassNumber = 0x14A;
+    using Parent = Class_0x149Settings;
+
+    std::uint8_t _pad_0xB0[0x30];
     /// A vector it works with.
     /// Offset 0xE0, component(0x10) "Vector 1".
     std::uint8_t vector1[0x10];
@@ -1388,6 +5535,96 @@ struct Class_0x14ASettings {
 static_assert(offsetof(Class_0x14ASettings, vector1) == 0xE0, "Class_0x14ASettings::vector1");
 static_assert(offsetof(Class_0x14ASettings, vector2) == 0xF0, "Class_0x14ASettings::vector2");
 static_assert(sizeof(Class_0x14ASettings) == 0x100, "Class_0x14ASettings size");
+
+/// Class 0x14B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x14BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x14B;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x14BSettings, unk) == 0x0, "Class_0x14BSettings::unk");
+static_assert(sizeof(Class_0x14BSettings) == 0x80, "Class_0x14BSettings size");
+
+/// Class 0x14C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x14CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x14C;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x14CSettings, unk) == 0x0, "Class_0x14CSettings::unk");
+static_assert(sizeof(Class_0x14CSettings) == 0x10, "Class_0x14CSettings size");
+
+/// Class 0x14D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x14DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x14D;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x14DSettings, unk) == 0x0, "Class_0x14DSettings::unk");
+static_assert(sizeof(Class_0x14DSettings) == 0x4, "Class_0x14DSettings size");
+
+/// Class 0x14E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x14ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x14E;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x14ESettings, unk) == 0x0, "Class_0x14ESettings::unk");
+static_assert(sizeof(Class_0x14ESettings) == 0xC, "Class_0x14ESettings size");
+
+/// Class 0x14F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x14FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x14F;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x14FSettings, unk) == 0x0, "Class_0x14FSettings::unk");
+static_assert(sizeof(Class_0x14FSettings) == 0x8, "Class_0x14FSettings size");
+
+/// Class 0x150, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x150Settings {
+    static constexpr std::uint32_t kClassNumber = 0x150;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x150Settings, unk) == 0x0, "Class_0x150Settings::unk");
+static_assert(sizeof(Class_0x150Settings) == 0x4, "Class_0x150Settings size");
+
+/// Class 0x151, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x151Settings {
+    static constexpr std::uint32_t kClassNumber = 0x151;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x151Settings, unk) == 0x0, "Class_0x151Settings::unk");
+static_assert(sizeof(Class_0x151Settings) == 0x8, "Class_0x151Settings size");
+
+/// Class 0x152, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x152Settings {
+    static constexpr std::uint32_t kClassNumber = 0x152;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x152Settings, unk) == 0x0, "Class_0x152Settings::unk");
+static_assert(sizeof(Class_0x152Settings) == 0x10, "Class_0x152Settings size");
+
+/// Class 0x153, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x153Settings {
+    static constexpr std::uint32_t kClassNumber = 0x153;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x153Settings, unk) == 0x0, "Class_0x153Settings::unk");
+static_assert(sizeof(Class_0x153Settings) == 0x28, "Class_0x153Settings size");
 
 /// Class 0x154 "WeaponBase", parent 0x47.
 struct WeaponBaseSettings : MobyBaseUpdateSettings {
@@ -1402,6 +5639,36 @@ struct WeaponBaseSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(WeaponBaseSettings, timer) == 0x168, "WeaponBaseSettings::timer");
 static_assert(sizeof(WeaponBaseSettings) == 0x16C, "WeaponBaseSettings size");
 
+/// Class 0x157, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0xDA.
+struct Class_0x157Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x157;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x90.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x157Settings, unk) == 0x1C, "Class_0x157Settings::unk");
+static_assert(sizeof(Class_0x157Settings) == 0x90, "Class_0x157Settings size");
+
+/// Class 0x15A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0xDA.
+struct Class_0x15ASettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x15A;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xB0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x15ASettings, unk) == 0x1C, "Class_0x15ASettings::unk");
+static_assert(sizeof(Class_0x15ASettings) == 0xB0, "Class_0x15ASettings size");
+
+/// Class 0x15B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x15BSettings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x15B;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x15BSettings) == 0xB0, "Class_0x15BSettings size");
+
 /// Class 0x15C "SimpleAnimated", parent 0x47.
 struct SimpleAnimatedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x15C;
@@ -1414,6 +5681,58 @@ struct SimpleAnimatedSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(SimpleAnimatedSettings, animationLikeIndex) == 0x6C, "SimpleAnimatedSettings::animationLikeIndex");
 static_assert(sizeof(SimpleAnimatedSettings) == 0x70, "SimpleAnimatedSettings size");
 
+/// Class 0x15D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x4.
+struct Class_0x15DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x15D;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xB0.
+    std::uint8_t unk[0xAF];
+};
+static_assert(offsetof(Class_0x15DSettings, unk) == 0x1, "Class_0x15DSettings::unk");
+static_assert(sizeof(Class_0x15DSettings) == 0xB0, "Class_0x15DSettings size");
+
+/// Class 0x15E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x15ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x15E;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x15ESettings, unk) == 0x0, "Class_0x15ESettings::unk");
+static_assert(sizeof(Class_0x15ESettings) == 0x10, "Class_0x15ESettings size");
+
+/// Class 0x15F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x15FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x15F;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x15FSettings, unk) == 0x0, "Class_0x15FSettings::unk");
+static_assert(sizeof(Class_0x15FSettings) == 0x18, "Class_0x15FSettings size");
+
+/// Class 0x16F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x4.
+struct Class_0x16FSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x16F;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x60.
+    std::uint8_t unk[0x5F];
+};
+static_assert(offsetof(Class_0x16FSettings, unk) == 0x1, "Class_0x16FSettings::unk");
+static_assert(sizeof(Class_0x16FSettings) == 0x60, "Class_0x16FSettings size");
+
+/// Class 0x170, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x170Settings {
+    static constexpr std::uint32_t kClassNumber = 0x170;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x170Settings, unk) == 0x0, "Class_0x170Settings::unk");
+static_assert(sizeof(Class_0x170Settings) == 0xC, "Class_0x170Settings size");
+
 /// Class 0x171 "EnemyBattlefieldController", parent 0xCF.
 struct EnemyBattlefieldControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x171;
@@ -1421,6 +5740,16 @@ struct EnemyBattlefieldControllerSettings : ControllerBaseUpdateSettings {
 
 };
 static_assert(sizeof(EnemyBattlefieldControllerSettings) == 0x10, "EnemyBattlefieldControllerSettings size");
+
+/// Class 0x172, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x172Settings {
+    static constexpr std::uint32_t kClassNumber = 0x172;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x172Settings, unk) == 0x0, "Class_0x172Settings::unk");
+static_assert(sizeof(Class_0x172Settings) == 0x8, "Class_0x172Settings size");
 
 /// Class 0x173 "EnemyFirepointController", parent 0xCF.
 struct EnemyFirepointControllerSettings : ControllerBaseUpdateSettings {
@@ -1439,6 +5768,46 @@ struct EnemyFirepointControllerSettings : ControllerBaseUpdateSettings {
 static_assert(offsetof(EnemyFirepointControllerSettings, firepoints) == 0x14, "EnemyFirepointControllerSettings::firepoints");
 static_assert(offsetof(EnemyFirepointControllerSettings, firepointCount) == 0x618, "EnemyFirepointControllerSettings::firepointCount");
 static_assert(sizeof(EnemyFirepointControllerSettings) == 0x61C, "EnemyFirepointControllerSettings size");
+
+/// Class 0x174, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x174Settings {
+    static constexpr std::uint32_t kClassNumber = 0x174;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x174Settings, unk) == 0x0, "Class_0x174Settings::unk");
+static_assert(sizeof(Class_0x174Settings) == 0x10, "Class_0x174Settings size");
+
+/// Class 0x175, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x175Settings {
+    static constexpr std::uint32_t kClassNumber = 0x175;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x175Settings, unk) == 0x0, "Class_0x175Settings::unk");
+static_assert(sizeof(Class_0x175Settings) == 0x8, "Class_0x175Settings size");
+
+/// Class 0x17F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x17FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x17F;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x17FSettings, unk) == 0x0, "Class_0x17FSettings::unk");
+static_assert(sizeof(Class_0x17FSettings) == 0x20, "Class_0x17FSettings size");
+
+/// Class 0x180, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x180Settings {
+    static constexpr std::uint32_t kClassNumber = 0x180;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x180Settings, unk) == 0x0, "Class_0x180Settings::unk");
+static_assert(sizeof(Class_0x180Settings) == 0x10, "Class_0x180Settings size");
 
 /// Class 0x181 "EnemyBase", parent 0x160.
 struct EnemyBaseSettings : CharacterBaseSettings {
@@ -1544,6 +5913,26 @@ struct EnemyBurrowerBeetleSettings : EnemyBaseSettings {
 };
 static_assert(sizeof(EnemyBurrowerBeetleSettings) == 0x920, "EnemyBurrowerBeetleSettings size");
 
+/// Class 0x183, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x183Settings {
+    static constexpr std::uint32_t kClassNumber = 0x183;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x183Settings, unk) == 0x0, "Class_0x183Settings::unk");
+static_assert(sizeof(Class_0x183Settings) == 0xC, "Class_0x183Settings size");
+
+/// Class 0x184, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x184Settings {
+    static constexpr std::uint32_t kClassNumber = 0x184;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x184Settings, unk) == 0x0, "Class_0x184Settings::unk");
+static_assert(sizeof(Class_0x184Settings) == 0x4, "Class_0x184Settings size");
+
 /// Class 0x185 "RotaterBase", parent 0x47.
 struct RotaterBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x185;
@@ -1551,6 +5940,17 @@ struct RotaterBaseSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(RotaterBaseSettings) == 0x5C, "RotaterBaseSettings size");
+
+/// Class 0x186, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x4.
+struct Class_0x186Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x186;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xB0.
+    std::uint8_t unk[0xAF];
+};
+static_assert(offsetof(Class_0x186Settings, unk) == 0x1, "Class_0x186Settings::unk");
+static_assert(sizeof(Class_0x186Settings) == 0xB0, "Class_0x186Settings size");
 
 /// Class 0x187 "NPCBase", parent 0x160.
 struct NPCBaseSettings : CharacterBaseSettings {
@@ -1761,6 +6161,36 @@ static_assert(offsetof(NPCBaseSettings, visible) == 0xD24, "NPCBaseSettings::vis
 static_assert(offsetof(NPCBaseSettings, visible_0xD28) == 0xD28, "NPCBaseSettings::visible_0xD28");
 static_assert(sizeof(NPCBaseSettings) == 0xD2C, "NPCBaseSettings size");
 
+/// Class 0x18B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x18BSettings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x18B;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x18BSettings, unk) == 0x14, "Class_0x18BSettings::unk");
+static_assert(sizeof(Class_0x18BSettings) == 0x18, "Class_0x18BSettings size");
+
+/// Class 0x18C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x18B.
+struct Class_0x18CSettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x18C;
+    using Parent = Class_0x18BSettings;
+
+};
+static_assert(sizeof(Class_0x18CSettings) == 0x18, "Class_0x18CSettings size");
+
+/// Class 0x18D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x18C.
+struct Class_0x18DSettings : Class_0x18CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x18D;
+    using Parent = Class_0x18CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x18DSettings, unk) == 0x18, "Class_0x18DSettings::unk");
+static_assert(sizeof(Class_0x18DSettings) == 0x1C, "Class_0x18DSettings size");
+
 /// Class 0x18E (unnamed in the .fields), parent 0x148.
 struct Class_0x18ESettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x18E;
@@ -1779,6 +6209,25 @@ static_assert(offsetof(Class_0x18ESettings, vector) == 0xC0, "Class_0x18ESetting
 static_assert(offsetof(Class_0x18ESettings, timer) == 0xE0, "Class_0x18ESettings::timer");
 static_assert(sizeof(Class_0x18ESettings) == 0xE4, "Class_0x18ESettings size");
 
+/// Class 0x190, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xDA.
+struct Class_0x190Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x190;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x190Settings, unk) == 0x1C, "Class_0x190Settings::unk");
+static_assert(sizeof(Class_0x190Settings) == 0x60, "Class_0x190Settings size");
+
+/// Class 0x191, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x191Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x191;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x191Settings) == 0x1C, "Class_0x191Settings size");
+
 /// Class 0x192 "clank", parent 0xF6.
 struct ClankSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x192;
@@ -1791,6 +6240,17 @@ struct ClankSettings : HEROHeroCharacterSettings {
 };
 static_assert(offsetof(ClankSettings, factor) == 0x2094, "ClankSettings::factor");
 static_assert(sizeof(ClankSettings) == 0x2098, "ClankSettings size");
+
+/// Class 0x195, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xAC and parent from the class table, parent 0x171.
+struct Class_0x195Settings : EnemyBattlefieldControllerSettings {
+    static constexpr std::uint32_t kClassNumber = 0x195;
+    using Parent = EnemyBattlefieldControllerSettings;
+
+    /// Not understood yet: bytes 0x10 to 0xAC.
+    std::uint8_t unk[0x9C];
+};
+static_assert(offsetof(Class_0x195Settings, unk) == 0x10, "Class_0x195Settings::unk");
+static_assert(sizeof(Class_0x195Settings) == 0xAC, "Class_0x195Settings size");
 
 /// Class 0x196 (unnamed in the .fields), parent 0x47.
 struct Class_0x196Settings : MobyBaseUpdateSettings {
@@ -1810,6 +6270,17 @@ static_assert(offsetof(Class_0x196Settings, factor1) == 0xA4, "Class_0x196Settin
 static_assert(offsetof(Class_0x196Settings, factor2) == 0xB8, "Class_0x196Settings::factor2");
 static_assert(sizeof(Class_0x196Settings) == 0xBC, "Class_0x196Settings size");
 
+/// Class 0x197, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0xD7.
+struct Class_0x197Settings : PickupBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x197;
+    using Parent = PickupBaseSettings;
+
+    /// Not understood yet: bytes 0xD0 to 0x100.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x197Settings, unk) == 0xD0, "Class_0x197Settings::unk");
+static_assert(sizeof(Class_0x197Settings) == 0x100, "Class_0x197Settings size");
+
 /// Class 0x198 "smuggler", parent 0x187.
 struct SmugglerSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x198;
@@ -1819,6 +6290,17 @@ struct SmugglerSettings : NPCBaseSettings {
     // Omitted [0xD24, ref]: in the parent's bytes (inherited fields belong to the parent) (.fields line 483).
 };
 static_assert(sizeof(SmugglerSettings) == 0xD2C, "SmugglerSettings size");
+
+/// Class 0x199, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2D0 and parent from the class table, parent 0x13F.
+struct Class_0x199Settings : Class_0x13FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x199;
+    using Parent = Class_0x13FSettings;
+
+    /// Not understood yet: bytes 0x2C0 to 0x2D0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x199Settings, unk) == 0x2C0, "Class_0x199Settings::unk");
+static_assert(sizeof(Class_0x199Settings) == 0x2D0, "Class_0x199Settings size");
 
 /// Class 0x19A "swamp flyer / wasp", parent 0x181.
 struct SwampFlyerWaspSettings : EnemyBaseSettings {
@@ -1835,6 +6317,920 @@ struct MonitorBaseSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(MonitorBaseSettings) == 0x5C, "MonitorBaseSettings size");
+
+/// Class 0x1A0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x19F.
+struct Class_0x1A0Settings : MonitorBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1A0;
+    using Parent = MonitorBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x1A0Settings, unk) == 0x5C, "Class_0x1A0Settings::unk");
+static_assert(sizeof(Class_0x1A0Settings) == 0x78, "Class_0x1A0Settings size");
+
+/// Class 0x1A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1A1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A1;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1A1Settings, unk) == 0x0, "Class_0x1A1Settings::unk");
+static_assert(sizeof(Class_0x1A1Settings) == 0x4, "Class_0x1A1Settings size");
+
+/// Class 0x1A2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1A2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A2;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1A2Settings, unk) == 0x0, "Class_0x1A2Settings::unk");
+static_assert(sizeof(Class_0x1A2Settings) == 0x4, "Class_0x1A2Settings size");
+
+/// Class 0x1A3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A3;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1A3Settings, unk) == 0x0, "Class_0x1A3Settings::unk");
+static_assert(sizeof(Class_0x1A3Settings) == 0x4, "Class_0x1A3Settings size");
+
+/// Class 0x1A4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x1A3.
+struct Class_0x1A4Settings : Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A4;
+    using Parent = Class_0x1A3Settings;
+
+    /// Not understood yet: bytes 0x4 to 0x14.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1A4Settings, unk) == 0x4, "Class_0x1A4Settings::unk");
+static_assert(sizeof(Class_0x1A4Settings) == 0x14, "Class_0x1A4Settings size");
+
+/// Class 0x1A5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x1A3.
+struct Class_0x1A5Settings : Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A5;
+    using Parent = Class_0x1A3Settings;
+
+    /// Not understood yet: bytes 0x4 to 0x14.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1A5Settings, unk) == 0x4, "Class_0x1A5Settings::unk");
+static_assert(sizeof(Class_0x1A5Settings) == 0x14, "Class_0x1A5Settings size");
+
+/// Class 0x1A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x1A3.
+struct Class_0x1A6Settings : Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A6;
+    using Parent = Class_0x1A3Settings;
+
+    /// Not understood yet: bytes 0x4 to 0x14.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1A6Settings, unk) == 0x4, "Class_0x1A6Settings::unk");
+static_assert(sizeof(Class_0x1A6Settings) == 0x14, "Class_0x1A6Settings size");
+
+/// Class 0x1A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1A7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A7;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1A7Settings, unk) == 0x0, "Class_0x1A7Settings::unk");
+static_assert(sizeof(Class_0x1A7Settings) == 0x10, "Class_0x1A7Settings size");
+
+/// Class 0x1A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A8;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1A8Settings, unk) == 0x0, "Class_0x1A8Settings::unk");
+static_assert(sizeof(Class_0x1A8Settings) == 0x80, "Class_0x1A8Settings size");
+
+/// Class 0x1A9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1A9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1A9;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1A9Settings, unk) == 0x0, "Class_0x1A9Settings::unk");
+static_assert(sizeof(Class_0x1A9Settings) == 0x10, "Class_0x1A9Settings size");
+
+/// Class 0x1AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1AASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AA;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1AASettings, unk) == 0x0, "Class_0x1AASettings::unk");
+static_assert(sizeof(Class_0x1AASettings) == 0x4, "Class_0x1AASettings size");
+
+/// Class 0x1AB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1ABSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AB;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1ABSettings, unk) == 0x0, "Class_0x1ABSettings::unk");
+static_assert(sizeof(Class_0x1ABSettings) == 0x40, "Class_0x1ABSettings size");
+
+/// Class 0x1AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1ACSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AC;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1ACSettings, unk) == 0x0, "Class_0x1ACSettings::unk");
+static_assert(sizeof(Class_0x1ACSettings) == 0x20, "Class_0x1ACSettings size");
+
+/// Class 0x1AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AD;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1ADSettings, unk) == 0x0, "Class_0x1ADSettings::unk");
+static_assert(sizeof(Class_0x1ADSettings) == 0x80, "Class_0x1ADSettings size");
+
+/// Class 0x1AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1AESettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AE;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1AESettings, unk) == 0x0, "Class_0x1AESettings::unk");
+static_assert(sizeof(Class_0x1AESettings) == 0x80, "Class_0x1AESettings size");
+
+/// Class 0x1AF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1AFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1AF;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1AFSettings, unk) == 0x0, "Class_0x1AFSettings::unk");
+static_assert(sizeof(Class_0x1AFSettings) == 0x10, "Class_0x1AFSettings size");
+
+/// Class 0x1B0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B0;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1B0Settings, unk) == 0x0, "Class_0x1B0Settings::unk");
+static_assert(sizeof(Class_0x1B0Settings) == 0x80, "Class_0x1B0Settings size");
+
+/// Class 0x1B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1B1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B1;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1B1Settings, unk) == 0x0, "Class_0x1B1Settings::unk");
+static_assert(sizeof(Class_0x1B1Settings) == 0x40, "Class_0x1B1Settings size");
+
+/// Class 0x1B2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1B2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B2;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1B2Settings, unk) == 0x0, "Class_0x1B2Settings::unk");
+static_assert(sizeof(Class_0x1B2Settings) == 0x4, "Class_0x1B2Settings size");
+
+/// Class 0x1B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B3;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1B3Settings, unk) == 0x0, "Class_0x1B3Settings::unk");
+static_assert(sizeof(Class_0x1B3Settings) == 0x40, "Class_0x1B3Settings size");
+
+/// Class 0x1B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x1B4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B4;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x1B4Settings, unk) == 0x0, "Class_0x1B4Settings::unk");
+static_assert(sizeof(Class_0x1B4Settings) == 0x100, "Class_0x1B4Settings size");
+
+/// Class 0x1B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, no parent.
+struct Class_0x1B5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B5;
+
+    /// Not understood yet: bytes 0x0 to 0x3C.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x1B5Settings, unk) == 0x0, "Class_0x1B5Settings::unk");
+static_assert(sizeof(Class_0x1B5Settings) == 0x3C, "Class_0x1B5Settings size");
+
+/// Class 0x1B6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1B6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B6;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1B6Settings, unk) == 0x0, "Class_0x1B6Settings::unk");
+static_assert(sizeof(Class_0x1B6Settings) == 0x8, "Class_0x1B6Settings size");
+
+/// Class 0x1B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1B7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B7;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1B7Settings, unk) == 0x0, "Class_0x1B7Settings::unk");
+static_assert(sizeof(Class_0x1B7Settings) == 0x8, "Class_0x1B7Settings size");
+
+/// Class 0x1B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1B8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B8;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1B8Settings, unk) == 0x0, "Class_0x1B8Settings::unk");
+static_assert(sizeof(Class_0x1B8Settings) == 0x10, "Class_0x1B8Settings size");
+
+/// Class 0x1B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1B9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1B9;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1B9Settings, unk) == 0x0, "Class_0x1B9Settings::unk");
+static_assert(sizeof(Class_0x1B9Settings) == 0x10, "Class_0x1B9Settings size");
+
+/// Class 0x1BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1BASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BA;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1BASettings, unk) == 0x0, "Class_0x1BASettings::unk");
+static_assert(sizeof(Class_0x1BASettings) == 0x80, "Class_0x1BASettings size");
+
+/// Class 0x1BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x1BBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BB;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x1BBSettings, unk) == 0x0, "Class_0x1BBSettings::unk");
+static_assert(sizeof(Class_0x1BBSettings) == 0xC, "Class_0x1BBSettings size");
+
+/// Class 0x1BC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1BCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BC;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1BCSettings, unk) == 0x0, "Class_0x1BCSettings::unk");
+static_assert(sizeof(Class_0x1BCSettings) == 0x10, "Class_0x1BCSettings size");
+
+/// Class 0x1BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1BDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BD;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1BDSettings, unk) == 0x0, "Class_0x1BDSettings::unk");
+static_assert(sizeof(Class_0x1BDSettings) == 0x40, "Class_0x1BDSettings size");
+
+/// Class 0x1BE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x1BESettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BE;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x1BESettings, unk) == 0x0, "Class_0x1BESettings::unk");
+static_assert(sizeof(Class_0x1BESettings) == 0x90, "Class_0x1BESettings size");
+
+/// Class 0x1BF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1BFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1BF;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1BFSettings, unk) == 0x0, "Class_0x1BFSettings::unk");
+static_assert(sizeof(Class_0x1BFSettings) == 0x8, "Class_0x1BFSettings size");
+
+/// Class 0x1C0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1C0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C0;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1C0Settings, unk) == 0x0, "Class_0x1C0Settings::unk");
+static_assert(sizeof(Class_0x1C0Settings) == 0x8, "Class_0x1C0Settings size");
+
+/// Class 0x1C1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1C1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C1;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1C1Settings, unk) == 0x0, "Class_0x1C1Settings::unk");
+static_assert(sizeof(Class_0x1C1Settings) == 0x80, "Class_0x1C1Settings size");
+
+/// Class 0x1C2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C2;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1C2Settings, unk) == 0x0, "Class_0x1C2Settings::unk");
+static_assert(sizeof(Class_0x1C2Settings) == 0x30, "Class_0x1C2Settings size");
+
+/// Class 0x1C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1C3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C3;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1C3Settings, unk) == 0x0, "Class_0x1C3Settings::unk");
+static_assert(sizeof(Class_0x1C3Settings) == 0x10, "Class_0x1C3Settings size");
+
+/// Class 0x1C4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1C4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C4;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1C4Settings, unk) == 0x0, "Class_0x1C4Settings::unk");
+static_assert(sizeof(Class_0x1C4Settings) == 0x80, "Class_0x1C4Settings size");
+
+/// Class 0x1C5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1C5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C5;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1C5Settings, unk) == 0x0, "Class_0x1C5Settings::unk");
+static_assert(sizeof(Class_0x1C5Settings) == 0x10, "Class_0x1C5Settings size");
+
+/// Class 0x1C6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x1C6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C6;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x1C6Settings, unk) == 0x0, "Class_0x1C6Settings::unk");
+static_assert(sizeof(Class_0x1C6Settings) == 0x1C, "Class_0x1C6Settings size");
+
+/// Class 0x1C7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x1C7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C7;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x1C7Settings, unk) == 0x0, "Class_0x1C7Settings::unk");
+static_assert(sizeof(Class_0x1C7Settings) == 0x100, "Class_0x1C7Settings size");
+
+/// Class 0x1C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1C8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C8;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1C8Settings, unk) == 0x0, "Class_0x1C8Settings::unk");
+static_assert(sizeof(Class_0x1C8Settings) == 0x30, "Class_0x1C8Settings size");
+
+/// Class 0x1C9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1C9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1C9;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1C9Settings, unk) == 0x0, "Class_0x1C9Settings::unk");
+static_assert(sizeof(Class_0x1C9Settings) == 0x80, "Class_0x1C9Settings size");
+
+/// Class 0x1CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1CASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CA;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1CASettings, unk) == 0x0, "Class_0x1CASettings::unk");
+static_assert(sizeof(Class_0x1CASettings) == 0x40, "Class_0x1CASettings size");
+
+/// Class 0x1CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CB;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1CBSettings, unk) == 0x0, "Class_0x1CBSettings::unk");
+static_assert(sizeof(Class_0x1CBSettings) == 0x20, "Class_0x1CBSettings size");
+
+/// Class 0x1CC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1CCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CC;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1CCSettings, unk) == 0x0, "Class_0x1CCSettings::unk");
+static_assert(sizeof(Class_0x1CCSettings) == 0x10, "Class_0x1CCSettings size");
+
+/// Class 0x1CD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CD;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1CDSettings, unk) == 0x0, "Class_0x1CDSettings::unk");
+static_assert(sizeof(Class_0x1CDSettings) == 0x10, "Class_0x1CDSettings size");
+
+/// Class 0x1CE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CE;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1CESettings, unk) == 0x0, "Class_0x1CESettings::unk");
+static_assert(sizeof(Class_0x1CESettings) == 0x10, "Class_0x1CESettings size");
+
+/// Class 0x1CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1CFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1CF;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1CFSettings, unk) == 0x0, "Class_0x1CFSettings::unk");
+static_assert(sizeof(Class_0x1CFSettings) == 0x20, "Class_0x1CFSettings size");
+
+/// Class 0x1D0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1D0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D0;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1D0Settings, unk) == 0x0, "Class_0x1D0Settings::unk");
+static_assert(sizeof(Class_0x1D0Settings) == 0x4, "Class_0x1D0Settings size");
+
+/// Class 0x1D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x580 and parent from the class table, no parent.
+struct Class_0x1D1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D1;
+
+    /// Not understood yet: bytes 0x0 to 0x580.
+    std::uint8_t unk[0x580];
+};
+static_assert(offsetof(Class_0x1D1Settings, unk) == 0x0, "Class_0x1D1Settings::unk");
+static_assert(sizeof(Class_0x1D1Settings) == 0x580, "Class_0x1D1Settings size");
+
+/// Class 0x1D2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1D2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D2;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1D2Settings, unk) == 0x0, "Class_0x1D2Settings::unk");
+static_assert(sizeof(Class_0x1D2Settings) == 0x20, "Class_0x1D2Settings size");
+
+/// Class 0x1D3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1D3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D3;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1D3Settings, unk) == 0x0, "Class_0x1D3Settings::unk");
+static_assert(sizeof(Class_0x1D3Settings) == 0x80, "Class_0x1D3Settings size");
+
+/// Class 0x1D4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x1D4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D4;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x1D4Settings, unk) == 0x0, "Class_0x1D4Settings::unk");
+static_assert(sizeof(Class_0x1D4Settings) == 0x90, "Class_0x1D4Settings size");
+
+/// Class 0x1D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1D5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D5;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1D5Settings, unk) == 0x0, "Class_0x1D5Settings::unk");
+static_assert(sizeof(Class_0x1D5Settings) == 0x10, "Class_0x1D5Settings size");
+
+/// Class 0x1D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x1D6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D6;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x1D6Settings, unk) == 0x0, "Class_0x1D6Settings::unk");
+static_assert(sizeof(Class_0x1D6Settings) == 0xA0, "Class_0x1D6Settings size");
+
+/// Class 0x1D7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, no parent.
+struct Class_0x1D7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D7;
+
+    /// Not understood yet: bytes 0x0 to 0xB0.
+    std::uint8_t unk[0xB0];
+};
+static_assert(offsetof(Class_0x1D7Settings, unk) == 0x0, "Class_0x1D7Settings::unk");
+static_assert(sizeof(Class_0x1D7Settings) == 0xB0, "Class_0x1D7Settings size");
+
+/// Class 0x1D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1D8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D8;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1D8Settings, unk) == 0x0, "Class_0x1D8Settings::unk");
+static_assert(sizeof(Class_0x1D8Settings) == 0x10, "Class_0x1D8Settings size");
+
+/// Class 0x1D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1D9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1D9;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1D9Settings, unk) == 0x0, "Class_0x1D9Settings::unk");
+static_assert(sizeof(Class_0x1D9Settings) == 0x8, "Class_0x1D9Settings size");
+
+/// Class 0x1DA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DA;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1DASettings, unk) == 0x0, "Class_0x1DASettings::unk");
+static_assert(sizeof(Class_0x1DASettings) == 0x20, "Class_0x1DASettings size");
+
+/// Class 0x1DB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1DBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DB;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1DBSettings, unk) == 0x0, "Class_0x1DBSettings::unk");
+static_assert(sizeof(Class_0x1DBSettings) == 0x10, "Class_0x1DBSettings size");
+
+/// Class 0x1DC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1DCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DC;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1DCSettings, unk) == 0x0, "Class_0x1DCSettings::unk");
+static_assert(sizeof(Class_0x1DCSettings) == 0x8, "Class_0x1DCSettings size");
+
+/// Class 0x1DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x1DDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DD;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x1DDSettings, unk) == 0x0, "Class_0x1DDSettings::unk");
+static_assert(sizeof(Class_0x1DDSettings) == 0x50, "Class_0x1DDSettings size");
+
+/// Class 0x1DE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x1DESettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DE;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x1DESettings, unk) == 0x0, "Class_0x1DESettings::unk");
+static_assert(sizeof(Class_0x1DESettings) == 0x100, "Class_0x1DESettings size");
+
+/// Class 0x1DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1DFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1DF;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1DFSettings, unk) == 0x0, "Class_0x1DFSettings::unk");
+static_assert(sizeof(Class_0x1DFSettings) == 0x10, "Class_0x1DFSettings size");
+
+/// Class 0x1E0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1E0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E0;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1E0Settings, unk) == 0x0, "Class_0x1E0Settings::unk");
+static_assert(sizeof(Class_0x1E0Settings) == 0x30, "Class_0x1E0Settings size");
+
+/// Class 0x1E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1E1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E1;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1E1Settings, unk) == 0x0, "Class_0x1E1Settings::unk");
+static_assert(sizeof(Class_0x1E1Settings) == 0x10, "Class_0x1E1Settings size");
+
+/// Class 0x1E2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x1E2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E2;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x1E2Settings, unk) == 0x0, "Class_0x1E2Settings::unk");
+static_assert(sizeof(Class_0x1E2Settings) == 0xA0, "Class_0x1E2Settings size");
+
+/// Class 0x1E3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1E3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E3;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1E3Settings, unk) == 0x0, "Class_0x1E3Settings::unk");
+static_assert(sizeof(Class_0x1E3Settings) == 0x8, "Class_0x1E3Settings size");
+
+/// Class 0x1E4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1E4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E4;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1E4Settings, unk) == 0x0, "Class_0x1E4Settings::unk");
+static_assert(sizeof(Class_0x1E4Settings) == 0x10, "Class_0x1E4Settings size");
+
+/// Class 0x1E5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E5;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1E5Settings, unk) == 0x0, "Class_0x1E5Settings::unk");
+static_assert(sizeof(Class_0x1E5Settings) == 0x4, "Class_0x1E5Settings size");
+
+/// Class 0x1E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1E6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E6;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1E6Settings, unk) == 0x0, "Class_0x1E6Settings::unk");
+static_assert(sizeof(Class_0x1E6Settings) == 0x4, "Class_0x1E6Settings size");
+
+/// Class 0x1E7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1E7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E7;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1E7Settings, unk) == 0x0, "Class_0x1E7Settings::unk");
+static_assert(sizeof(Class_0x1E7Settings) == 0x20, "Class_0x1E7Settings size");
+
+/// Class 0x1E8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E8;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1E8Settings, unk) == 0x0, "Class_0x1E8Settings::unk");
+static_assert(sizeof(Class_0x1E8Settings) == 0x20, "Class_0x1E8Settings size");
+
+/// Class 0x1E9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x1E9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1E9;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x1E9Settings, unk) == 0x0, "Class_0x1E9Settings::unk");
+static_assert(sizeof(Class_0x1E9Settings) == 0x60, "Class_0x1E9Settings size");
+
+/// Class 0x1EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x1EASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1EA;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x1EASettings, unk) == 0x0, "Class_0x1EASettings::unk");
+static_assert(sizeof(Class_0x1EASettings) == 0x4, "Class_0x1EASettings size");
+
+/// Class 0x1EB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1EBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1EB;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1EBSettings, unk) == 0x0, "Class_0x1EBSettings::unk");
+static_assert(sizeof(Class_0x1EBSettings) == 0x20, "Class_0x1EBSettings size");
+
+/// Class 0x1EC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x1ECSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1EC;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x1ECSettings, unk) == 0x0, "Class_0x1ECSettings::unk");
+static_assert(sizeof(Class_0x1ECSettings) == 0x40, "Class_0x1ECSettings size");
+
+/// Class 0x1ED, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1EDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1ED;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1EDSettings, unk) == 0x0, "Class_0x1EDSettings::unk");
+static_assert(sizeof(Class_0x1EDSettings) == 0x10, "Class_0x1EDSettings size");
+
+/// Class 0x1EE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x1EE;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1EESettings, unk) == 0x0, "Class_0x1EESettings::unk");
+static_assert(sizeof(Class_0x1EESettings) == 0x30, "Class_0x1EESettings size");
+
+/// Class 0x1EF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1EFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x1EF;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1EFSettings, unk) == 0x0, "Class_0x1EFSettings::unk");
+static_assert(sizeof(Class_0x1EFSettings) == 0x20, "Class_0x1EFSettings size");
+
+/// Class 0x1F0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1F0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F0;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1F0Settings, unk) == 0x0, "Class_0x1F0Settings::unk");
+static_assert(sizeof(Class_0x1F0Settings) == 0x20, "Class_0x1F0Settings size");
+
+/// Class 0x1F1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x1F1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F1;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x1F1Settings, unk) == 0x0, "Class_0x1F1Settings::unk");
+static_assert(sizeof(Class_0x1F1Settings) == 0x18, "Class_0x1F1Settings size");
+
+/// Class 0x1F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x1F2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F2;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x1F2Settings, unk) == 0x0, "Class_0x1F2Settings::unk");
+static_assert(sizeof(Class_0x1F2Settings) == 0x8, "Class_0x1F2Settings size");
+
+/// Class 0x1F3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x1F3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F3;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x1F3Settings, unk) == 0x0, "Class_0x1F3Settings::unk");
+static_assert(sizeof(Class_0x1F3Settings) == 0x80, "Class_0x1F3Settings size");
+
+/// Class 0x1F4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x1F4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F4;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x1F4Settings, unk) == 0x0, "Class_0x1F4Settings::unk");
+static_assert(sizeof(Class_0x1F4Settings) == 0x50, "Class_0x1F4Settings size");
+
+/// Class 0x1F5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1F5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F5;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1F5Settings, unk) == 0x0, "Class_0x1F5Settings::unk");
+static_assert(sizeof(Class_0x1F5Settings) == 0x10, "Class_0x1F5Settings size");
+
+/// Class 0x1F6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x1F6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F6;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x1F6Settings, unk) == 0x0, "Class_0x1F6Settings::unk");
+static_assert(sizeof(Class_0x1F6Settings) == 0x20, "Class_0x1F6Settings size");
+
+/// Class 0x1F7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x1F7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F7;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x1F7Settings, unk) == 0x0, "Class_0x1F7Settings::unk");
+static_assert(sizeof(Class_0x1F7Settings) == 0x10, "Class_0x1F7Settings size");
+
+/// Class 0x1F8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1F8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F8;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1F8Settings, unk) == 0x0, "Class_0x1F8Settings::unk");
+static_assert(sizeof(Class_0x1F8Settings) == 0x30, "Class_0x1F8Settings size");
+
+/// Class 0x1F9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x1F9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x1F9;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x1F9Settings, unk) == 0x0, "Class_0x1F9Settings::unk");
+static_assert(sizeof(Class_0x1F9Settings) == 0x30, "Class_0x1F9Settings size");
+
+/// Class 0x1FA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, no parent.
+struct Class_0x1FASettings {
+    static constexpr std::uint32_t kClassNumber = 0x1FA;
+
+    /// Not understood yet: bytes 0x0 to 0x100.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x1FASettings, unk) == 0x0, "Class_0x1FASettings::unk");
+static_assert(sizeof(Class_0x1FASettings) == 0x100, "Class_0x1FASettings size");
 
 /// Class 0x1FD (unnamed in the .fields), parent 0x15C.
 struct Class_0x1FDSettings : SimpleAnimatedSettings {
@@ -1923,6 +7319,121 @@ static_assert(offsetof(SoundEnvironmentSettings, reverbValueB) == 0x4C, "SoundEn
 static_assert(offsetof(SoundEnvironmentSettings, box) == 0x50, "SoundEnvironmentSettings::box");
 static_assert(sizeof(SoundEnvironmentSettings) == 0x80, "SoundEnvironmentSettings size");
 
+/// Class 0x203, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x203Settings {
+    static constexpr std::uint32_t kClassNumber = 0x203;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x203Settings, unk) == 0x0, "Class_0x203Settings::unk");
+static_assert(sizeof(Class_0x203Settings) == 0x4, "Class_0x203Settings size");
+
+/// Class 0x204, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x204Settings {
+    static constexpr std::uint32_t kClassNumber = 0x204;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x204Settings, unk) == 0x0, "Class_0x204Settings::unk");
+static_assert(sizeof(Class_0x204Settings) == 0x10, "Class_0x204Settings size");
+
+/// Class 0x35C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x35CSettings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x35C;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x35CSettings, unk) == 0x14, "Class_0x35CSettings::unk");
+static_assert(sizeof(Class_0x35CSettings) == 0x18, "Class_0x35CSettings size");
+
+/// Class 0x205, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x205Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x205;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x205Settings, unk) == 0x18, "Class_0x205Settings::unk");
+static_assert(sizeof(Class_0x205Settings) == 0x1C, "Class_0x205Settings size");
+
+/// Class 0x206, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x206Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x206;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x206Settings) == 0x1C, "Class_0x206Settings size");
+
+/// Class 0x207, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x207Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x207;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x207Settings, unk) == 0x18, "Class_0x207Settings::unk");
+static_assert(sizeof(Class_0x207Settings) == 0x1C, "Class_0x207Settings size");
+
+/// Class 0x208, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
+struct Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x208;
+
+    /// Not understood yet: bytes 0x0 to 0x70.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x208Settings, unk) == 0x0, "Class_0x208Settings::unk");
+static_assert(sizeof(Class_0x208Settings) == 0x70, "Class_0x208Settings size");
+
+/// Class 0x4C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x208.
+struct Class_0x4C8Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4C8;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xA0.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x4C8Settings, unk) == 0x70, "Class_0x4C8Settings::unk");
+static_assert(sizeof(Class_0x4C8Settings) == 0xA0, "Class_0x4C8Settings size");
+
+/// Class 0x209, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x4C8.
+struct Class_0x209Settings : Class_0x4C8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x209;
+    using Parent = Class_0x4C8Settings;
+
+    /// Not understood yet: bytes 0xA0 to 0x100.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x209Settings, unk) == 0xA0, "Class_0x209Settings::unk");
+static_assert(sizeof(Class_0x209Settings) == 0x100, "Class_0x209Settings size");
+
+/// Class 0x20A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x207.
+struct Class_0x20ASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x20A;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x20ASettings, unk) == 0x1C, "Class_0x20ASettings::unk");
+static_assert(sizeof(Class_0x20ASettings) == 0x70, "Class_0x20ASettings size");
+
+/// Class 0x20B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x157.
+struct Class_0x20BSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x20B;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0xA0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x20BSettings, unk) == 0x90, "Class_0x20BSettings::unk");
+static_assert(sizeof(Class_0x20BSettings) == 0xA0, "Class_0x20BSettings size");
+
 /// Class 0x20C (unnamed in the .fields), parent 0x47.
 struct Class_0x20CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20C;
@@ -1936,6 +7447,16 @@ struct Class_0x20CSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x20CSettings, damageInfo) == 0x60, "Class_0x20CSettings::damageInfo");
 static_assert(sizeof(Class_0x20CSettings) == 0xA4, "Class_0x20CSettings size");
 
+/// Class 0x20D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x20DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x20D;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x20DSettings, unk) == 0x0, "Class_0x20DSettings::unk");
+static_assert(sizeof(Class_0x20DSettings) == 0x50, "Class_0x20DSettings size");
+
 /// Class 0x20E (unnamed in the .fields), parent 0xCF.
 struct Class_0x20ESettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20E;
@@ -1948,6 +7469,16 @@ struct Class_0x20ESettings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x20ESettings, timer) == 0x1680, "Class_0x20ESettings::timer");
 static_assert(sizeof(Class_0x20ESettings) == 0x1684, "Class_0x20ESettings size");
+
+/// Class 0x20F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x20FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x20F;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x20FSettings, unk) == 0x0, "Class_0x20FSettings::unk");
+static_assert(sizeof(Class_0x20FSettings) == 0x8, "Class_0x20FSettings size");
 
 /// Class 0x210 "PickupGoldBolt", parent 0xD8.
 struct PickupGoldBoltSettings : PickupSpecialBaseSettings {
@@ -2000,6 +7531,56 @@ static_assert(offsetof(ButtonPressureSettings, vector) == 0x140, "ButtonPressure
 static_assert(offsetof(ButtonPressureSettings, timer) == 0x174, "ButtonPressureSettings::timer");
 static_assert(sizeof(ButtonPressureSettings) == 0x178, "ButtonPressureSettings size");
 
+/// Class 0x214, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x214Settings {
+    static constexpr std::uint32_t kClassNumber = 0x214;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x214Settings, unk) == 0x0, "Class_0x214Settings::unk");
+static_assert(sizeof(Class_0x214Settings) == 0x8, "Class_0x214Settings size");
+
+/// Class 0x215, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x215Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x215;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x215Settings) == 0x90, "Class_0x215Settings size");
+
+/// Class 0x218, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x218Settings {
+    static constexpr std::uint32_t kClassNumber = 0x218;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x218Settings, unk) == 0x0, "Class_0x218Settings::unk");
+static_assert(sizeof(Class_0x218Settings) == 0x10, "Class_0x218Settings size");
+
+/// Class 0x219, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x218.
+struct Class_0x219Settings : Class_0x218Settings {
+    static constexpr std::uint32_t kClassNumber = 0x219;
+    using Parent = Class_0x218Settings;
+
+    /// Not understood yet: bytes 0x10 to 0x18.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x219Settings, unk) == 0x10, "Class_0x219Settings::unk");
+static_assert(sizeof(Class_0x219Settings) == 0x18, "Class_0x219Settings size");
+
+/// Class 0x21A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x219.
+struct Class_0x21ASettings : Class_0x219Settings {
+    static constexpr std::uint32_t kClassNumber = 0x21A;
+    using Parent = Class_0x219Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x20.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x21ASettings, unk) == 0x18, "Class_0x21ASettings::unk");
+static_assert(sizeof(Class_0x21ASettings) == 0x20, "Class_0x21ASettings size");
+
 /// Class 0x21B "PickupBolt", parent 0xD7.
 struct PickupBoltSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x21B;
@@ -2011,6 +7592,16 @@ struct PickupBoltSettings : PickupBaseSettings {
 };
 static_assert(offsetof(PickupBoltSettings, boltValue) == 0xE4, "PickupBoltSettings::boltValue");
 static_assert(sizeof(PickupBoltSettings) == 0xE8, "PickupBoltSettings size");
+
+/// Class 0x21C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x21CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x21C;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x21CSettings, unk) == 0x0, "Class_0x21CSettings::unk");
+static_assert(sizeof(Class_0x21CSettings) == 0x60, "Class_0x21CSettings size");
 
 /// Class 0x21D "PlatformBuoyant", parent 0x201.
 struct PlatformBuoyantSettings : PlatformBaseSettings {
@@ -2033,6 +7624,25 @@ static_assert(offsetof(PlatformBuoyantSettings, water) == 0x180, "PlatformBuoyan
 static_assert(offsetof(PlatformBuoyantSettings, timer1) == 0x1C8, "PlatformBuoyantSettings::timer1");
 static_assert(offsetof(PlatformBuoyantSettings, timer2) == 0x1CC, "PlatformBuoyantSettings::timer2");
 static_assert(sizeof(PlatformBuoyantSettings) == 0x1D0, "PlatformBuoyantSettings size");
+
+/// Class 0x21E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x18B.
+struct Class_0x21ESettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x21E;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x80.
+    std::uint8_t unk[0x68];
+};
+static_assert(offsetof(Class_0x21ESettings, unk) == 0x18, "Class_0x21ESettings::unk");
+static_assert(sizeof(Class_0x21ESettings) == 0x80, "Class_0x21ESettings size");
+
+/// Class 0x21F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x21FSettings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x21F;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x21FSettings) == 0x80, "Class_0x21FSettings size");
 
 /// Class 0x220 "VendorBase", parent 0x47.
 struct VendorBaseSettings : MobyBaseUpdateSettings {
@@ -2120,6 +7730,36 @@ static_assert(offsetof(VendorArmorSettings, camera) == 0x2B8, "VendorArmorSettin
 static_assert(offsetof(VendorArmorSettings, armorPad) == 0x2BC, "VendorArmorSettings::armorPad");
 static_assert(sizeof(VendorArmorSettings) == 0x2C0, "VendorArmorSettings size");
 
+/// Class 0x222, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0xCF.
+struct Class_0x222Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x222;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x18.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x222Settings, unk) == 0x10, "Class_0x222Settings::unk");
+static_assert(sizeof(Class_0x222Settings) == 0x18, "Class_0x222Settings size");
+
+/// Class 0x223, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x144.
+struct Class_0x223Settings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x223;
+    using Parent = Class_0x144Settings;
+
+};
+static_assert(sizeof(Class_0x223Settings) == 0x1C, "Class_0x223Settings size");
+
+/// Class 0x224, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x224Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x224;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x224Settings, unk) == 0x1C, "Class_0x224Settings::unk");
+static_assert(sizeof(Class_0x224Settings) == 0x30, "Class_0x224Settings size");
+
 /// Class 0x225 "BridgeBase", parent 0x47.
 struct BridgeBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x225;
@@ -2139,6 +7779,28 @@ static_assert(offsetof(BridgeBaseSettings, unk_0x6C) == 0x6C, "BridgeBaseSetting
 static_assert(offsetof(BridgeBaseSettings, unk_0x70) == 0x70, "BridgeBaseSettings::unk_0x70");
 static_assert(sizeof(BridgeBaseSettings) == 0x74, "BridgeBaseSettings size");
 
+/// Class 0x226, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x225.
+struct Class_0x226Settings : BridgeBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x226;
+    using Parent = BridgeBaseSettings;
+
+    /// Not understood yet: bytes 0x74 to 0x88.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x226Settings, unk) == 0x74, "Class_0x226Settings::unk");
+static_assert(sizeof(Class_0x226Settings) == 0x88, "Class_0x226Settings size");
+
+/// Class 0x227, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x227Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x227;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x227Settings, unk) == 0x1C, "Class_0x227Settings::unk");
+static_assert(sizeof(Class_0x227Settings) == 0x20, "Class_0x227Settings size");
+
 /// Class 0x22E "CamArgFixedZoom", parent 0xD1.
 struct CamArgFixedZoomSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x22E;
@@ -2146,6 +7808,17 @@ struct CamArgFixedZoomSettings : CamArgSettings {
 
 };
 static_assert(sizeof(CamArgFixedZoomSettings) == 0x50, "CamArgFixedZoomSettings size");
+
+/// Class 0x234, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDA.
+struct Class_0x234Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x234;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x234Settings, unk) == 0x1C, "Class_0x234Settings::unk");
+static_assert(sizeof(Class_0x234Settings) == 0x20, "Class_0x234Settings size");
 
 /// Class 0x238 "space object base", parent 0x47.
 struct SpaceObjectBaseSettings : MobyBaseUpdateSettings {
@@ -2192,6 +7865,100 @@ static_assert(offsetof(SpaceObjectBaseSettings, destroyEffects) == 0x4AD, "Space
 static_assert(offsetof(SpaceObjectBaseSettings, stateFlags) == 0x4AE, "SpaceObjectBaseSettings::stateFlags");
 static_assert(sizeof(SpaceObjectBaseSettings) == 0x4B0, "SpaceObjectBaseSettings size");
 
+/// Class 0x23A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x144.
+struct Class_0x23ASettings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x23A;
+    using Parent = Class_0x144Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x23ASettings, unk) == 0x1C, "Class_0x23ASettings::unk");
+static_assert(sizeof(Class_0x23ASettings) == 0x20, "Class_0x23ASettings size");
+
+/// Class 0x23B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x23BSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x23B;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x23BSettings, unk) == 0x1C, "Class_0x23BSettings::unk");
+static_assert(sizeof(Class_0x23BSettings) == 0x20, "Class_0x23BSettings size");
+
+/// Class 0x23C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x208.
+struct Class_0x23CSettings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x23C;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0x110.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x23CSettings, unk) == 0x70, "Class_0x23CSettings::unk");
+static_assert(sizeof(Class_0x23CSettings) == 0x110, "Class_0x23CSettings size");
+
+/// Class 0x23D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x23DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x23D;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x23DSettings, unk) == 0x0, "Class_0x23DSettings::unk");
+static_assert(sizeof(Class_0x23DSettings) == 0x8, "Class_0x23DSettings size");
+
+/// Class 0x23E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x23ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x23E;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x23ESettings, unk) == 0x0, "Class_0x23ESettings::unk");
+static_assert(sizeof(Class_0x23ESettings) == 0x8, "Class_0x23ESettings size");
+
+/// Class 0x23F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xDA.
+struct Class_0x23FSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x23F;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x23FSettings, unk) == 0x1C, "Class_0x23FSettings::unk");
+static_assert(sizeof(Class_0x23FSettings) == 0x30, "Class_0x23FSettings size");
+
+/// Class 0x240, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x47.
+struct Class_0x240Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x240;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xC0.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x240Settings, unk) == 0x5C, "Class_0x240Settings::unk");
+static_assert(sizeof(Class_0x240Settings) == 0xC0, "Class_0x240Settings size");
+
+/// Class 0x242, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x242Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x242;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x242Settings) == 0x1C, "Class_0x242Settings size");
+
+/// Class 0x244, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2D0 and parent from the class table, parent 0x13F.
+struct Class_0x244Settings : Class_0x13FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x244;
+    using Parent = Class_0x13FSettings;
+
+    /// Not understood yet: bytes 0x2C0 to 0x2D0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x244Settings, unk) == 0x2C0, "Class_0x244Settings::unk");
+static_assert(sizeof(Class_0x244Settings) == 0x2D0, "Class_0x244Settings size");
+
 /// Class 0x245 "ShotTargetBase", parent 0x47.
 struct ShotTargetBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x245;
@@ -2230,6 +7997,47 @@ struct ShotTargetSwingSettings : ShotTargetBaseSettings {
 
 };
 static_assert(sizeof(ShotTargetSwingSettings) == 0x98, "ShotTargetSwingSettings size");
+
+/// Class 0x247, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x4.
+struct Class_0x247Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x247;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xA0.
+    std::uint8_t unk[0x9F];
+};
+static_assert(offsetof(Class_0x247Settings, unk) == 0x1, "Class_0x247Settings::unk");
+static_assert(sizeof(Class_0x247Settings) == 0xA0, "Class_0x247Settings size");
+
+/// Class 0x249, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x249Settings {
+    static constexpr std::uint32_t kClassNumber = 0x249;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x249Settings, unk) == 0x0, "Class_0x249Settings::unk");
+static_assert(sizeof(Class_0x249Settings) == 0x1C, "Class_0x249Settings size");
+
+/// Class 0x24A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
+struct Class_0x24ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x24A;
+
+    /// Not understood yet: bytes 0x0 to 0x70.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x24ASettings, unk) == 0x0, "Class_0x24ASettings::unk");
+static_assert(sizeof(Class_0x24ASettings) == 0x70, "Class_0x24ASettings size");
+
+/// Class 0x24B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x24BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x24B;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x24BSettings, unk) == 0x0, "Class_0x24BSettings::unk");
+static_assert(sizeof(Class_0x24BSettings) == 0xA0, "Class_0x24BSettings size");
 
 /// Class 0x24C "PathFollower", parent 0x47.
 struct PathFollowerSettings : MobyBaseUpdateSettings {
@@ -2362,6 +8170,109 @@ static_assert(offsetof(TaxiSettings, stopPrompt3) == 0x5C4, "TaxiSettings::stopP
 static_assert(offsetof(TaxiSettings, stopPrompt4) == 0x5C8, "TaxiSettings::stopPrompt4");
 static_assert(sizeof(TaxiSettings) == 0x5CC, "TaxiSettings size");
 
+/// Class 0x24E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x24ESettings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x24E;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x24ESettings, unk) == 0x14, "Class_0x24ESettings::unk");
+static_assert(sizeof(Class_0x24ESettings) == 0x18, "Class_0x24ESettings size");
+
+/// Class 0x24F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x24E.
+struct Class_0x24FSettings : Class_0x24ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x24F;
+    using Parent = Class_0x24ESettings;
+
+};
+static_assert(sizeof(Class_0x24FSettings) == 0x18, "Class_0x24FSettings size");
+
+/// Class 0x251, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0xDA.
+struct Class_0x251Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x251;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x48.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x251Settings, unk) == 0x1C, "Class_0x251Settings::unk");
+static_assert(sizeof(Class_0x251Settings) == 0x48, "Class_0x251Settings size");
+
+/// Class 0x252, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0xDA.
+struct Class_0x252Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x252;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x48.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x252Settings, unk) == 0x1C, "Class_0x252Settings::unk");
+static_assert(sizeof(Class_0x252Settings) == 0x48, "Class_0x252Settings size");
+
+/// Class 0x253, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x253Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x253;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x253Settings, unk) == 0x1C, "Class_0x253Settings::unk");
+static_assert(sizeof(Class_0x253Settings) == 0x50, "Class_0x253Settings size");
+
+/// Class 0x255, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xD1.
+struct Class_0x255Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x255;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x255Settings, unk) == 0x50, "Class_0x255Settings::unk");
+static_assert(sizeof(Class_0x255Settings) == 0x60, "Class_0x255Settings size");
+
+/// Class 0x256, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x256Settings {
+    static constexpr std::uint32_t kClassNumber = 0x256;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x256Settings, unk) == 0x0, "Class_0x256Settings::unk");
+static_assert(sizeof(Class_0x256Settings) == 0x8, "Class_0x256Settings size");
+
+/// Class 0x257, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x256.
+struct Class_0x257Settings : Class_0x256Settings {
+    static constexpr std::uint32_t kClassNumber = 0x257;
+    using Parent = Class_0x256Settings;
+
+};
+static_assert(sizeof(Class_0x257Settings) == 0x8, "Class_0x257Settings size");
+
+/// Class 0x258, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x257.
+struct Class_0x258Settings : Class_0x257Settings {
+    static constexpr std::uint32_t kClassNumber = 0x258;
+    using Parent = Class_0x257Settings;
+
+    /// Not understood yet: bytes 0x8 to 0xE0.
+    std::uint8_t unk[0xD8];
+};
+static_assert(offsetof(Class_0x258Settings, unk) == 0x8, "Class_0x258Settings::unk");
+static_assert(sizeof(Class_0x258Settings) == 0xE0, "Class_0x258Settings size");
+
+/// Class 0x259, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x201.
+struct Class_0x259Settings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x259;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x5C0.
+    std::uint8_t unk[0x4A0];
+};
+static_assert(offsetof(Class_0x259Settings, unk) == 0x120, "Class_0x259Settings::unk");
+static_assert(sizeof(Class_0x259Settings) == 0x5C0, "Class_0x259Settings size");
+
 /// Class 0x25A (unnamed in the .fields), parent 0x47.
 struct Class_0x25ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x25A;
@@ -2409,6 +8320,25 @@ static_assert(offsetof(CamArgIndexedPathSettings, lookAtPath) == 0x64, "CamArgIn
 static_assert(offsetof(CamArgIndexedPathSettings, cameraPath) == 0x68, "CamArgIndexedPathSettings::cameraPath");
 static_assert(sizeof(CamArgIndexedPathSettings) == 0x6C, "CamArgIndexedPathSettings size");
 
+/// Class 0x261, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1D0 and parent from the class table, parent 0x47.
+struct Class_0x261Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x261;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x1D0.
+    std::uint8_t unk[0x174];
+};
+static_assert(offsetof(Class_0x261Settings, unk) == 0x5C, "Class_0x261Settings::unk");
+static_assert(sizeof(Class_0x261Settings) == 0x1D0, "Class_0x261Settings size");
+
+/// Class 0x262, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x262Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x262;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x262Settings) == 0xB0, "Class_0x262Settings size");
+
 /// Class 0x263 (unnamed in the .fields), parent 0x238.
 struct Class_0x263Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x263;
@@ -2445,6 +8375,50 @@ static_assert(offsetof(Class_0x264Settings, vector) == 0x90, "Class_0x264Setting
 static_assert(offsetof(Class_0x264Settings, damageInfo) == 0xB0, "Class_0x264Settings::damageInfo");
 static_assert(sizeof(Class_0x264Settings) == 0xF4, "Class_0x264Settings size");
 
+/// Class 0x265, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x265Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x265;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x265Settings, unk) == 0x1C, "Class_0x265Settings::unk");
+static_assert(sizeof(Class_0x265Settings) == 0x50, "Class_0x265Settings size");
+
+/// Class 0x266, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0xDA.
+struct Class_0x266Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x266;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x266Settings, unk) == 0x1C, "Class_0x266Settings::unk");
+static_assert(sizeof(Class_0x266Settings) == 0x50, "Class_0x266Settings size");
+
+/// Class 0x267, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xD1.
+struct Class_0x267Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x267;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x267Settings, unk) == 0x50, "Class_0x267Settings::unk");
+static_assert(sizeof(Class_0x267Settings) == 0x60, "Class_0x267Settings size");
+
+/// Class 0x268, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x4.
+struct Class_0x268Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x268;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x70.
+    std::uint8_t unk[0x6F];
+};
+static_assert(offsetof(Class_0x268Settings, unk) == 0x1, "Class_0x268Settings::unk");
+static_assert(sizeof(Class_0x268Settings) == 0x70, "Class_0x268Settings size");
+
 /// Class 0x269 "ArenaCrateSpawner", parent 0x47.
 struct ArenaCrateSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x269;
@@ -2457,6 +8431,49 @@ struct ArenaCrateSpawnerSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(ArenaCrateSpawnerSettings, timer) == 0x98, "ArenaCrateSpawnerSettings::timer");
 static_assert(sizeof(ArenaCrateSpawnerSettings) == 0x9C, "ArenaCrateSpawnerSettings size");
+
+/// Class 0x26A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x4.
+struct Class_0x26ASettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x26A;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x60.
+    std::uint8_t unk[0x5F];
+};
+static_assert(offsetof(Class_0x26ASettings, unk) == 0x1, "Class_0x26ASettings::unk");
+static_assert(sizeof(Class_0x26ASettings) == 0x60, "Class_0x26ASettings size");
+
+/// Class 0x26B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x6C0 and parent from the class table, parent 0x47.
+struct Class_0x26BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x26B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x6C0.
+    std::uint8_t unk[0x664];
+};
+static_assert(offsetof(Class_0x26BSettings, unk) == 0x5C, "Class_0x26BSettings::unk");
+static_assert(sizeof(Class_0x26BSettings) == 0x6C0, "Class_0x26BSettings size");
+
+/// Class 0x26C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x26CSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x26C;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x26CSettings, unk) == 0x1C, "Class_0x26CSettings::unk");
+static_assert(sizeof(Class_0x26CSettings) == 0x40, "Class_0x26CSettings size");
+
+/// Class 0x26D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x26DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x26D;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x26DSettings, unk) == 0x0, "Class_0x26DSettings::unk");
+static_assert(sizeof(Class_0x26DSettings) == 0x14, "Class_0x26DSettings size");
 
 /// Class 0x26E "SimpleElevator", parent 0x47.
 struct SimpleElevatorSettings : MobyBaseUpdateSettings {
@@ -2517,6 +8534,28 @@ static_assert(offsetof(SimpleElevatorSettings, unk_0x178) == 0x178, "SimpleEleva
 static_assert(offsetof(SimpleElevatorSettings, unk_0x17C) == 0x17C, "SimpleElevatorSettings::unk_0x17C");
 static_assert(sizeof(SimpleElevatorSettings) == 0x180, "SimpleElevatorSettings size");
 
+/// Class 0x271, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x252.
+struct Class_0x271Settings : Class_0x252Settings {
+    static constexpr std::uint32_t kClassNumber = 0x271;
+    using Parent = Class_0x252Settings;
+
+    /// Not understood yet: bytes 0x48 to 0x70.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x271Settings, unk) == 0x48, "Class_0x271Settings::unk");
+static_assert(sizeof(Class_0x271Settings) == 0x70, "Class_0x271Settings size");
+
+/// Class 0x272, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x272Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x272;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x272Settings, unk) == 0x1C, "Class_0x272Settings::unk");
+static_assert(sizeof(Class_0x272Settings) == 0x30, "Class_0x272Settings size");
+
 /// Class 0x273 (unnamed in the .fields), parent 0x148.
 struct Class_0x273Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x273;
@@ -2529,6 +8568,167 @@ struct Class_0x273Settings : Class_0x148Settings {
 };
 static_assert(offsetof(Class_0x273Settings, vector) == 0xB0, "Class_0x273Settings::vector");
 static_assert(sizeof(Class_0x273Settings) == 0xC0, "Class_0x273Settings size");
+
+/// Class 0x274, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x154.
+struct Class_0x274Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x274;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x170.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x274Settings, unk) == 0x16C, "Class_0x274Settings::unk");
+static_assert(sizeof(Class_0x274Settings) == 0x170, "Class_0x274Settings size");
+
+/// Class 0x275, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x205.
+struct Class_0x275Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x275;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x34.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x275Settings, unk) == 0x1C, "Class_0x275Settings::unk");
+static_assert(sizeof(Class_0x275Settings) == 0x34, "Class_0x275Settings size");
+
+/// Class 0x276, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x276Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x276;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x276Settings, unk) == 0x5C, "Class_0x276Settings::unk");
+static_assert(sizeof(Class_0x276Settings) == 0x60, "Class_0x276Settings size");
+
+/// Class 0x277, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C and parent from the class table, parent 0x207.
+struct Class_0x277Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x277;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x5C.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x277Settings, unk) == 0x1C, "Class_0x277Settings::unk");
+static_assert(sizeof(Class_0x277Settings) == 0x5C, "Class_0x277Settings size");
+
+/// Class 0x279, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0xDA.
+struct Class_0x279Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x279;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x279Settings, unk) == 0x1C, "Class_0x279Settings::unk");
+static_assert(sizeof(Class_0x279Settings) == 0x70, "Class_0x279Settings size");
+
+/// Class 0x27A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0xDA.
+struct Class_0x27ASettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x27A;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x38.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x27ASettings, unk) == 0x1C, "Class_0x27ASettings::unk");
+static_assert(sizeof(Class_0x27ASettings) == 0x38, "Class_0x27ASettings size");
+
+/// Class 0x27B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDA.
+struct Class_0x27BSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x27B;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x27BSettings, unk) == 0x1C, "Class_0x27BSettings::unk");
+static_assert(sizeof(Class_0x27BSettings) == 0x20, "Class_0x27BSettings size");
+
+/// Class 0x27C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x27CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x27C;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x27CSettings, unk) == 0x0, "Class_0x27CSettings::unk");
+static_assert(sizeof(Class_0x27CSettings) == 0x8, "Class_0x27CSettings size");
+
+/// Class 0x27F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x27FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x27F;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x27FSettings, unk) == 0x0, "Class_0x27FSettings::unk");
+static_assert(sizeof(Class_0x27FSettings) == 0x18, "Class_0x27FSettings size");
+
+/// Class 0x280, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0x280Settings {
+    static constexpr std::uint32_t kClassNumber = 0x280;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x280Settings, unk) == 0x0, "Class_0x280Settings::unk");
+static_assert(sizeof(Class_0x280Settings) == 0x24, "Class_0x280Settings size");
+
+/// Class 0x281, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x281Settings {
+    static constexpr std::uint32_t kClassNumber = 0x281;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x281Settings, unk) == 0x0, "Class_0x281Settings::unk");
+static_assert(sizeof(Class_0x281Settings) == 0xC, "Class_0x281Settings size");
+
+/// Class 0x282, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x207.
+struct Class_0x282Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x282;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x28.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x282Settings, unk) == 0x1C, "Class_0x282Settings::unk");
+static_assert(sizeof(Class_0x282Settings) == 0x28, "Class_0x282Settings size");
+
+/// Class 0x284, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0xD1.
+struct Class_0x284Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x284;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x90.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x284Settings, unk) == 0x50, "Class_0x284Settings::unk");
+static_assert(sizeof(Class_0x284Settings) == 0x90, "Class_0x284Settings size");
+
+/// Class 0x285, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x15C.
+struct Class_0x285Settings : SimpleAnimatedSettings {
+    static constexpr std::uint32_t kClassNumber = 0x285;
+    using Parent = SimpleAnimatedSettings;
+
+    /// Not understood yet: bytes 0x70 to 0x88.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x285Settings, unk) == 0x70, "Class_0x285Settings::unk");
+static_assert(sizeof(Class_0x285Settings) == 0x88, "Class_0x285Settings size");
+
+/// Class 0x286, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0xD9.
+struct Class_0x286Settings : Class_0xD9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x286;
+    using Parent = Class_0xD9Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x286Settings, unk) == 0x18, "Class_0x286Settings::unk");
+static_assert(sizeof(Class_0x286Settings) == 0x24, "Class_0x286Settings size");
 
 /// Class 0x287 (unnamed in the .fields), parent 0x47.
 struct Class_0x287Settings : MobyBaseUpdateSettings {
@@ -2551,6 +8751,58 @@ static_assert(offsetof(Class_0x287Settings, vector) == 0x400, "Class_0x287Settin
 static_assert(offsetof(Class_0x287Settings, timer1) == 0x434, "Class_0x287Settings::timer1");
 static_assert(offsetof(Class_0x287Settings, timer2) == 0x438, "Class_0x287Settings::timer2");
 static_assert(sizeof(Class_0x287Settings) == 0x43C, "Class_0x287Settings size");
+
+/// Class 0x289, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0xD7.
+struct Class_0x289Settings : PickupBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x289;
+    using Parent = PickupBaseSettings;
+
+    /// Not understood yet: bytes 0xD0 to 0xE0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x289Settings, unk) == 0xD0, "Class_0x289Settings::unk");
+static_assert(sizeof(Class_0x289Settings) == 0xE0, "Class_0x289Settings size");
+
+/// Class 0x28A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0xD7.
+struct Class_0x28ASettings : PickupBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x28A;
+    using Parent = PickupBaseSettings;
+
+    /// Not understood yet: bytes 0xD0 to 0x110.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x28ASettings, unk) == 0xD0, "Class_0x28ASettings::unk");
+static_assert(sizeof(Class_0x28ASettings) == 0x110, "Class_0x28ASettings size");
+
+/// Class 0x28C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x28CSettings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x28C;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x28CSettings) == 0x80, "Class_0x28CSettings size");
+
+/// Class 0x28D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x157.
+struct Class_0x28DSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x28D;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0xC0.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x28DSettings, unk) == 0x90, "Class_0x28DSettings::unk");
+static_assert(sizeof(Class_0x28DSettings) == 0xC0, "Class_0x28DSettings size");
+
+/// Class 0x28E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xDA.
+struct Class_0x28ESettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x28E;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x28ESettings, unk) == 0x1C, "Class_0x28ESettings::unk");
+static_assert(sizeof(Class_0x28ESettings) == 0x60, "Class_0x28ESettings size");
 
 /// Class 0x28F "Aphelion (ship hero)", parent 0xE5.
 struct AphelionShipHeroSettings : HEROHeroBaseSettings {
@@ -2887,6 +9139,17 @@ static_assert(offsetof(BreakableBombCrateSettings, vector) == 0x5A0, "BreakableB
 static_assert(offsetof(BreakableBombCrateSettings, timer) == 0x5B0, "BreakableBombCrateSettings::timer");
 static_assert(sizeof(BreakableBombCrateSettings) == 0x5B4, "BreakableBombCrateSettings size");
 
+/// Class 0x295, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x208.
+struct Class_0x295Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x295;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xA0.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x295Settings, unk) == 0x70, "Class_0x295Settings::unk");
+static_assert(sizeof(Class_0x295Settings) == 0xA0, "Class_0x295Settings size");
+
 /// Class 0x296 "ActorBase", parent 0x47.
 struct ActorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x296;
@@ -2973,6 +9236,89 @@ static_assert(offsetof(ActorBaseSettings, unk_0x478) == 0x478, "ActorBaseSetting
 static_assert(offsetof(ActorBaseSettings, unk_0x480) == 0x480, "ActorBaseSettings::unk_0x480");
 static_assert(sizeof(ActorBaseSettings) == 0x484, "ActorBaseSettings size");
 
+/// Class 0x297, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x297Settings {
+    static constexpr std::uint32_t kClassNumber = 0x297;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x297Settings, unk) == 0x0, "Class_0x297Settings::unk");
+static_assert(sizeof(Class_0x297Settings) == 0xC, "Class_0x297Settings size");
+
+/// Class 0x298, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1A8 and parent from the class table, no parent.
+struct Class_0x298Settings {
+    static constexpr std::uint32_t kClassNumber = 0x298;
+
+    /// Not understood yet: bytes 0x0 to 0x1A8.
+    std::uint8_t unk[0x1A8];
+};
+static_assert(offsetof(Class_0x298Settings, unk) == 0x0, "Class_0x298Settings::unk");
+static_assert(sizeof(Class_0x298Settings) == 0x1A8, "Class_0x298Settings size");
+
+/// Class 0x299, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x150 and parent from the class table, parent 0x157.
+struct Class_0x299Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x299;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0x150.
+    std::uint8_t unk[0xC0];
+};
+static_assert(offsetof(Class_0x299Settings, unk) == 0x90, "Class_0x299Settings::unk");
+static_assert(sizeof(Class_0x299Settings) == 0x150, "Class_0x299Settings size");
+
+/// Class 0x29A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x207.
+struct Class_0x29ASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x29A;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x29ASettings, unk) == 0x1C, "Class_0x29ASettings::unk");
+static_assert(sizeof(Class_0x29ASettings) == 0x2C, "Class_0x29ASettings size");
+
+/// Class 0x29B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x29BSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x29B;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x29BSettings) == 0x1C, "Class_0x29BSettings size");
+
+/// Class 0x29D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x29DSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x29D;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x29DSettings, unk) == 0x1C, "Class_0x29DSettings::unk");
+static_assert(sizeof(Class_0x29DSettings) == 0x50, "Class_0x29DSettings size");
+
+/// Class 0x2A0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x1.
+struct Class_0x2A0Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2A0;
+    using Parent = Class_0x1Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x2A0Settings, unk) == 0x18, "Class_0x2A0Settings::unk");
+static_assert(sizeof(Class_0x2A0Settings) == 0x24, "Class_0x2A0Settings size");
+
+/// Class 0x2A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x590 and parent from the class table, parent 0x291.
+struct Class_0x2A1Settings : BreakableCrateBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2A1;
+    using Parent = BreakableCrateBaseSettings;
+
+    /// Not understood yet: bytes 0x580 to 0x590.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2A1Settings, unk) == 0x580, "Class_0x2A1Settings::unk");
+static_assert(sizeof(Class_0x2A1Settings) == 0x590, "Class_0x2A1Settings size");
+
 /// Class 0x2B6 "PadBase", parent 0x47.
 struct PadBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2B6;
@@ -2981,6 +9327,138 @@ struct PadBaseSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(PadBaseSettings) == 0x5C, "PadBaseSettings size");
 
+/// Class 0x2B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x2B8Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2B8;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x2B8Settings, unk) == 0x1C, "Class_0x2B8Settings::unk");
+static_assert(sizeof(Class_0x2B8Settings) == 0x20, "Class_0x2B8Settings size");
+
+/// Class 0x2B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x144.
+struct Class_0x2B9Settings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2B9;
+    using Parent = Class_0x144Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2B9Settings, unk) == 0x1C, "Class_0x2B9Settings::unk");
+static_assert(sizeof(Class_0x2B9Settings) == 0x2C, "Class_0x2B9Settings size");
+
+/// Class 0x2BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2BASettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BA;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2BASettings, unk) == 0x0, "Class_0x2BASettings::unk");
+static_assert(sizeof(Class_0x2BASettings) == 0x10, "Class_0x2BASettings size");
+
+/// Class 0x2BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2BBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BB;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2BBSettings, unk) == 0x0, "Class_0x2BBSettings::unk");
+static_assert(sizeof(Class_0x2BBSettings) == 0x10, "Class_0x2BBSettings size");
+
+/// Class 0x2BC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x2BCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BC;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x2BCSettings, unk) == 0x0, "Class_0x2BCSettings::unk");
+static_assert(sizeof(Class_0x2BCSettings) == 0xC, "Class_0x2BCSettings size");
+
+/// Class 0x2BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x2BDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BD;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x2BDSettings, unk) == 0x0, "Class_0x2BDSettings::unk");
+static_assert(sizeof(Class_0x2BDSettings) == 0x8, "Class_0x2BDSettings size");
+
+/// Class 0x2BE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2BESettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BE;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2BESettings, unk) == 0x0, "Class_0x2BESettings::unk");
+static_assert(sizeof(Class_0x2BESettings) == 0x10, "Class_0x2BESettings size");
+
+/// Class 0x2BF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2BFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2BF;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2BFSettings, unk) == 0x0, "Class_0x2BFSettings::unk");
+static_assert(sizeof(Class_0x2BFSettings) == 0x10, "Class_0x2BFSettings size");
+
+/// Class 0x2C0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x2C0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C0;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x2C0Settings, unk) == 0x0, "Class_0x2C0Settings::unk");
+static_assert(sizeof(Class_0x2C0Settings) == 0x30, "Class_0x2C0Settings size");
+
+/// Class 0x2C1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x2C1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C1;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x2C1Settings, unk) == 0x0, "Class_0x2C1Settings::unk");
+static_assert(sizeof(Class_0x2C1Settings) == 0x40, "Class_0x2C1Settings size");
+
+/// Class 0x2C2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x2C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C2;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x2C2Settings, unk) == 0x0, "Class_0x2C2Settings::unk");
+static_assert(sizeof(Class_0x2C2Settings) == 0x30, "Class_0x2C2Settings size");
+
+/// Class 0x2C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x2C3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C3;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x2C3Settings, unk) == 0x0, "Class_0x2C3Settings::unk");
+static_assert(sizeof(Class_0x2C3Settings) == 0x40, "Class_0x2C3Settings size");
+
+/// Class 0x2C4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2C4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C4;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2C4Settings, unk) == 0x0, "Class_0x2C4Settings::unk");
+static_assert(sizeof(Class_0x2C4Settings) == 0x10, "Class_0x2C4Settings size");
+
 /// Class 0x2C5 "ShotTargetHook", parent 0x245.
 struct ShotTargetHookSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2C5;
@@ -2988,6 +9466,38 @@ struct ShotTargetHookSettings : ShotTargetBaseSettings {
 
 };
 static_assert(sizeof(ShotTargetHookSettings) == 0x98, "ShotTargetHookSettings size");
+
+/// Class 0x2C6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x98 and parent from the class table, parent 0x4.
+struct Class_0x2C6Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C6;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x98.
+    std::uint8_t unk[0x97];
+};
+static_assert(offsetof(Class_0x2C6Settings, unk) == 0x1, "Class_0x2C6Settings::unk");
+static_assert(sizeof(Class_0x2C6Settings) == 0x98, "Class_0x2C6Settings size");
+
+/// Class 0x2C7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x4.
+struct Class_0x2C7Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C7;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xA0.
+    std::uint8_t unk[0x9F];
+};
+static_assert(offsetof(Class_0x2C7Settings, unk) == 0x1, "Class_0x2C7Settings::unk");
+static_assert(sizeof(Class_0x2C7Settings) == 0xA0, "Class_0x2C7Settings size");
+
+/// Class 0x2C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x2C8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2C8;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x2C8Settings, unk) == 0x0, "Class_0x2C8Settings::unk");
+static_assert(sizeof(Class_0x2C8Settings) == 0x20, "Class_0x2C8Settings size");
 
 /// Class 0x2C9 "aphelion_zoni", parent 0x47.
 struct AphelionZoniSettings : MobyBaseUpdateSettings {
@@ -3109,6 +9619,54 @@ static_assert(offsetof(AphelionZoniSettings, unk_0x531) == 0x531, "AphelionZoniS
 static_assert(offsetof(AphelionZoniSettings, unk_0x532) == 0x532, "AphelionZoniSettings::unk_0x532");
 static_assert(sizeof(AphelionZoniSettings) == 0x534, "AphelionZoniSettings size");
 
+/// Class 0x2CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0x2CASettings {
+    static constexpr std::uint32_t kClassNumber = 0x2CA;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x2CASettings, unk) == 0x0, "Class_0x2CASettings::unk");
+static_assert(sizeof(Class_0x2CASettings) == 0x38, "Class_0x2CASettings size");
+
+/// Class 0x2CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x2CBSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2CB;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x2CBSettings) == 0x1C, "Class_0x2CBSettings size");
+
+/// Class 0x2CD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xDA.
+struct Class_0x2CDSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x2CD;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x2CDSettings, unk) == 0x1C, "Class_0x2CDSettings::unk");
+static_assert(sizeof(Class_0x2CDSettings) == 0x30, "Class_0x2CDSettings size");
+
+/// Class 0x2CE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x2CD.
+struct Class_0x2CESettings : Class_0x2CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2CE;
+    using Parent = Class_0x2CDSettings;
+
+};
+static_assert(sizeof(Class_0x2CESettings) == 0x30, "Class_0x2CESettings size");
+
+/// Class 0x2CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDC.
+struct Class_0x2CFSettings : Class_0xDCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2CF;
+    using Parent = Class_0xDCSettings;
+
+    /// Not understood yet: bytes 0x8 to 0x20.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x2CFSettings, unk) == 0x8, "Class_0x2CFSettings::unk");
+static_assert(sizeof(Class_0x2CFSettings) == 0x20, "Class_0x2CFSettings size");
+
 /// Class 0x2D0 "CameraSwayController", parent 0xCF.
 struct CameraSwayControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D0;
@@ -3120,6 +9678,17 @@ struct CameraSwayControllerSettings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(CameraSwayControllerSettings, unk_0x34) == 0x34, "CameraSwayControllerSettings::unk_0x34");
 static_assert(sizeof(CameraSwayControllerSettings) == 0x38, "CameraSwayControllerSettings size");
+
+/// Class 0x2D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x2D1Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2D1;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x2D1Settings, unk) == 0x1C, "Class_0x2D1Settings::unk");
+static_assert(sizeof(Class_0x2D1Settings) == 0x30, "Class_0x2D1Settings size");
 
 /// Class 0x2D3 "PlatformFloating", parent 0x201.
 struct PlatformFloatingSettings : PlatformBaseSettings {
@@ -3137,6 +9706,79 @@ struct BreakableMetalCrateSettings : BreakableCrateBaseSettings {
 };
 static_assert(sizeof(BreakableMetalCrateSettings) == 0x580, "BreakableMetalCrateSettings size");
 
+/// Class 0x2D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x2D5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2D5;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x2D5Settings, unk) == 0x0, "Class_0x2D5Settings::unk");
+static_assert(sizeof(Class_0x2D5Settings) == 0x30, "Class_0x2D5Settings size");
+
+/// Class 0x2D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x2D6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2D6;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x2D6Settings, unk) == 0x0, "Class_0x2D6Settings::unk");
+static_assert(sizeof(Class_0x2D6Settings) == 0x90, "Class_0x2D6Settings size");
+
+/// Class 0x2D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x2D9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2D9;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x2D9Settings, unk) == 0x0, "Class_0x2D9Settings::unk");
+static_assert(sizeof(Class_0x2D9Settings) == 0x28, "Class_0x2D9Settings size");
+
+/// Class 0x2DA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x28D.
+struct Class_0x2DASettings : Class_0x28DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2DA;
+    using Parent = Class_0x28DSettings;
+
+    /// Not understood yet: bytes 0xC0 to 0xD0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2DASettings, unk) == 0xC0, "Class_0x2DASettings::unk");
+static_assert(sizeof(Class_0x2DASettings) == 0xD0, "Class_0x2DASettings size");
+
+/// Class 0x2DB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x2DBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2DB;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x2DBSettings, unk) == 0x0, "Class_0x2DBSettings::unk");
+static_assert(sizeof(Class_0x2DBSettings) == 0x8, "Class_0x2DBSettings size");
+
+/// Class 0x2DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x2DDSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2DD;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x2DDSettings, unk) == 0x1C, "Class_0x2DDSettings::unk");
+static_assert(sizeof(Class_0x2DDSettings) == 0x30, "Class_0x2DDSettings size");
+
+/// Class 0x2E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x2E1Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x2E1;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x2E1Settings, unk) == 0xE4, "Class_0x2E1Settings::unk");
+static_assert(sizeof(Class_0x2E1Settings) == 0x100, "Class_0x2E1Settings size");
+
 /// Class 0x2E2 "camarggravtube", parent 0xD1.
 struct CamArgGravTubeSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E2;
@@ -3145,6 +9787,17 @@ struct CamArgGravTubeSettings : CamArgSettings {
 };
 static_assert(sizeof(CamArgGravTubeSettings) == 0x50, "CamArgGravTubeSettings size");
 
+/// Class 0x2E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x1.
+struct Class_0x2E6Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2E6;
+    using Parent = Class_0x1Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x50.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x2E6Settings, unk) == 0x18, "Class_0x2E6Settings::unk");
+static_assert(sizeof(Class_0x2E6Settings) == 0x50, "Class_0x2E6Settings size");
+
 /// Class 0x2E7 "BreakableAmmoCrate", parent 0x291.
 struct BreakableAmmoCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E7;
@@ -3152,6 +9805,28 @@ struct BreakableAmmoCrateSettings : BreakableCrateBaseSettings {
 
 };
 static_assert(sizeof(BreakableAmmoCrateSettings) == 0x580, "BreakableAmmoCrateSettings size");
+
+/// Class 0x2E8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x74 and parent from the class table, parent 0x18B.
+struct Class_0x2E8Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2E8;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x74.
+    std::uint8_t unk[0x5C];
+};
+static_assert(offsetof(Class_0x2E8Settings, unk) == 0x18, "Class_0x2E8Settings::unk");
+static_assert(sizeof(Class_0x2E8Settings) == 0x74, "Class_0x2E8Settings size");
+
+/// Class 0x2E9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x620 and parent from the class table, parent 0x173.
+struct Class_0x2E9Settings : EnemyFirepointControllerSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2E9;
+    using Parent = EnemyFirepointControllerSettings;
+
+    /// Not understood yet: bytes 0x61C to 0x620.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x2E9Settings, unk) == 0x61C, "Class_0x2E9Settings::unk");
+static_assert(sizeof(Class_0x2E9Settings) == 0x620, "Class_0x2E9Settings size");
 
 /// Class 0x2EC "machine burner", parent 0x47.
 struct MachineBurnerSettings : MobyBaseUpdateSettings {
@@ -3184,6 +9859,189 @@ static_assert(offsetof(MachineBurnerSettings, burnStatus) == 0x82, "MachineBurne
 static_assert(offsetof(MachineBurnerSettings, alsoBurnerStatusNeedsTests) == 0x83, "MachineBurnerSettings::alsoBurnerStatusNeedsTests");
 static_assert(sizeof(MachineBurnerSettings) == 0x84, "MachineBurnerSettings size");
 
+/// Class 0x2ED, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C0 and parent from the class table, parent 0x220.
+struct Class_0x2EDSettings : VendorBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2ED;
+    using Parent = VendorBaseSettings;
+
+    /// Not understood yet: bytes 0x2A8 to 0x2C0.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x2EDSettings, unk) == 0x2A8, "Class_0x2EDSettings::unk");
+static_assert(sizeof(Class_0x2EDSettings) == 0x2C0, "Class_0x2EDSettings size");
+
+/// Class 0x2EF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x15C.
+struct Class_0x2EFSettings : SimpleAnimatedSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2EF;
+    using Parent = SimpleAnimatedSettings;
+
+    /// Not understood yet: bytes 0x70 to 0x88.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x2EFSettings, unk) == 0x70, "Class_0x2EFSettings::unk");
+static_assert(sizeof(Class_0x2EFSettings) == 0x88, "Class_0x2EFSettings size");
+
+/// Class 0x2F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x157.
+struct Class_0x2F2Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x2F2;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0x130.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x2F2Settings, unk) == 0x90, "Class_0x2F2Settings::unk");
+static_assert(sizeof(Class_0x2F2Settings) == 0x130, "Class_0x2F2Settings size");
+
+/// Class 0x2F3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x47.
+struct Class_0x2F3Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2F3;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x88.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x2F3Settings, unk) == 0x5C, "Class_0x2F3Settings::unk");
+static_assert(sizeof(Class_0x2F3Settings) == 0x88, "Class_0x2F3Settings size");
+
+/// Class 0x2F5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0xD7.
+struct Class_0x2F5Settings : PickupBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2F5;
+    using Parent = PickupBaseSettings;
+
+    /// Not understood yet: bytes 0xD0 to 0xF0.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x2F5Settings, unk) == 0xD0, "Class_0x2F5Settings::unk");
+static_assert(sizeof(Class_0x2F5Settings) == 0xF0, "Class_0x2F5Settings size");
+
+/// Class 0x2F6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x18B.
+struct Class_0x2F6Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2F6;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x40.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x2F6Settings, unk) == 0x18, "Class_0x2F6Settings::unk");
+static_assert(sizeof(Class_0x2F6Settings) == 0x40, "Class_0x2F6Settings size");
+
+/// Class 0x2FA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD8 and parent from the class table, parent 0x47.
+struct Class_0x2FASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2FA;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xD8.
+    std::uint8_t unk[0x7C];
+};
+static_assert(offsetof(Class_0x2FASettings, unk) == 0x5C, "Class_0x2FASettings::unk");
+static_assert(sizeof(Class_0x2FASettings) == 0xD8, "Class_0x2FASettings size");
+
+/// Class 0x2FC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x2FCSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x2FC;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x2FCSettings) == 0x1C, "Class_0x2FCSettings size");
+
+/// Class 0x2FD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2FDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2FD;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2FDSettings, unk) == 0x0, "Class_0x2FDSettings::unk");
+static_assert(sizeof(Class_0x2FDSettings) == 0x10, "Class_0x2FDSettings size");
+
+/// Class 0x2FE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2FESettings {
+    static constexpr std::uint32_t kClassNumber = 0x2FE;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2FESettings, unk) == 0x0, "Class_0x2FESettings::unk");
+static_assert(sizeof(Class_0x2FESettings) == 0x10, "Class_0x2FESettings size");
+
+/// Class 0x2FF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x2FFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x2FF;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x2FFSettings, unk) == 0x0, "Class_0x2FFSettings::unk");
+static_assert(sizeof(Class_0x2FFSettings) == 0x10, "Class_0x2FFSettings size");
+
+/// Class 0x300, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x300Settings {
+    static constexpr std::uint32_t kClassNumber = 0x300;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x300Settings, unk) == 0x0, "Class_0x300Settings::unk");
+static_assert(sizeof(Class_0x300Settings) == 0x10, "Class_0x300Settings size");
+
+/// Class 0x301, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x301Settings {
+    static constexpr std::uint32_t kClassNumber = 0x301;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x301Settings, unk) == 0x0, "Class_0x301Settings::unk");
+static_assert(sizeof(Class_0x301Settings) == 0x10, "Class_0x301Settings size");
+
+/// Class 0x302, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x302Settings {
+    static constexpr std::uint32_t kClassNumber = 0x302;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x302Settings, unk) == 0x0, "Class_0x302Settings::unk");
+static_assert(sizeof(Class_0x302Settings) == 0x10, "Class_0x302Settings size");
+
+/// Class 0x303, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x303Settings {
+    static constexpr std::uint32_t kClassNumber = 0x303;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x303Settings, unk) == 0x0, "Class_0x303Settings::unk");
+static_assert(sizeof(Class_0x303Settings) == 0x10, "Class_0x303Settings size");
+
+/// Class 0x304, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x304Settings {
+    static constexpr std::uint32_t kClassNumber = 0x304;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x304Settings, unk) == 0x0, "Class_0x304Settings::unk");
+static_assert(sizeof(Class_0x304Settings) == 0x10, "Class_0x304Settings size");
+
+/// Class 0x305, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x305Settings {
+    static constexpr std::uint32_t kClassNumber = 0x305;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x305Settings, unk) == 0x0, "Class_0x305Settings::unk");
+static_assert(sizeof(Class_0x305Settings) == 0x40, "Class_0x305Settings size");
+
+/// Class 0x306, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x222.
+struct Class_0x306Settings : Class_0x222Settings {
+    static constexpr std::uint32_t kClassNumber = 0x306;
+    using Parent = Class_0x222Settings;
+
+};
+static_assert(sizeof(Class_0x306Settings) == 0x18, "Class_0x306Settings size");
+
 /// Class 0x308 (unnamed in the .fields), parent 0x2B6.
 struct Class_0x308Settings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x308;
@@ -3196,6 +10054,17 @@ struct Class_0x308Settings : PadBaseSettings {
 };
 static_assert(offsetof(Class_0x308Settings, timer) == 0x128, "Class_0x308Settings::timer");
 static_assert(sizeof(Class_0x308Settings) == 0x12C, "Class_0x308Settings size");
+
+/// Class 0x309, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x208.
+struct Class_0x309Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x309;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xE0.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x309Settings, unk) == 0x70, "Class_0x309Settings::unk");
+static_assert(sizeof(Class_0x309Settings) == 0xE0, "Class_0x309Settings size");
 
 /// Class 0x30C (unnamed in the .fields), parent 0x148.
 struct Class_0x30CSettings : Class_0x148Settings {
@@ -3227,6 +10096,39 @@ struct Class_0x30DSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x30DSettings, timer) == 0x88, "Class_0x30DSettings::timer");
 static_assert(sizeof(Class_0x30DSettings) == 0x8C, "Class_0x30DSettings size");
 
+/// Class 0x30E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0xDA.
+struct Class_0x30ESettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x30E;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x30ESettings, unk) == 0x1C, "Class_0x30ESettings::unk");
+static_assert(sizeof(Class_0x30ESettings) == 0x40, "Class_0x30ESettings size");
+
+/// Class 0x311, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0xDA.
+struct Class_0x311Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x311;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x311Settings, unk) == 0x1C, "Class_0x311Settings::unk");
+static_assert(sizeof(Class_0x311Settings) == 0x2C, "Class_0x311Settings size");
+
+/// Class 0x314, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0xE5.
+struct Class_0x314Settings : HEROHeroBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x314;
+    using Parent = HEROHeroBaseSettings;
+
+    /// Not understood yet: bytes 0x70 to 0x78.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x314Settings, unk) == 0x70, "Class_0x314Settings::unk");
+static_assert(sizeof(Class_0x314Settings) == 0x78, "Class_0x314Settings size");
+
 /// Class 0x315 (unnamed in the .fields), parent 0x47.
 struct Class_0x315Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x315;
@@ -3257,6 +10159,14 @@ struct HazardFlameColumnSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(HazardFlameColumnSettings, movePath) == 0x150, "HazardFlameColumnSettings::movePath");
 static_assert(sizeof(HazardFlameColumnSettings) == 0x154, "HazardFlameColumnSettings size");
 
+/// Class 0x317, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x1.
+struct Class_0x317Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x317;
+    using Parent = Class_0x1Settings;
+
+};
+static_assert(sizeof(Class_0x317Settings) == 0x18, "Class_0x317Settings size");
+
 /// Class 0x318 (unnamed in the .fields), parent 0x201.
 struct Class_0x318Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x318;
@@ -3277,6 +10187,28 @@ struct GrindRailElectroRingSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(GrindRailElectroRingSettings) == 0x5C, "GrindRailElectroRingSettings size");
 
+/// Class 0x31A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x201.
+struct Class_0x31ASettings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x31A;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x170.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x31ASettings, unk) == 0x120, "Class_0x31ASettings::unk");
+static_assert(sizeof(Class_0x31ASettings) == 0x170, "Class_0x31ASettings size");
+
+/// Class 0x31B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x2CD.
+struct Class_0x31BSettings : Class_0x2CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x31B;
+    using Parent = Class_0x2CDSettings;
+
+    /// Not understood yet: bytes 0x30 to 0x38.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x31BSettings, unk) == 0x30, "Class_0x31BSettings::unk");
+static_assert(sizeof(Class_0x31BSettings) == 0x38, "Class_0x31BSettings size");
+
 /// Class 0x31C (unnamed in the .fields), parent 0x47.
 struct Class_0x31CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x31C;
@@ -3289,6 +10221,133 @@ struct Class_0x31CSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x31CSettings, vector) == 0x160, "Class_0x31CSettings::vector");
 static_assert(sizeof(Class_0x31CSettings) == 0x170, "Class_0x31CSettings size");
+
+/// Class 0x31D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x31DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x31D;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x31DSettings, unk) == 0x0, "Class_0x31DSettings::unk");
+static_assert(sizeof(Class_0x31DSettings) == 0x10, "Class_0x31DSettings size");
+
+/// Class 0x31E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x31ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x31E;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x31ESettings, unk) == 0x0, "Class_0x31ESettings::unk");
+static_assert(sizeof(Class_0x31ESettings) == 0x40, "Class_0x31ESettings size");
+
+/// Class 0x31F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x31FSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x31F;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x31FSettings, unk) == 0x5C, "Class_0x31FSettings::unk");
+static_assert(sizeof(Class_0x31FSettings) == 0x60, "Class_0x31FSettings size");
+
+/// Class 0x320, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x24E.
+struct Class_0x320Settings : Class_0x24ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x320;
+    using Parent = Class_0x24ESettings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x320Settings, unk) == 0x18, "Class_0x320Settings::unk");
+static_assert(sizeof(Class_0x320Settings) == 0x24, "Class_0x320Settings size");
+
+/// Class 0x323, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x157.
+struct Class_0x323Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x323;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0xC0.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x323Settings, unk) == 0x90, "Class_0x323Settings::unk");
+static_assert(sizeof(Class_0x323Settings) == 0xC0, "Class_0x323Settings size");
+
+/// Class 0x326, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x47.
+struct Class_0x326Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x326;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x80.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x326Settings, unk) == 0x5C, "Class_0x326Settings::unk");
+static_assert(sizeof(Class_0x326Settings) == 0x80, "Class_0x326Settings size");
+
+/// Class 0x327, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x47.
+struct Class_0x327Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x327;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x327Settings, unk) == 0x5C, "Class_0x327Settings::unk");
+static_assert(sizeof(Class_0x327Settings) == 0x78, "Class_0x327Settings size");
+
+/// Class 0x329, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x74 and parent from the class table, parent 0xDA.
+struct Class_0x329Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x329;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x74.
+    std::uint8_t unk[0x58];
+};
+static_assert(offsetof(Class_0x329Settings, unk) == 0x1C, "Class_0x329Settings::unk");
+static_assert(sizeof(Class_0x329Settings) == 0x74, "Class_0x329Settings size");
+
+/// Class 0x32E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x205.
+struct Class_0x32ESettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x32E;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x32ESettings, unk) == 0x1C, "Class_0x32ESettings::unk");
+static_assert(sizeof(Class_0x32ESettings) == 0x40, "Class_0x32ESettings size");
+
+/// Class 0x330, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x330Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x330;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x330Settings) == 0x90, "Class_0x330Settings size");
+
+/// Class 0x331, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x2CE.
+struct Class_0x331Settings : Class_0x2CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x331;
+    using Parent = Class_0x2CESettings;
+
+    /// Not understood yet: bytes 0x30 to 0x50.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x331Settings, unk) == 0x30, "Class_0x331Settings::unk");
+static_assert(sizeof(Class_0x331Settings) == 0x50, "Class_0x331Settings size");
+
+/// Class 0x332, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x47.
+struct Class_0x332Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x332;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x80.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x332Settings, unk) == 0x5C, "Class_0x332Settings::unk");
+static_assert(sizeof(Class_0x332Settings) == 0x80, "Class_0x332Settings size");
 
 /// Class 0x333 "CamArgOpeningView", parent 0xD1.
 struct CamArgOpeningViewSettings : CamArgSettings {
@@ -3308,6 +10367,17 @@ struct CamArgOpeningViewSettings : CamArgSettings {
 static_assert(offsetof(CamArgOpeningViewSettings, fieldOfView) == 0x60, "CamArgOpeningViewSettings::fieldOfView");
 static_assert(offsetof(CamArgOpeningViewSettings, openingCamera) == 0x64, "CamArgOpeningViewSettings::openingCamera");
 static_assert(sizeof(CamArgOpeningViewSettings) == 0x68, "CamArgOpeningViewSettings size");
+
+/// Class 0x336, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0xCF.
+struct Class_0x336Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x336;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x28.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x336Settings, unk) == 0x10, "Class_0x336Settings::unk");
+static_assert(sizeof(Class_0x336Settings) == 0x28, "Class_0x336Settings size");
 
 /// Class 0x337 "SimplePathFollower", parent 0x47.
 struct SimplePathFollowerSettings : MobyBaseUpdateSettings {
@@ -3334,6 +10404,17 @@ static_assert(offsetof(SimplePathFollowerSettings, speedLikeValue) == 0x130, "Si
 static_assert(offsetof(SimplePathFollowerSettings, angleLikeValue) == 0x14C, "SimplePathFollowerSettings::angleLikeValue");
 static_assert(offsetof(SimplePathFollowerSettings, timer) == 0x154, "SimplePathFollowerSettings::timer");
 static_assert(sizeof(SimplePathFollowerSettings) == 0x158, "SimplePathFollowerSettings size");
+
+/// Class 0x339, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0xD8.
+struct Class_0x339Settings : PickupSpecialBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x339;
+    using Parent = PickupSpecialBaseSettings;
+
+    /// Not understood yet: bytes 0xE8 to 0xF0.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x339Settings, unk) == 0xE8, "Class_0x339Settings::unk");
+static_assert(sizeof(Class_0x339Settings) == 0xF0, "Class_0x339Settings size");
 
 /// Class 0x33A (unnamed in the .fields), parent 0x47.
 struct Class_0x33ASettings : MobyBaseUpdateSettings {
@@ -3383,6 +10464,145 @@ static_assert(offsetof(Class_0x33DSettings, vector1) == 0x30, "Class_0x33DSettin
 static_assert(offsetof(Class_0x33DSettings, vector2) == 0x40, "Class_0x33DSettings::vector2");
 static_assert(sizeof(Class_0x33DSettings) == 0x50, "Class_0x33DSettings size");
 
+/// Class 0x33E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x330.
+struct Class_0x33ESettings : Class_0x330Settings {
+    static constexpr std::uint32_t kClassNumber = 0x33E;
+    using Parent = Class_0x330Settings;
+
+};
+static_assert(sizeof(Class_0x33ESettings) == 0x90, "Class_0x33ESettings size");
+
+/// Class 0x33F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x33FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x33F;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x33FSettings, unk) == 0x0, "Class_0x33FSettings::unk");
+static_assert(sizeof(Class_0x33FSettings) == 0x20, "Class_0x33FSettings size");
+
+/// Class 0x340, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x340Settings {
+    static constexpr std::uint32_t kClassNumber = 0x340;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x340Settings, unk) == 0x0, "Class_0x340Settings::unk");
+static_assert(sizeof(Class_0x340Settings) == 0x30, "Class_0x340Settings size");
+
+/// Class 0x341, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x341Settings {
+    static constexpr std::uint32_t kClassNumber = 0x341;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x341Settings, unk) == 0x0, "Class_0x341Settings::unk");
+static_assert(sizeof(Class_0x341Settings) == 0x10, "Class_0x341Settings size");
+
+/// Class 0x343, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x343Settings {
+    static constexpr std::uint32_t kClassNumber = 0x343;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x343Settings, unk) == 0x0, "Class_0x343Settings::unk");
+static_assert(sizeof(Class_0x343Settings) == 0x4, "Class_0x343Settings size");
+
+/// Class 0x345, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0xDA.
+struct Class_0x345Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x345;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x345Settings, unk) == 0x1C, "Class_0x345Settings::unk");
+static_assert(sizeof(Class_0x345Settings) == 0x50, "Class_0x345Settings size");
+
+/// Class 0x346, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x346Settings {
+    static constexpr std::uint32_t kClassNumber = 0x346;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x346Settings, unk) == 0x0, "Class_0x346Settings::unk");
+static_assert(sizeof(Class_0x346Settings) == 0x1, "Class_0x346Settings size");
+
+/// Class 0x347, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x347Settings {
+    static constexpr std::uint32_t kClassNumber = 0x347;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x347Settings, unk) == 0x0, "Class_0x347Settings::unk");
+static_assert(sizeof(Class_0x347Settings) == 0x1, "Class_0x347Settings size");
+
+/// Class 0x348, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x348Settings {
+    static constexpr std::uint32_t kClassNumber = 0x348;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x348Settings, unk) == 0x0, "Class_0x348Settings::unk");
+static_assert(sizeof(Class_0x348Settings) == 0x1, "Class_0x348Settings size");
+
+/// Class 0x349, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x349Settings {
+    static constexpr std::uint32_t kClassNumber = 0x349;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x349Settings, unk) == 0x0, "Class_0x349Settings::unk");
+static_assert(sizeof(Class_0x349Settings) == 0x1, "Class_0x349Settings size");
+
+/// Class 0x34A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x34ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x34A;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x34ASettings, unk) == 0x0, "Class_0x34ASettings::unk");
+static_assert(sizeof(Class_0x34ASettings) == 0x1, "Class_0x34ASettings size");
+
+/// Class 0x34B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0xDA.
+struct Class_0x34BSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x34B;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x34BSettings, unk) == 0x1C, "Class_0x34BSettings::unk");
+static_assert(sizeof(Class_0x34BSettings) == 0x50, "Class_0x34BSettings size");
+
+/// Class 0x34C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x34CSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x34C;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x34CSettings) == 0x1C, "Class_0x34CSettings size");
+
+/// Class 0x34D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x207.
+struct Class_0x34DSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x34D;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x34DSettings, unk) == 0x1C, "Class_0x34DSettings::unk");
+static_assert(sizeof(Class_0x34DSettings) == 0x24, "Class_0x34DSettings size");
+
 /// Class 0x34E (unnamed in the .fields), parent 0x47.
 struct Class_0x34ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x34E;
@@ -3396,6 +10616,25 @@ struct Class_0x34ESettings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x34ESettings, timer) == 0x64, "Class_0x34ESettings::timer");
 static_assert(sizeof(Class_0x34ESettings) == 0x68, "Class_0x34ESettings size");
 
+/// Class 0x34F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x34FSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x34F;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x34FSettings) == 0x90, "Class_0x34FSettings size");
+
+/// Class 0x350, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x18B.
+struct Class_0x350Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x350;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x350Settings, unk) == 0x18, "Class_0x350Settings::unk");
+static_assert(sizeof(Class_0x350Settings) == 0x30, "Class_0x350Settings size");
+
 /// Class 0x358 "tj_ago_arena_crowd", parent 0x47.
 struct TjAgoArenaCrowdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x358;
@@ -3403,6 +10642,17 @@ struct TjAgoArenaCrowdSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(TjAgoArenaCrowdSettings) == 0x5C, "TjAgoArenaCrowdSettings size");
+
+/// Class 0x359, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x205.
+struct Class_0x359Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x359;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x359Settings, unk) == 0x1C, "Class_0x359Settings::unk");
+static_assert(sizeof(Class_0x359Settings) == 0x60, "Class_0x359Settings size");
 
 /// Class 0x35B (unnamed in the .fields), parent 0xCF.
 struct Class_0x35BSettings : ControllerBaseUpdateSettings {
@@ -3416,6 +10666,17 @@ struct Class_0x35BSettings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x35BSettings, timer) == 0x14, "Class_0x35BSettings::timer");
 static_assert(sizeof(Class_0x35BSettings) == 0x18, "Class_0x35BSettings size");
+
+/// Class 0x35D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x35C.
+struct Class_0x35DSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x35D;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x35DSettings, unk) == 0x18, "Class_0x35DSettings::unk");
+static_assert(sizeof(Class_0x35DSettings) == 0x30, "Class_0x35DSettings size");
 
 /// Class 0x35E "CarSpawner", parent 0xCF.
 struct CarSpawnerSettings : ControllerBaseUpdateSettings {
@@ -3469,6 +10730,14 @@ static_assert(offsetof(CarSpawnerSettings, extraUpdate) == 0x53, "CarSpawnerSett
 static_assert(offsetof(CarSpawnerSettings, startActive) == 0x54, "CarSpawnerSettings::startActive");
 static_assert(sizeof(CarSpawnerSettings) == 0x58, "CarSpawnerSettings size");
 
+/// Class 0x35F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x35FSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x35F;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x35FSettings) == 0x1C, "Class_0x35FSettings size");
+
 /// Class 0x360 "CamArgFixed", parent 0xD1.
 struct CamArgFixedSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x360;
@@ -3486,6 +10755,56 @@ static_assert(offsetof(CamArgFixedSettings, fieldOfView) == 0x60, "CamArgFixedSe
 static_assert(offsetof(CamArgFixedSettings, unk_0x64) == 0x64, "CamArgFixedSettings::unk_0x64");
 static_assert(sizeof(CamArgFixedSettings) == 0x68, "CamArgFixedSettings size");
 
+/// Class 0x361, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x361Settings {
+    static constexpr std::uint32_t kClassNumber = 0x361;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x361Settings, unk) == 0x0, "Class_0x361Settings::unk");
+static_assert(sizeof(Class_0x361Settings) == 0x30, "Class_0x361Settings size");
+
+/// Class 0x362, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x362Settings {
+    static constexpr std::uint32_t kClassNumber = 0x362;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x362Settings, unk) == 0x0, "Class_0x362Settings::unk");
+static_assert(sizeof(Class_0x362Settings) == 0x20, "Class_0x362Settings size");
+
+/// Class 0x363, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x363Settings {
+    static constexpr std::uint32_t kClassNumber = 0x363;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x363Settings, unk) == 0x0, "Class_0x363Settings::unk");
+static_assert(sizeof(Class_0x363Settings) == 0x30, "Class_0x363Settings size");
+
+/// Class 0x364, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x364Settings {
+    static constexpr std::uint32_t kClassNumber = 0x364;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x364Settings, unk) == 0x0, "Class_0x364Settings::unk");
+static_assert(sizeof(Class_0x364Settings) == 0x60, "Class_0x364Settings size");
+
+/// Class 0x365, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x365Settings {
+    static constexpr std::uint32_t kClassNumber = 0x365;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x365Settings, unk) == 0x0, "Class_0x365Settings::unk");
+static_assert(sizeof(Class_0x365Settings) == 0x30, "Class_0x365Settings size");
+
 /// Class 0x366 "TurretBase", parent 0x47.
 struct TurretBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x366;
@@ -3493,6 +10812,17 @@ struct TurretBaseSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(TurretBaseSettings) == 0x5C, "TurretBaseSettings size");
+
+/// Class 0x368, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0xD8.
+struct Class_0x368Settings : PickupSpecialBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x368;
+    using Parent = PickupSpecialBaseSettings;
+
+    /// Not understood yet: bytes 0xE8 to 0xF0.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x368Settings, unk) == 0xE8, "Class_0x368Settings::unk");
+static_assert(sizeof(Class_0x368Settings) == 0xF0, "Class_0x368Settings size");
 
 /// Class 0x369 "SoundEmitter", parent 0xCF.
 struct SoundEmitterSettings : ControllerBaseUpdateSettings {
@@ -3519,6 +10849,17 @@ static_assert(offsetof(SoundEmitterSettings, playing) == 0x1C, "SoundEmitterSett
 static_assert(offsetof(SoundEmitterSettings, state) == 0x20, "SoundEmitterSettings::state");
 static_assert(offsetof(SoundEmitterSettings, soundHandle) == 0x24, "SoundEmitterSettings::soundHandle");
 static_assert(sizeof(SoundEmitterSettings) == 0x28, "SoundEmitterSettings size");
+
+/// Class 0x36B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x207.
+struct Class_0x36BSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x36B;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x36BSettings, unk) == 0x1C, "Class_0x36BSettings::unk");
+static_assert(sizeof(Class_0x36BSettings) == 0x60, "Class_0x36BSettings size");
 
 /// Class 0x36C (unnamed in the .fields), parent 0x47.
 struct Class_0x36CSettings : MobyBaseUpdateSettings {
@@ -3547,6 +10888,27 @@ static_assert(offsetof(Class_0x36CSettings, timer) == 0xC0, "Class_0x36CSettings
 static_assert(offsetof(Class_0x36CSettings, damage) == 0xD4, "Class_0x36CSettings::damage");
 static_assert(sizeof(Class_0x36CSettings) == 0xD8, "Class_0x36CSettings size");
 
+/// Class 0x36D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x480 and parent from the class table, parent 0x4D.
+struct Class_0x36DSettings : PlatformGrappleBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x36D;
+    using Parent = PlatformGrappleBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x480.
+    std::uint8_t unk[0x424];
+};
+static_assert(offsetof(Class_0x36DSettings, unk) == 0x5C, "Class_0x36DSettings::unk");
+static_assert(sizeof(Class_0x36DSettings) == 0x480, "Class_0x36DSettings size");
+
+/// Class 0x36E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x36ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x36E;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x36ESettings, unk) == 0x0, "Class_0x36ESettings::unk");
+static_assert(sizeof(Class_0x36ESettings) == 0x10, "Class_0x36ESettings size");
+
 /// Class 0x36F "PlatformGrappleTwoAxis", parent 0x4D.
 struct PlatformGrappleTwoAxisSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x36F;
@@ -3567,6 +10929,16 @@ static_assert(offsetof(PlatformGrappleTwoAxisSettings, unk_0x4E0) == 0x4E0, "Pla
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, unk_0x4E4) == 0x4E4, "PlatformGrappleTwoAxisSettings::unk_0x4E4");
 static_assert(sizeof(PlatformGrappleTwoAxisSettings) == 0x4E8, "PlatformGrappleTwoAxisSettings size");
 
+/// Class 0x370, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x370Settings {
+    static constexpr std::uint32_t kClassNumber = 0x370;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x370Settings, unk) == 0x0, "Class_0x370Settings::unk");
+static_assert(sizeof(Class_0x370Settings) == 0x40, "Class_0x370Settings size");
+
 /// Class 0x371 "EnemyGroupController", parent 0xCF.
 struct EnemyGroupControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x371;
@@ -3579,6 +10951,17 @@ struct EnemyGroupControllerSettings : ControllerBaseUpdateSettings {
 static_assert(offsetof(EnemyGroupControllerSettings, unk_0x9C) == 0x9C, "EnemyGroupControllerSettings::unk_0x9C");
 static_assert(sizeof(EnemyGroupControllerSettings) == 0xA0, "EnemyGroupControllerSettings size");
 
+/// Class 0x372, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x205.
+struct Class_0x372Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x372;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x372Settings, unk) == 0x1C, "Class_0x372Settings::unk");
+static_assert(sizeof(Class_0x372Settings) == 0x2C, "Class_0x372Settings size");
+
 /// Class 0x373 "TempCollisionDisable", parent 0x47.
 struct TempCollisionDisableSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x373;
@@ -3586,6 +10969,99 @@ struct TempCollisionDisableSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(TempCollisionDisableSettings) == 0x5C, "TempCollisionDisableSettings size");
+
+/// Class 0x376, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x47.
+struct Class_0x376Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x376;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xA0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x376Settings, unk) == 0x5C, "Class_0x376Settings::unk");
+static_assert(sizeof(Class_0x376Settings) == 0xA0, "Class_0x376Settings size");
+
+/// Class 0x377, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x377Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x377;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x377Settings, unk) == 0x5C, "Class_0x377Settings::unk");
+static_assert(sizeof(Class_0x377Settings) == 0x70, "Class_0x377Settings size");
+
+/// Class 0x379, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x6.
+struct Class_0x379Settings : IGGGameObjectUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x379;
+    using Parent = IGGGameObjectUpdateSettings;
+
+};
+static_assert(sizeof(Class_0x379Settings) == 0x8, "Class_0x379Settings size");
+
+/// Class 0x37A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x1.
+struct Class_0x37ASettings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x37A;
+    using Parent = Class_0x1Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x50.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x37ASettings, unk) == 0x18, "Class_0x37ASettings::unk");
+static_assert(sizeof(Class_0x37ASettings) == 0x50, "Class_0x37ASettings size");
+
+/// Class 0x37B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x47.
+struct Class_0x37BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x37B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x100.
+    std::uint8_t unk[0xA4];
+};
+static_assert(offsetof(Class_0x37BSettings, unk) == 0x5C, "Class_0x37BSettings::unk");
+static_assert(sizeof(Class_0x37BSettings) == 0x100, "Class_0x37BSettings size");
+
+/// Class 0x37D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x18B.
+struct Class_0x37DSettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x37D;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x37DSettings, unk) == 0x18, "Class_0x37DSettings::unk");
+static_assert(sizeof(Class_0x37DSettings) == 0x24, "Class_0x37DSettings size");
+
+/// Class 0x37E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x185.
+struct Class_0x37ESettings : RotaterBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x37E;
+    using Parent = RotaterBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xC0.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x37ESettings, unk) == 0x5C, "Class_0x37ESettings::unk");
+static_assert(sizeof(Class_0x37ESettings) == 0xC0, "Class_0x37ESettings size");
+
+/// Class 0x37F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x37FSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x37F;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x37FSettings) == 0x1C, "Class_0x37FSettings size");
+
+/// Class 0x380, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0xDA.
+struct Class_0x380Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x380;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x380Settings, unk) == 0x1C, "Class_0x380Settings::unk");
+static_assert(sizeof(Class_0x380Settings) == 0x50, "Class_0x380Settings size");
 
 /// Class 0x384 "PlatformBoltCrank", parent 0x47.
 struct PlatformBoltCrankSettings : MobyBaseUpdateSettings {
@@ -3599,6 +11075,27 @@ struct PlatformBoltCrankSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(PlatformBoltCrankSettings, boltCrank) == 0x5C, "PlatformBoltCrankSettings::boltCrank");
 static_assert(sizeof(PlatformBoltCrankSettings) == 0x60, "PlatformBoltCrankSettings size");
 
+/// Class 0x385, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x385Settings {
+    static constexpr std::uint32_t kClassNumber = 0x385;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x385Settings, unk) == 0x0, "Class_0x385Settings::unk");
+static_assert(sizeof(Class_0x385Settings) == 0x50, "Class_0x385Settings size");
+
+/// Class 0x386, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x350 and parent from the class table, parent 0x47.
+struct Class_0x386Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x386;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x350.
+    std::uint8_t unk[0x2F4];
+};
+static_assert(offsetof(Class_0x386Settings, unk) == 0x5C, "Class_0x386Settings::unk");
+static_assert(sizeof(Class_0x386Settings) == 0x350, "Class_0x386Settings size");
+
 /// Class 0x388 "ShakingPlant", parent 0x47.
 struct ShakingPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x388;
@@ -3606,6 +11103,44 @@ struct ShakingPlantSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(ShakingPlantSettings) == 0x5C, "ShakingPlantSettings size");
+
+/// Class 0x389, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0xCF.
+struct Class_0x389Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x389;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x38.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x389Settings, unk) == 0x10, "Class_0x389Settings::unk");
+static_assert(sizeof(Class_0x389Settings) == 0x38, "Class_0x389Settings size");
+
+/// Class 0x38D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, parent 0x4.
+struct Class_0x38DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x38D;
+    using Parent = Class_0x4Settings;
+
+};
+static_assert(sizeof(Class_0x38DSettings) == 0x1, "Class_0x38DSettings size");
+
+/// Class 0x38F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x38FSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x38F;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x38FSettings) == 0x1C, "Class_0x38FSettings size");
+
+/// Class 0x390, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x390Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x390;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x390Settings, unk) == 0x5C, "Class_0x390Settings::unk");
+static_assert(sizeof(Class_0x390Settings) == 0x70, "Class_0x390Settings size");
 
 /// Class 0x391 "SimpleMotion", parent 0x47.
 struct SimpleMotionSettings : MobyBaseUpdateSettings {
@@ -3635,6 +11170,130 @@ static_assert(offsetof(SimpleMotionSettings, unk_0x68) == 0x68, "SimpleMotionSet
 static_assert(offsetof(SimpleMotionSettings, unk_0x6C) == 0x6C, "SimpleMotionSettings::unk_0x6C");
 static_assert(offsetof(SimpleMotionSettings, speed) == 0x70, "SimpleMotionSettings::speed");
 static_assert(sizeof(SimpleMotionSettings) == 0x74, "SimpleMotionSettings size");
+
+/// Class 0x392, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x47.
+struct Class_0x392Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x392;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xF0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x392Settings, unk) == 0x5C, "Class_0x392Settings::unk");
+static_assert(sizeof(Class_0x392Settings) == 0xF0, "Class_0x392Settings size");
+
+/// Class 0x393, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x393Settings {
+    static constexpr std::uint32_t kClassNumber = 0x393;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x393Settings, unk) == 0x0, "Class_0x393Settings::unk");
+static_assert(sizeof(Class_0x393Settings) == 0x4, "Class_0x393Settings size");
+
+/// Class 0x394, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x394Settings {
+    static constexpr std::uint32_t kClassNumber = 0x394;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x394Settings, unk) == 0x0, "Class_0x394Settings::unk");
+static_assert(sizeof(Class_0x394Settings) == 0x4, "Class_0x394Settings size");
+
+/// Class 0x396, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x2CD.
+struct Class_0x396Settings : Class_0x2CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x396;
+    using Parent = Class_0x2CDSettings;
+
+    /// Not understood yet: bytes 0x30 to 0x34.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x396Settings, unk) == 0x30, "Class_0x396Settings::unk");
+static_assert(sizeof(Class_0x396Settings) == 0x34, "Class_0x396Settings size");
+
+/// Class 0x397, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x208.
+struct Class_0x397Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x397;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xB0.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x397Settings, unk) == 0x70, "Class_0x397Settings::unk");
+static_assert(sizeof(Class_0x397Settings) == 0xB0, "Class_0x397Settings size");
+
+/// Class 0x399, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x144.
+struct Class_0x399Settings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x399;
+    using Parent = Class_0x144Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x88.
+    std::uint8_t unk[0x6C];
+};
+static_assert(offsetof(Class_0x399Settings, unk) == 0x1C, "Class_0x399Settings::unk");
+static_assert(sizeof(Class_0x399Settings) == 0x88, "Class_0x399Settings size");
+
+/// Class 0x39E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x205.
+struct Class_0x39ESettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x39E;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x39ESettings, unk) == 0x1C, "Class_0x39ESettings::unk");
+static_assert(sizeof(Class_0x39ESettings) == 0x50, "Class_0x39ESettings size");
+
+/// Class 0x39F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3A0 and parent from the class table, parent 0x47.
+struct Class_0x39FSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x39F;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x3A0.
+    std::uint8_t unk[0x344];
+};
+static_assert(offsetof(Class_0x39FSettings, unk) == 0x5C, "Class_0x39FSettings::unk");
+static_assert(sizeof(Class_0x39FSettings) == 0x3A0, "Class_0x39FSettings size");
+
+/// Class 0x3A3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x1.
+struct Class_0x3A3Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3A3;
+    using Parent = Class_0x1Settings;
+
+};
+static_assert(sizeof(Class_0x3A3Settings) == 0x18, "Class_0x3A3Settings size");
+
+/// Class 0x3A4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xCF.
+struct Class_0x3A4Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3A4;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x30.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x3A4Settings, unk) == 0x10, "Class_0x3A4Settings::unk");
+static_assert(sizeof(Class_0x3A4Settings) == 0x30, "Class_0x3A4Settings size");
+
+/// Class 0x3A5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x540 and parent from the class table, parent 0x149.
+struct Class_0x3A5Settings : Class_0x149Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3A5;
+    using Parent = Class_0x149Settings;
+
+    /// Not understood yet: bytes 0xB0 to 0x540.
+    std::uint8_t unk[0x490];
+};
+static_assert(offsetof(Class_0x3A5Settings, unk) == 0xB0, "Class_0x3A5Settings::unk");
+static_assert(sizeof(Class_0x3A5Settings) == 0x540, "Class_0x3A5Settings size");
+
+/// Class 0x3A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x3A6Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3A6;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x3A6Settings) == 0x1C, "Class_0x3A6Settings size");
 
 /// Class 0x3A7 "PromptTeleporter", parent 0x47.
 struct PromptTeleporterSettings : MobyBaseUpdateSettings {
@@ -3706,6 +11365,77 @@ static_assert(offsetof(PromptTeleporterSettings, unk_0x13A) == 0x13A, "PromptTel
 static_assert(offsetof(PromptTeleporterSettings, unk_0x13B) == 0x13B, "PromptTeleporterSettings::unk_0x13B");
 static_assert(sizeof(PromptTeleporterSettings) == 0x13C, "PromptTeleporterSettings size");
 
+/// Class 0x3A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x47.
+struct Class_0x3A8Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3A8;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x3A8Settings, unk) == 0x5C, "Class_0x3A8Settings::unk");
+static_assert(sizeof(Class_0x3A8Settings) == 0x78, "Class_0x3A8Settings size");
+
+/// Class 0x3A9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0xDA.
+struct Class_0x3A9Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3A9;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x3A9Settings, unk) == 0x1C, "Class_0x3A9Settings::unk");
+static_assert(sizeof(Class_0x3A9Settings) == 0x40, "Class_0x3A9Settings size");
+
+/// Class 0x3AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x3A9.
+struct Class_0x3AASettings : Class_0x3A9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3AA;
+    using Parent = Class_0x3A9Settings;
+
+};
+static_assert(sizeof(Class_0x3AASettings) == 0x40, "Class_0x3AASettings size");
+
+/// Class 0x3AB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x140 and parent from the class table, parent 0x201.
+struct Class_0x3ABSettings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3AB;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x140.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x3ABSettings, unk) == 0x120, "Class_0x3ABSettings::unk");
+static_assert(sizeof(Class_0x3ABSettings) == 0x140, "Class_0x3ABSettings size");
+
+/// Class 0x3AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x157.
+struct Class_0x3ACSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3AC;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0xB0.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x3ACSettings, unk) == 0x90, "Class_0x3ACSettings::unk");
+static_assert(sizeof(Class_0x3ACSettings) == 0xB0, "Class_0x3ACSettings size");
+
+/// Class 0x3AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB8 and parent from the class table, parent 0x371.
+struct Class_0x3ADSettings : EnemyGroupControllerSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3AD;
+    using Parent = EnemyGroupControllerSettings;
+
+    /// Not understood yet: bytes 0xA0 to 0xB8.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x3ADSettings, unk) == 0xA0, "Class_0x3ADSettings::unk");
+static_assert(sizeof(Class_0x3ADSettings) == 0xB8, "Class_0x3ADSettings size");
+
+/// Class 0x3AF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x3AFSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3AF;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x3AFSettings) == 0x90, "Class_0x3AFSettings size");
+
 /// Class 0x3B0 "PadFling", parent 0x2B6.
 struct PadFlingSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B0;
@@ -3749,6 +11479,44 @@ struct VendorWeaponSettings : VendorBaseSettings {
 
 };
 static_assert(sizeof(VendorWeaponSettings) == 0x2A8, "VendorWeaponSettings size");
+
+/// Class 0x3B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x256.
+struct Class_0x3B3Settings : Class_0x256Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3B3;
+    using Parent = Class_0x256Settings;
+
+    /// Not understood yet: bytes 0x8 to 0x20.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x3B3Settings, unk) == 0x8, "Class_0x3B3Settings::unk");
+static_assert(sizeof(Class_0x3B3Settings) == 0x20, "Class_0x3B3Settings size");
+
+/// Class 0x3B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x3B3.
+struct Class_0x3B4Settings : Class_0x3B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3B4;
+    using Parent = Class_0x3B3Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x3B4Settings, unk) == 0x20, "Class_0x3B4Settings::unk");
+static_assert(sizeof(Class_0x3B4Settings) == 0x60, "Class_0x3B4Settings size");
+
+/// Class 0x3B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x3B5Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3B5;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x3B5Settings) == 0x1C, "Class_0x3B5Settings size");
+
+/// Class 0x3B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x28D.
+struct Class_0x3B7Settings : Class_0x28DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3B7;
+    using Parent = Class_0x28DSettings;
+
+};
+static_assert(sizeof(Class_0x3B7Settings) == 0xC0, "Class_0x3B7Settings size");
 
 /// Class 0x3B8 (unnamed in the .fields), parent 0x47.
 struct Class_0x3B8Settings : MobyBaseUpdateSettings {
@@ -3822,12 +11590,31 @@ static_assert(offsetof(DoorSlideSettings, closeDoorTrigger) == 0x150, "DoorSlide
 static_assert(offsetof(DoorSlideSettings, closeSpeed) == 0x158, "DoorSlideSettings::closeSpeed");
 static_assert(sizeof(DoorSlideSettings) == 0x15C, "DoorSlideSettings size");
 
-/// Class 0x3C0 (unnamed in the .fields), parent 0x274.
-/// Note: parent 0x274 is not in the .fields; its bytes are padding.
-struct Class_0x3C0Settings {
-    static constexpr std::uint32_t kClassNumber = 0x3C0;
+/// Class 0x3BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0xDA.
+struct Class_0x3BDSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3BD;
+    using Parent = Class_0xDASettings;
 
-    std::uint8_t _pad_0x0[0x1B0];
+    /// Not understood yet: bytes 0x1C to 0x90.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x3BDSettings, unk) == 0x1C, "Class_0x3BDSettings::unk");
+static_assert(sizeof(Class_0x3BDSettings) == 0x90, "Class_0x3BDSettings size");
+
+/// Class 0x3BF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x3BFSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3BF;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x3BFSettings) == 0x1C, "Class_0x3BFSettings size");
+
+/// Class 0x3C0 (unnamed in the .fields), parent 0x274.
+struct Class_0x3C0Settings : Class_0x274Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3C0;
+    using Parent = Class_0x274Settings;
+
+    std::uint8_t _pad_0x170[0x40];
     /// A vector it works with.
     /// Offset 0x1B0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
@@ -3839,6 +11626,47 @@ struct Class_0x3C0Settings {
 static_assert(offsetof(Class_0x3C0Settings, vector) == 0x1B0, "Class_0x3C0Settings::vector");
 static_assert(offsetof(Class_0x3C0Settings, timer) == 0x1C4, "Class_0x3C0Settings::timer");
 static_assert(sizeof(Class_0x3C0Settings) == 0x1C8, "Class_0x3C0Settings size");
+
+/// Class 0x3C1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB8 and parent from the class table, parent 0x47.
+struct Class_0x3C1Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3C1;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xB8.
+    std::uint8_t unk[0x5C];
+};
+static_assert(offsetof(Class_0x3C1Settings, unk) == 0x5C, "Class_0x3C1Settings::unk");
+static_assert(sizeof(Class_0x3C1Settings) == 0xB8, "Class_0x3C1Settings size");
+
+/// Class 0x3C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x207.
+struct Class_0x3C3Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3C3;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x3C3Settings, unk) == 0x1C, "Class_0x3C3Settings::unk");
+static_assert(sizeof(Class_0x3C3Settings) == 0x24, "Class_0x3C3Settings size");
+
+/// Class 0x3C5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x3C5Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3C5;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x3C5Settings) == 0x1C, "Class_0x3C5Settings size");
+
+/// Class 0x3C7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x490 and parent from the class table, parent 0x149.
+struct Class_0x3C7Settings : Class_0x149Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3C7;
+    using Parent = Class_0x149Settings;
+
+    /// Not understood yet: bytes 0xB0 to 0x490.
+    std::uint8_t unk[0x3E0];
+};
+static_assert(offsetof(Class_0x3C7Settings, unk) == 0xB0, "Class_0x3C7Settings::unk");
+static_assert(sizeof(Class_0x3C7Settings) == 0x490, "Class_0x3C7Settings size");
 
 /// Class 0x3C8 "DropShipBase", parent 0x47.
 struct DropShipBaseSettings : MobyBaseUpdateSettings {
@@ -3868,6 +11696,17 @@ static_assert(offsetof(DropShipBaseSettings, unk_0x104) == 0x104, "DropShipBaseS
 static_assert(offsetof(DropShipBaseSettings, unk_0x108) == 0x108, "DropShipBaseSettings::unk_0x108");
 static_assert(sizeof(DropShipBaseSettings) == 0x10C, "DropShipBaseSettings size");
 
+/// Class 0x3CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDA.
+struct Class_0x3CASettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3CA;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x3CASettings, unk) == 0x1C, "Class_0x3CASettings::unk");
+static_assert(sizeof(Class_0x3CASettings) == 0x20, "Class_0x3CASettings size");
+
 /// Class 0x3CC "swingcam", parent 0xD1.
 struct SwingCamSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CC;
@@ -3883,6 +11722,17 @@ struct ShotTargetHangSettings : ShotTargetBaseSettings {
 
 };
 static_assert(sizeof(ShotTargetHangSettings) == 0x98, "ShotTargetHangSettings size");
+
+/// Class 0x3CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x225.
+struct Class_0x3CFSettings : BridgeBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3CF;
+    using Parent = BridgeBaseSettings;
+
+    /// Not understood yet: bytes 0x74 to 0xA0.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x3CFSettings, unk) == 0x74, "Class_0x3CFSettings::unk");
+static_assert(sizeof(Class_0x3CFSettings) == 0xA0, "Class_0x3CFSettings size");
 
 /// Class 0x3D0 "FxController", parent 0xCF.
 struct FxControllerSettings : ControllerBaseUpdateSettings {
@@ -3987,6 +11837,208 @@ static_assert(offsetof(FxControllerSettings, stopTime) == 0xC0, "FxControllerSet
 static_assert(offsetof(FxControllerSettings, cameraShake) == 0x150, "FxControllerSettings::cameraShake");
 static_assert(sizeof(FxControllerSettings) == 0x188, "FxControllerSettings size");
 
+/// Class 0x3D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x3D1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D1;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x3D1Settings, unk) == 0x0, "Class_0x3D1Settings::unk");
+static_assert(sizeof(Class_0x3D1Settings) == 0x8, "Class_0x3D1Settings size");
+
+/// Class 0x3D2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x3D2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D2;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3D2Settings, unk) == 0x0, "Class_0x3D2Settings::unk");
+static_assert(sizeof(Class_0x3D2Settings) == 0x10, "Class_0x3D2Settings size");
+
+/// Class 0x3D3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x3D3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D3;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x3D3Settings, unk) == 0x0, "Class_0x3D3Settings::unk");
+static_assert(sizeof(Class_0x3D3Settings) == 0x1C, "Class_0x3D3Settings size");
+
+/// Class 0x3D4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, no parent.
+struct Class_0x3D4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D4;
+
+    /// Not understood yet: bytes 0x0 to 0x2C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x3D4Settings, unk) == 0x0, "Class_0x3D4Settings::unk");
+static_assert(sizeof(Class_0x3D4Settings) == 0x2C, "Class_0x3D4Settings size");
+
+/// Class 0x3D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x3D5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D5;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x3D5Settings, unk) == 0x0, "Class_0x3D5Settings::unk");
+static_assert(sizeof(Class_0x3D5Settings) == 0x18, "Class_0x3D5Settings size");
+
+/// Class 0x3D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x3D6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D6;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x3D6Settings, unk) == 0x0, "Class_0x3D6Settings::unk");
+static_assert(sizeof(Class_0x3D6Settings) == 0xC, "Class_0x3D6Settings size");
+
+/// Class 0x3D7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x3D7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D7;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3D7Settings, unk) == 0x0, "Class_0x3D7Settings::unk");
+static_assert(sizeof(Class_0x3D7Settings) == 0x10, "Class_0x3D7Settings size");
+
+/// Class 0x3D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x3D8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3D8;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x3D8Settings, unk) == 0x0, "Class_0x3D8Settings::unk");
+static_assert(sizeof(Class_0x3D8Settings) == 0x80, "Class_0x3D8Settings size");
+
+/// Class 0x3D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0xD1.
+struct Class_0x3D9Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3D9;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x68.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x3D9Settings, unk) == 0x50, "Class_0x3D9Settings::unk");
+static_assert(sizeof(Class_0x3D9Settings) == 0x68, "Class_0x3D9Settings size");
+
+/// Class 0x3DB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x3DBSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3DB;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x3DBSettings) == 0x90, "Class_0x3DBSettings size");
+
+/// Class 0x3DC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x47.
+struct Class_0x3DCSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3DC;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xF0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x3DCSettings, unk) == 0x5C, "Class_0x3DCSettings::unk");
+static_assert(sizeof(Class_0x3DCSettings) == 0xF0, "Class_0x3DCSettings size");
+
+/// Class 0x3DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0xDA.
+struct Class_0x3DDSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3DD;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xD0.
+    std::uint8_t unk[0xB4];
+};
+static_assert(offsetof(Class_0x3DDSettings, unk) == 0x1C, "Class_0x3DDSettings::unk");
+static_assert(sizeof(Class_0x3DDSettings) == 0xD0, "Class_0x3DDSettings size");
+
+/// Class 0x3DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x3DFSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3DF;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x3DFSettings, unk) == 0x1C, "Class_0x3DFSettings::unk");
+static_assert(sizeof(Class_0x3DFSettings) == 0x30, "Class_0x3DFSettings size");
+
+/// Class 0x3E0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x3E0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3E0;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x3E0Settings, unk) == 0x0, "Class_0x3E0Settings::unk");
+static_assert(sizeof(Class_0x3E0Settings) == 0xA0, "Class_0x3E0Settings size");
+
+/// Class 0x3E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x47.
+struct Class_0x3E1Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3E1;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x100.
+    std::uint8_t unk[0xA4];
+};
+static_assert(offsetof(Class_0x3E1Settings, unk) == 0x5C, "Class_0x3E1Settings::unk");
+static_assert(sizeof(Class_0x3E1Settings) == 0x100, "Class_0x3E1Settings size");
+
+/// Class 0x3E2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x18B.
+struct Class_0x3E2Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3E2;
+    using Parent = Class_0x18BSettings;
+
+};
+static_assert(sizeof(Class_0x3E2Settings) == 0x18, "Class_0x3E2Settings size");
+
+/// Class 0x3E3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0xDA.
+struct Class_0x3E3Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3E3;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x48.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x3E3Settings, unk) == 0x1C, "Class_0x3E3Settings::unk");
+static_assert(sizeof(Class_0x3E3Settings) == 0x48, "Class_0x3E3Settings size");
+
+/// Class 0x3E4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x330.
+struct Class_0x3E4Settings : Class_0x330Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3E4;
+    using Parent = Class_0x330Settings;
+
+};
+static_assert(sizeof(Class_0x3E4Settings) == 0x90, "Class_0x3E4Settings size");
+
+/// Class 0x3E5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x144.
+struct Class_0x3E5Settings : Class_0x144Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3E5;
+    using Parent = Class_0x144Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x3E5Settings, unk) == 0x1C, "Class_0x3E5Settings::unk");
+static_assert(sizeof(Class_0x3E5Settings) == 0x20, "Class_0x3E5Settings size");
+
+/// Class 0x3E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x47.
+struct Class_0x3E6Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3E6;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x130.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0x3E6Settings, unk) == 0x5C, "Class_0x3E6Settings::unk");
+static_assert(sizeof(Class_0x3E6Settings) == 0x130, "Class_0x3E6Settings size");
+
 /// Class 0x3E7 "PhysicsObject", parent 0x47.
 struct PhysicsObjectSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E7;
@@ -3994,6 +12046,36 @@ struct PhysicsObjectSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(PhysicsObjectSettings) == 0x5C, "PhysicsObjectSettings size");
+
+/// Class 0x3EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x3EASettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3EA;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x3EASettings) == 0x90, "Class_0x3EASettings size");
+
+/// Class 0x3EB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0xDA.
+struct Class_0x3EBSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x3EB;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x3EBSettings, unk) == 0x1C, "Class_0x3EBSettings::unk");
+static_assert(sizeof(Class_0x3EBSettings) == 0x2C, "Class_0x3EBSettings size");
+
+/// Class 0x3EC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x3ECSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3EC;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x3ECSettings, unk) == 0x5C, "Class_0x3ECSettings::unk");
+static_assert(sizeof(Class_0x3ECSettings) == 0x60, "Class_0x3ECSettings size");
 
 /// Class 0x3ED "PlatformMoving", parent 0x201.
 struct PlatformMovingSettings : PlatformBaseSettings {
@@ -4038,6 +12120,69 @@ struct WeatherControllerSettings : ControllerBaseUpdateSettings {
 static_assert(offsetof(WeatherControllerSettings, unk_0x60) == 0x60, "WeatherControllerSettings::unk_0x60");
 static_assert(sizeof(WeatherControllerSettings) == 0x64, "WeatherControllerSettings size");
 
+/// Class 0x3F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x120 and parent from the class table, parent 0x548.
+struct Class_0x3F2Settings : DoorSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3F2;
+    using Parent = DoorSettings;
+
+    /// Not understood yet: bytes 0x10C to 0x120.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x3F2Settings, unk) == 0x10C, "Class_0x3F2Settings::unk");
+static_assert(sizeof(Class_0x3F2Settings) == 0x120, "Class_0x3F2Settings size");
+
+/// Class 0x3F6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x3B3.
+struct Class_0x3F6Settings : Class_0x3B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3F6;
+    using Parent = Class_0x3B3Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x130.
+    std::uint8_t unk[0x110];
+};
+static_assert(offsetof(Class_0x3F6Settings, unk) == 0x20, "Class_0x3F6Settings::unk");
+static_assert(sizeof(Class_0x3F6Settings) == 0x130, "Class_0x3F6Settings size");
+
+/// Class 0x3F7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x3F7Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3F7;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x3F7Settings) == 0x1C, "Class_0x3F7Settings size");
+
+/// Class 0x3F8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x207.
+struct Class_0x3F8Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3F8;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x3F8Settings, unk) == 0x1C, "Class_0x3F8Settings::unk");
+static_assert(sizeof(Class_0x3F8Settings) == 0x70, "Class_0x3F8Settings size");
+
+/// Class 0x3F9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x47.
+struct Class_0x3F9Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x3F9;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xB0.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x3F9Settings, unk) == 0x5C, "Class_0x3F9Settings::unk");
+static_assert(sizeof(Class_0x3F9Settings) == 0xB0, "Class_0x3F9Settings size");
+
+/// Class 0x3FA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x4.
+struct Class_0x3FASettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x3FA;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x18.
+    std::uint8_t unk[0x17];
+};
+static_assert(offsetof(Class_0x3FASettings, unk) == 0x1, "Class_0x3FASettings::unk");
+static_assert(sizeof(Class_0x3FASettings) == 0x18, "Class_0x3FASettings size");
+
 /// Class 0x400 "PlatformGrappleSliding", parent 0x4D.
 struct PlatformGrappleSlidingSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x400;
@@ -4049,6 +12194,17 @@ struct PlatformGrappleSlidingSettings : PlatformGrappleBaseSettings {
 };
 static_assert(offsetof(PlatformGrappleSlidingSettings, unk_0x468) == 0x468, "PlatformGrappleSlidingSettings::unk_0x468");
 static_assert(sizeof(PlatformGrappleSlidingSettings) == 0x46C, "PlatformGrappleSlidingSettings size");
+
+/// Class 0x401, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x35C.
+struct Class_0x401Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x401;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x401Settings, unk) == 0x18, "Class_0x401Settings::unk");
+static_assert(sizeof(Class_0x401Settings) == 0x24, "Class_0x401Settings size");
 
 /// Class 0x402 "CamArgFixedFollow", parent 0xD1.
 struct CamArgFixedFollowSettings : CamArgSettings {
@@ -4069,6 +12225,17 @@ static_assert(offsetof(CamArgFixedFollowSettings, target) == 0x64, "CamArgFixedF
 static_assert(offsetof(CamArgFixedFollowSettings, turnSpeed) == 0x68, "CamArgFixedFollowSettings::turnSpeed");
 static_assert(offsetof(CamArgFixedFollowSettings, value) == 0x70, "CamArgFixedFollowSettings::value");
 static_assert(sizeof(CamArgFixedFollowSettings) == 0x74, "CamArgFixedFollowSettings size");
+
+/// Class 0x403, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x403Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x403;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x403Settings, unk) == 0x5C, "Class_0x403Settings::unk");
+static_assert(sizeof(Class_0x403Settings) == 0x68, "Class_0x403Settings size");
 
 /// Class 0x404 "SimpleRotated", parent 0x47.
 struct SimpleRotatedSettings : MobyBaseUpdateSettings {
@@ -4110,6 +12277,47 @@ static_assert(offsetof(SimpleRotatedSettings, alwaysTurn) == 0x74, "SimpleRotate
 static_assert(offsetof(SimpleRotatedSettings, runTimeState) == 0x78, "SimpleRotatedSettings::runTimeState");
 static_assert(sizeof(SimpleRotatedSettings) == 0x7C, "SimpleRotatedSettings size");
 
+/// Class 0x406, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x35C.
+struct Class_0x406Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x406;
+    using Parent = Class_0x35CSettings;
+
+};
+static_assert(sizeof(Class_0x406Settings) == 0x18, "Class_0x406Settings size");
+
+/// Class 0x408, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0xD8.
+struct Class_0x408Settings : PickupSpecialBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x408;
+    using Parent = PickupSpecialBaseSettings;
+
+    /// Not understood yet: bytes 0xE8 to 0x110.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x408Settings, unk) == 0xE8, "Class_0x408Settings::unk");
+static_assert(sizeof(Class_0x408Settings) == 0x110, "Class_0x408Settings size");
+
+/// Class 0x40A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x54 and parent from the class table, parent 0x252.
+struct Class_0x40ASettings : Class_0x252Settings {
+    static constexpr std::uint32_t kClassNumber = 0x40A;
+    using Parent = Class_0x252Settings;
+
+    /// Not understood yet: bytes 0x48 to 0x54.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x40ASettings, unk) == 0x48, "Class_0x40ASettings::unk");
+static_assert(sizeof(Class_0x40ASettings) == 0x54, "Class_0x40ASettings size");
+
+/// Class 0x40B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x40BSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x40B;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x40BSettings, unk) == 0x1C, "Class_0x40BSettings::unk");
+static_assert(sizeof(Class_0x40BSettings) == 0x40, "Class_0x40BSettings size");
+
 /// Class 0x40C (unnamed in the .fields), parent 0xCF.
 struct Class_0x40CSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x40C;
@@ -4122,6 +12330,49 @@ struct Class_0x40CSettings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x40CSettings, vector) == 0x40, "Class_0x40CSettings::vector");
 static_assert(sizeof(Class_0x40CSettings) == 0x50, "Class_0x40CSettings size");
+
+/// Class 0x40D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x40DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x40D;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x40DSettings, unk) == 0x0, "Class_0x40DSettings::unk");
+static_assert(sizeof(Class_0x40DSettings) == 0x50, "Class_0x40DSettings size");
+
+/// Class 0x40E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x40ESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x40E;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x40ESettings, unk) == 0x1C, "Class_0x40ESettings::unk");
+static_assert(sizeof(Class_0x40ESettings) == 0x40, "Class_0x40ESettings size");
+
+/// Class 0x410, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD8 and parent from the class table, parent 0x2B6.
+struct Class_0x410Settings : PadBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x410;
+    using Parent = PadBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xD8.
+    std::uint8_t unk[0x7C];
+};
+static_assert(offsetof(Class_0x410Settings, unk) == 0x5C, "Class_0x410Settings::unk");
+static_assert(sizeof(Class_0x410Settings) == 0xD8, "Class_0x410Settings size");
+
+/// Class 0x411, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x140 and parent from the class table, parent 0xCF.
+struct Class_0x411Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x411;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x140.
+    std::uint8_t unk[0x130];
+};
+static_assert(offsetof(Class_0x411Settings, unk) == 0x10, "Class_0x411Settings::unk");
+static_assert(sizeof(Class_0x411Settings) == 0x140, "Class_0x411Settings size");
 
 /// Class 0x412 (unnamed in the .fields), parent 0x201.
 struct Class_0x412Settings : PlatformBaseSettings {
@@ -4144,6 +12395,147 @@ static_assert(offsetof(Class_0x412Settings, vector1) == 0x1A0, "Class_0x412Setti
 static_assert(offsetof(Class_0x412Settings, vector2) == 0x1E0, "Class_0x412Settings::vector2");
 static_assert(offsetof(Class_0x412Settings, vector3) == 0x1F0, "Class_0x412Settings::vector3");
 static_assert(sizeof(Class_0x412Settings) == 0x200, "Class_0x412Settings size");
+
+/// Class 0x413, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x413Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x413;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x413Settings, unk) == 0x1C, "Class_0x413Settings::unk");
+static_assert(sizeof(Class_0x413Settings) == 0x40, "Class_0x413Settings size");
+
+/// Class 0x417, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x417Settings {
+    static constexpr std::uint32_t kClassNumber = 0x417;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x417Settings, unk) == 0x0, "Class_0x417Settings::unk");
+static_assert(sizeof(Class_0x417Settings) == 0x4, "Class_0x417Settings size");
+
+/// Class 0x418, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x418Settings {
+    static constexpr std::uint32_t kClassNumber = 0x418;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x418Settings, unk) == 0x0, "Class_0x418Settings::unk");
+static_assert(sizeof(Class_0x418Settings) == 0x30, "Class_0x418Settings size");
+
+/// Class 0x419, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x419Settings {
+    static constexpr std::uint32_t kClassNumber = 0x419;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x419Settings, unk) == 0x0, "Class_0x419Settings::unk");
+static_assert(sizeof(Class_0x419Settings) == 0x4, "Class_0x419Settings size");
+
+/// Class 0x41A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x41ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x41A;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x41ASettings, unk) == 0x0, "Class_0x41ASettings::unk");
+static_assert(sizeof(Class_0x41ASettings) == 0x8, "Class_0x41ASettings size");
+
+/// Class 0x41B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x41BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x41B;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x41BSettings, unk) == 0x0, "Class_0x41BSettings::unk");
+static_assert(sizeof(Class_0x41BSettings) == 0x8, "Class_0x41BSettings size");
+
+/// Class 0x41C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x41CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x41C;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x41CSettings, unk) == 0x0, "Class_0x41CSettings::unk");
+static_assert(sizeof(Class_0x41CSettings) == 0x10, "Class_0x41CSettings size");
+
+/// Class 0x41D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x41DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x41D;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x41DSettings, unk) == 0x0, "Class_0x41DSettings::unk");
+static_assert(sizeof(Class_0x41DSettings) == 0x10, "Class_0x41DSettings size");
+
+/// Class 0x41E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x41ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x41E;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x41ESettings, unk) == 0x0, "Class_0x41ESettings::unk");
+static_assert(sizeof(Class_0x41ESettings) == 0x10, "Class_0x41ESettings size");
+
+/// Class 0x41F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x41FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x41F;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x41FSettings, unk) == 0x0, "Class_0x41FSettings::unk");
+static_assert(sizeof(Class_0x41FSettings) == 0x8, "Class_0x41FSettings size");
+
+/// Class 0x420, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x420Settings {
+    static constexpr std::uint32_t kClassNumber = 0x420;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x420Settings, unk) == 0x0, "Class_0x420Settings::unk");
+static_assert(sizeof(Class_0x420Settings) == 0x1C, "Class_0x420Settings size");
+
+/// Class 0x421, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x421Settings {
+    static constexpr std::uint32_t kClassNumber = 0x421;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x421Settings, unk) == 0x0, "Class_0x421Settings::unk");
+static_assert(sizeof(Class_0x421Settings) == 0x4, "Class_0x421Settings size");
+
+/// Class 0x422, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x422Settings {
+    static constexpr std::uint32_t kClassNumber = 0x422;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x422Settings, unk) == 0x0, "Class_0x422Settings::unk");
+static_assert(sizeof(Class_0x422Settings) == 0x4, "Class_0x422Settings size");
+
+/// Class 0x423, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x423Settings {
+    static constexpr std::uint32_t kClassNumber = 0x423;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x423Settings, unk) == 0x0, "Class_0x423Settings::unk");
+static_assert(sizeof(Class_0x423Settings) == 0x4, "Class_0x423Settings size");
 
 /// Class 0x425 "BoltCrankBase", parent 0x47.
 struct BoltCrankBaseSettings : MobyBaseUpdateSettings {
@@ -4216,6 +12608,104 @@ static_assert(offsetof(Class_0x426Settings, vector) == 0x1E0, "Class_0x426Settin
 static_assert(offsetof(Class_0x426Settings, timer) == 0x208, "Class_0x426Settings::timer");
 static_assert(sizeof(Class_0x426Settings) == 0x20C, "Class_0x426Settings size");
 
+/// Class 0x427, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x427Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x427;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x427Settings, unk) == 0x1C, "Class_0x427Settings::unk");
+static_assert(sizeof(Class_0x427Settings) == 0x50, "Class_0x427Settings size");
+
+/// Class 0x428, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x257.
+struct Class_0x428Settings : Class_0x257Settings {
+    static constexpr std::uint32_t kClassNumber = 0x428;
+    using Parent = Class_0x257Settings;
+
+    /// Not understood yet: bytes 0x8 to 0x60.
+    std::uint8_t unk[0x58];
+};
+static_assert(offsetof(Class_0x428Settings, unk) == 0x8, "Class_0x428Settings::unk");
+static_assert(sizeof(Class_0x428Settings) == 0x60, "Class_0x428Settings size");
+
+/// Class 0x429, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x18B.
+struct Class_0x429Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x429;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x40.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x429Settings, unk) == 0x18, "Class_0x429Settings::unk");
+static_assert(sizeof(Class_0x429Settings) == 0x40, "Class_0x429Settings size");
+
+/// Class 0x42C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x205.
+struct Class_0x42CSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x42C;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x34.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x42CSettings, unk) == 0x1C, "Class_0x42CSettings::unk");
+static_assert(sizeof(Class_0x42CSettings) == 0x34, "Class_0x42CSettings size");
+
+/// Class 0x42D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x370 and parent from the class table, no parent.
+struct Class_0x42DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x42D;
+
+    /// Not understood yet: bytes 0x0 to 0x370.
+    std::uint8_t unk[0x370];
+};
+static_assert(offsetof(Class_0x42DSettings, unk) == 0x0, "Class_0x42DSettings::unk");
+static_assert(sizeof(Class_0x42DSettings) == 0x370, "Class_0x42DSettings size");
+
+/// Class 0x42F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x42FSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x42F;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x42FSettings, unk) == 0x1C, "Class_0x42FSettings::unk");
+static_assert(sizeof(Class_0x42FSettings) == 0x30, "Class_0x42FSettings size");
+
+/// Class 0x430, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0xDC.
+struct Class_0x430Settings : Class_0xDCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x430;
+    using Parent = Class_0xDCSettings;
+
+    /// Not understood yet: bytes 0x8 to 0x28.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x430Settings, unk) == 0x8, "Class_0x430Settings::unk");
+static_assert(sizeof(Class_0x430Settings) == 0x28, "Class_0x430Settings size");
+
+/// Class 0x431, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x431Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x431;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x431Settings, unk) == 0x5C, "Class_0x431Settings::unk");
+static_assert(sizeof(Class_0x431Settings) == 0x70, "Class_0x431Settings size");
+
+/// Class 0x433, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0xDA.
+struct Class_0x433Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x433;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x433Settings, unk) == 0x1C, "Class_0x433Settings::unk");
+static_assert(sizeof(Class_0x433Settings) == 0x20, "Class_0x433Settings size");
+
 /// Class 0x435 (unnamed in the .fields), parent 0xCF.
 struct Class_0x435Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x435;
@@ -4228,6 +12718,17 @@ struct Class_0x435Settings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x435Settings, timer) == 0x28, "Class_0x435Settings::timer");
 static_assert(sizeof(Class_0x435Settings) == 0x2C, "Class_0x435Settings size");
+
+/// Class 0x436, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x436Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x436;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x436Settings, unk) == 0x1C, "Class_0x436Settings::unk");
+static_assert(sizeof(Class_0x436Settings) == 0x40, "Class_0x436Settings size");
 
 /// Class 0x437 (unnamed in the .fields), parent 0x47.
 struct Class_0x437Settings : MobyBaseUpdateSettings {
@@ -4247,6 +12748,28 @@ static_assert(offsetof(Class_0x437Settings, vector) == 0x70, "Class_0x437Setting
 static_assert(offsetof(Class_0x437Settings, damage) == 0x88, "Class_0x437Settings::damage");
 static_assert(sizeof(Class_0x437Settings) == 0x8C, "Class_0x437Settings size");
 
+/// Class 0x438, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0xDA.
+struct Class_0x438Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x438;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x438Settings, unk) == 0x1C, "Class_0x438Settings::unk");
+static_assert(sizeof(Class_0x438Settings) == 0x40, "Class_0x438Settings size");
+
+/// Class 0x439, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x47.
+struct Class_0x439Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x439;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x130.
+    std::uint8_t unk[0xD4];
+};
+static_assert(offsetof(Class_0x439Settings, unk) == 0x5C, "Class_0x439Settings::unk");
+static_assert(sizeof(Class_0x439Settings) == 0x130, "Class_0x439Settings size");
+
 /// Class 0x43B "BreakableBoltCrate", parent 0x291.
 struct BreakableBoltCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x43B;
@@ -4254,6 +12777,118 @@ struct BreakableBoltCrateSettings : BreakableCrateBaseSettings {
 
 };
 static_assert(sizeof(BreakableBoltCrateSettings) == 0x580, "BreakableBoltCrateSettings size");
+
+/// Class 0x43C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x47.
+struct Class_0x43CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x43C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x100.
+    std::uint8_t unk[0xA4];
+};
+static_assert(offsetof(Class_0x43CSettings, unk) == 0x5C, "Class_0x43CSettings::unk");
+static_assert(sizeof(Class_0x43CSettings) == 0x100, "Class_0x43CSettings size");
+
+/// Class 0x43D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x43DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x43D;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x43DSettings, unk) == 0x0, "Class_0x43DSettings::unk");
+static_assert(sizeof(Class_0x43DSettings) == 0x8, "Class_0x43DSettings size");
+
+/// Class 0x43E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xCF.
+struct Class_0x43ESettings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x43E;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x60.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x43ESettings, unk) == 0x10, "Class_0x43ESettings::unk");
+static_assert(sizeof(Class_0x43ESettings) == 0x60, "Class_0x43ESettings size");
+
+/// Class 0x43F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x43FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x43F;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x43FSettings, unk) == 0x0, "Class_0x43FSettings::unk");
+static_assert(sizeof(Class_0x43FSettings) == 0x4, "Class_0x43FSettings size");
+
+/// Class 0x440, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x440Settings {
+    static constexpr std::uint32_t kClassNumber = 0x440;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x440Settings, unk) == 0x0, "Class_0x440Settings::unk");
+static_assert(sizeof(Class_0x440Settings) == 0x18, "Class_0x440Settings size");
+
+/// Class 0x441, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x207.
+struct Class_0x441Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x441;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x441Settings, unk) == 0x1C, "Class_0x441Settings::unk");
+static_assert(sizeof(Class_0x441Settings) == 0x60, "Class_0x441Settings size");
+
+/// Class 0x443, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x2DA.
+struct Class_0x443Settings : Class_0x2DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x443;
+    using Parent = Class_0x2DASettings;
+
+};
+static_assert(sizeof(Class_0x443Settings) == 0xD0, "Class_0x443Settings size");
+
+/// Class 0x444, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x444Settings {
+    static constexpr std::uint32_t kClassNumber = 0x444;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x444Settings, unk) == 0x0, "Class_0x444Settings::unk");
+static_assert(sizeof(Class_0x444Settings) == 0x30, "Class_0x444Settings size");
+
+/// Class 0x445, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD30 and parent from the class table, parent 0x187.
+struct Class_0x445Settings : NPCBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x445;
+    using Parent = NPCBaseSettings;
+
+    /// Not understood yet: bytes 0xD2C to 0xD30.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x445Settings, unk) == 0xD2C, "Class_0x445Settings::unk");
+static_assert(sizeof(Class_0x445Settings) == 0xD30, "Class_0x445Settings size");
+
+/// Class 0x446, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x446Settings {
+    static constexpr std::uint32_t kClassNumber = 0x446;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x446Settings, unk) == 0x0, "Class_0x446Settings::unk");
+static_assert(sizeof(Class_0x446Settings) == 0x8, "Class_0x446Settings size");
+
+/// Class 0x447, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x447Settings {
+    static constexpr std::uint32_t kClassNumber = 0x447;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x447Settings, unk) == 0x0, "Class_0x447Settings::unk");
+static_assert(sizeof(Class_0x447Settings) == 0x1C, "Class_0x447Settings size");
 
 /// Class 0x448 (unnamed in the .fields), parent 0x56A.
 struct Class_0x448Settings : BreakableSettings {
@@ -4268,18 +12903,188 @@ struct Class_0x448Settings : BreakableSettings {
 static_assert(offsetof(Class_0x448Settings, timer) == 0x310, "Class_0x448Settings::timer");
 static_assert(sizeof(Class_0x448Settings) == 0x314, "Class_0x448Settings size");
 
-/// Class 0x44C (unnamed in the .fields), parent 0x44B.
-/// Note: parent 0x44B is not in the .fields; its bytes are padding.
-struct Class_0x44CSettings {
-    static constexpr std::uint32_t kClassNumber = 0x44C;
+/// Class 0x44A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x44ASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x44A;
+    using Parent = MobyBaseUpdateSettings;
 
-    std::uint8_t _pad_0x0[0x90];
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x44ASettings, unk) == 0x5C, "Class_0x44ASettings::unk");
+static_assert(sizeof(Class_0x44ASettings) == 0x60, "Class_0x44ASettings size");
+
+/// Class 0x44B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x47.
+struct Class_0x44BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x44B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x88.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x44BSettings, unk) == 0x5C, "Class_0x44BSettings::unk");
+static_assert(sizeof(Class_0x44BSettings) == 0x88, "Class_0x44BSettings size");
+
+/// Class 0x44C (unnamed in the .fields), parent 0x44B.
+struct Class_0x44CSettings : Class_0x44BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x44C;
+    using Parent = Class_0x44BSettings;
+
+    std::uint8_t _pad_0x88[0x8];
     /// A vector it works with.
     /// Offset 0x90, component(0x10) "Vector".
     std::uint8_t vector[0x10];
 };
 static_assert(offsetof(Class_0x44CSettings, vector) == 0x90, "Class_0x44CSettings::vector");
 static_assert(sizeof(Class_0x44CSettings) == 0xA0, "Class_0x44CSettings size");
+
+/// Class 0x44D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x44DSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x44D;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x44DSettings) == 0x1C, "Class_0x44DSettings size");
+
+/// Class 0x450, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, parent 0x24E.
+struct Class_0x450Settings : Class_0x24ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x450;
+    using Parent = Class_0x24ESettings;
+
+    /// Not understood yet: bytes 0x18 to 0x3C.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x450Settings, unk) == 0x18, "Class_0x450Settings::unk");
+static_assert(sizeof(Class_0x450Settings) == 0x3C, "Class_0x450Settings size");
+
+/// Class 0x451, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x1.
+struct Class_0x451Settings : Class_0x1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x451;
+    using Parent = Class_0x1Settings;
+
+    /// Not understood yet: bytes 0x18 to 0xC0.
+    std::uint8_t unk[0xA8];
+};
+static_assert(offsetof(Class_0x451Settings, unk) == 0x18, "Class_0x451Settings::unk");
+static_assert(sizeof(Class_0x451Settings) == 0xC0, "Class_0x451Settings size");
+
+/// Class 0x452, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x452Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x452;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x452Settings) == 0x1C, "Class_0x452Settings size");
+
+/// Class 0x453, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x24E.
+struct Class_0x453Settings : Class_0x24ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x453;
+    using Parent = Class_0x24ESettings;
+
+    /// Not understood yet: bytes 0x18 to 0x34.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x453Settings, unk) == 0x18, "Class_0x453Settings::unk");
+static_assert(sizeof(Class_0x453Settings) == 0x34, "Class_0x453Settings size");
+
+/// Class 0x454, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x480 and parent from the class table, parent 0x4D.
+struct Class_0x454Settings : PlatformGrappleBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x454;
+    using Parent = PlatformGrappleBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x480.
+    std::uint8_t unk[0x424];
+};
+static_assert(offsetof(Class_0x454Settings, unk) == 0x5C, "Class_0x454Settings::unk");
+static_assert(sizeof(Class_0x454Settings) == 0x480, "Class_0x454Settings size");
+
+/// Class 0x459, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC8 and parent from the class table, parent 0x47.
+struct Class_0x459Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x459;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xC8.
+    std::uint8_t unk[0x6C];
+};
+static_assert(offsetof(Class_0x459Settings, unk) == 0x5C, "Class_0x459Settings::unk");
+static_assert(sizeof(Class_0x459Settings) == 0xC8, "Class_0x459Settings size");
+
+/// Class 0x45A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x47.
+struct Class_0x45ASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x45A;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x88.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x45ASettings, unk) == 0x5C, "Class_0x45ASettings::unk");
+static_assert(sizeof(Class_0x45ASettings) == 0x88, "Class_0x45ASettings size");
+
+/// Class 0x45B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x45BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x45B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x45BSettings, unk) == 0x5C, "Class_0x45BSettings::unk");
+static_assert(sizeof(Class_0x45BSettings) == 0x60, "Class_0x45BSettings size");
+
+/// Class 0x45C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x35C.
+struct Class_0x45CSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x45C;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x20.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x45CSettings, unk) == 0x18, "Class_0x45CSettings::unk");
+static_assert(sizeof(Class_0x45CSettings) == 0x20, "Class_0x45CSettings size");
+
+/// Class 0x45D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x45DSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x45D;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x45DSettings, unk) == 0x5C, "Class_0x45DSettings::unk");
+static_assert(sizeof(Class_0x45DSettings) == 0x68, "Class_0x45DSettings size");
+
+/// Class 0x45F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0xDA.
+struct Class_0x45FSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x45F;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x80.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x45FSettings, unk) == 0x1C, "Class_0x45FSettings::unk");
+static_assert(sizeof(Class_0x45FSettings) == 0x80, "Class_0x45FSettings size");
+
+/// Class 0x460, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC8 and parent from the class table, parent 0x2B6.
+struct Class_0x460Settings : PadBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x460;
+    using Parent = PadBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xC8.
+    std::uint8_t unk[0x6C];
+};
+static_assert(offsetof(Class_0x460Settings, unk) == 0x5C, "Class_0x460Settings::unk");
+static_assert(sizeof(Class_0x460Settings) == 0xC8, "Class_0x460Settings size");
+
+/// Class 0x461, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xDA.
+struct Class_0x461Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x461;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x461Settings, unk) == 0x1C, "Class_0x461Settings::unk");
+static_assert(sizeof(Class_0x461Settings) == 0x30, "Class_0x461Settings size");
 
 /// Class 0x462 (unnamed in the .fields), parent 0x47.
 struct Class_0x462Settings : MobyBaseUpdateSettings {
@@ -4298,6 +13103,58 @@ static_assert(offsetof(Class_0x462Settings, vector1) == 0x470, "Class_0x462Setti
 static_assert(offsetof(Class_0x462Settings, vector2) == 0x480, "Class_0x462Settings::vector2");
 static_assert(sizeof(Class_0x462Settings) == 0x490, "Class_0x462Settings size");
 
+/// Class 0x463, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x463Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x463;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x463Settings) == 0x1C, "Class_0x463Settings size");
+
+/// Class 0x464, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1B0 and parent from the class table, parent 0x201.
+struct Class_0x464Settings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x464;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x1B0.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x464Settings, unk) == 0x120, "Class_0x464Settings::unk");
+static_assert(sizeof(Class_0x464Settings) == 0x1B0, "Class_0x464Settings size");
+
+/// Class 0x465, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x465Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x465;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x465Settings, unk) == 0x5C, "Class_0x465Settings::unk");
+static_assert(sizeof(Class_0x465Settings) == 0x60, "Class_0x465Settings size");
+
+/// Class 0x466, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x470 and parent from the class table, parent 0x4D.
+struct Class_0x466Settings : PlatformGrappleBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x466;
+    using Parent = PlatformGrappleBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x470.
+    std::uint8_t unk[0x414];
+};
+static_assert(offsetof(Class_0x466Settings, unk) == 0x5C, "Class_0x466Settings::unk");
+static_assert(sizeof(Class_0x466Settings) == 0x470, "Class_0x466Settings size");
+
+/// Class 0x46A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x46ASettings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x46A;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x46ASettings, unk) == 0xE4, "Class_0x46ASettings::unk");
+static_assert(sizeof(Class_0x46ASettings) == 0x100, "Class_0x46ASettings size");
+
 /// Class 0x46B "BreakableHealthCrate", parent 0x291.
 struct BreakableHealthCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x46B;
@@ -4305,6 +13162,49 @@ struct BreakableHealthCrateSettings : BreakableCrateBaseSettings {
 
 };
 static_assert(sizeof(BreakableHealthCrateSettings) == 0x580, "BreakableHealthCrateSettings size");
+
+/// Class 0x46C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x46CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x46C;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x46CSettings, unk) == 0x0, "Class_0x46CSettings::unk");
+static_assert(sizeof(Class_0x46CSettings) == 0x18, "Class_0x46CSettings size");
+
+/// Class 0x46D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x46DSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x46D;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x46DSettings, unk) == 0x5C, "Class_0x46DSettings::unk");
+static_assert(sizeof(Class_0x46DSettings) == 0x68, "Class_0x46DSettings size");
+
+/// Class 0x46E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xDA.
+struct Class_0x46ESettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x46E;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x46ESettings, unk) == 0x1C, "Class_0x46ESettings::unk");
+static_assert(sizeof(Class_0x46ESettings) == 0x60, "Class_0x46ESettings size");
+
+/// Class 0x46F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x157.
+struct Class_0x46FSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x46F;
+    using Parent = Class_0x157Settings;
+
+    /// Not understood yet: bytes 0x90 to 0xC0.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x46FSettings, unk) == 0x90, "Class_0x46FSettings::unk");
+static_assert(sizeof(Class_0x46FSettings) == 0xC0, "Class_0x46FSettings size");
 
 /// Class 0x470 "PlatformGrappleSpring", parent 0x4D.
 struct PlatformGrappleSpringSettings : PlatformGrappleBaseSettings {
@@ -4317,6 +13217,17 @@ struct PlatformGrappleSpringSettings : PlatformGrappleBaseSettings {
 };
 static_assert(offsetof(PlatformGrappleSpringSettings, launchStrength) == 0x488, "PlatformGrappleSpringSettings::launchStrength");
 static_assert(sizeof(PlatformGrappleSpringSettings) == 0x48C, "PlatformGrappleSpringSettings size");
+
+/// Class 0x471, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0xCF.
+struct Class_0x471Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x471;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x38.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x471Settings, unk) == 0x10, "Class_0x471Settings::unk");
+static_assert(sizeof(Class_0x471Settings) == 0x38, "Class_0x471Settings size");
 
 /// Class 0x472 "VerticalFogController", parent 0xCF.
 struct VerticalFogControllerSettings : ControllerBaseUpdateSettings {
@@ -4359,6 +13270,28 @@ struct RotaterConstantSettings : RotaterBaseSettings {
 };
 static_assert(sizeof(RotaterConstantSettings) == 0x5C, "RotaterConstantSettings size");
 
+/// Class 0x475, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x490 and parent from the class table, parent 0x4D.
+struct Class_0x475Settings : PlatformGrappleBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x475;
+    using Parent = PlatformGrappleBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x490.
+    std::uint8_t unk[0x434];
+};
+static_assert(offsetof(Class_0x475Settings, unk) == 0x5C, "Class_0x475Settings::unk");
+static_assert(sizeof(Class_0x475Settings) == 0x490, "Class_0x475Settings size");
+
+/// Class 0x476, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0xDA.
+struct Class_0x476Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x476;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x476Settings, unk) == 0x1C, "Class_0x476Settings::unk");
+static_assert(sizeof(Class_0x476Settings) == 0x2C, "Class_0x476Settings size");
+
 /// Class 0x477 (unnamed in the .fields), parent 0x47.
 struct Class_0x477Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x477;
@@ -4371,6 +13304,180 @@ struct Class_0x477Settings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x477Settings, vector) == 0xF0, "Class_0x477Settings::vector");
 static_assert(sizeof(Class_0x477Settings) == 0x100, "Class_0x477Settings size");
+
+/// Class 0x478, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x30E.
+struct Class_0x478Settings : Class_0x30ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x478;
+    using Parent = Class_0x30ESettings;
+
+    /// Not understood yet: bytes 0x40 to 0x50.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x478Settings, unk) == 0x40, "Class_0x478Settings::unk");
+static_assert(sizeof(Class_0x478Settings) == 0x50, "Class_0x478Settings size");
+
+/// Class 0x479, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x479Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x479;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x479Settings) == 0x1C, "Class_0x479Settings size");
+
+/// Class 0x47B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x205.
+struct Class_0x47BSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x47B;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x47BSettings, unk) == 0x1C, "Class_0x47BSettings::unk");
+static_assert(sizeof(Class_0x47BSettings) == 0x20, "Class_0x47BSettings size");
+
+/// Class 0x47C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x47.
+struct Class_0x47CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x47C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xC0.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x47CSettings, unk) == 0x5C, "Class_0x47CSettings::unk");
+static_assert(sizeof(Class_0x47CSettings) == 0xC0, "Class_0x47CSettings size");
+
+/// Class 0x47D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0xDA.
+struct Class_0x47DSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x47D;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x47DSettings, unk) == 0x1C, "Class_0x47DSettings::unk");
+static_assert(sizeof(Class_0x47DSettings) == 0x30, "Class_0x47DSettings size");
+
+/// Class 0x47E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x47ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x47E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x47ESettings, unk) == 0x5C, "Class_0x47ESettings::unk");
+static_assert(sizeof(Class_0x47ESettings) == 0x60, "Class_0x47ESettings size");
+
+/// Class 0x480, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1B0 and parent from the class table, parent 0x464.
+struct Class_0x480Settings : Class_0x464Settings {
+    static constexpr std::uint32_t kClassNumber = 0x480;
+    using Parent = Class_0x464Settings;
+
+};
+static_assert(sizeof(Class_0x480Settings) == 0x1B0, "Class_0x480Settings size");
+
+/// Class 0x481, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x481Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x481;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x481Settings, unk) == 0x5C, "Class_0x481Settings::unk");
+static_assert(sizeof(Class_0x481Settings) == 0x60, "Class_0x481Settings size");
+
+/// Class 0x483, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0xD1.
+struct Class_0x483Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x483;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x68.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x483Settings, unk) == 0x50, "Class_0x483Settings::unk");
+static_assert(sizeof(Class_0x483Settings) == 0x68, "Class_0x483Settings size");
+
+/// Class 0x484, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x484Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x484;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x484Settings, unk) == 0x5C, "Class_0x484Settings::unk");
+static_assert(sizeof(Class_0x484Settings) == 0x70, "Class_0x484Settings size");
+
+/// Class 0x487, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0xD1.
+struct Class_0x487Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x487;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x68.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x487Settings, unk) == 0x50, "Class_0x487Settings::unk");
+static_assert(sizeof(Class_0x487Settings) == 0x68, "Class_0x487Settings size");
+
+/// Class 0x488, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x488Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x488;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x488Settings) == 0xB0, "Class_0x488Settings size");
+
+/// Class 0x48A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
+struct Class_0x48ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x48A;
+
+    /// Not understood yet: bytes 0x0 to 0x70.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x48ASettings, unk) == 0x0, "Class_0x48ASettings::unk");
+static_assert(sizeof(Class_0x48ASettings) == 0x70, "Class_0x48ASettings size");
+
+/// Class 0x48C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x47.
+struct Class_0x48CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x48C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xF0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x48CSettings, unk) == 0x5C, "Class_0x48CSettings::unk");
+static_assert(sizeof(Class_0x48CSettings) == 0xF0, "Class_0x48CSettings size");
+
+/// Class 0x48D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x4.
+struct Class_0x48DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x48D;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x8.
+    std::uint8_t unk[0x7];
+};
+static_assert(offsetof(Class_0x48DSettings, unk) == 0x1, "Class_0x48DSettings::unk");
+static_assert(sizeof(Class_0x48DSettings) == 0x8, "Class_0x48DSettings size");
+
+/// Class 0x48E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x48ESettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x48E;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x48ESettings) == 0x1C, "Class_0x48ESettings size");
+
+/// Class 0x48F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x48FSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x48F;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x48FSettings, unk) == 0x1C, "Class_0x48FSettings::unk");
+static_assert(sizeof(Class_0x48FSettings) == 0x30, "Class_0x48FSettings size");
 
 /// Class 0x490 (unnamed in the .fields), parent 0x148.
 struct Class_0x490Settings : Class_0x148Settings {
@@ -4389,6 +13496,25 @@ static_assert(offsetof(Class_0x490Settings, timer) == 0xB4, "Class_0x490Settings
 static_assert(offsetof(Class_0x490Settings, damage) == 0xB8, "Class_0x490Settings::damage");
 static_assert(sizeof(Class_0x490Settings) == 0xBC, "Class_0x490Settings size");
 
+/// Class 0x491, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x491Settings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x491;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x491Settings) == 0x90, "Class_0x491Settings size");
+
+/// Class 0x492, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x480 and parent from the class table, parent 0x4D.
+struct Class_0x492Settings : PlatformGrappleBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x492;
+    using Parent = PlatformGrappleBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x480.
+    std::uint8_t unk[0x424];
+};
+static_assert(offsetof(Class_0x492Settings, unk) == 0x5C, "Class_0x492Settings::unk");
+static_assert(sizeof(Class_0x492Settings) == 0x480, "Class_0x492Settings size");
+
 /// Class 0x493 (unnamed in the .fields), parent 0xCF.
 struct Class_0x493Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x493;
@@ -4405,6 +13531,28 @@ struct Class_0x493Settings : ControllerBaseUpdateSettings {
 static_assert(offsetof(Class_0x493Settings, timer1) == 0x60, "Class_0x493Settings::timer1");
 static_assert(offsetof(Class_0x493Settings, timer2) == 0x64, "Class_0x493Settings::timer2");
 static_assert(sizeof(Class_0x493Settings) == 0x68, "Class_0x493Settings size");
+
+/// Class 0x494, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x3B1.
+struct Class_0x494Settings : SpawnerBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x494;
+    using Parent = SpawnerBaseSettings;
+
+    /// Not understood yet: bytes 0x8C to 0xA0.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x494Settings, unk) == 0x8C, "Class_0x494Settings::unk");
+static_assert(sizeof(Class_0x494Settings) == 0xA0, "Class_0x494Settings size");
+
+/// Class 0x497, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x270 and parent from the class table, parent 0x201.
+struct Class_0x497Settings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x497;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x270.
+    std::uint8_t unk[0x150];
+};
+static_assert(offsetof(Class_0x497Settings, unk) == 0x120, "Class_0x497Settings::unk");
+static_assert(sizeof(Class_0x497Settings) == 0x270, "Class_0x497Settings size");
 
 /// Class 0x498 (unnamed in the .fields), parent 0x47.
 struct Class_0x498Settings : MobyBaseUpdateSettings {
@@ -4430,6 +13578,306 @@ static_assert(offsetof(Class_0x498Settings, vector2) == 0xE0, "Class_0x498Settin
 static_assert(offsetof(Class_0x498Settings, vector3) == 0xF0, "Class_0x498Settings::vector3");
 static_assert(offsetof(Class_0x498Settings, vector4) == 0x100, "Class_0x498Settings::vector4");
 static_assert(sizeof(Class_0x498Settings) == 0x110, "Class_0x498Settings size");
+
+/// Class 0x49D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x49DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x49D;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x49DSettings, unk) == 0x0, "Class_0x49DSettings::unk");
+static_assert(sizeof(Class_0x49DSettings) == 0x40, "Class_0x49DSettings size");
+
+/// Class 0x49E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x49ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x49E;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x49ESettings, unk) == 0x0, "Class_0x49ESettings::unk");
+static_assert(sizeof(Class_0x49ESettings) == 0x40, "Class_0x49ESettings size");
+
+/// Class 0x49F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x49FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x49F;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x49FSettings, unk) == 0x0, "Class_0x49FSettings::unk");
+static_assert(sizeof(Class_0x49FSettings) == 0x1, "Class_0x49FSettings size");
+
+/// Class 0x4A0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4A0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A0;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4A0Settings, unk) == 0x0, "Class_0x4A0Settings::unk");
+static_assert(sizeof(Class_0x4A0Settings) == 0x4, "Class_0x4A0Settings size");
+
+/// Class 0x4A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x4A1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A1;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x4A1Settings, unk) == 0x0, "Class_0x4A1Settings::unk");
+static_assert(sizeof(Class_0x4A1Settings) == 0x1C, "Class_0x4A1Settings size");
+
+/// Class 0x4A2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x4A2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A2;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x4A2Settings, unk) == 0x0, "Class_0x4A2Settings::unk");
+static_assert(sizeof(Class_0x4A2Settings) == 0x10, "Class_0x4A2Settings size");
+
+/// Class 0x4A3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A3;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4A3Settings, unk) == 0x0, "Class_0x4A3Settings::unk");
+static_assert(sizeof(Class_0x4A3Settings) == 0x4, "Class_0x4A3Settings size");
+
+/// Class 0x4A4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4A4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A4;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4A4Settings, unk) == 0x0, "Class_0x4A4Settings::unk");
+static_assert(sizeof(Class_0x4A4Settings) == 0x4, "Class_0x4A4Settings size");
+
+/// Class 0x4A5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x4A5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A5;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x4A5Settings, unk) == 0x0, "Class_0x4A5Settings::unk");
+static_assert(sizeof(Class_0x4A5Settings) == 0x60, "Class_0x4A5Settings size");
+
+/// Class 0x4A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x4A6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A6;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x4A6Settings, unk) == 0x0, "Class_0x4A6Settings::unk");
+static_assert(sizeof(Class_0x4A6Settings) == 0x30, "Class_0x4A6Settings size");
+
+/// Class 0x4A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4A7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A7;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4A7Settings, unk) == 0x0, "Class_0x4A7Settings::unk");
+static_assert(sizeof(Class_0x4A7Settings) == 0x4, "Class_0x4A7Settings size");
+
+/// Class 0x4A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x4A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A8;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x4A8Settings, unk) == 0x0, "Class_0x4A8Settings::unk");
+static_assert(sizeof(Class_0x4A8Settings) == 0x60, "Class_0x4A8Settings size");
+
+/// Class 0x4A9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x4A9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4A9;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x4A9Settings, unk) == 0x0, "Class_0x4A9Settings::unk");
+static_assert(sizeof(Class_0x4A9Settings) == 0x1, "Class_0x4A9Settings size");
+
+/// Class 0x4AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x4AASettings {
+    static constexpr std::uint32_t kClassNumber = 0x4AA;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x4AASettings, unk) == 0x0, "Class_0x4AASettings::unk");
+static_assert(sizeof(Class_0x4AASettings) == 0x30, "Class_0x4AASettings size");
+
+/// Class 0x4AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x4ACSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4AC;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x4ACSettings, unk) == 0x0, "Class_0x4ACSettings::unk");
+static_assert(sizeof(Class_0x4ACSettings) == 0x40, "Class_0x4ACSettings size");
+
+/// Class 0x4AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x4ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4AD;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x4ADSettings, unk) == 0x0, "Class_0x4ADSettings::unk");
+static_assert(sizeof(Class_0x4ADSettings) == 0x1, "Class_0x4ADSettings size");
+
+/// Class 0x4AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x4AESettings {
+    static constexpr std::uint32_t kClassNumber = 0x4AE;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x4AESettings, unk) == 0x0, "Class_0x4AESettings::unk");
+static_assert(sizeof(Class_0x4AESettings) == 0x1, "Class_0x4AESettings size");
+
+/// Class 0x4AF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4AFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4AF;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4AFSettings, unk) == 0x0, "Class_0x4AFSettings::unk");
+static_assert(sizeof(Class_0x4AFSettings) == 0x4, "Class_0x4AFSettings size");
+
+/// Class 0x4B0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x4B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B0;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x4B0Settings, unk) == 0x0, "Class_0x4B0Settings::unk");
+static_assert(sizeof(Class_0x4B0Settings) == 0x20, "Class_0x4B0Settings size");
+
+/// Class 0x4B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x4B1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B1;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x4B1Settings, unk) == 0x0, "Class_0x4B1Settings::unk");
+static_assert(sizeof(Class_0x4B1Settings) == 0x28, "Class_0x4B1Settings size");
+
+/// Class 0x4B2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x4B2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B2;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x4B2Settings, unk) == 0x0, "Class_0x4B2Settings::unk");
+static_assert(sizeof(Class_0x4B2Settings) == 0x8, "Class_0x4B2Settings size");
+
+/// Class 0x4B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B3;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4B3Settings, unk) == 0x0, "Class_0x4B3Settings::unk");
+static_assert(sizeof(Class_0x4B3Settings) == 0x4, "Class_0x4B3Settings size");
+
+/// Class 0x4B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x4B4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B4;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x4B4Settings, unk) == 0x0, "Class_0x4B4Settings::unk");
+static_assert(sizeof(Class_0x4B4Settings) == 0x18, "Class_0x4B4Settings size");
+
+/// Class 0x4B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x4B5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B5;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x4B5Settings, unk) == 0x0, "Class_0x4B5Settings::unk");
+static_assert(sizeof(Class_0x4B5Settings) == 0x20, "Class_0x4B5Settings size");
+
+/// Class 0x4B6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x4B6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B6;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x4B6Settings, unk) == 0x0, "Class_0x4B6Settings::unk");
+static_assert(sizeof(Class_0x4B6Settings) == 0x90, "Class_0x4B6Settings size");
+
+/// Class 0x4B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x4B7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B7;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x4B7Settings, unk) == 0x0, "Class_0x4B7Settings::unk");
+static_assert(sizeof(Class_0x4B7Settings) == 0xC, "Class_0x4B7Settings size");
+
+/// Class 0x4B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x4B8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B8;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4B8Settings, unk) == 0x0, "Class_0x4B8Settings::unk");
+static_assert(sizeof(Class_0x4B8Settings) == 0x4, "Class_0x4B8Settings size");
+
+/// Class 0x4B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x4B9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4B9;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x4B9Settings, unk) == 0x0, "Class_0x4B9Settings::unk");
+static_assert(sizeof(Class_0x4B9Settings) == 0x8, "Class_0x4B9Settings size");
+
+/// Class 0x4BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x4BASettings {
+    static constexpr std::uint32_t kClassNumber = 0x4BA;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x4BASettings, unk) == 0x0, "Class_0x4BASettings::unk");
+static_assert(sizeof(Class_0x4BASettings) == 0xC, "Class_0x4BASettings size");
+
+/// Class 0x4BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x4BBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4BB;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x4BBSettings, unk) == 0x0, "Class_0x4BBSettings::unk");
+static_assert(sizeof(Class_0x4BBSettings) == 0xC, "Class_0x4BBSettings size");
 
 /// Class 0x4BC "SpaceMoon", parent 0x11E.
 struct SpaceMoonSettings : ClueGravitySettings {
@@ -4538,6 +13986,17 @@ static_assert(offsetof(SpaceMoonSettings, active) == 0xED, "SpaceMoonSettings::a
 static_assert(offsetof(SpaceMoonSettings, station) == 0xEE, "SpaceMoonSettings::station");
 static_assert(sizeof(SpaceMoonSettings) == 0xF0, "SpaceMoonSettings size");
 
+/// Class 0x4BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, parent 0x4.
+struct Class_0x4BDSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4BD;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x4.
+    std::uint8_t unk[0x3];
+};
+static_assert(offsetof(Class_0x4BDSettings, unk) == 0x1, "Class_0x4BDSettings::unk");
+static_assert(sizeof(Class_0x4BDSettings) == 0x4, "Class_0x4BDSettings size");
+
 /// Class 0x4BF "spinner bot", parent 0x181.
 struct SpinnerBotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4BF;
@@ -4545,6 +14004,16 @@ struct SpinnerBotSettings : EnemyBaseSettings {
 
 };
 static_assert(sizeof(SpinnerBotSettings) == 0x920, "SpinnerBotSettings size");
+
+/// Class 0x4C0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x4C0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4C0;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x4C0Settings, unk) == 0x0, "Class_0x4C0Settings::unk");
+static_assert(sizeof(Class_0x4C0Settings) == 0x14, "Class_0x4C0Settings size");
 
 /// Class 0x4C2 "SpacePlanet", parent 0x11D.
 struct SpacePlanetSettings : ClueBaseSettings {
@@ -4712,6 +14181,16 @@ static_assert(offsetof(SpaceNPCSettings, lightLinkVolume) == 0x118, "SpaceNPCSet
 static_assert(offsetof(SpaceNPCSettings, unk_0x124) == 0x124, "SpaceNPCSettings::unk_0x124");
 static_assert(sizeof(SpaceNPCSettings) == 0x128, "SpaceNPCSettings size");
 
+/// Class 0x4C6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x4C6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4C6;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x4C6Settings, unk) == 0x0, "Class_0x4C6Settings::unk");
+static_assert(sizeof(Class_0x4C6Settings) == 0x30, "Class_0x4C6Settings size");
+
 /// Class 0x4C7 "azimuth", parent 0x141.
 struct AzimuthSettings : Class_0x141Settings {
     static constexpr std::uint32_t kClassNumber = 0x4C7;
@@ -4760,6 +14239,109 @@ static_assert(offsetof(AzimuthSettings, unk_0x1494) == 0x1494, "AzimuthSettings:
 static_assert(offsetof(AzimuthSettings, unk_0x1498) == 0x1498, "AzimuthSettings::unk_0x1498");
 static_assert(sizeof(AzimuthSettings) == 0x149C, "AzimuthSettings size");
 
+/// Class 0x4C9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x4C9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4C9;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x4C9Settings, unk) == 0x0, "Class_0x4C9Settings::unk");
+static_assert(sizeof(Class_0x4C9Settings) == 0x18, "Class_0x4C9Settings size");
+
+/// Class 0x4CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x4CASettings {
+    static constexpr std::uint32_t kClassNumber = 0x4CA;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x4CASettings, unk) == 0x0, "Class_0x4CASettings::unk");
+static_assert(sizeof(Class_0x4CASettings) == 0x1C, "Class_0x4CASettings size");
+
+/// Class 0x4CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, no parent.
+struct Class_0x4CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4CB;
+
+    /// Not understood yet: bytes 0x0 to 0xB0.
+    std::uint8_t unk[0xB0];
+};
+static_assert(offsetof(Class_0x4CBSettings, unk) == 0x0, "Class_0x4CBSettings::unk");
+static_assert(sizeof(Class_0x4CBSettings) == 0xB0, "Class_0x4CBSettings size");
+
+/// Class 0x4CC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x4CCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4CC;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x4CCSettings, unk) == 0x0, "Class_0x4CCSettings::unk");
+static_assert(sizeof(Class_0x4CCSettings) == 0x60, "Class_0x4CCSettings size");
+
+/// Class 0x4CD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x4CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4CD;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x4CDSettings, unk) == 0x0, "Class_0x4CDSettings::unk");
+static_assert(sizeof(Class_0x4CDSettings) == 0x10, "Class_0x4CDSettings size");
+
+/// Class 0x4CE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x4CESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4CE;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x4CESettings, unk) == 0x5C, "Class_0x4CESettings::unk");
+static_assert(sizeof(Class_0x4CESettings) == 0x60, "Class_0x4CESettings size");
+
+/// Class 0x4CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x1A3.
+struct Class_0x4CFSettings : Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4CF;
+    using Parent = Class_0x1A3Settings;
+
+    /// Not understood yet: bytes 0x4 to 0x14.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x4CFSettings, unk) == 0x4, "Class_0x4CFSettings::unk");
+static_assert(sizeof(Class_0x4CFSettings) == 0x14, "Class_0x4CFSettings size");
+
+/// Class 0x4D0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x4D0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4D0;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x4D0Settings, unk) == 0x0, "Class_0x4D0Settings::unk");
+static_assert(sizeof(Class_0x4D0Settings) == 0x90, "Class_0x4D0Settings size");
+
+/// Class 0x4D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x47.
+struct Class_0x4D1Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4D1;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x80.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x4D1Settings, unk) == 0x5C, "Class_0x4D1Settings::unk");
+static_assert(sizeof(Class_0x4D1Settings) == 0x80, "Class_0x4D1Settings size");
+
+/// Class 0x4D2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x4D2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4D2;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x4D2Settings, unk) == 0x0, "Class_0x4D2Settings::unk");
+static_assert(sizeof(Class_0x4D2Settings) == 0x8, "Class_0x4D2Settings size");
+
 /// Class 0x4D3 "NavClue_NavPoint", parent 0x11D.
 struct NavClueNavPointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D3;
@@ -4782,6 +14364,16 @@ static_assert(offsetof(NavClueNavNetworkSettings, unk_0x14) == 0x14, "NavClueNav
 static_assert(offsetof(NavClueNavNetworkSettings, unk_0x18) == 0x18, "NavClueNavNetworkSettings::unk_0x18");
 static_assert(sizeof(NavClueNavNetworkSettings) == 0x1C, "NavClueNavNetworkSettings size");
 
+/// Class 0x4D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x4D5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4D5;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x4D5Settings, unk) == 0x0, "Class_0x4D5Settings::unk");
+static_assert(sizeof(Class_0x4D5Settings) == 0x14, "Class_0x4D5Settings size");
+
 /// Class 0x4D6 "cluesupersoakerfillup", parent 0x11D.
 struct ClueSuperSoakerFillupSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D6;
@@ -4795,6 +14387,22 @@ struct ClueSuperSoakerFillupSettings : ClueBaseSettings {
 static_assert(offsetof(ClueSuperSoakerFillupSettings, maskPath) == 0x18, "ClueSuperSoakerFillupSettings::maskPath");
 static_assert(sizeof(ClueSuperSoakerFillupSettings) == 0x1C, "ClueSuperSoakerFillupSettings size");
 
+/// Class 0x4D7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x4D7Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4D7;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x4D7Settings) == 0x14, "Class_0x4D7Settings size");
+
+/// Class 0x4D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x4D8Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4D8;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x4D8Settings) == 0x14, "Class_0x4D8Settings size");
+
 /// Class 0x4D9 "ClueFirePoint", parent 0x11D.
 struct ClueFirePointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D9;
@@ -4803,12 +14411,22 @@ struct ClueFirePointSettings : ClueBaseSettings {
 };
 static_assert(sizeof(ClueFirePointSettings) == 0x14, "ClueFirePointSettings size");
 
-/// Class 0x4DB (unnamed in the .fields), parent 0x274.
-/// Note: parent 0x274 is not in the .fields; its bytes are padding.
-struct Class_0x4DBSettings {
-    static constexpr std::uint32_t kClassNumber = 0x4DB;
+/// Class 0x4DA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x4DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x4DA;
 
-    std::uint8_t _pad_0x0[0x1F4];
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x4DASettings, unk) == 0x0, "Class_0x4DASettings::unk");
+static_assert(sizeof(Class_0x4DASettings) == 0x40, "Class_0x4DASettings size");
+
+/// Class 0x4DB (unnamed in the .fields), parent 0x274.
+struct Class_0x4DBSettings : Class_0x274Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4DB;
+    using Parent = Class_0x274Settings;
+
+    std::uint8_t _pad_0x170[0x84];
     /// A scale it moves or sizes something by.
     /// Offset 0x1F4, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
@@ -4821,12 +14439,69 @@ static_assert(offsetof(Class_0x4DBSettings, factor) == 0x1F4, "Class_0x4DBSettin
 static_assert(offsetof(Class_0x4DBSettings, mobyLink) == 0x228, "Class_0x4DBSettings::mobyLink");
 static_assert(sizeof(Class_0x4DBSettings) == 0x234, "Class_0x4DBSettings size");
 
-/// Class 0x4E0 (unnamed in the .fields), parent 0x522.
-/// Note: parent 0x522 is not in the .fields; its bytes are padding.
-struct Class_0x4E0Settings {
-    static constexpr std::uint32_t kClassNumber = 0x4E0;
+/// Class 0x4DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x4DDSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4DD;
+    using Parent = Class_0x207Settings;
 
-    std::uint8_t _pad_0x0[0x1A0];
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x4DDSettings, unk) == 0x1C, "Class_0x4DDSettings::unk");
+static_assert(sizeof(Class_0x4DDSettings) == 0x50, "Class_0x4DDSettings size");
+
+/// Class 0x4DE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x207.
+struct Class_0x4DESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4DE;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x38.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x4DESettings, unk) == 0x1C, "Class_0x4DESettings::unk");
+static_assert(sizeof(Class_0x4DESettings) == 0x38, "Class_0x4DESettings size");
+
+/// Class 0x4DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x4DFSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4DF;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x4DFSettings, unk) == 0x1C, "Class_0x4DFSettings::unk");
+static_assert(sizeof(Class_0x4DFSettings) == 0x40, "Class_0x4DFSettings size");
+
+/// Class 0x521 (unnamed in the .fields), parent 0x148.
+struct Class_0x521Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x521;
+    using Parent = Class_0x148Settings;
+
+    std::uint8_t _pad_0x9C[0x24];
+    /// Counts down to zero.
+    /// Offset 0xC0, float "Timer"; written by the game (runtime).
+    Luna::ReadOnly<float> timer;
+};
+static_assert(offsetof(Class_0x521Settings, timer) == 0xC0, "Class_0x521Settings::timer");
+static_assert(sizeof(Class_0x521Settings) == 0xC4, "Class_0x521Settings size");
+
+/// Class 0x522, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x521.
+struct Class_0x522Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x522;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0x130.
+    std::uint8_t unk[0x6C];
+};
+static_assert(offsetof(Class_0x522Settings, unk) == 0xC4, "Class_0x522Settings::unk");
+static_assert(sizeof(Class_0x522Settings) == 0x130, "Class_0x522Settings size");
+
+/// Class 0x4E0 (unnamed in the .fields), parent 0x522.
+struct Class_0x4E0Settings : Class_0x522Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E0;
+    using Parent = Class_0x522Settings;
+
+    std::uint8_t _pad_0x130[0x70];
     /// Counts down to zero.
     /// Offset 0x1A0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
@@ -4860,6 +14535,136 @@ static_assert(offsetof(AgorianWarriorSettings, timer) == 0xD08, "AgorianWarriorS
 static_assert(offsetof(AgorianWarriorSettings, shotsPerVolley) == 0xD0C, "AgorianWarriorSettings::shotsPerVolley");
 static_assert(sizeof(AgorianWarriorSettings) == 0xD10, "AgorianWarriorSettings size");
 
+/// Class 0x4E2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x4E2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E2;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x4E2Settings, unk) == 0x0, "Class_0x4E2Settings::unk");
+static_assert(sizeof(Class_0x4E2Settings) == 0x10, "Class_0x4E2Settings size");
+
+/// Class 0x4E3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x4E3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E3;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x4E3Settings, unk) == 0x0, "Class_0x4E3Settings::unk");
+static_assert(sizeof(Class_0x4E3Settings) == 0x20, "Class_0x4E3Settings size");
+
+/// Class 0x4E4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x4E4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E4;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x4E4Settings, unk) == 0x0, "Class_0x4E4Settings::unk");
+static_assert(sizeof(Class_0x4E4Settings) == 0x20, "Class_0x4E4Settings size");
+
+/// Class 0x4E5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, no parent.
+struct Class_0x4E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E5;
+
+    /// Not understood yet: bytes 0x0 to 0x34.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x4E5Settings, unk) == 0x0, "Class_0x4E5Settings::unk");
+static_assert(sizeof(Class_0x4E5Settings) == 0x34, "Class_0x4E5Settings size");
+
+/// Class 0x4E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x4E6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E6;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x4E6Settings, unk) == 0x0, "Class_0x4E6Settings::unk");
+static_assert(sizeof(Class_0x4E6Settings) == 0x10, "Class_0x4E6Settings size");
+
+/// Class 0x4E7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x58 and parent from the class table, no parent.
+struct Class_0x4E7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E7;
+
+    /// Not understood yet: bytes 0x0 to 0x58.
+    std::uint8_t unk[0x58];
+};
+static_assert(offsetof(Class_0x4E7Settings, unk) == 0x0, "Class_0x4E7Settings::unk");
+static_assert(sizeof(Class_0x4E7Settings) == 0x58, "Class_0x4E7Settings size");
+
+/// Class 0x4E8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x4E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E8;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x4E8Settings, unk) == 0x0, "Class_0x4E8Settings::unk");
+static_assert(sizeof(Class_0x4E8Settings) == 0x50, "Class_0x4E8Settings size");
+
+/// Class 0x4E9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x4E9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4E9;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x4E9Settings, unk) == 0x0, "Class_0x4E9Settings::unk");
+static_assert(sizeof(Class_0x4E9Settings) == 0x18, "Class_0x4E9Settings size");
+
+/// Class 0x4EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x4EASettings {
+    static constexpr std::uint32_t kClassNumber = 0x4EA;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x4EASettings, unk) == 0x0, "Class_0x4EASettings::unk");
+static_assert(sizeof(Class_0x4EASettings) == 0x20, "Class_0x4EASettings size");
+
+/// Class 0x4EB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, no parent.
+struct Class_0x4EBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4EB;
+
+    /// Not understood yet: bytes 0x0 to 0x60.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x4EBSettings, unk) == 0x0, "Class_0x4EBSettings::unk");
+static_assert(sizeof(Class_0x4EBSettings) == 0x60, "Class_0x4EBSettings size");
+
+/// Class 0x4EC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x4ECSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4EC;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x4ECSettings, unk) == 0x0, "Class_0x4ECSettings::unk");
+static_assert(sizeof(Class_0x4ECSettings) == 0x40, "Class_0x4ECSettings size");
+
+/// Class 0x4ED, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x4EDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4ED;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x4EDSettings, unk) == 0x0, "Class_0x4EDSettings::unk");
+static_assert(sizeof(Class_0x4EDSettings) == 0x50, "Class_0x4EDSettings size");
+
+/// Class 0x4EE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, no parent.
+struct Class_0x4EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x4EE;
+
+    /// Not understood yet: bytes 0x0 to 0xE0.
+    std::uint8_t unk[0xE0];
+};
+static_assert(offsetof(Class_0x4EESettings, unk) == 0x0, "Class_0x4EESettings::unk");
+static_assert(sizeof(Class_0x4EESettings) == 0xE0, "Class_0x4EESettings size");
+
 /// Class 0x4EF (unnamed in the .fields), parent 0x148.
 struct Class_0x4EFSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x4EF;
@@ -4887,6 +14692,224 @@ static_assert(offsetof(Class_0x4EFSettings, vector1) == 0xC0, "Class_0x4EFSettin
 static_assert(offsetof(Class_0x4EFSettings, vector2) == 0xF0, "Class_0x4EFSettings::vector2");
 static_assert(offsetof(Class_0x4EFSettings, timer2) == 0x168, "Class_0x4EFSettings::timer2");
 static_assert(sizeof(Class_0x4EFSettings) == 0x16C, "Class_0x4EFSettings size");
+
+/// Class 0x4F0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x4F0Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x4F0;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x4F0Settings) == 0x1C, "Class_0x4F0Settings size");
+
+/// Class 0x4FD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x4FDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4FD;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x4FDSettings, unk) == 0x0, "Class_0x4FDSettings::unk");
+static_assert(sizeof(Class_0x4FDSettings) == 0x30, "Class_0x4FDSettings size");
+
+/// Class 0x4FE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x4FESettings {
+    static constexpr std::uint32_t kClassNumber = 0x4FE;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x4FESettings, unk) == 0x0, "Class_0x4FESettings::unk");
+static_assert(sizeof(Class_0x4FESettings) == 0xA0, "Class_0x4FESettings size");
+
+/// Class 0x4FF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x4FFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x4FF;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x4FFSettings, unk) == 0x0, "Class_0x4FFSettings::unk");
+static_assert(sizeof(Class_0x4FFSettings) == 0x90, "Class_0x4FFSettings size");
+
+/// Class 0x508, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x74 and parent from the class table, parent 0x2E8.
+struct Class_0x508Settings : Class_0x2E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x508;
+    using Parent = Class_0x2E8Settings;
+
+};
+static_assert(sizeof(Class_0x508Settings) == 0x74, "Class_0x508Settings size");
+
+/// Class 0x50A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, no parent.
+struct Class_0x50ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x50A;
+
+    /// Not understood yet: bytes 0x0 to 0x130.
+    std::uint8_t unk[0x130];
+};
+static_assert(offsetof(Class_0x50ASettings, unk) == 0x0, "Class_0x50ASettings::unk");
+static_assert(sizeof(Class_0x50ASettings) == 0x130, "Class_0x50ASettings size");
+
+/// Class 0x50B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2B0 and parent from the class table, no parent.
+struct Class_0x50BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x50B;
+
+    /// Not understood yet: bytes 0x0 to 0x2B0.
+    std::uint8_t unk[0x2B0];
+};
+static_assert(offsetof(Class_0x50BSettings, unk) == 0x0, "Class_0x50BSettings::unk");
+static_assert(sizeof(Class_0x50BSettings) == 0x2B0, "Class_0x50BSettings size");
+
+/// Class 0x50C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1E0 and parent from the class table, no parent.
+struct Class_0x50CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x50C;
+
+    /// Not understood yet: bytes 0x0 to 0x1E0.
+    std::uint8_t unk[0x1E0];
+};
+static_assert(offsetof(Class_0x50CSettings, unk) == 0x0, "Class_0x50CSettings::unk");
+static_assert(sizeof(Class_0x50CSettings) == 0x1E0, "Class_0x50CSettings size");
+
+/// Class 0x50D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x50DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x50D;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x50DSettings, unk) == 0x0, "Class_0x50DSettings::unk");
+static_assert(sizeof(Class_0x50DSettings) == 0xC, "Class_0x50DSettings size");
+
+/// Class 0x50E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x50ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x50E;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x50ESettings, unk) == 0x0, "Class_0x50ESettings::unk");
+static_assert(sizeof(Class_0x50ESettings) == 0x30, "Class_0x50ESettings size");
+
+/// Class 0x50F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x50FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x50F;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x50FSettings, unk) == 0x0, "Class_0x50FSettings::unk");
+static_assert(sizeof(Class_0x50FSettings) == 0xA0, "Class_0x50FSettings size");
+
+/// Class 0x510, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x510Settings {
+    static constexpr std::uint32_t kClassNumber = 0x510;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x510Settings, unk) == 0x0, "Class_0x510Settings::unk");
+static_assert(sizeof(Class_0x510Settings) == 0x90, "Class_0x510Settings size");
+
+/// Class 0x511, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x511Settings {
+    static constexpr std::uint32_t kClassNumber = 0x511;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x511Settings, unk) == 0x0, "Class_0x511Settings::unk");
+static_assert(sizeof(Class_0x511Settings) == 0x30, "Class_0x511Settings size");
+
+/// Class 0x512, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x512Settings {
+    static constexpr std::uint32_t kClassNumber = 0x512;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x512Settings, unk) == 0x0, "Class_0x512Settings::unk");
+static_assert(sizeof(Class_0x512Settings) == 0xA0, "Class_0x512Settings size");
+
+/// Class 0x513, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x513Settings {
+    static constexpr std::uint32_t kClassNumber = 0x513;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x513Settings, unk) == 0x0, "Class_0x513Settings::unk");
+static_assert(sizeof(Class_0x513Settings) == 0x30, "Class_0x513Settings size");
+
+/// Class 0x514, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0x4.
+struct Class_0x514Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x514;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x48.
+    std::uint8_t unk[0x47];
+};
+static_assert(offsetof(Class_0x514Settings, unk) == 0x1, "Class_0x514Settings::unk");
+static_assert(sizeof(Class_0x514Settings) == 0x48, "Class_0x514Settings size");
+
+/// Class 0x515, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x515Settings {
+    static constexpr std::uint32_t kClassNumber = 0x515;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x515Settings, unk) == 0x0, "Class_0x515Settings::unk");
+static_assert(sizeof(Class_0x515Settings) == 0x40, "Class_0x515Settings size");
+
+/// Class 0x517, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x517Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x517;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x517Settings, unk) == 0x5C, "Class_0x517Settings::unk");
+static_assert(sizeof(Class_0x517Settings) == 0x68, "Class_0x517Settings size");
+
+/// Class 0x518, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x518Settings {
+    static constexpr std::uint32_t kClassNumber = 0x518;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x518Settings, unk) == 0x0, "Class_0x518Settings::unk");
+static_assert(sizeof(Class_0x518Settings) == 0x14, "Class_0x518Settings size");
+
+/// Class 0x519, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x519Settings {
+    static constexpr std::uint32_t kClassNumber = 0x519;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x519Settings, unk) == 0x0, "Class_0x519Settings::unk");
+static_assert(sizeof(Class_0x519Settings) == 0x40, "Class_0x519Settings size");
+
+/// Class 0x51A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3BE40 and parent from the class table, no parent.
+struct Class_0x51ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x51A;
+
+    /// Not understood yet: bytes 0x0 to 0x3BE40.
+    std::uint8_t unk[0x3BE40];
+};
+static_assert(offsetof(Class_0x51ASettings, unk) == 0x0, "Class_0x51ASettings::unk");
+static_assert(sizeof(Class_0x51ASettings) == 0x3BE40, "Class_0x51ASettings size");
+
+/// Class 0x51B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF5390 and parent from the class table, no parent.
+struct Class_0x51BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x51B;
+
+    /// Not understood yet: bytes 0x0 to 0xF5390.
+    std::uint8_t unk[0xF5390];
+};
+static_assert(offsetof(Class_0x51BSettings, unk) == 0x0, "Class_0x51BSettings::unk");
+static_assert(sizeof(Class_0x51BSettings) == 0xF5390, "Class_0x51BSettings size");
 
 /// Class 0x51C (unnamed in the .fields), parent 0x47.
 struct Class_0x51CSettings : MobyBaseUpdateSettings {
@@ -4961,18 +14984,286 @@ static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0xF8) == 0xF8, "Kb
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, sigmundPath) == 0xFC, "KbGreatClockTimeRecordPadSettings::sigmundPath");
 static_assert(sizeof(KbGreatClockTimeRecordPadSettings) == 0x100, "KbGreatClockTimeRecordPadSettings size");
 
-/// Class 0x521 (unnamed in the .fields), parent 0x148.
-struct Class_0x521Settings : Class_0x148Settings {
-    static constexpr std::uint32_t kClassNumber = 0x521;
-    using Parent = Class_0x148Settings;
+/// Class 0x51F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x274.
+struct Class_0x51FSettings : Class_0x274Settings {
+    static constexpr std::uint32_t kClassNumber = 0x51F;
+    using Parent = Class_0x274Settings;
 
-    std::uint8_t _pad_0x9C[0x24];
-    /// Counts down to zero.
-    /// Offset 0xC0, float "Timer"; written by the game (runtime).
-    Luna::ReadOnly<float> timer;
 };
-static_assert(offsetof(Class_0x521Settings, timer) == 0xC0, "Class_0x521Settings::timer");
-static_assert(sizeof(Class_0x521Settings) == 0xC4, "Class_0x521Settings size");
+static_assert(sizeof(Class_0x51FSettings) == 0x170, "Class_0x51FSettings size");
+
+/// Class 0x520, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x13D0 and parent from the class table, parent 0xDA.
+struct Class_0x520Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x520;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x13D0.
+    std::uint8_t unk[0x13B4];
+};
+static_assert(offsetof(Class_0x520Settings, unk) == 0x1C, "Class_0x520Settings::unk");
+static_assert(sizeof(Class_0x520Settings) == 0x13D0, "Class_0x520Settings size");
+
+/// Class 0x523, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x522.
+struct Class_0x523Settings : Class_0x522Settings {
+    static constexpr std::uint32_t kClassNumber = 0x523;
+    using Parent = Class_0x522Settings;
+
+};
+static_assert(sizeof(Class_0x523Settings) == 0x130, "Class_0x523Settings size");
+
+/// Class 0x524, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x522.
+struct Class_0x524Settings : Class_0x522Settings {
+    static constexpr std::uint32_t kClassNumber = 0x524;
+    using Parent = Class_0x522Settings;
+
+};
+static_assert(sizeof(Class_0x524Settings) == 0x130, "Class_0x524Settings size");
+
+/// Class 0x525, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x522.
+struct Class_0x525Settings : Class_0x522Settings {
+    static constexpr std::uint32_t kClassNumber = 0x525;
+    using Parent = Class_0x522Settings;
+
+};
+static_assert(sizeof(Class_0x525Settings) == 0x130, "Class_0x525Settings size");
+
+/// Class 0x526, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x47.
+struct Class_0x526Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x526;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x526Settings, unk) == 0x5C, "Class_0x526Settings::unk");
+static_assert(sizeof(Class_0x526Settings) == 0x78, "Class_0x526Settings size");
+
+/// Class 0x527, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, no parent.
+struct Class_0x527Settings {
+    static constexpr std::uint32_t kClassNumber = 0x527;
+
+    /// Not understood yet: bytes 0x0 to 0x110.
+    std::uint8_t unk[0x110];
+};
+static_assert(offsetof(Class_0x527Settings, unk) == 0x0, "Class_0x527Settings::unk");
+static_assert(sizeof(Class_0x527Settings) == 0x110, "Class_0x527Settings size");
+
+/// Class 0x528, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x18B.
+struct Class_0x528Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x528;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x24.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x528Settings, unk) == 0x18, "Class_0x528Settings::unk");
+static_assert(sizeof(Class_0x528Settings) == 0x24, "Class_0x528Settings size");
+
+/// Class 0x529, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x528.
+struct Class_0x529Settings : Class_0x528Settings {
+    static constexpr std::uint32_t kClassNumber = 0x529;
+    using Parent = Class_0x528Settings;
+
+};
+static_assert(sizeof(Class_0x529Settings) == 0x24, "Class_0x529Settings size");
+
+/// Class 0x52B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, no parent.
+struct Class_0x52BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x52B;
+
+    /// Not understood yet: bytes 0x0 to 0xD0.
+    std::uint8_t unk[0xD0];
+};
+static_assert(offsetof(Class_0x52BSettings, unk) == 0x0, "Class_0x52BSettings::unk");
+static_assert(sizeof(Class_0x52BSettings) == 0xD0, "Class_0x52BSettings size");
+
+/// Class 0x52C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x52CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x52C;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x52CSettings, unk) == 0x0, "Class_0x52CSettings::unk");
+static_assert(sizeof(Class_0x52CSettings) == 0x14, "Class_0x52CSettings size");
+
+/// Class 0x52D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x52DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x52D;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x52DSettings, unk) == 0x0, "Class_0x52DSettings::unk");
+static_assert(sizeof(Class_0x52DSettings) == 0x20, "Class_0x52DSettings size");
+
+/// Class 0x52F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x52FSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x52F;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x52FSettings, unk) == 0x18, "Class_0x52FSettings::unk");
+static_assert(sizeof(Class_0x52FSettings) == 0x1C, "Class_0x52FSettings size");
+
+/// Class 0x530, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x530Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x530;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x530Settings, unk) == 0x18, "Class_0x530Settings::unk");
+static_assert(sizeof(Class_0x530Settings) == 0x1C, "Class_0x530Settings size");
+
+/// Class 0x531, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x531Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x531;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x531Settings, unk) == 0x18, "Class_0x531Settings::unk");
+static_assert(sizeof(Class_0x531Settings) == 0x1C, "Class_0x531Settings size");
+
+/// Class 0x532, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x35C.
+struct Class_0x532Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x532;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x110.
+    std::uint8_t unk[0xF8];
+};
+static_assert(offsetof(Class_0x532Settings, unk) == 0x18, "Class_0x532Settings::unk");
+static_assert(sizeof(Class_0x532Settings) == 0x110, "Class_0x532Settings size");
+
+/// Class 0x533, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0x533Settings {
+    static constexpr std::uint32_t kClassNumber = 0x533;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x533Settings, unk) == 0x0, "Class_0x533Settings::unk");
+static_assert(sizeof(Class_0x533Settings) == 0x38, "Class_0x533Settings size");
+
+/// Class 0x534, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x98 and parent from the class table, parent 0x47.
+struct Class_0x534Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x534;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x98.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x534Settings, unk) == 0x5C, "Class_0x534Settings::unk");
+static_assert(sizeof(Class_0x534Settings) == 0x98, "Class_0x534Settings size");
+
+/// Class 0x535, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x98 and parent from the class table, parent 0x534.
+struct Class_0x535Settings : Class_0x534Settings {
+    static constexpr std::uint32_t kClassNumber = 0x535;
+    using Parent = Class_0x534Settings;
+
+};
+static_assert(sizeof(Class_0x535Settings) == 0x98, "Class_0x535Settings size");
+
+/// Class 0x537, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x400 and parent from the class table, parent 0x534.
+struct Class_0x537Settings : Class_0x534Settings {
+    static constexpr std::uint32_t kClassNumber = 0x537;
+    using Parent = Class_0x534Settings;
+
+    /// Not understood yet: bytes 0x98 to 0x400.
+    std::uint8_t unk[0x368];
+};
+static_assert(offsetof(Class_0x537Settings, unk) == 0x98, "Class_0x537Settings::unk");
+static_assert(sizeof(Class_0x537Settings) == 0x400, "Class_0x537Settings size");
+
+/// Class 0x539, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x98 and parent from the class table, parent 0x534.
+struct Class_0x539Settings : Class_0x534Settings {
+    static constexpr std::uint32_t kClassNumber = 0x539;
+    using Parent = Class_0x534Settings;
+
+};
+static_assert(sizeof(Class_0x539Settings) == 0x98, "Class_0x539Settings size");
+
+/// Class 0x53A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x218.
+struct Class_0x53ASettings : Class_0x218Settings {
+    static constexpr std::uint32_t kClassNumber = 0x53A;
+    using Parent = Class_0x218Settings;
+
+    /// Not understood yet: bytes 0x10 to 0x30.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x53ASettings, unk) == 0x10, "Class_0x53ASettings::unk");
+static_assert(sizeof(Class_0x53ASettings) == 0x30, "Class_0x53ASettings size");
+
+/// Class 0x53B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x450 and parent from the class table, parent 0x537.
+struct Class_0x53BSettings : Class_0x537Settings {
+    static constexpr std::uint32_t kClassNumber = 0x53B;
+    using Parent = Class_0x537Settings;
+
+    /// Not understood yet: bytes 0x400 to 0x450.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x53BSettings, unk) == 0x400, "Class_0x53BSettings::unk");
+static_assert(sizeof(Class_0x53BSettings) == 0x450, "Class_0x53BSettings size");
+
+/// Class 0x53C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x410 and parent from the class table, parent 0x537.
+struct Class_0x53CSettings : Class_0x537Settings {
+    static constexpr std::uint32_t kClassNumber = 0x53C;
+    using Parent = Class_0x537Settings;
+
+    /// Not understood yet: bytes 0x400 to 0x410.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x53CSettings, unk) == 0x400, "Class_0x53CSettings::unk");
+static_assert(sizeof(Class_0x53CSettings) == 0x410, "Class_0x53CSettings size");
+
+/// Class 0x53D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x18B.
+struct Class_0x53DSettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x53D;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x28.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x53DSettings, unk) == 0x18, "Class_0x53DSettings::unk");
+static_assert(sizeof(Class_0x53DSettings) == 0x28, "Class_0x53DSettings size");
+
+/// Class 0x53E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x528.
+struct Class_0x53ESettings : Class_0x528Settings {
+    static constexpr std::uint32_t kClassNumber = 0x53E;
+    using Parent = Class_0x528Settings;
+
+    /// Not understood yet: bytes 0x24 to 0x34.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x53ESettings, unk) == 0x24, "Class_0x53ESettings::unk");
+static_assert(sizeof(Class_0x53ESettings) == 0x34, "Class_0x53ESettings size");
+
+/// Class 0x53F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x53FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x53F;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x53FSettings, unk) == 0x0, "Class_0x53FSettings::unk");
+static_assert(sizeof(Class_0x53FSettings) == 0x10, "Class_0x53FSettings size");
+
+/// Class 0x543, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x543Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x543;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x543Settings, unk) == 0x5C, "Class_0x543Settings::unk");
+static_assert(sizeof(Class_0x543Settings) == 0x60, "Class_0x543Settings size");
 
 /// Class 0x544 "BurningTorch", parent 0x47.
 struct BurningTorchSettings : MobyBaseUpdateSettings {
@@ -4990,6 +15281,37 @@ struct ConveyorBeltSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(ConveyorBeltSettings) == 0x5C, "ConveyorBeltSettings size");
 
+/// Class 0x546, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x4.
+struct Class_0x546Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x546;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x8.
+    std::uint8_t unk[0x7];
+};
+static_assert(offsetof(Class_0x546Settings, unk) == 0x1, "Class_0x546Settings::unk");
+static_assert(sizeof(Class_0x546Settings) == 0x8, "Class_0x546Settings size");
+
+/// Class 0x547, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x547Settings {
+    static constexpr std::uint32_t kClassNumber = 0x547;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x547Settings, unk) == 0x0, "Class_0x547Settings::unk");
+static_assert(sizeof(Class_0x547Settings) == 0x50, "Class_0x547Settings size");
+
+/// Class 0x549, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x549Settings {
+    static constexpr std::uint32_t kClassNumber = 0x549;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x549Settings, unk) == 0x0, "Class_0x549Settings::unk");
+static_assert(sizeof(Class_0x549Settings) == 0x30, "Class_0x549Settings size");
+
 /// Class 0x54A "DoorAnimated", parent 0x548.
 struct DoorAnimatedSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x54A;
@@ -4997,6 +15319,28 @@ struct DoorAnimatedSettings : DoorSettings {
 
 };
 static_assert(sizeof(DoorAnimatedSettings) == 0x10C, "DoorAnimatedSettings size");
+
+/// Class 0x54B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x4C8.
+struct Class_0x54BSettings : Class_0x4C8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x54B;
+    using Parent = Class_0x4C8Settings;
+
+    /// Not understood yet: bytes 0xA0 to 0x100.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x54BSettings, unk) == 0xA0, "Class_0x54BSettings::unk");
+static_assert(sizeof(Class_0x54BSettings) == 0x100, "Class_0x54BSettings size");
+
+/// Class 0x54C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x208.
+struct Class_0x54CSettings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x54C;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xB0.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x54CSettings, unk) == 0x70, "Class_0x54CSettings::unk");
+static_assert(sizeof(Class_0x54CSettings) == 0xB0, "Class_0x54CSettings size");
 
 /// Class 0x54D "PlatformRotating", parent 0x201.
 struct PlatformRotatingSettings : PlatformBaseSettings {
@@ -5073,6 +15417,17 @@ struct Class_0x550Settings : Class_0x148Settings {
 static_assert(offsetof(Class_0x550Settings, vector) == 0xC0, "Class_0x550Settings::vector");
 static_assert(sizeof(Class_0x550Settings) == 0xD0, "Class_0x550Settings size");
 
+/// Class 0x551, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC00 and parent from the class table, parent 0x181.
+struct Class_0x551Settings : EnemyBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x551;
+    using Parent = EnemyBaseSettings;
+
+    /// Not understood yet: bytes 0x920 to 0xC00.
+    std::uint8_t unk[0x2E0];
+};
+static_assert(offsetof(Class_0x551Settings, unk) == 0x920, "Class_0x551Settings::unk");
+static_assert(sizeof(Class_0x551Settings) == 0xC00, "Class_0x551Settings size");
+
 /// Class 0x552 (unnamed in the .fields), parent 0x201.
 struct Class_0x552Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x552;
@@ -5101,6 +15456,24 @@ struct PlatformProceduralSettings : PlatformBaseSettings {
 static_assert(offsetof(PlatformProceduralSettings, unk_0x120) == 0x120, "PlatformProceduralSettings::unk_0x120");
 static_assert(offsetof(PlatformProceduralSettings, unk_0x124) == 0x124, "PlatformProceduralSettings::unk_0x124");
 static_assert(sizeof(PlatformProceduralSettings) == 0x128, "PlatformProceduralSettings size");
+
+/// Class 0x554, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x554Settings {
+    static constexpr std::uint32_t kClassNumber = 0x554;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x554Settings, unk) == 0x0, "Class_0x554Settings::unk");
+static_assert(sizeof(Class_0x554Settings) == 0x10, "Class_0x554Settings size");
+
+/// Class 0x555, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x555Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x555;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x555Settings) == 0x1C, "Class_0x555Settings size");
 
 /// Class 0x67D "space drifting object base", parent 0x238.
 struct SpaceDriftingObjectBaseSettings : SpaceObjectBaseSettings {
@@ -5143,6 +15516,27 @@ struct SpaceAsteroidSettings : SpaceDriftingObjectBaseSettings {
 };
 static_assert(offsetof(SpaceAsteroidSettings, irradiated) == 0x528, "SpaceAsteroidSettings::irradiated");
 static_assert(sizeof(SpaceAsteroidSettings) == 0x52C, "SpaceAsteroidSettings size");
+
+/// Class 0x559, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, no parent.
+struct Class_0x559Settings {
+    static constexpr std::uint32_t kClassNumber = 0x559;
+
+    /// Not understood yet: bytes 0x0 to 0xB0.
+    std::uint8_t unk[0xB0];
+};
+static_assert(offsetof(Class_0x559Settings, unk) == 0x0, "Class_0x559Settings::unk");
+static_assert(sizeof(Class_0x559Settings) == 0xB0, "Class_0x559Settings size");
+
+/// Class 0x55A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x55ASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x55A;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x55ASettings, unk) == 0x5C, "Class_0x55ASettings::unk");
+static_assert(sizeof(Class_0x55ASettings) == 0x70, "Class_0x55ASettings size");
 
 /// Class 0x55B "ant_swarm", parent 0x47.
 struct AntSwarmSettings : MobyBaseUpdateSettings {
@@ -5212,6 +15606,38 @@ static_assert(offsetof(AntSwarmSettings, unk_0x1D7) == 0x1D7, "AntSwarmSettings:
 static_assert(offsetof(AntSwarmSettings, unk_0x27C) == 0x27C, "AntSwarmSettings::unk_0x27C");
 static_assert(sizeof(AntSwarmSettings) == 0x280, "AntSwarmSettings size");
 
+/// Class 0x55C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x55CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x55C;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x55CSettings, unk) == 0x0, "Class_0x55CSettings::unk");
+static_assert(sizeof(Class_0x55CSettings) == 0xC, "Class_0x55CSettings size");
+
+/// Class 0x55D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x55DSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x55D;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x55DSettings, unk) == 0x5C, "Class_0x55DSettings::unk");
+static_assert(sizeof(Class_0x55DSettings) == 0x60, "Class_0x55DSettings size");
+
+/// Class 0x55E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x55ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x55E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x55ESettings, unk) == 0x5C, "Class_0x55ESettings::unk");
+static_assert(sizeof(Class_0x55ESettings) == 0x60, "Class_0x55ESettings size");
+
 /// Class 0x55F "ConveyorJunk", parent 0x47.
 struct ConveyorJunkSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55F;
@@ -5231,6 +15657,43 @@ static_assert(offsetof(ConveyorJunkSettings, unk_0xDC) == 0xDC, "ConveyorJunkSet
 static_assert(offsetof(ConveyorJunkSettings, timer1) == 0xE0, "ConveyorJunkSettings::timer1");
 static_assert(offsetof(ConveyorJunkSettings, timer2) == 0xE4, "ConveyorJunkSettings::timer2");
 static_assert(sizeof(ConveyorJunkSettings) == 0xE8, "ConveyorJunkSettings size");
+
+/// Class 0x560, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x560Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x560;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x560Settings) == 0x1C, "Class_0x560Settings size");
+
+/// Class 0x561, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x561Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x561;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x561Settings) == 0x1C, "Class_0x561Settings size");
+
+/// Class 0x562, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0x562Settings {
+    static constexpr std::uint32_t kClassNumber = 0x562;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x562Settings, unk) == 0x0, "Class_0x562Settings::unk");
+static_assert(sizeof(Class_0x562Settings) == 0x24, "Class_0x562Settings size");
+
+/// Class 0x563, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x208.
+struct Class_0x563Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x563;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xD0.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x563Settings, unk) == 0x70, "Class_0x563Settings::unk");
+static_assert(sizeof(Class_0x563Settings) == 0xD0, "Class_0x563Settings size");
 
 /// Class 0x564 (unnamed in the .fields), parent 0x47.
 struct Class_0x564Settings : MobyBaseUpdateSettings {
@@ -5259,6 +15722,17 @@ static_assert(offsetof(Class_0x564Settings, timer1) == 0xB4, "Class_0x564Setting
 static_assert(offsetof(Class_0x564Settings, timer2) == 0xBC, "Class_0x564Settings::timer2");
 static_assert(sizeof(Class_0x564Settings) == 0xC0, "Class_0x564Settings size");
 
+/// Class 0x565, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x564.
+struct Class_0x565Settings : Class_0x564Settings {
+    static constexpr std::uint32_t kClassNumber = 0x565;
+    using Parent = Class_0x564Settings;
+
+    /// Not understood yet: bytes 0xC0 to 0xD0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x565Settings, unk) == 0xC0, "Class_0x565Settings::unk");
+static_assert(sizeof(Class_0x565Settings) == 0xD0, "Class_0x565Settings size");
+
 /// Class 0x566 (unnamed in the .fields), parent 0x564.
 struct Class_0x566Settings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x566;
@@ -5275,6 +15749,37 @@ struct Class_0x566Settings : Class_0x564Settings {
 static_assert(offsetof(Class_0x566Settings, vector1) == 0xD0, "Class_0x566Settings::vector1");
 static_assert(offsetof(Class_0x566Settings, vector2) == 0xE0, "Class_0x566Settings::vector2");
 static_assert(sizeof(Class_0x566Settings) == 0xF0, "Class_0x566Settings size");
+
+/// Class 0x567, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x567Settings {
+    static constexpr std::uint32_t kClassNumber = 0x567;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x567Settings, unk) == 0x0, "Class_0x567Settings::unk");
+static_assert(sizeof(Class_0x567Settings) == 0x10, "Class_0x567Settings size");
+
+/// Class 0x568, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x568Settings {
+    static constexpr std::uint32_t kClassNumber = 0x568;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x568Settings, unk) == 0x0, "Class_0x568Settings::unk");
+static_assert(sizeof(Class_0x568Settings) == 0x20, "Class_0x568Settings size");
+
+/// Class 0x56B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2B0 and parent from the class table, parent 0x56A.
+struct Class_0x56BSettings : BreakableSettings {
+    static constexpr std::uint32_t kClassNumber = 0x56B;
+    using Parent = BreakableSettings;
+
+    /// Not understood yet: bytes 0x238 to 0x2B0.
+    std::uint8_t unk[0x78];
+};
+static_assert(offsetof(Class_0x56BSettings, unk) == 0x238, "Class_0x56BSettings::unk");
+static_assert(sizeof(Class_0x56BSettings) == 0x2B0, "Class_0x56BSettings size");
 
 /// Class 0x56C (unnamed in the .fields), parent 0x564.
 struct Class_0x56CSettings : Class_0x564Settings {
@@ -5293,6 +15798,16 @@ static_assert(offsetof(Class_0x56CSettings, vector1) == 0xE0, "Class_0x56CSettin
 static_assert(offsetof(Class_0x56CSettings, vector2) == 0xF0, "Class_0x56CSettings::vector2");
 static_assert(sizeof(Class_0x56CSettings) == 0x100, "Class_0x56CSettings size");
 
+/// Class 0x56D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x56DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x56D;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x56DSettings, unk) == 0x0, "Class_0x56DSettings::unk");
+static_assert(sizeof(Class_0x56DSettings) == 0x18, "Class_0x56DSettings size");
+
 /// Class 0x56E "Destructible", parent 0x56A.
 struct DestructibleSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56E;
@@ -5300,6 +15815,17 @@ struct DestructibleSettings : BreakableSettings {
 
 };
 static_assert(sizeof(DestructibleSettings) == 0x238, "DestructibleSettings size");
+
+/// Class 0x56F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x207.
+struct Class_0x56FSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x56F;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x34.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x56FSettings, unk) == 0x1C, "Class_0x56FSettings::unk");
+static_assert(sizeof(Class_0x56FSettings) == 0x34, "Class_0x56FSettings size");
 
 /// Class 0x570 "hydro plant", parent 0x47.
 struct HydroPlantSettings : MobyBaseUpdateSettings {
@@ -5321,6 +15847,17 @@ struct Class_0x571Settings : Class_0x521Settings {
 };
 static_assert(offsetof(Class_0x571Settings, timer) == 0x104, "Class_0x571Settings::timer");
 static_assert(sizeof(Class_0x571Settings) == 0x108, "Class_0x571Settings size");
+
+/// Class 0x572, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x521.
+struct Class_0x572Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x572;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xF0.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x572Settings, unk) == 0xC4, "Class_0x572Settings::unk");
+static_assert(sizeof(Class_0x572Settings) == 0xF0, "Class_0x572Settings size");
 
 /// Class 0x573 "ambrosia_plant", parent 0x47.
 struct AmbrosiaPlantSettings : MobyBaseUpdateSettings {
@@ -5407,6 +15944,124 @@ static_assert(offsetof(HoverbootRampKickPadSettings, oneWay) == 0x113, "Hoverboo
 static_assert(offsetof(HoverbootRampKickPadSettings, modeFlagB) == 0x114, "HoverbootRampKickPadSettings::modeFlagB");
 static_assert(sizeof(HoverbootRampKickPadSettings) == 0x118, "HoverbootRampKickPadSettings size");
 
+/// Class 0x578, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x578Settings {
+    static constexpr std::uint32_t kClassNumber = 0x578;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x578Settings, unk) == 0x0, "Class_0x578Settings::unk");
+static_assert(sizeof(Class_0x578Settings) == 0x30, "Class_0x578Settings size");
+
+/// Class 0x579, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x579Settings {
+    static constexpr std::uint32_t kClassNumber = 0x579;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x579Settings, unk) == 0x0, "Class_0x579Settings::unk");
+static_assert(sizeof(Class_0x579Settings) == 0x20, "Class_0x579Settings size");
+
+/// Class 0x57A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x57ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x57A;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x57ASettings, unk) == 0x0, "Class_0x57ASettings::unk");
+static_assert(sizeof(Class_0x57ASettings) == 0x20, "Class_0x57ASettings size");
+
+/// Class 0x57B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x57BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x57B;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x57BSettings, unk) == 0x0, "Class_0x57BSettings::unk");
+static_assert(sizeof(Class_0x57BSettings) == 0x20, "Class_0x57BSettings size");
+
+/// Class 0x57D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x4.
+struct Class_0x57DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x57D;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x80.
+    std::uint8_t unk[0x7F];
+};
+static_assert(offsetof(Class_0x57DSettings, unk) == 0x1, "Class_0x57DSettings::unk");
+static_assert(sizeof(Class_0x57DSettings) == 0x80, "Class_0x57DSettings size");
+
+/// Class 0x57E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x57ESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x57E;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x57ESettings) == 0x1C, "Class_0x57ESettings size");
+
+/// Class 0x57F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x57FSettings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x57F;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x57FSettings) == 0x80, "Class_0x57FSettings size");
+
+/// Class 0x580, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x580Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x580;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x580Settings) == 0x80, "Class_0x580Settings size");
+
+/// Class 0x581, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x581Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x581;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x581Settings) == 0x80, "Class_0x581Settings size");
+
+/// Class 0x582, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x582Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x582;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x582Settings) == 0x80, "Class_0x582Settings size");
+
+/// Class 0x583, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x583Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x583;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x583Settings) == 0x80, "Class_0x583Settings size");
+
+/// Class 0x584, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x584Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x584;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x584Settings) == 0x80, "Class_0x584Settings size");
+
+/// Class 0x585, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x148.
+struct Class_0x585Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x585;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xC0.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x585Settings, unk) == 0x9C, "Class_0x585Settings::unk");
+static_assert(sizeof(Class_0x585Settings) == 0xC0, "Class_0x585Settings size");
+
 /// Class 0x586 (unnamed in the .fields), parent 0x148.
 struct Class_0x586Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x586;
@@ -5428,6 +16083,28 @@ static_assert(offsetof(Class_0x586Settings, timer2) == 0x594, "Class_0x586Settin
 static_assert(offsetof(Class_0x586Settings, timer3) == 0x598, "Class_0x586Settings::timer3");
 static_assert(sizeof(Class_0x586Settings) == 0x59C, "Class_0x586Settings size");
 
+/// Class 0x587, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x148.
+struct Class_0x587Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x587;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xC0.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x587Settings, unk) == 0x9C, "Class_0x587Settings::unk");
+static_assert(sizeof(Class_0x587Settings) == 0xC0, "Class_0x587Settings size");
+
+/// Class 0x588, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x154.
+struct Class_0x588Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x588;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x170.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x588Settings, unk) == 0x16C, "Class_0x588Settings::unk");
+static_assert(sizeof(Class_0x588Settings) == 0x170, "Class_0x588Settings size");
+
 /// Class 0x589 "PlatformGrappleWinding", no parent.
 struct PlatformGrappleWindingSettings {
     static constexpr std::uint32_t kClassNumber = 0x589;
@@ -5435,6 +16112,52 @@ struct PlatformGrappleWindingSettings {
     std::uint8_t _empty[1];  // no field known yet
 };
 static_assert(sizeof(PlatformGrappleWindingSettings) == 0x1, "PlatformGrappleWindingSettings size");
+
+/// Class 0x58A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x207.
+struct Class_0x58ASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x58A;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x58ASettings, unk) == 0x1C, "Class_0x58ASettings::unk");
+static_assert(sizeof(Class_0x58ASettings) == 0x2C, "Class_0x58ASettings size");
+
+/// Class 0x58B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x58A.
+struct Class_0x58BSettings : Class_0x58ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x58B;
+    using Parent = Class_0x58ASettings;
+
+    /// Not understood yet: bytes 0x2C to 0x34.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x58BSettings, unk) == 0x2C, "Class_0x58BSettings::unk");
+static_assert(sizeof(Class_0x58BSettings) == 0x34, "Class_0x58BSettings size");
+
+/// Class 0x58C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x58A.
+struct Class_0x58CSettings : Class_0x58ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x58C;
+    using Parent = Class_0x58ASettings;
+
+};
+static_assert(sizeof(Class_0x58CSettings) == 0x2C, "Class_0x58CSettings size");
+
+/// Class 0x58D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x58A.
+struct Class_0x58DSettings : Class_0x58ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x58D;
+    using Parent = Class_0x58ASettings;
+
+};
+static_assert(sizeof(Class_0x58DSettings) == 0x2C, "Class_0x58DSettings size");
+
+/// Class 0x58E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x58A.
+struct Class_0x58ESettings : Class_0x58ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x58E;
+    using Parent = Class_0x58ASettings;
+
+};
+static_assert(sizeof(Class_0x58ESettings) == 0x2C, "Class_0x58ESettings size");
 
 /// Class 0x590 "Agorian battlebot", parent 0x181.
 struct AgorianBattlebotSettings : EnemyBaseSettings {
@@ -5508,6 +16231,68 @@ static_assert(offsetof(GenericPromptSettings, unk_0x148) == 0x148, "GenericPromp
 static_assert(offsetof(GenericPromptSettings, unk_0x15C) == 0x15C, "GenericPromptSettings::unk_0x15C");
 static_assert(sizeof(GenericPromptSettings) == 0x160, "GenericPromptSettings size");
 
+/// Class 0x592, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, no parent.
+struct Class_0x592Settings {
+    static constexpr std::uint32_t kClassNumber = 0x592;
+
+    /// Not understood yet: bytes 0x0 to 0xF0.
+    std::uint8_t unk[0xF0];
+};
+static_assert(offsetof(Class_0x592Settings, unk) == 0x0, "Class_0x592Settings::unk");
+static_assert(sizeof(Class_0x592Settings) == 0xF0, "Class_0x592Settings size");
+
+/// Class 0x593, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x593Settings {
+    static constexpr std::uint32_t kClassNumber = 0x593;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x593Settings, unk) == 0x0, "Class_0x593Settings::unk");
+static_assert(sizeof(Class_0x593Settings) == 0x50, "Class_0x593Settings size");
+
+/// Class 0x594, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
+struct Class_0x594Settings {
+    static constexpr std::uint32_t kClassNumber = 0x594;
+
+    /// Not understood yet: bytes 0x0 to 0x90.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x594Settings, unk) == 0x0, "Class_0x594Settings::unk");
+static_assert(sizeof(Class_0x594Settings) == 0x90, "Class_0x594Settings size");
+
+/// Class 0x595, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x595Settings {
+    static constexpr std::uint32_t kClassNumber = 0x595;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x595Settings, unk) == 0x0, "Class_0x595Settings::unk");
+static_assert(sizeof(Class_0x595Settings) == 0x20, "Class_0x595Settings size");
+
+/// Class 0x596, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x2E8.
+struct Class_0x596Settings : Class_0x2E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x596;
+    using Parent = Class_0x2E8Settings;
+
+    /// Not understood yet: bytes 0x74 to 0xA0.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x596Settings, unk) == 0x74, "Class_0x596Settings::unk");
+static_assert(sizeof(Class_0x596Settings) == 0xA0, "Class_0x596Settings size");
+
+/// Class 0x597, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x18B.
+struct Class_0x597Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x597;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x40.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x597Settings, unk) == 0x18, "Class_0x597Settings::unk");
+static_assert(sizeof(Class_0x597Settings) == 0x40, "Class_0x597Settings size");
+
 /// Class 0x598 "lv_ant_swarm_spawner", parent 0x47.
 struct LvAntSwarmSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x598;
@@ -5520,6 +16305,47 @@ struct LvAntSwarmSpawnerSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(LvAntSwarmSpawnerSettings, timer) == 0x74, "LvAntSwarmSpawnerSettings::timer");
 static_assert(sizeof(LvAntSwarmSpawnerSettings) == 0x78, "LvAntSwarmSpawnerSettings size");
+
+/// Class 0x599, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x599Settings {
+    static constexpr std::uint32_t kClassNumber = 0x599;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x599Settings, unk) == 0x0, "Class_0x599Settings::unk");
+static_assert(sizeof(Class_0x599Settings) == 0x30, "Class_0x599Settings size");
+
+/// Class 0x59A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x59ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x59A;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x59ASettings, unk) == 0x0, "Class_0x59ASettings::unk");
+static_assert(sizeof(Class_0x59ASettings) == 0xC, "Class_0x59ASettings size");
+
+/// Class 0x59B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x59BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x59B;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x59BSettings, unk) == 0x0, "Class_0x59BSettings::unk");
+static_assert(sizeof(Class_0x59BSettings) == 0x30, "Class_0x59BSettings size");
+
+/// Class 0x59C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x207.
+struct Class_0x59CSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x59C;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0xB0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x59CSettings, unk) == 0x1C, "Class_0x59CSettings::unk");
+static_assert(sizeof(Class_0x59CSettings) == 0xB0, "Class_0x59CSettings size");
 
 /// Class 0x59D "ClueSwarmBridge", parent 0x11D.
 struct ClueSwarmBridgeSettings : ClueBaseSettings {
@@ -5534,6 +16360,27 @@ struct ClueSwarmBridgeSettings : ClueBaseSettings {
 static_assert(offsetof(ClueSwarmBridgeSettings, unk_0x14) == 0x14, "ClueSwarmBridgeSettings::unk_0x14");
 static_assert(offsetof(ClueSwarmBridgeSettings, unk_0x18) == 0x18, "ClueSwarmBridgeSettings::unk_0x18");
 static_assert(sizeof(ClueSwarmBridgeSettings) == 0x1C, "ClueSwarmBridgeSettings size");
+
+/// Class 0x59E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x59ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x59E;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x59ESettings, unk) == 0x0, "Class_0x59ESettings::unk");
+static_assert(sizeof(Class_0x59ESettings) == 0xA0, "Class_0x59ESettings size");
+
+/// Class 0x59F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x207.
+struct Class_0x59FSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x59F;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x34.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x59FSettings, unk) == 0x1C, "Class_0x59FSettings::unk");
+static_assert(sizeof(Class_0x59FSettings) == 0x34, "Class_0x59FSettings size");
 
 /// Class 0x5A0 "PlatformGrappleAutoSpring", no parent.
 struct PlatformGrappleAutoSpringSettings {
@@ -5608,6 +16455,80 @@ static_assert(offsetof(Class_0x5A5Settings, vector) == 0xF0, "Class_0x5A5Setting
 static_assert(offsetof(Class_0x5A5Settings, damage) == 0x12C, "Class_0x5A5Settings::damage");
 static_assert(sizeof(Class_0x5A5Settings) == 0x130, "Class_0x5A5Settings size");
 
+/// Class 0x5A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x5A6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5A6;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x5A6Settings, unk) == 0x0, "Class_0x5A6Settings::unk");
+static_assert(sizeof(Class_0x5A6Settings) == 0xC, "Class_0x5A6Settings size");
+
+/// Class 0x5A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4C and parent from the class table, no parent.
+struct Class_0x5A7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5A7;
+
+    /// Not understood yet: bytes 0x0 to 0x4C.
+    std::uint8_t unk[0x4C];
+};
+static_assert(offsetof(Class_0x5A7Settings, unk) == 0x0, "Class_0x5A7Settings::unk");
+static_assert(sizeof(Class_0x5A7Settings) == 0x4C, "Class_0x5A7Settings size");
+
+/// Class 0x5A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x5A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5A8;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x5A8Settings, unk) == 0x0, "Class_0x5A8Settings::unk");
+static_assert(sizeof(Class_0x5A8Settings) == 0x30, "Class_0x5A8Settings size");
+
+/// Class 0x5AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x5ADSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5AD;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5ADSettings, unk) == 0x1C, "Class_0x5ADSettings::unk");
+static_assert(sizeof(Class_0x5ADSettings) == 0x20, "Class_0x5ADSettings size");
+
+/// Class 0x5A9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x5AD.
+struct Class_0x5A9Settings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5A9;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x70.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x5A9Settings, unk) == 0x20, "Class_0x5A9Settings::unk");
+static_assert(sizeof(Class_0x5A9Settings) == 0x70, "Class_0x5A9Settings size");
+
+/// Class 0x5AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x5AD.
+struct Class_0x5AASettings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5AA;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x90.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x5AASettings, unk) == 0x20, "Class_0x5AASettings::unk");
+static_assert(sizeof(Class_0x5AASettings) == 0x90, "Class_0x5AASettings size");
+
+/// Class 0x5AB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x5AD.
+struct Class_0x5ABSettings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5AB;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x5ABSettings, unk) == 0x20, "Class_0x5ABSettings::unk");
+static_assert(sizeof(Class_0x5ABSettings) == 0x50, "Class_0x5ABSettings size");
+
 /// Class 0x5AC "battery bot socket", parent 0x47.
 struct BatteryBotSocketSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AC;
@@ -5619,6 +16540,17 @@ struct BatteryBotSocketSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(BatteryBotSocketSettings, attachedSocketBot) == 0x5C, "BatteryBotSocketSettings::attachedSocketBot");
 static_assert(sizeof(BatteryBotSocketSettings) == 0x60, "BatteryBotSocketSettings size");
+
+/// Class 0x5AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x5AD.
+struct Class_0x5AESettings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5AE;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x5AESettings, unk) == 0x20, "Class_0x5AESettings::unk");
+static_assert(sizeof(Class_0x5AESettings) == 0x34, "Class_0x5AESettings size");
 
 /// Class 0x5AF "ConveyorSmasher", parent 0x47.
 struct ConveyorSmasherSettings : MobyBaseUpdateSettings {
@@ -5662,6 +16594,70 @@ struct JunkTraderSettings : NPCBaseSettings {
 };
 static_assert(sizeof(JunkTraderSettings) == 0xD2C, "JunkTraderSettings size");
 
+/// Class 0x5B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, parent 0x154.
+struct Class_0x5B1Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5B1;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x180.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x5B1Settings, unk) == 0x16C, "Class_0x5B1Settings::unk");
+static_assert(sizeof(Class_0x5B1Settings) == 0x180, "Class_0x5B1Settings size");
+
+/// Class 0x5B2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x148.
+struct Class_0x5B2Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5B2;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xE0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x5B2Settings, unk) == 0x9C, "Class_0x5B2Settings::unk");
+static_assert(sizeof(Class_0x5B2Settings) == 0xE0, "Class_0x5B2Settings size");
+
+/// Class 0x5B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB10 and parent from the class table, parent 0x160.
+struct Class_0x5B3Settings : CharacterBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5B3;
+    using Parent = CharacterBaseSettings;
+
+    /// Not understood yet: bytes 0x81C to 0xB10.
+    std::uint8_t unk[0x2F4];
+};
+static_assert(offsetof(Class_0x5B3Settings, unk) == 0x81C, "Class_0x5B3Settings::unk");
+static_assert(sizeof(Class_0x5B3Settings) == 0xB10, "Class_0x5B3Settings size");
+
+/// Class 0x5B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x5AD.
+struct Class_0x5B4Settings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5B4;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5B4Settings, unk) == 0x20, "Class_0x5B4Settings::unk");
+static_assert(sizeof(Class_0x5B4Settings) == 0x40, "Class_0x5B4Settings size");
+
+/// Class 0x5B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x5B5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5B5;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x5B5Settings, unk) == 0x0, "Class_0x5B5Settings::unk");
+static_assert(sizeof(Class_0x5B5Settings) == 0x30, "Class_0x5B5Settings size");
+
+/// Class 0x5B6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x5B6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5B6;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5B6Settings, unk) == 0x0, "Class_0x5B6Settings::unk");
+static_assert(sizeof(Class_0x5B6Settings) == 0x20, "Class_0x5B6Settings size");
+
 /// Class 0x5B7 "webtacle_wall", parent 0x54A.
 struct WebtacleWallSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B7;
@@ -5677,6 +16673,70 @@ struct WebtacleWallSettings : DoorAnimatedSettings {
 static_assert(offsetof(WebtacleWallSettings, unk_0x10C) == 0x10C, "WebtacleWallSettings::unk_0x10C");
 static_assert(offsetof(WebtacleWallSettings, unk_0x11C) == 0x11C, "WebtacleWallSettings::unk_0x11C");
 static_assert(sizeof(WebtacleWallSettings) == 0x120, "WebtacleWallSettings size");
+
+/// Class 0x5B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA30 and parent from the class table, no parent.
+struct Class_0x5B8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5B8;
+
+    /// Not understood yet: bytes 0x0 to 0xA30.
+    std::uint8_t unk[0xA30];
+};
+static_assert(offsetof(Class_0x5B8Settings, unk) == 0x0, "Class_0x5B8Settings::unk");
+static_assert(sizeof(Class_0x5B8Settings) == 0xA30, "Class_0x5B8Settings size");
+
+/// Class 0x5B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x5AD.
+struct Class_0x5B9Settings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5B9;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5B9Settings, unk) == 0x20, "Class_0x5B9Settings::unk");
+static_assert(sizeof(Class_0x5B9Settings) == 0x40, "Class_0x5B9Settings size");
+
+/// Class 0x5BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0x5AD.
+struct Class_0x5BASettings : Class_0x5ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5BA;
+    using Parent = Class_0x5ADSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x48.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x5BASettings, unk) == 0x20, "Class_0x5BASettings::unk");
+static_assert(sizeof(Class_0x5BASettings) == 0x48, "Class_0x5BASettings size");
+
+/// Class 0x5BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x5BBSettings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5BB;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x5BBSettings, unk) == 0xC4, "Class_0x5BBSettings::unk");
+static_assert(sizeof(Class_0x5BBSettings) == 0xD0, "Class_0x5BBSettings size");
+
+/// Class 0x5BC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, no parent.
+struct Class_0x5BCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5BC;
+
+    /// Not understood yet: bytes 0x0 to 0x50.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x5BCSettings, unk) == 0x0, "Class_0x5BCSettings::unk");
+static_assert(sizeof(Class_0x5BCSettings) == 0x50, "Class_0x5BCSettings size");
+
+/// Class 0x5BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x207.
+struct Class_0x5BDSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5BD;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x90.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x5BDSettings, unk) == 0x1C, "Class_0x5BDSettings::unk");
+static_assert(sizeof(Class_0x5BDSettings) == 0x90, "Class_0x5BDSettings size");
 
 /// Class 0x5BE "hydra", parent 0x181.
 struct HydraSettings : EnemyBaseSettings {
@@ -5763,6 +16823,60 @@ static_assert(offsetof(Class_0x5C0Settings, vector) == 0xC0, "Class_0x5C0Setting
 static_assert(offsetof(Class_0x5C0Settings, timer) == 0x110, "Class_0x5C0Settings::timer");
 static_assert(sizeof(Class_0x5C0Settings) == 0x114, "Class_0x5C0Settings size");
 
+/// Class 0x5C1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, no parent.
+struct Class_0x5C1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C1;
+
+    /// Not understood yet: bytes 0x0 to 0x170.
+    std::uint8_t unk[0x170];
+};
+static_assert(offsetof(Class_0x5C1Settings, unk) == 0x0, "Class_0x5C1Settings::unk");
+static_assert(sizeof(Class_0x5C1Settings) == 0x170, "Class_0x5C1Settings size");
+
+/// Class 0x5C2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x5C2Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C2;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5C2Settings, unk) == 0x1C, "Class_0x5C2Settings::unk");
+static_assert(sizeof(Class_0x5C2Settings) == 0x20, "Class_0x5C2Settings size");
+
+/// Class 0x5C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x5C2.
+struct Class_0x5C3Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C3;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0xD0.
+    std::uint8_t unk[0xB0];
+};
+static_assert(offsetof(Class_0x5C3Settings, unk) == 0x20, "Class_0x5C3Settings::unk");
+static_assert(sizeof(Class_0x5C3Settings) == 0xD0, "Class_0x5C3Settings size");
+
+/// Class 0x5C4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0x5C2.
+struct Class_0x5C4Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C4;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x48.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x5C4Settings, unk) == 0x20, "Class_0x5C4Settings::unk");
+static_assert(sizeof(Class_0x5C4Settings) == 0x48, "Class_0x5C4Settings size");
+
+/// Class 0x5C5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x5C2.
+struct Class_0x5C5Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C5;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x38.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x5C5Settings, unk) == 0x20, "Class_0x5C5Settings::unk");
+static_assert(sizeof(Class_0x5C5Settings) == 0x38, "Class_0x5C5Settings size");
+
 /// Class 0x5C6 "PlatformGrappleJunkDoor", no parent.
 struct PlatformGrappleJunkDoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x5C6;
@@ -5770,6 +16884,111 @@ struct PlatformGrappleJunkDoorSettings {
     std::uint8_t _empty[1];  // no field known yet
 };
 static_assert(sizeof(PlatformGrappleJunkDoorSettings) == 0x1, "PlatformGrappleJunkDoorSettings size");
+
+/// Class 0x5C7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5C7Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C7;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5C7Settings) == 0x20, "Class_0x5C7Settings size");
+
+/// Class 0x5C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5C8Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C8;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5C8Settings) == 0x20, "Class_0x5C8Settings size");
+
+/// Class 0x5C9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5C9Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5C9;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5C9Settings) == 0x20, "Class_0x5C9Settings size");
+
+/// Class 0x5CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x5CASettings {
+    static constexpr std::uint32_t kClassNumber = 0x5CA;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5CASettings, unk) == 0x0, "Class_0x5CASettings::unk");
+static_assert(sizeof(Class_0x5CASettings) == 0x20, "Class_0x5CASettings size");
+
+/// Class 0x5CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x4C8.
+struct Class_0x5CBSettings : Class_0x4C8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5CB;
+    using Parent = Class_0x4C8Settings;
+
+    /// Not understood yet: bytes 0xA0 to 0x130.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x5CBSettings, unk) == 0xA0, "Class_0x5CBSettings::unk");
+static_assert(sizeof(Class_0x5CBSettings) == 0x130, "Class_0x5CBSettings size");
+
+/// Class 0x5CC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5CCSettings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5CC;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5CCSettings) == 0x20, "Class_0x5CCSettings size");
+
+/// Class 0x5CD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, parent 0x5C2.
+struct Class_0x5CDSettings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5CD;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x44.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x5CDSettings, unk) == 0x20, "Class_0x5CDSettings::unk");
+static_assert(sizeof(Class_0x5CDSettings) == 0x44, "Class_0x5CDSettings size");
+
+/// Class 0x5CE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5CESettings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5CE;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5CESettings) == 0x20, "Class_0x5CESettings size");
+
+/// Class 0x5CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x154.
+struct Class_0x5CFSettings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5CF;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x170.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5CFSettings, unk) == 0x16C, "Class_0x5CFSettings::unk");
+static_assert(sizeof(Class_0x5CFSettings) == 0x170, "Class_0x5CFSettings size");
+
+/// Class 0x5D0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x148.
+struct Class_0x5D0Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D0;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xF0.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x5D0Settings, unk) == 0x9C, "Class_0x5D0Settings::unk");
+static_assert(sizeof(Class_0x5D0Settings) == 0xF0, "Class_0x5D0Settings size");
+
+/// Class 0x5D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x5C2.
+struct Class_0x5D1Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D1;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5D1Settings, unk) == 0x20, "Class_0x5D1Settings::unk");
+static_assert(sizeof(Class_0x5D1Settings) == 0x40, "Class_0x5D1Settings size");
 
 /// Class 0x5D2 "hoverboot_bolt_crank", parent 0x425.
 struct HoverbootBoltCrankSettings : BoltCrankBaseSettings {
@@ -5851,6 +17070,28 @@ static_assert(offsetof(ZoniSettings, forcedIdle_0xCBD) == 0xCBD, "ZoniSettings::
 static_assert(offsetof(ZoniSettings, unk_0xCC0) == 0xCC0, "ZoniSettings::unk_0xCC0");
 static_assert(sizeof(ZoniSettings) == 0xCC4, "ZoniSettings size");
 
+/// Class 0x5D4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x54 and parent from the class table, parent 0x227.
+struct Class_0x5D4Settings : Class_0x227Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D4;
+    using Parent = Class_0x227Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x54.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x5D4Settings, unk) == 0x20, "Class_0x5D4Settings::unk");
+static_assert(sizeof(Class_0x5D4Settings) == 0x54, "Class_0x5D4Settings size");
+
+/// Class 0x5D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x227.
+struct Class_0x5D5Settings : Class_0x227Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D5;
+    using Parent = Class_0x227Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x5D5Settings, unk) == 0x20, "Class_0x5D5Settings::unk");
+static_assert(sizeof(Class_0x5D5Settings) == 0x34, "Class_0x5D5Settings size");
+
 /// Class 0x5D6 "panel_hydroid", parent 0x47.
 struct PanelHydroidSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D6;
@@ -5881,6 +17122,27 @@ struct Class_0x5D7Settings : EnemyBaseSettings {
 static_assert(offsetof(Class_0x5D7Settings, timer) == 0xC04, "Class_0x5D7Settings::timer");
 static_assert(sizeof(Class_0x5D7Settings) == 0xC08, "Class_0x5D7Settings size");
 
+/// Class 0x5D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x4.
+struct Class_0x5D8Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D8;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x1C.
+    std::uint8_t unk[0x1B];
+};
+static_assert(offsetof(Class_0x5D8Settings, unk) == 0x1, "Class_0x5D8Settings::unk");
+static_assert(sizeof(Class_0x5D8Settings) == 0x1C, "Class_0x5D8Settings size");
+
+/// Class 0x5D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x5D9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5D9;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5D9Settings, unk) == 0x0, "Class_0x5D9Settings::unk");
+static_assert(sizeof(Class_0x5D9Settings) == 0x4, "Class_0x5D9Settings size");
+
 /// Class 0x5DA "grind_vine_seed", parent 0x47.
 struct GrindVineSeedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DA;
@@ -5889,6 +17151,17 @@ struct GrindVineSeedSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(GrindVineSeedSettings) == 0x5C, "GrindVineSeedSettings size");
 
+/// Class 0x5DB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x5DBSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5DB;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x5DBSettings, unk) == 0x5C, "Class_0x5DBSettings::unk");
+static_assert(sizeof(Class_0x5DBSettings) == 0x68, "Class_0x5DBSettings size");
+
 /// Class 0x5DC "clue_grindvine_patch", parent 0x11D.
 struct ClueGrindvinePatchSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DC;
@@ -5896,6 +17169,39 @@ struct ClueGrindvinePatchSettings : ClueBaseSettings {
 
 };
 static_assert(sizeof(ClueGrindvinePatchSettings) == 0x14, "ClueGrindvinePatchSettings size");
+
+/// Class 0x5DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x120 and parent from the class table, parent 0x148.
+struct Class_0x5DDSettings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5DD;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x120.
+    std::uint8_t unk[0x84];
+};
+static_assert(offsetof(Class_0x5DDSettings, unk) == 0x9C, "Class_0x5DDSettings::unk");
+static_assert(sizeof(Class_0x5DDSettings) == 0x120, "Class_0x5DDSettings size");
+
+/// Class 0x5DE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x227.
+struct Class_0x5DESettings : Class_0x227Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5DE;
+    using Parent = Class_0x227Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5DESettings, unk) == 0x20, "Class_0x5DESettings::unk");
+static_assert(sizeof(Class_0x5DESettings) == 0x40, "Class_0x5DESettings size");
+
+/// Class 0x5DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x227.
+struct Class_0x5DFSettings : Class_0x227Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5DF;
+    using Parent = Class_0x227Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x5DFSettings, unk) == 0x20, "Class_0x5DFSettings::unk");
+static_assert(sizeof(Class_0x5DFSettings) == 0x40, "Class_0x5DFSettings size");
 
 /// Class 0x5E0 "Fongoid", parent 0x187.
 struct FongoidSettings : NPCBaseSettings {
@@ -5908,6 +17214,36 @@ struct FongoidSettings : NPCBaseSettings {
 };
 static_assert(offsetof(FongoidSettings, unk_0xD44) == 0xD44, "FongoidSettings::unk_0xD44");
 static_assert(sizeof(FongoidSettings) == 0xD48, "FongoidSettings size");
+
+/// Class 0x5E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x5E1Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x5E1;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x5E1Settings, unk) == 0xE4, "Class_0x5E1Settings::unk");
+static_assert(sizeof(Class_0x5E1Settings) == 0x100, "Class_0x5E1Settings size");
+
+/// Class 0x5E2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x5C2.
+struct Class_0x5E2Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5E2;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x24.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5E2Settings, unk) == 0x20, "Class_0x5E2Settings::unk");
+static_assert(sizeof(Class_0x5E2Settings) == 0x24, "Class_0x5E2Settings size");
+
+/// Class 0x5E3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5C2.
+struct Class_0x5E3Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5E3;
+    using Parent = Class_0x5C2Settings;
+
+};
+static_assert(sizeof(Class_0x5E3Settings) == 0x20, "Class_0x5E3Settings size");
 
 /// Class 0x5E4 "dropship_a_agorian", parent 0x3C8.
 struct DropshipAAgorianSettings : DropShipBaseSettings {
@@ -5951,6 +17287,28 @@ struct Class_0x5E5Settings : Class_0x148Settings {
 static_assert(offsetof(Class_0x5E5Settings, damage) == 0xE4, "Class_0x5E5Settings::damage");
 static_assert(sizeof(Class_0x5E5Settings) == 0xE8, "Class_0x5E5Settings size");
 
+/// Class 0x5E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x5E6Settings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5E6;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x5E6Settings, unk) == 0xE8, "Class_0x5E6Settings::unk");
+static_assert(sizeof(Class_0x5E6Settings) == 0x100, "Class_0x5E6Settings size");
+
+/// Class 0x5E7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x5C2.
+struct Class_0x5E7Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5E7;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x5E7Settings, unk) == 0x20, "Class_0x5E7Settings::unk");
+static_assert(sizeof(Class_0x5E7Settings) == 0x30, "Class_0x5E7Settings size");
+
 /// Class 0x5E8 "spawner_cannon", parent 0x47.
 struct SpawnerCannonSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E8;
@@ -5974,6 +17332,25 @@ static_assert(offsetof(SpawnerCannonSettings, unk_0x74) == 0x74, "SpawnerCannonS
 static_assert(offsetof(SpawnerCannonSettings, joint) == 0x154, "SpawnerCannonSettings::joint");
 static_assert(sizeof(SpawnerCannonSettings) == 0x158, "SpawnerCannonSettings size");
 
+/// Class 0x5E9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x21E.
+struct Class_0x5E9Settings : Class_0x21ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x5E9;
+    using Parent = Class_0x21ESettings;
+
+};
+static_assert(sizeof(Class_0x5E9Settings) == 0x80, "Class_0x5E9Settings size");
+
+/// Class 0x5EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x2E8.
+struct Class_0x5EASettings : Class_0x2E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5EA;
+    using Parent = Class_0x2E8Settings;
+
+    /// Not understood yet: bytes 0x74 to 0x78.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5EASettings, unk) == 0x74, "Class_0x5EASettings::unk");
+static_assert(sizeof(Class_0x5EASettings) == 0x78, "Class_0x5EASettings size");
+
 /// Class 0x5EC (unnamed in the .fields), parent 0x18E.
 struct Class_0x5ECSettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x5EC;
@@ -5995,6 +17372,27 @@ struct ZoniVesselSettings : PickupSpecialBaseSettings {
 };
 static_assert(sizeof(ZoniVesselSettings) == 0xE8, "ZoniVesselSettings size");
 
+/// Class 0x5EF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, no parent.
+struct Class_0x5EFSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5EF;
+
+    /// Not understood yet: bytes 0x0 to 0x2C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x5EFSettings, unk) == 0x0, "Class_0x5EFSettings::unk");
+static_assert(sizeof(Class_0x5EFSettings) == 0x2C, "Class_0x5EFSettings size");
+
+/// Class 0x5F0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x148.
+struct Class_0x5F0Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F0;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xE0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x5F0Settings, unk) == 0x9C, "Class_0x5F0Settings::unk");
+static_assert(sizeof(Class_0x5F0Settings) == 0xE0, "Class_0x5F0Settings size");
+
 /// Class 0x5F1 (unnamed in the .fields), parent 0x154.
 struct Class_0x5F1Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F1;
@@ -6011,6 +17409,39 @@ struct Class_0x5F1Settings : WeaponBaseSettings {
 static_assert(offsetof(Class_0x5F1Settings, timer1) == 0x1F0, "Class_0x5F1Settings::timer1");
 static_assert(offsetof(Class_0x5F1Settings, timer2) == 0x1F4, "Class_0x5F1Settings::timer2");
 static_assert(sizeof(Class_0x5F1Settings) == 0x1F8, "Class_0x5F1Settings size");
+
+/// Class 0x5F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x580 and parent from the class table, parent 0x148.
+struct Class_0x5F2Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F2;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x580.
+    std::uint8_t unk[0x4E4];
+};
+static_assert(offsetof(Class_0x5F2Settings, unk) == 0x9C, "Class_0x5F2Settings::unk");
+static_assert(sizeof(Class_0x5F2Settings) == 0x580, "Class_0x5F2Settings size");
+
+/// Class 0x5F3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x5C2.
+struct Class_0x5F3Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F3;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x24.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5F3Settings, unk) == 0x20, "Class_0x5F3Settings::unk");
+static_assert(sizeof(Class_0x5F3Settings) == 0x24, "Class_0x5F3Settings size");
+
+/// Class 0x5F4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x5C2.
+struct Class_0x5F4Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F4;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x5F4Settings, unk) == 0x20, "Class_0x5F4Settings::unk");
+static_assert(sizeof(Class_0x5F4Settings) == 0x50, "Class_0x5F4Settings size");
 
 /// Class 0x5F5 "general_ship", parent 0x47.
 struct GeneralShipSettings : MobyBaseUpdateSettings {
@@ -6058,6 +17489,154 @@ static_assert(offsetof(GeneralShipSettings, unk_0x664) == 0x664, "GeneralShipSet
 static_assert(offsetof(GeneralShipSettings, unk_0x66C) == 0x66C, "GeneralShipSettings::unk_0x66C");
 static_assert(sizeof(GeneralShipSettings) == 0x670, "GeneralShipSettings size");
 
+/// Class 0x5F6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x140 and parent from the class table, parent 0xFC.
+struct Class_0x5F6Settings : Class_0xFCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5F6;
+    using Parent = Class_0xFCSettings;
+
+    /// Not understood yet: bytes 0x128 to 0x140.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x5F6Settings, unk) == 0x128, "Class_0x5F6Settings::unk");
+static_assert(sizeof(Class_0x5F6Settings) == 0x140, "Class_0x5F6Settings size");
+
+/// Class 0x5F7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x18B.
+struct Class_0x5F7Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5F7;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5F7Settings, unk) == 0x18, "Class_0x5F7Settings::unk");
+static_assert(sizeof(Class_0x5F7Settings) == 0x1C, "Class_0x5F7Settings size");
+
+/// Class 0x5F8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x5F7.
+struct Class_0x5F8Settings : Class_0x5F7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F8;
+    using Parent = Class_0x5F7Settings;
+
+};
+static_assert(sizeof(Class_0x5F8Settings) == 0x1C, "Class_0x5F8Settings size");
+
+/// Class 0x5F9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x5F7.
+struct Class_0x5F9Settings : Class_0x5F7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5F9;
+    using Parent = Class_0x5F7Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5F9Settings, unk) == 0x1C, "Class_0x5F9Settings::unk");
+static_assert(sizeof(Class_0x5F9Settings) == 0x20, "Class_0x5F9Settings size");
+
+/// Class 0x5FA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x5F7.
+struct Class_0x5FASettings : Class_0x5F7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5FA;
+    using Parent = Class_0x5F7Settings;
+
+};
+static_assert(sizeof(Class_0x5FASettings) == 0x1C, "Class_0x5FASettings size");
+
+/// Class 0x5FB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x47.
+struct Class_0x5FBSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5FB;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x110.
+    std::uint8_t unk[0xB4];
+};
+static_assert(offsetof(Class_0x5FBSettings, unk) == 0x5C, "Class_0x5FBSettings::unk");
+static_assert(sizeof(Class_0x5FBSettings) == 0x110, "Class_0x5FBSettings size");
+
+/// Class 0x5FC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x5FCSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x5FC;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x5FCSettings, unk) == 0x1C, "Class_0x5FCSettings::unk");
+static_assert(sizeof(Class_0x5FCSettings) == 0x20, "Class_0x5FCSettings size");
+
+/// Class 0x5FD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x5FC.
+struct Class_0x5FDSettings : Class_0x5FCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5FD;
+    using Parent = Class_0x5FCSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x80.
+    std::uint8_t unk[0x60];
+};
+static_assert(offsetof(Class_0x5FDSettings, unk) == 0x20, "Class_0x5FDSettings::unk");
+static_assert(sizeof(Class_0x5FDSettings) == 0x80, "Class_0x5FDSettings size");
+
+/// Class 0x5FE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x5FC.
+struct Class_0x5FESettings : Class_0x5FCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5FE;
+    using Parent = Class_0x5FCSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x5FESettings, unk) == 0x20, "Class_0x5FESettings::unk");
+static_assert(sizeof(Class_0x5FESettings) == 0x50, "Class_0x5FESettings size");
+
+/// Class 0x5FF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0xDC.
+struct Class_0x5FFSettings : Class_0xDCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x5FF;
+    using Parent = Class_0xDCSettings;
+
+    /// Not understood yet: bytes 0x8 to 0x34.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x5FFSettings, unk) == 0x8, "Class_0x5FFSettings::unk");
+static_assert(sizeof(Class_0x5FFSettings) == 0x34, "Class_0x5FFSettings size");
+
+/// Class 0x600, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x600Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x600;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x600Settings, unk) == 0x1C, "Class_0x600Settings::unk");
+static_assert(sizeof(Class_0x600Settings) == 0x50, "Class_0x600Settings size");
+
+/// Class 0x601, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xBE0 and parent from the class table, parent 0x181.
+struct Class_0x601Settings : EnemyBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x601;
+    using Parent = EnemyBaseSettings;
+
+    /// Not understood yet: bytes 0x920 to 0xBE0.
+    std::uint8_t unk[0x2C0];
+};
+static_assert(offsetof(Class_0x601Settings, unk) == 0x920, "Class_0x601Settings::unk");
+static_assert(sizeof(Class_0x601Settings) == 0xBE0, "Class_0x601Settings size");
+
+/// Class 0x602, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x47.
+struct Class_0x602Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x602;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x90.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x602Settings, unk) == 0x5C, "Class_0x602Settings::unk");
+static_assert(sizeof(Class_0x602Settings) == 0x90, "Class_0x602Settings size");
+
+/// Class 0x603, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x47.
+struct Class_0x603Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x603;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xB0.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x603Settings, unk) == 0x5C, "Class_0x603Settings::unk");
+static_assert(sizeof(Class_0x603Settings) == 0xB0, "Class_0x603Settings size");
+
 /// Class 0x604 (unnamed in the .fields), parent 0x47.
 struct Class_0x604Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x604;
@@ -6071,6 +17650,28 @@ struct Class_0x604Settings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x604Settings, vector) == 0x70, "Class_0x604Settings::vector");
 static_assert(sizeof(Class_0x604Settings) == 0x80, "Class_0x604Settings size");
 
+/// Class 0x605, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x148.
+struct Class_0x605Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x605;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xE0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x605Settings, unk) == 0x9C, "Class_0x605Settings::unk");
+static_assert(sizeof(Class_0x605Settings) == 0xE0, "Class_0x605Settings size");
+
+/// Class 0x606, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x606Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x606;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x606Settings, unk) == 0xE4, "Class_0x606Settings::unk");
+static_assert(sizeof(Class_0x606Settings) == 0x100, "Class_0x606Settings size");
+
 /// Class 0x607 (unnamed in the .fields), parent 0x47.
 struct Class_0x607Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x607;
@@ -6083,6 +17684,16 @@ struct Class_0x607Settings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x607Settings, vector) == 0x930, "Class_0x607Settings::vector");
 static_assert(sizeof(Class_0x607Settings) == 0x940, "Class_0x607Settings size");
+
+/// Class 0x608, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x608Settings {
+    static constexpr std::uint32_t kClassNumber = 0x608;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x608Settings, unk) == 0x0, "Class_0x608Settings::unk");
+static_assert(sizeof(Class_0x608Settings) == 0x18, "Class_0x608Settings size");
 
 /// Class 0x60A "first_t_bridge", parent 0x553.
 struct FirstTBridgeSettings : PlatformProceduralSettings {
@@ -6105,6 +17716,17 @@ struct CollisionStickerSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(CollisionStickerSettings) == 0x5C, "CollisionStickerSettings size");
 
+/// Class 0x60D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x4.
+struct Class_0x60DSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x60D;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x30.
+    std::uint8_t unk[0x2F];
+};
+static_assert(offsetof(Class_0x60DSettings, unk) == 0x1, "Class_0x60DSettings::unk");
+static_assert(sizeof(Class_0x60DSettings) == 0x30, "Class_0x60DSettings size");
+
 /// Class 0x60E "hangar_turret", parent 0x366.
 struct HangarTurretSettings : TurretBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x60E;
@@ -6118,6 +17740,17 @@ struct HangarTurretSettings : TurretBaseSettings {
 static_assert(offsetof(HangarTurretSettings, timer) == 0x630, "HangarTurretSettings::timer");
 static_assert(sizeof(HangarTurretSettings) == 0x634, "HangarTurretSettings size");
 
+/// Class 0x610, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x610Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x610;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x610Settings, unk) == 0xE4, "Class_0x610Settings::unk");
+static_assert(sizeof(Class_0x610Settings) == 0x100, "Class_0x610Settings size");
+
 /// Class 0x611 (unnamed in the .fields), parent 0x148.
 struct Class_0x611Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x611;
@@ -6130,6 +17763,17 @@ struct Class_0x611Settings : Class_0x148Settings {
 };
 static_assert(offsetof(Class_0x611Settings, timer) == 0xE4, "Class_0x611Settings::timer");
 static_assert(sizeof(Class_0x611Settings) == 0xE8, "Class_0x611Settings size");
+
+/// Class 0x612, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x612Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x612;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x612Settings, unk) == 0xE4, "Class_0x612Settings::unk");
+static_assert(sizeof(Class_0x612Settings) == 0x100, "Class_0x612Settings size");
 
 /// Class 0x613 "agorian_strafer", parent 0x47.
 struct AgorianStraferSettings : MobyBaseUpdateSettings {
@@ -6196,6 +17840,61 @@ static_assert(offsetof(ParkingArmSettings, unk_0x78) == 0x78, "ParkingArmSetting
 static_assert(offsetof(ParkingArmSettings, unk_0x7C) == 0x7C, "ParkingArmSettings::unk_0x7C");
 static_assert(sizeof(ParkingArmSettings) == 0x80, "ParkingArmSettings size");
 
+/// Class 0x617, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x18B.
+struct Class_0x617Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x617;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x2C.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x617Settings, unk) == 0x18, "Class_0x617Settings::unk");
+static_assert(sizeof(Class_0x617Settings) == 0x2C, "Class_0x617Settings size");
+
+/// Class 0x618, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x18B.
+struct Class_0x618Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x618;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x34.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x618Settings, unk) == 0x18, "Class_0x618Settings::unk");
+static_assert(sizeof(Class_0x618Settings) == 0x34, "Class_0x618Settings size");
+
+/// Class 0x619, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF8 and parent from the class table, parent 0x47.
+struct Class_0x619Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x619;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xF8.
+    std::uint8_t unk[0x9C];
+};
+static_assert(offsetof(Class_0x619Settings, unk) == 0x5C, "Class_0x619Settings::unk");
+static_assert(sizeof(Class_0x619Settings) == 0xF8, "Class_0x619Settings size");
+
+/// Class 0x61A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x5FC.
+struct Class_0x61ASettings : Class_0x5FCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x61A;
+    using Parent = Class_0x5FCSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x61ASettings, unk) == 0x20, "Class_0x61ASettings::unk");
+static_assert(sizeof(Class_0x61ASettings) == 0x40, "Class_0x61ASettings size");
+
+/// Class 0x61B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x5FC.
+struct Class_0x61BSettings : Class_0x5FCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x61B;
+    using Parent = Class_0x5FCSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x61BSettings, unk) == 0x20, "Class_0x61BSettings::unk");
+static_assert(sizeof(Class_0x61BSettings) == 0x34, "Class_0x61BSettings size");
+
 /// Class 0x61C "destructible junk pile", parent 0x56E.
 struct DestructibleJunkPileSettings : DestructibleSettings {
     static constexpr std::uint32_t kClassNumber = 0x61C;
@@ -6220,6 +17919,17 @@ struct Class_0x61DSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x61DSettings, timer1) == 0x3F8, "Class_0x61DSettings::timer1");
 static_assert(offsetof(Class_0x61DSettings, timer2) == 0x3FC, "Class_0x61DSettings::timer2");
 static_assert(sizeof(Class_0x61DSettings) == 0x400, "Class_0x61DSettings size");
+
+/// Class 0x61E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0xD7.
+struct Class_0x61ESettings : PickupBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x61E;
+    using Parent = PickupBaseSettings;
+
+    /// Not understood yet: bytes 0xD0 to 0xF0.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x61ESettings, unk) == 0xD0, "Class_0x61ESettings::unk");
+static_assert(sizeof(Class_0x61ESettings) == 0xF0, "Class_0x61ESettings size");
 
 /// Class 0x622 "DamageDistributerVolleyInfo", parent 0x11D.
 struct DamageDistributerVolleyInfoSettings : ClueBaseSettings {
@@ -6263,6 +17973,28 @@ static_assert(offsetof(DamageDistributerSettings, unk_0x62) == 0x62, "DamageDist
 static_assert(offsetof(DamageDistributerSettings, unk_0x63) == 0x63, "DamageDistributerSettings::unk_0x63");
 static_assert(sizeof(DamageDistributerSettings) == 0x64, "DamageDistributerSettings size");
 
+/// Class 0x624, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x5FC.
+struct Class_0x624Settings : Class_0x5FCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x624;
+    using Parent = Class_0x5FCSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x624Settings, unk) == 0x20, "Class_0x624Settings::unk");
+static_assert(sizeof(Class_0x624Settings) == 0x60, "Class_0x624Settings size");
+
+/// Class 0x625, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x5C2.
+struct Class_0x625Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x625;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x70.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x625Settings, unk) == 0x20, "Class_0x625Settings::unk");
+static_assert(sizeof(Class_0x625Settings) == 0x70, "Class_0x625Settings size");
+
 /// Class 0x626 "HazardSwampGasJet", parent 0xCF.
 struct HazardSwampGasJetSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x626;
@@ -6292,6 +18024,46 @@ static_assert(offsetof(Class_0x627Settings, vector) == 0xC0, "Class_0x627Setting
 static_assert(offsetof(Class_0x627Settings, timer) == 0xD0, "Class_0x627Settings::timer");
 static_assert(sizeof(Class_0x627Settings) == 0xD4, "Class_0x627Settings size");
 
+/// Class 0x629, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0xD9.
+struct Class_0x629Settings : Class_0xD9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x629;
+    using Parent = Class_0xD9Settings;
+
+};
+static_assert(sizeof(Class_0x629Settings) == 0x18, "Class_0x629Settings size");
+
+/// Class 0x62A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x47.
+struct Class_0x62ASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x62A;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x170.
+    std::uint8_t unk[0x114];
+};
+static_assert(offsetof(Class_0x62ASettings, unk) == 0x5C, "Class_0x62ASettings::unk");
+static_assert(sizeof(Class_0x62ASettings) == 0x170, "Class_0x62ASettings size");
+
+/// Class 0x62B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x62BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x62B;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x62BSettings, unk) == 0x0, "Class_0x62BSettings::unk");
+static_assert(sizeof(Class_0x62BSettings) == 0x8, "Class_0x62BSettings size");
+
+/// Class 0x62C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x114 and parent from the class table, parent 0x4.
+struct Class_0x62CSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x62C;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x114.
+    std::uint8_t unk[0x113];
+};
+static_assert(offsetof(Class_0x62CSettings, unk) == 0x1, "Class_0x62CSettings::unk");
+static_assert(sizeof(Class_0x62CSettings) == 0x114, "Class_0x62CSettings size");
+
 /// Class 0x62D "CamArgPathTraveler", parent 0x47.
 struct CamArgPathTravelerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x62D;
@@ -6299,6 +18071,27 @@ struct CamArgPathTravelerSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(CamArgPathTravelerSettings) == 0x5C, "CamArgPathTravelerSettings size");
+
+/// Class 0x62E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, no parent.
+struct Class_0x62ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x62E;
+
+    /// Not understood yet: bytes 0x0 to 0xA0.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x62ESettings, unk) == 0x0, "Class_0x62ESettings::unk");
+static_assert(sizeof(Class_0x62ESettings) == 0xA0, "Class_0x62ESettings size");
+
+/// Class 0x62F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x62FSettings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x62F;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x62FSettings, unk) == 0xE8, "Class_0x62FSettings::unk");
+static_assert(sizeof(Class_0x62FSettings) == 0x100, "Class_0x62FSettings size");
 
 /// Class 0x630 "tb_gc_clanksub_tile_platform", parent 0x201.
 struct TbGcClankSubTilePlatformSettings : PlatformBaseSettings {
@@ -6324,6 +18117,94 @@ struct Class_0x631Settings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x631Settings, vector) == 0x90, "Class_0x631Settings::vector");
 static_assert(sizeof(Class_0x631Settings) == 0xA0, "Class_0x631Settings size");
+
+/// Class 0x632, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x632Settings {
+    static constexpr std::uint32_t kClassNumber = 0x632;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x632Settings, unk) == 0x0, "Class_0x632Settings::unk");
+static_assert(sizeof(Class_0x632Settings) == 0x4, "Class_0x632Settings size");
+
+/// Class 0x633, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x18B.
+struct Class_0x633Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x633;
+    using Parent = Class_0x18BSettings;
+
+};
+static_assert(sizeof(Class_0x633Settings) == 0x18, "Class_0x633Settings size");
+
+/// Class 0x634, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x634Settings {
+    static constexpr std::uint32_t kClassNumber = 0x634;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x634Settings, unk) == 0x0, "Class_0x634Settings::unk");
+static_assert(sizeof(Class_0x634Settings) == 0xC, "Class_0x634Settings size");
+
+/// Class 0x635, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x635Settings {
+    static constexpr std::uint32_t kClassNumber = 0x635;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x635Settings, unk) == 0x0, "Class_0x635Settings::unk");
+static_assert(sizeof(Class_0x635Settings) == 0xC, "Class_0x635Settings size");
+
+/// Class 0x636, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, no parent.
+struct Class_0x636Settings {
+    static constexpr std::uint32_t kClassNumber = 0x636;
+
+    /// Not understood yet: bytes 0x0 to 0x34.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x636Settings, unk) == 0x0, "Class_0x636Settings::unk");
+static_assert(sizeof(Class_0x636Settings) == 0x34, "Class_0x636Settings size");
+
+/// Class 0x637, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x637Settings {
+    static constexpr std::uint32_t kClassNumber = 0x637;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x637Settings, unk) == 0x0, "Class_0x637Settings::unk");
+static_assert(sizeof(Class_0x637Settings) == 0x14, "Class_0x637Settings size");
+
+/// Class 0x638, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, no parent.
+struct Class_0x638Settings {
+    static constexpr std::uint32_t kClassNumber = 0x638;
+
+    /// Not understood yet: bytes 0x0 to 0x44.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x638Settings, unk) == 0x0, "Class_0x638Settings::unk");
+static_assert(sizeof(Class_0x638Settings) == 0x44, "Class_0x638Settings size");
+
+/// Class 0x639, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x639Settings {
+    static constexpr std::uint32_t kClassNumber = 0x639;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x639Settings, unk) == 0x0, "Class_0x639Settings::unk");
+static_assert(sizeof(Class_0x639Settings) == 0x8, "Class_0x639Settings size");
+
+/// Class 0x63A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x63ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x63A;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x63ASettings, unk) == 0x0, "Class_0x63ASettings::unk");
+static_assert(sizeof(Class_0x63ASettings) == 0x30, "Class_0x63ASettings size");
 
 /// Class 0x63D "prized junk pickup", parent 0xD8.
 struct PrizedJunkPickupSettings : PickupSpecialBaseSettings {
@@ -6367,6 +18248,17 @@ struct FlareSettings : PickupBaseSettings {
 static_assert(offsetof(FlareSettings, unk_0x110) == 0x110, "FlareSettings::unk_0x110");
 static_assert(offsetof(FlareSettings, unk_0x120) == 0x120, "FlareSettings::unk_0x120");
 static_assert(sizeof(FlareSettings) == 0x124, "FlareSettings size");
+
+/// Class 0x644, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x64 and parent from the class table, parent 0x4.
+struct Class_0x644Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x644;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x64.
+    std::uint8_t unk[0x63];
+};
+static_assert(offsetof(Class_0x644Settings, unk) == 0x1, "Class_0x644Settings::unk");
+static_assert(sizeof(Class_0x644Settings) == 0x64, "Class_0x644Settings size");
 
 /// Class 0x645 "ConfirmPrompt", parent 0x47.
 struct ConfirmPromptSettings : MobyBaseUpdateSettings {
@@ -6448,6 +18340,27 @@ struct PlatformAnimatedSettings : PlatformBaseSettings {
 static_assert(offsetof(PlatformAnimatedSettings, unk_0x12C) == 0x12C, "PlatformAnimatedSettings::unk_0x12C");
 static_assert(sizeof(PlatformAnimatedSettings) == 0x130, "PlatformAnimatedSettings size");
 
+/// Class 0x649, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3E0 and parent from the class table, parent 0x47.
+struct Class_0x649Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x649;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x3E0.
+    std::uint8_t unk[0x384];
+};
+static_assert(offsetof(Class_0x649Settings, unk) == 0x5C, "Class_0x649Settings::unk");
+static_assert(sizeof(Class_0x649Settings) == 0x3E0, "Class_0x649Settings size");
+
+/// Class 0x64A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x64ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x64A;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x64ASettings, unk) == 0x0, "Class_0x64ASettings::unk");
+static_assert(sizeof(Class_0x64ASettings) == 0x40, "Class_0x64ASettings size");
+
 /// Class 0x64B (unnamed in the .fields), parent 0x154.
 struct Class_0x64BSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64B;
@@ -6478,6 +18391,50 @@ static_assert(offsetof(Class_0x64DSettings, timer1) == 0x1C0, "Class_0x64DSettin
 static_assert(offsetof(Class_0x64DSettings, timer2) == 0x1C4, "Class_0x64DSettings::timer2");
 static_assert(sizeof(Class_0x64DSettings) == 0x1C8, "Class_0x64DSettings size");
 
+/// Class 0x64E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, parent 0x154.
+struct Class_0x64ESettings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x64E;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x180.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x64ESettings, unk) == 0x16C, "Class_0x64ESettings::unk");
+static_assert(sizeof(Class_0x64ESettings) == 0x180, "Class_0x64ESettings size");
+
+/// Class 0x64F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x250 and parent from the class table, parent 0x154.
+struct Class_0x64FSettings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x64F;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x250.
+    std::uint8_t unk[0xE4];
+};
+static_assert(offsetof(Class_0x64FSettings, unk) == 0x16C, "Class_0x64FSettings::unk");
+static_assert(sizeof(Class_0x64FSettings) == 0x250, "Class_0x64FSettings size");
+
+/// Class 0x650, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, parent 0x154.
+struct Class_0x650Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x650;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x180.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x650Settings, unk) == 0x16C, "Class_0x650Settings::unk");
+static_assert(sizeof(Class_0x650Settings) == 0x180, "Class_0x650Settings size");
+
+/// Class 0x651, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x154.
+struct Class_0x651Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x651;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x170.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x651Settings, unk) == 0x16C, "Class_0x651Settings::unk");
+static_assert(sizeof(Class_0x651Settings) == 0x170, "Class_0x651Settings size");
+
 /// Class 0x653 (unnamed in the .fields), parent 0x154.
 struct Class_0x653Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x653;
@@ -6490,6 +18447,58 @@ struct Class_0x653Settings : WeaponBaseSettings {
 };
 static_assert(offsetof(Class_0x653Settings, timer) == 0x17C, "Class_0x653Settings::timer");
 static_assert(sizeof(Class_0x653Settings) == 0x180, "Class_0x653Settings size");
+
+/// Class 0x654, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x154.
+struct Class_0x654Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x654;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x170.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x654Settings, unk) == 0x16C, "Class_0x654Settings::unk");
+static_assert(sizeof(Class_0x654Settings) == 0x170, "Class_0x654Settings size");
+
+/// Class 0x655, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1A0 and parent from the class table, parent 0x154.
+struct Class_0x655Settings : WeaponBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x655;
+    using Parent = WeaponBaseSettings;
+
+    /// Not understood yet: bytes 0x16C to 0x1A0.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x655Settings, unk) == 0x16C, "Class_0x655Settings::unk");
+static_assert(sizeof(Class_0x655Settings) == 0x1A0, "Class_0x655Settings size");
+
+/// Class 0x657, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x657Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x657;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x657Settings) == 0x1C, "Class_0x657Settings size");
+
+/// Class 0x659, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5A0 and parent from the class table, parent 0x47.
+struct Class_0x659Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x659;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x5A0.
+    std::uint8_t unk[0x544];
+};
+static_assert(offsetof(Class_0x659Settings, unk) == 0x5C, "Class_0x659Settings::unk");
+static_assert(sizeof(Class_0x659Settings) == 0x5A0, "Class_0x659Settings size");
+
+/// Class 0x65A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x140 and parent from the class table, parent 0x2E8.
+struct Class_0x65ASettings : Class_0x2E8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x65A;
+    using Parent = Class_0x2E8Settings;
+
+    /// Not understood yet: bytes 0x74 to 0x140.
+    std::uint8_t unk[0xCC];
+};
+static_assert(offsetof(Class_0x65ASettings, unk) == 0x74, "Class_0x65ASettings::unk");
+static_assert(sizeof(Class_0x65ASettings) == 0x140, "Class_0x65ASettings size");
 
 /// Class 0x65B "crank-driven platform", parent 0x47.
 struct CrankDrivenPlatformSettings : MobyBaseUpdateSettings {
@@ -6553,6 +18562,92 @@ static_assert(offsetof(PlanetGameCSettings, incomplete_0xA0) == 0xA0, "PlanetGam
 static_assert(offsetof(PlanetGameCSettings, unk_0x190) == 0x190, "PlanetGameCSettings::unk_0x190");
 static_assert(sizeof(PlanetGameCSettings) == 0x194, "PlanetGameCSettings size");
 
+/// Class 0x65D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x88 and parent from the class table, parent 0x18B.
+struct Class_0x65DSettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x65D;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x88.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x65DSettings, unk) == 0x18, "Class_0x65DSettings::unk");
+static_assert(sizeof(Class_0x65DSettings) == 0x88, "Class_0x65DSettings size");
+
+/// Class 0x65E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x65ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x65E;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x65ESettings, unk) == 0x0, "Class_0x65ESettings::unk");
+static_assert(sizeof(Class_0x65ESettings) == 0x4, "Class_0x65ESettings size");
+
+/// Class 0x65F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x65FSettings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x65F;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x65FSettings, unk) == 0xE4, "Class_0x65FSettings::unk");
+static_assert(sizeof(Class_0x65FSettings) == 0x100, "Class_0x65FSettings size");
+
+/// Class 0x660, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x660Settings {
+    static constexpr std::uint32_t kClassNumber = 0x660;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x660Settings, unk) == 0x0, "Class_0x660Settings::unk");
+static_assert(sizeof(Class_0x660Settings) == 0x4, "Class_0x660Settings size");
+
+/// Class 0x661, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x661Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x661;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x661Settings, unk) == 0x1C, "Class_0x661Settings::unk");
+static_assert(sizeof(Class_0x661Settings) == 0x40, "Class_0x661Settings size");
+
+/// Class 0x662, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x205.
+struct Class_0x662Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x662;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x662Settings, unk) == 0x1C, "Class_0x662Settings::unk");
+static_assert(sizeof(Class_0x662Settings) == 0x50, "Class_0x662Settings size");
+
+/// Class 0x663, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x205.
+struct Class_0x663Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x663;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x663Settings, unk) == 0x1C, "Class_0x663Settings::unk");
+static_assert(sizeof(Class_0x663Settings) == 0x50, "Class_0x663Settings size");
+
+/// Class 0x664, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x11D0 and parent from the class table, parent 0xDA.
+struct Class_0x664Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x664;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x11D0.
+    std::uint8_t unk[0x11B4];
+};
+static_assert(offsetof(Class_0x664Settings, unk) == 0x1C, "Class_0x664Settings::unk");
+static_assert(sizeof(Class_0x664Settings) == 0x11D0, "Class_0x664Settings size");
+
 /// Class 0x665 "winch crank", parent 0x425.
 struct WinchCrankSettings : BoltCrankBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x665;
@@ -6560,6 +18655,17 @@ struct WinchCrankSettings : BoltCrankBaseSettings {
 
 };
 static_assert(sizeof(WinchCrankSettings) == 0x3CC, "WinchCrankSettings size");
+
+/// Class 0x666, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, parent 0x274.
+struct Class_0x666Settings : Class_0x274Settings {
+    static constexpr std::uint32_t kClassNumber = 0x666;
+    using Parent = Class_0x274Settings;
+
+    /// Not understood yet: bytes 0x170 to 0x180.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x666Settings, unk) == 0x170, "Class_0x666Settings::unk");
+static_assert(sizeof(Class_0x666Settings) == 0x180, "Class_0x666Settings size");
 
 /// Class 0x667 (unnamed in the .fields), parent 0x148.
 struct Class_0x667Settings : Class_0x148Settings {
@@ -6736,12 +18842,73 @@ static_assert(offsetof(BlobSettings, unk_0xC74) == 0xC74, "BlobSettings::unk_0xC
 static_assert(offsetof(BlobSettings, unk_0xC78) == 0xC78, "BlobSettings::unk_0xC78");
 static_assert(sizeof(BlobSettings) == 0xC7C, "BlobSettings size");
 
-/// Class 0x671 (unnamed in the .fields), parent 0x66C.
-/// Note: parent 0x66C is not in the .fields; its bytes are padding.
-struct Class_0x671Settings {
-    static constexpr std::uint32_t kClassNumber = 0x671;
+/// Class 0x66B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x66BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x66B;
 
-    std::uint8_t _pad_0x0[0xF0];
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x66BSettings, unk) == 0x0, "Class_0x66BSettings::unk");
+static_assert(sizeof(Class_0x66BSettings) == 0x20, "Class_0x66BSettings size");
+
+/// Class 0x66C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x47.
+struct Class_0x66CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x66C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xF0.
+    std::uint8_t unk[0x94];
+};
+static_assert(offsetof(Class_0x66CSettings, unk) == 0x5C, "Class_0x66CSettings::unk");
+static_assert(sizeof(Class_0x66CSettings) == 0xF0, "Class_0x66CSettings size");
+
+/// Class 0x66D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x130 and parent from the class table, parent 0x66C.
+struct Class_0x66DSettings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x66D;
+    using Parent = Class_0x66CSettings;
+
+    /// Not understood yet: bytes 0xF0 to 0x130.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x66DSettings, unk) == 0xF0, "Class_0x66DSettings::unk");
+static_assert(sizeof(Class_0x66DSettings) == 0x130, "Class_0x66DSettings size");
+
+/// Class 0x66E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x66ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x66E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x66ESettings, unk) == 0x5C, "Class_0x66ESettings::unk");
+static_assert(sizeof(Class_0x66ESettings) == 0x60, "Class_0x66ESettings size");
+
+/// Class 0x66F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x66C.
+struct Class_0x66FSettings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x66F;
+    using Parent = Class_0x66CSettings;
+
+    /// Not understood yet: bytes 0xF0 to 0x110.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x66FSettings, unk) == 0xF0, "Class_0x66FSettings::unk");
+static_assert(sizeof(Class_0x66FSettings) == 0x110, "Class_0x66FSettings size");
+
+/// Class 0x670, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x66C.
+struct Class_0x670Settings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x670;
+    using Parent = Class_0x66CSettings;
+
+};
+static_assert(sizeof(Class_0x670Settings) == 0xF0, "Class_0x670Settings size");
+
+/// Class 0x671 (unnamed in the .fields), parent 0x66C.
+struct Class_0x671Settings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x671;
+    using Parent = Class_0x66CSettings;
+
     /// Radius of the damage it deals.
     /// Offset 0xF0, float "Damage radius"; written by the game (runtime).
     Luna::ReadOnly<float> damageRadius;
@@ -6752,6 +18919,17 @@ struct Class_0x671Settings {
 static_assert(offsetof(Class_0x671Settings, damageRadius) == 0xF0, "Class_0x671Settings::damageRadius");
 static_assert(offsetof(Class_0x671Settings, timer) == 0xF4, "Class_0x671Settings::timer");
 static_assert(sizeof(Class_0x671Settings) == 0xF8, "Class_0x671Settings size");
+
+/// Class 0x672, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x66C.
+struct Class_0x672Settings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x672;
+    using Parent = Class_0x66CSettings;
+
+    /// Not understood yet: bytes 0xF0 to 0x100.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x672Settings, unk) == 0xF0, "Class_0x672Settings::unk");
+static_assert(sizeof(Class_0x672Settings) == 0x100, "Class_0x672Settings size");
 
 /// Class 0x674 (unnamed in the .fields), parent 0x148.
 struct Class_0x674Settings : Class_0x148Settings {
@@ -6766,6 +18944,37 @@ struct Class_0x674Settings : Class_0x148Settings {
 static_assert(offsetof(Class_0x674Settings, timer) == 0xB0, "Class_0x674Settings::timer");
 static_assert(sizeof(Class_0x674Settings) == 0xB4, "Class_0x674Settings size");
 
+/// Class 0x675, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x35C.
+struct Class_0x675Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x675;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0xA0.
+    std::uint8_t unk[0x88];
+};
+static_assert(offsetof(Class_0x675Settings, unk) == 0x18, "Class_0x675Settings::unk");
+static_assert(sizeof(Class_0x675Settings) == 0xA0, "Class_0x675Settings size");
+
+/// Class 0x676, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, no parent.
+struct Class_0x676Settings {
+    static constexpr std::uint32_t kClassNumber = 0x676;
+
+    /// Not understood yet: bytes 0x0 to 0x80.
+    std::uint8_t unk[0x80];
+};
+static_assert(offsetof(Class_0x676Settings, unk) == 0x0, "Class_0x676Settings::unk");
+static_assert(sizeof(Class_0x676Settings) == 0x80, "Class_0x676Settings size");
+
+/// Class 0x677, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x180 and parent from the class table, no parent.
+struct Class_0x677Settings {
+    static constexpr std::uint32_t kClassNumber = 0x677;
+
+    /// Not understood yet: bytes 0x0 to 0x180.
+    std::uint8_t unk[0x180];
+};
+static_assert(offsetof(Class_0x677Settings, unk) == 0x0, "Class_0x677Settings::unk");
+static_assert(sizeof(Class_0x677Settings) == 0x180, "Class_0x677Settings size");
+
 /// Class 0x678 "kb_great_clock_pressure_pad", parent 0x213.
 struct KbGreatClockPressurePadSettings : ButtonPressureSettings {
     static constexpr std::uint32_t kClassNumber = 0x678;
@@ -6774,18 +18983,80 @@ struct KbGreatClockPressurePadSettings : ButtonPressureSettings {
 };
 static_assert(sizeof(KbGreatClockPressurePadSettings) == 0x178, "KbGreatClockPressurePadSettings size");
 
-/// Class 0x67B (unnamed in the .fields), parent 0x66C.
-/// Note: parent 0x66C is not in the .fields; its bytes are padding.
-struct Class_0x67BSettings {
-    static constexpr std::uint32_t kClassNumber = 0x67B;
+/// Class 0x679, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x244 and parent from the class table, no parent.
+struct Class_0x679Settings {
+    static constexpr std::uint32_t kClassNumber = 0x679;
 
-    std::uint8_t _pad_0x0[0xF4];
+    /// Not understood yet: bytes 0x0 to 0x244.
+    std::uint8_t unk[0x244];
+};
+static_assert(offsetof(Class_0x679Settings, unk) == 0x0, "Class_0x679Settings::unk");
+static_assert(sizeof(Class_0x679Settings) == 0x244, "Class_0x679Settings size");
+
+/// Class 0x67A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x205.
+struct Class_0x67ASettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x67A;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x90.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x67ASettings, unk) == 0x1C, "Class_0x67ASettings::unk");
+static_assert(sizeof(Class_0x67ASettings) == 0x90, "Class_0x67ASettings size");
+
+/// Class 0x67B (unnamed in the .fields), parent 0x66C.
+struct Class_0x67BSettings : Class_0x66CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x67B;
+    using Parent = Class_0x66CSettings;
+
+    std::uint8_t _pad_0xF0[0x4];
     /// Counts down to zero.
     /// Offset 0xF4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
 };
 static_assert(offsetof(Class_0x67BSettings, timer) == 0xF4, "Class_0x67BSettings::timer");
 static_assert(sizeof(Class_0x67BSettings) == 0xF8, "Class_0x67BSettings size");
+
+/// Class 0x67C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x67CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x67C;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x67CSettings, unk) == 0x0, "Class_0x67CSettings::unk");
+static_assert(sizeof(Class_0x67CSettings) == 0x14, "Class_0x67CSettings size");
+
+/// Class 0x67E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x67ESettings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x67E;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x67ESettings, unk) == 0xE8, "Class_0x67ESettings::unk");
+static_assert(sizeof(Class_0x67ESettings) == 0x100, "Class_0x67ESettings size");
+
+/// Class 0x67F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x67FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x67F;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x67FSettings, unk) == 0x0, "Class_0x67FSettings::unk");
+static_assert(sizeof(Class_0x67FSettings) == 0x20, "Class_0x67FSettings size");
+
+/// Class 0x680, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x200 and parent from the class table, no parent.
+struct Class_0x680Settings {
+    static constexpr std::uint32_t kClassNumber = 0x680;
+
+    /// Not understood yet: bytes 0x0 to 0x200.
+    std::uint8_t unk[0x200];
+};
+static_assert(offsetof(Class_0x680Settings, unk) == 0x0, "Class_0x680Settings::unk");
+static_assert(sizeof(Class_0x680Settings) == 0x200, "Class_0x680Settings size");
 
 /// Class 0x681 (unnamed in the .fields), parent 0x47.
 struct Class_0x681Settings : MobyBaseUpdateSettings {
@@ -6799,6 +19070,17 @@ struct Class_0x681Settings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x681Settings, joint) == 0x224, "Class_0x681Settings::joint");
 static_assert(sizeof(Class_0x681Settings) == 0x228, "Class_0x681Settings size");
+
+/// Class 0x682, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x580 and parent from the class table, parent 0x47.
+struct Class_0x682Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x682;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x580.
+    std::uint8_t unk[0x524];
+};
+static_assert(offsetof(Class_0x682Settings, unk) == 0x5C, "Class_0x682Settings::unk");
+static_assert(sizeof(Class_0x682Settings) == 0x580, "Class_0x682Settings size");
 
 /// Class 0x683 "NPCStateGotoPoint", parent 0x47.
 struct NPCStateGotoPointSettings : MobyBaseUpdateSettings {
@@ -6869,6 +19151,173 @@ static_assert(offsetof(NPCStateGotoPointSettings, unk_0x428) == 0x428, "NPCState
 static_assert(offsetof(NPCStateGotoPointSettings, bobActive) == 0x43E, "NPCStateGotoPointSettings::bobActive");
 static_assert(sizeof(NPCStateGotoPointSettings) == 0x440, "NPCStateGotoPointSettings size");
 
+/// Class 0x684, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x684Settings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x684;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x684Settings, unk) == 0x14, "Class_0x684Settings::unk");
+static_assert(sizeof(Class_0x684Settings) == 0x18, "Class_0x684Settings size");
+
+/// Class 0x685, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x120 and parent from the class table, parent 0x684.
+struct Class_0x685Settings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x685;
+    using Parent = Class_0x684Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x120.
+    std::uint8_t unk[0x108];
+};
+static_assert(offsetof(Class_0x685Settings, unk) == 0x18, "Class_0x685Settings::unk");
+static_assert(sizeof(Class_0x685Settings) == 0x120, "Class_0x685Settings size");
+
+/// Class 0x686, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x684.
+struct Class_0x686Settings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x686;
+    using Parent = Class_0x684Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x50.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x686Settings, unk) == 0x18, "Class_0x686Settings::unk");
+static_assert(sizeof(Class_0x686Settings) == 0x50, "Class_0x686Settings size");
+
+/// Class 0x687, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x687Settings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x687;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x687Settings, unk) == 0x14, "Class_0x687Settings::unk");
+static_assert(sizeof(Class_0x687Settings) == 0x18, "Class_0x687Settings size");
+
+/// Class 0x688, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x687.
+struct Class_0x688Settings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x688;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x50.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x688Settings, unk) == 0x18, "Class_0x688Settings::unk");
+static_assert(sizeof(Class_0x688Settings) == 0x50, "Class_0x688Settings size");
+
+/// Class 0x689, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x0.
+struct Class_0x689Settings : Class_0x0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x689;
+    using Parent = Class_0x0Settings;
+
+    /// Not understood yet: bytes 0x14 to 0x18.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x689Settings, unk) == 0x14, "Class_0x689Settings::unk");
+static_assert(sizeof(Class_0x689Settings) == 0x18, "Class_0x689Settings size");
+
+/// Class 0x68A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x689.
+struct Class_0x68ASettings : Class_0x689Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68A;
+    using Parent = Class_0x689Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x28.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x68ASettings, unk) == 0x18, "Class_0x68ASettings::unk");
+static_assert(sizeof(Class_0x68ASettings) == 0x28, "Class_0x68ASettings size");
+
+/// Class 0x68B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x687.
+struct Class_0x68BSettings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68B;
+    using Parent = Class_0x687Settings;
+
+};
+static_assert(sizeof(Class_0x68BSettings) == 0x18, "Class_0x68BSettings size");
+
+/// Class 0x68C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x687.
+struct Class_0x68CSettings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68C;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x60.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0x68CSettings, unk) == 0x18, "Class_0x68CSettings::unk");
+static_assert(sizeof(Class_0x68CSettings) == 0x60, "Class_0x68CSettings size");
+
+/// Class 0x68D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x689.
+struct Class_0x68DSettings : Class_0x689Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68D;
+    using Parent = Class_0x689Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x110.
+    std::uint8_t unk[0xF8];
+};
+static_assert(offsetof(Class_0x68DSettings, unk) == 0x18, "Class_0x68DSettings::unk");
+static_assert(sizeof(Class_0x68DSettings) == 0x110, "Class_0x68DSettings size");
+
+/// Class 0x68E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x7C and parent from the class table, parent 0x687.
+struct Class_0x68ESettings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68E;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x7C.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x68ESettings, unk) == 0x18, "Class_0x68ESettings::unk");
+static_assert(sizeof(Class_0x68ESettings) == 0x7C, "Class_0x68ESettings size");
+
+/// Class 0x68F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x684.
+struct Class_0x68FSettings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x68F;
+    using Parent = Class_0x684Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x34.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x68FSettings, unk) == 0x18, "Class_0x68FSettings::unk");
+static_assert(sizeof(Class_0x68FSettings) == 0x34, "Class_0x68FSettings size");
+
+/// Class 0x690, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x687.
+struct Class_0x690Settings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x690;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x40.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x690Settings, unk) == 0x18, "Class_0x690Settings::unk");
+static_assert(sizeof(Class_0x690Settings) == 0x40, "Class_0x690Settings size");
+
+/// Class 0x691, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x684.
+struct Class_0x691Settings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x691;
+    using Parent = Class_0x684Settings;
+
+};
+static_assert(sizeof(Class_0x691Settings) == 0x18, "Class_0x691Settings size");
+
+/// Class 0x692, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x689.
+struct Class_0x692Settings : Class_0x689Settings {
+    static constexpr std::uint32_t kClassNumber = 0x692;
+    using Parent = Class_0x689Settings;
+
+};
+static_assert(sizeof(Class_0x692Settings) == 0x18, "Class_0x692Settings size");
+
+/// Class 0x693, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x207.
+struct Class_0x693Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x693;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x693Settings, unk) == 0x1C, "Class_0x693Settings::unk");
+static_assert(sizeof(Class_0x693Settings) == 0x24, "Class_0x693Settings size");
+
 /// Class 0x694 (unnamed in the .fields), parent 0x238.
 struct Class_0x694Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x694;
@@ -6881,6 +19330,57 @@ struct Class_0x694Settings : SpaceObjectBaseSettings {
 };
 static_assert(offsetof(Class_0x694Settings, timer) == 0x500, "Class_0x694Settings::timer");
 static_assert(sizeof(Class_0x694Settings) == 0x504, "Class_0x694Settings size");
+
+/// Class 0x74B (unnamed in the .fields), parent 0x148.
+struct Class_0x74BSettings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x74B;
+    using Parent = Class_0x148Settings;
+
+    std::uint8_t _pad_0x9C[0x24];
+    /// A vector it works with.
+    /// Offset 0xC0, component(0x10) "Vector".
+    std::uint8_t vector[0x10];
+    std::uint8_t _pad_0xD0[0x40];
+    /// Counts down to zero.
+    /// Offset 0x110, float "Timer"; written by the game (runtime).
+    Luna::ReadOnly<float> timer;
+};
+static_assert(offsetof(Class_0x74BSettings, vector) == 0xC0, "Class_0x74BSettings::vector");
+static_assert(offsetof(Class_0x74BSettings, timer) == 0x110, "Class_0x74BSettings::timer");
+static_assert(sizeof(Class_0x74BSettings) == 0x114, "Class_0x74BSettings size");
+
+/// Class 0x696, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x150 and parent from the class table, parent 0x74B.
+struct Class_0x696Settings : Class_0x74BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x696;
+    using Parent = Class_0x74BSettings;
+
+    /// Not understood yet: bytes 0x114 to 0x150.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x696Settings, unk) == 0x114, "Class_0x696Settings::unk");
+static_assert(sizeof(Class_0x696Settings) == 0x150, "Class_0x696Settings size");
+
+/// Class 0x697, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x697Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x697;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x697Settings, unk) == 0x5C, "Class_0x697Settings::unk");
+static_assert(sizeof(Class_0x697Settings) == 0x70, "Class_0x697Settings size");
+
+/// Class 0x698, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x35C.
+struct Class_0x698Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x698;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x40.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x698Settings, unk) == 0x18, "Class_0x698Settings::unk");
+static_assert(sizeof(Class_0x698Settings) == 0x40, "Class_0x698Settings size");
 
 /// Class 0x699 "Nefarious swarmer", parent 0x181.
 struct NefariousSwarmerSettings : EnemyBaseSettings {
@@ -6970,6 +19470,24 @@ static_assert(offsetof(NefariousTrooperSettings, unk_0xE68) == 0xE68, "Nefarious
 static_assert(offsetof(NefariousTrooperSettings, timer) == 0xEDC, "NefariousTrooperSettings::timer");
 static_assert(sizeof(NefariousTrooperSettings) == 0xEE0, "NefariousTrooperSettings size");
 
+/// Class 0x69B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x684.
+struct Class_0x69BSettings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x69B;
+    using Parent = Class_0x684Settings;
+
+};
+static_assert(sizeof(Class_0x69BSettings) == 0x18, "Class_0x69BSettings size");
+
+/// Class 0x69C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x69CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x69C;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x69CSettings, unk) == 0x0, "Class_0x69CSettings::unk");
+static_assert(sizeof(Class_0x69CSettings) == 0x20, "Class_0x69CSettings size");
+
 /// Class 0x69D "EnemyStateFollowTarget_DebugData", parent 0x3ED.
 struct EnemyStateFollowTargetDebugDataSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x69D;
@@ -6990,6 +19508,17 @@ static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C4) == 0x
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C8) == 0x1C8, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C8");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1CC) == 0x1CC, "EnemyStateFollowTargetDebugDataSettings::unk_0x1CC");
 static_assert(sizeof(EnemyStateFollowTargetDebugDataSettings) == 0x1D0, "EnemyStateFollowTargetDebugDataSettings size");
+
+/// Class 0x69E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x47.
+struct Class_0x69ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x69E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xA0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x69ESettings, unk) == 0x5C, "Class_0x69ESettings::unk");
+static_assert(sizeof(Class_0x69ESettings) == 0xA0, "Class_0x69ESettings size");
 
 /// Class 0x69F "clueazimuthship", parent 0x11D.
 struct ClueAzimuthShipSettings : ClueBaseSettings {
@@ -7018,6 +19547,28 @@ struct AzimuthTankBStrafeSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(AzimuthTankBStrafeSettings, unk_0x110) == 0x110, "AzimuthTankBStrafeSettings::unk_0x110");
 static_assert(sizeof(AzimuthTankBStrafeSettings) == 0x114, "AzimuthTankBStrafeSettings size");
 
+/// Class 0x6A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6A1Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6A1;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6A1Settings, unk) == 0xE4, "Class_0x6A1Settings::unk");
+static_assert(sizeof(Class_0x6A1Settings) == 0x100, "Class_0x6A1Settings size");
+
+/// Class 0x6A2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, parent 0xCF.
+struct Class_0x6A2Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6A2;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x3C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x6A2Settings, unk) == 0x10, "Class_0x6A2Settings::unk");
+static_assert(sizeof(Class_0x6A2Settings) == 0x3C, "Class_0x6A2Settings size");
+
 /// Class 0x6A3 "dice_crate", parent 0x47.
 struct DiceCrateSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A3;
@@ -7034,6 +19585,47 @@ struct CamoCrateSettings : BreakableCrateBaseSettings {
 };
 static_assert(sizeof(CamoCrateSettings) == 0x580, "CamoCrateSettings size");
 
+/// Class 0x6A5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x6A5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6A5;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x6A5Settings, unk) == 0x0, "Class_0x6A5Settings::unk");
+static_assert(sizeof(Class_0x6A5Settings) == 0xC, "Class_0x6A5Settings size");
+
+/// Class 0x6A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x6A6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6A6;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6A6Settings, unk) == 0x0, "Class_0x6A6Settings::unk");
+static_assert(sizeof(Class_0x6A6Settings) == 0x1C, "Class_0x6A6Settings size");
+
+/// Class 0x6A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C and parent from the class table, no parent.
+struct Class_0x6A7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6A7;
+
+    /// Not understood yet: bytes 0x0 to 0x5C.
+    std::uint8_t unk[0x5C];
+};
+static_assert(offsetof(Class_0x6A7Settings, unk) == 0x0, "Class_0x6A7Settings::unk");
+static_assert(sizeof(Class_0x6A7Settings) == 0x5C, "Class_0x6A7Settings size");
+
+/// Class 0x6A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x140 and parent from the class table, parent 0x201.
+struct Class_0x6A8Settings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6A8;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x140.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x6A8Settings, unk) == 0x120, "Class_0x6A8Settings::unk");
+static_assert(sizeof(Class_0x6A8Settings) == 0x140, "Class_0x6A8Settings size");
+
 /// Class 0x6A9 "orvus", parent 0x187.
 struct OrvusSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A9;
@@ -7041,6 +19633,48 @@ struct OrvusSettings : NPCBaseSettings {
 
 };
 static_assert(sizeof(OrvusSettings) == 0xD2C, "OrvusSettings size");
+
+/// Class 0x6AB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x6ABSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6AB;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x6ABSettings, unk) == 0x0, "Class_0x6ABSettings::unk");
+static_assert(sizeof(Class_0x6ABSettings) == 0x30, "Class_0x6ABSettings size");
+
+/// Class 0x6AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x208.
+struct Class_0x6ACSettings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6AC;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0x90.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x6ACSettings, unk) == 0x70, "Class_0x6ACSettings::unk");
+static_assert(sizeof(Class_0x6ACSettings) == 0x90, "Class_0x6ACSettings size");
+
+/// Class 0x6AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x6ADSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6AD;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x6ADSettings, unk) == 0x0, "Class_0x6ADSettings::unk");
+static_assert(sizeof(Class_0x6ADSettings) == 0xC, "Class_0x6ADSettings size");
+
+/// Class 0x6AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, parent 0x227.
+struct Class_0x6AESettings : Class_0x227Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6AE;
+    using Parent = Class_0x227Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x3C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6AESettings, unk) == 0x20, "Class_0x6AESettings::unk");
+static_assert(sizeof(Class_0x6AESettings) == 0x3C, "Class_0x6AESettings size");
 
 /// Class 0x6AF "gas_room_pad", parent 0x2B6.
 struct GasRoomPadSettings : PadBaseSettings {
@@ -7060,6 +19694,28 @@ static_assert(offsetof(GasRoomPadSettings, unk_0x118) == 0x118, "GasRoomPadSetti
 static_assert(offsetof(GasRoomPadSettings, timer) == 0x124, "GasRoomPadSettings::timer");
 static_assert(sizeof(GasRoomPadSettings) == 0x128, "GasRoomPadSettings size");
 
+/// Class 0x6B0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x6B0Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6B0;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6B0Settings, unk) == 0x1C, "Class_0x6B0Settings::unk");
+static_assert(sizeof(Class_0x6B0Settings) == 0x20, "Class_0x6B0Settings size");
+
+/// Class 0x6B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x6B0.
+struct Class_0x6B1Settings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6B1;
+    using Parent = Class_0x6B0Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x6B1Settings, unk) == 0x20, "Class_0x6B1Settings::unk");
+static_assert(sizeof(Class_0x6B1Settings) == 0x60, "Class_0x6B1Settings size");
+
 /// Class 0x6B2 "Terachnoid", parent 0x187.
 struct TerachnoidSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6B2;
@@ -7069,6 +19725,100 @@ struct TerachnoidSettings : NPCBaseSettings {
     // Omitted [0xD24, Area]: in the parent's bytes (inherited fields belong to the parent) (.fields line 2351).
 };
 static_assert(sizeof(TerachnoidSettings) == 0xD2C, "TerachnoidSettings size");
+
+/// Class 0x6B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x47.
+struct Class_0x6B3Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6B3;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x100.
+    std::uint8_t unk[0xA4];
+};
+static_assert(offsetof(Class_0x6B3Settings, unk) == 0x5C, "Class_0x6B3Settings::unk");
+static_assert(sizeof(Class_0x6B3Settings) == 0x100, "Class_0x6B3Settings size");
+
+/// Class 0x6B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x687.
+struct Class_0x6B5Settings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6B5;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6B5Settings, unk) == 0x18, "Class_0x6B5Settings::unk");
+static_assert(sizeof(Class_0x6B5Settings) == 0x1C, "Class_0x6B5Settings size");
+
+/// Class 0x6B6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6B6Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6B6;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6B6Settings, unk) == 0xE4, "Class_0x6B6Settings::unk");
+static_assert(sizeof(Class_0x6B6Settings) == 0x100, "Class_0x6B6Settings size");
+
+/// Class 0x6B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x6B0.
+struct Class_0x6B7Settings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6B7;
+    using Parent = Class_0x6B0Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x28.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x6B7Settings, unk) == 0x20, "Class_0x6B7Settings::unk");
+static_assert(sizeof(Class_0x6B7Settings) == 0x28, "Class_0x6B7Settings size");
+
+/// Class 0x6B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x150 and parent from the class table, parent 0x6B0.
+struct Class_0x6B8Settings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6B8;
+    using Parent = Class_0x6B0Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x150.
+    std::uint8_t unk[0x130];
+};
+static_assert(offsetof(Class_0x6B8Settings, unk) == 0x20, "Class_0x6B8Settings::unk");
+static_assert(sizeof(Class_0x6B8Settings) == 0x150, "Class_0x6B8Settings size");
+
+/// Class 0x6B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0xDA.
+struct Class_0x6B9Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x6B9;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x2C.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x6B9Settings, unk) == 0x1C, "Class_0x6B9Settings::unk");
+static_assert(sizeof(Class_0x6B9Settings) == 0x2C, "Class_0x6B9Settings size");
+
+/// Class 0x6BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x6BASettings {
+    static constexpr std::uint32_t kClassNumber = 0x6BA;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x6BASettings, unk) == 0x0, "Class_0x6BASettings::unk");
+static_assert(sizeof(Class_0x6BASettings) == 0x30, "Class_0x6BASettings size");
+
+/// Class 0x6BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x6BBSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6BB;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x6BBSettings) == 0x1C, "Class_0x6BBSettings size");
+
+/// Class 0x6BC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x6BCSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6BC;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x6BCSettings, unk) == 0x0, "Class_0x6BCSettings::unk");
+static_assert(sizeof(Class_0x6BCSettings) == 0x28, "Class_0x6BCSettings size");
 
 /// Class 0x6BD "blob_spawner", parent 0x47.
 struct BlobSpawnerSettings : MobyBaseUpdateSettings {
@@ -7084,6 +19834,25 @@ struct BlobSpawnerSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(BlobSpawnerSettings, unk_0x50C) == 0x50C, "BlobSpawnerSettings::unk_0x50C");
 static_assert(offsetof(BlobSpawnerSettings, unk_0x510) == 0x510, "BlobSpawnerSettings::unk_0x510");
 static_assert(sizeof(BlobSpawnerSettings) == 0x514, "BlobSpawnerSettings size");
+
+/// Class 0x6BE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x6B0.
+struct Class_0x6BESettings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6BE;
+    using Parent = Class_0x6B0Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x6BESettings, unk) == 0x20, "Class_0x6BESettings::unk");
+static_assert(sizeof(Class_0x6BESettings) == 0x30, "Class_0x6BESettings size");
+
+/// Class 0x6BF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x6B0.
+struct Class_0x6BFSettings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6BF;
+    using Parent = Class_0x6B0Settings;
+
+};
+static_assert(sizeof(Class_0x6BFSettings) == 0x20, "Class_0x6BFSettings size");
 
 /// Class 0x6C0 (unnamed in the .fields), parent 0x47.
 struct Class_0x6C0Settings : MobyBaseUpdateSettings {
@@ -7103,6 +19872,69 @@ static_assert(offsetof(Class_0x6C0Settings, vector) == 0x80, "Class_0x6C0Setting
 static_assert(offsetof(Class_0x6C0Settings, damage) == 0x94, "Class_0x6C0Settings::damage");
 static_assert(sizeof(Class_0x6C0Settings) == 0x98, "Class_0x6C0Settings size");
 
+/// Class 0x6C1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x6C1Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C1;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6C1Settings, unk) == 0x1C, "Class_0x6C1Settings::unk");
+static_assert(sizeof(Class_0x6C1Settings) == 0x20, "Class_0x6C1Settings size");
+
+/// Class 0x6C2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x6C2Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C2;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x6C2Settings, unk) == 0x1C, "Class_0x6C2Settings::unk");
+static_assert(sizeof(Class_0x6C2Settings) == 0x50, "Class_0x6C2Settings size");
+
+/// Class 0x6C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x6C3Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C3;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x6C3Settings, unk) == 0x1C, "Class_0x6C3Settings::unk");
+static_assert(sizeof(Class_0x6C3Settings) == 0x40, "Class_0x6C3Settings size");
+
+/// Class 0x6C4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x6C4Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C4;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6C4Settings, unk) == 0x1C, "Class_0x6C4Settings::unk");
+static_assert(sizeof(Class_0x6C4Settings) == 0x20, "Class_0x6C4Settings size");
+
+/// Class 0x6C5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x6C5Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C5;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x6C5Settings) == 0x1C, "Class_0x6C5Settings size");
+
+/// Class 0x6C6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x6C6Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C6;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x6C6Settings, unk) == 0x1C, "Class_0x6C6Settings::unk");
+static_assert(sizeof(Class_0x6C6Settings) == 0x30, "Class_0x6C6Settings size");
+
 /// Class 0x6C7 "subcon_mini_qwark", parent 0x181.
 struct SubconMiniQwarkSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6C7;
@@ -7110,6 +19942,28 @@ struct SubconMiniQwarkSettings : EnemyBaseSettings {
 
 };
 static_assert(sizeof(SubconMiniQwarkSettings) == 0x920, "SubconMiniQwarkSettings size");
+
+/// Class 0x6C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x6C8Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6C8;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x6C8Settings, unk) == 0x1C, "Class_0x6C8Settings::unk");
+static_assert(sizeof(Class_0x6C8Settings) == 0x30, "Class_0x6C8Settings size");
+
+/// Class 0x6C9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6C9Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6C9;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6C9Settings, unk) == 0xE4, "Class_0x6C9Settings::unk");
+static_assert(sizeof(Class_0x6C9Settings) == 0x100, "Class_0x6C9Settings size");
 
 /// Class 0x6CA "clueallyjumpspot", parent 0x11D.
 struct ClueAllyJumpspotSettings : ClueBaseSettings {
@@ -7121,6 +19975,28 @@ struct ClueAllyJumpspotSettings : ClueBaseSettings {
 };
 static_assert(offsetof(ClueAllyJumpspotSettings, unk_0x14) == 0x14, "ClueAllyJumpspotSettings::unk_0x14");
 static_assert(sizeof(ClueAllyJumpspotSettings) == 0x18, "ClueAllyJumpspotSettings size");
+
+/// Class 0x6CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x205.
+struct Class_0x6CBSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6CB;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x6CBSettings, unk) == 0x1C, "Class_0x6CBSettings::unk");
+static_assert(sizeof(Class_0x6CBSettings) == 0x24, "Class_0x6CBSettings size");
+
+/// Class 0x6CC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x208.
+struct Class_0x6CCSettings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6CC;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0x90.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x6CCSettings, unk) == 0x70, "Class_0x6CCSettings::unk");
+static_assert(sizeof(Class_0x6CCSettings) == 0x90, "Class_0x6CCSettings size");
 
 /// Class 0x6CD "nefarious_large_trooper", parent 0x181.
 struct NefariousLargeTrooperSettings : EnemyBaseSettings {
@@ -7180,6 +20056,17 @@ struct FongoidStaffPanelSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(FongoidStaffPanelSettings) == 0x5C, "FongoidStaffPanelSettings size");
 
+/// Class 0x6CF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x35C.
+struct Class_0x6CFSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6CF;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x80.
+    std::uint8_t unk[0x68];
+};
+static_assert(offsetof(Class_0x6CFSettings, unk) == 0x18, "Class_0x6CFSettings::unk");
+static_assert(sizeof(Class_0x6CFSettings) == 0x80, "Class_0x6CFSettings size");
+
 /// Class 0x6D0 "stellar_leviathan", parent 0x181.
 struct StellarLeviathanSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D0;
@@ -7195,6 +20082,33 @@ struct StellarLeviathanSettings : EnemyBaseSettings {
 static_assert(offsetof(StellarLeviathanSettings, vector) == 0xA80, "StellarLeviathanSettings::vector");
 static_assert(offsetof(StellarLeviathanSettings, unk_0xA90) == 0xA90, "StellarLeviathanSettings::unk_0xA90");
 static_assert(sizeof(StellarLeviathanSettings) == 0xA94, "StellarLeviathanSettings size");
+
+/// Class 0x6D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x6D1Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6D1;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x6D1Settings) == 0x1C, "Class_0x6D1Settings size");
+
+/// Class 0x6D2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x40E.
+struct Class_0x6D2Settings : Class_0x40ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6D2;
+    using Parent = Class_0x40ESettings;
+
+};
+static_assert(sizeof(Class_0x6D2Settings) == 0x40, "Class_0x6D2Settings size");
+
+/// Class 0x6D3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x4.
+struct Class_0x6D3Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6D3;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x1C.
+    std::uint8_t unk[0x1B];
+};
+static_assert(offsetof(Class_0x6D3Settings, unk) == 0x1, "Class_0x6D3Settings::unk");
+static_assert(sizeof(Class_0x6D3Settings) == 0x1C, "Class_0x6D3Settings size");
 
 /// Class 0x6D4 "timed floating platform", parent 0x47.
 struct TimedFloatingPlatformSettings : MobyBaseUpdateSettings {
@@ -7215,6 +20129,16 @@ struct SoakerRefillTankSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(SoakerRefillTankSettings) == 0x5C, "SoakerRefillTankSettings size");
+
+/// Class 0x6D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x6D6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6D6;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6D6Settings, unk) == 0x0, "Class_0x6D6Settings::unk");
+static_assert(sizeof(Class_0x6D6Settings) == 0x4, "Class_0x6D6Settings size");
 
 /// Class 0x6D7 "vacuum pad / transport tube", parent 0x47.
 struct VacuumPadTransportTubeSettings : MobyBaseUpdateSettings {
@@ -7276,6 +20200,39 @@ static_assert(offsetof(VacuumPadTransportTubeSettings, camera) == 0x60, "VacuumP
 static_assert(offsetof(VacuumPadTransportTubeSettings, prompt) == 0x68, "VacuumPadTransportTubeSettings::prompt");
 static_assert(sizeof(VacuumPadTransportTubeSettings) == 0x100, "VacuumPadTransportTubeSettings size");
 
+/// Class 0x6D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6D8Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6D8;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6D8Settings, unk) == 0xE4, "Class_0x6D8Settings::unk");
+static_assert(sizeof(Class_0x6D8Settings) == 0x100, "Class_0x6D8Settings size");
+
+/// Class 0x6D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x35C.
+struct Class_0x6D9Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6D9;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x70.
+    std::uint8_t unk[0x58];
+};
+static_assert(offsetof(Class_0x6D9Settings, unk) == 0x18, "Class_0x6D9Settings::unk");
+static_assert(sizeof(Class_0x6D9Settings) == 0x70, "Class_0x6D9Settings size");
+
+/// Class 0x6DA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xDA.
+struct Class_0x6DASettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x6DA;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x6DASettings, unk) == 0x1C, "Class_0x6DASettings::unk");
+static_assert(sizeof(Class_0x6DASettings) == 0x60, "Class_0x6DASettings size");
+
 /// Class 0x6DC "zolar_bridge_chunks", parent 0x47.
 struct ZolarBridgeChunksSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6DC;
@@ -7283,6 +20240,28 @@ struct ZolarBridgeChunksSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(ZolarBridgeChunksSettings) == 0x5C, "ZolarBridgeChunksSettings size");
+
+/// Class 0x6DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0xCF.
+struct Class_0x6DDSettings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6DD;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x14.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6DDSettings, unk) == 0x10, "Class_0x6DDSettings::unk");
+static_assert(sizeof(Class_0x6DDSettings) == 0x14, "Class_0x6DDSettings size");
+
+/// Class 0x6DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x521.
+struct Class_0x6DFSettings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6DF;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xE0.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6DFSettings, unk) == 0xC4, "Class_0x6DFSettings::unk");
+static_assert(sizeof(Class_0x6DFSettings) == 0xE0, "Class_0x6DFSettings size");
 
 /// Class 0x6E0 "nefarious_dropship", parent 0x181.
 struct NefariousDropshipSettings : EnemyBaseSettings {
@@ -7302,6 +20281,16 @@ static_assert(offsetof(NefariousDropshipSettings, actions) == 0x1218, "Nefarious
 static_assert(offsetof(NefariousDropshipSettings, actionCount) == 0x121C, "NefariousDropshipSettings::actionCount");
 static_assert(offsetof(NefariousDropshipSettings, actionList) == 0x1220, "NefariousDropshipSettings::actionList");
 static_assert(sizeof(NefariousDropshipSettings) == 0x1224, "NefariousDropshipSettings size");
+
+/// Class 0x6E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x6E1Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6E1;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6E1Settings, unk) == 0x0, "Class_0x6E1Settings::unk");
+static_assert(sizeof(Class_0x6E1Settings) == 0x1C, "Class_0x6E1Settings size");
 
 /// Class 0x6E3 "SpaceAsteroidField", parent 0xCF.
 struct SpaceAsteroidFieldSettings : ControllerBaseUpdateSettings {
@@ -7380,6 +20369,46 @@ static_assert(offsetof(HbsBossSettings, unk_0xBF4) == 0xBF4, "HbsBossSettings::u
 static_assert(offsetof(HbsBossSettings, unk_0xBF8) == 0xBF8, "HbsBossSettings::unk_0xBF8");
 static_assert(sizeof(HbsBossSettings) == 0xBFC, "HbsBossSettings size");
 
+/// Class 0x6E9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x207.
+struct Class_0x6E9Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6E9;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x38.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6E9Settings, unk) == 0x1C, "Class_0x6E9Settings::unk");
+static_assert(sizeof(Class_0x6E9Settings) == 0x38, "Class_0x6E9Settings size");
+
+/// Class 0x6EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x6EASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6EA;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x6EASettings, unk) == 0x1C, "Class_0x6EASettings::unk");
+static_assert(sizeof(Class_0x6EASettings) == 0x20, "Class_0x6EASettings size");
+
+/// Class 0x6EB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x6EBSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6EB;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x6EBSettings) == 0x1C, "Class_0x6EBSettings size");
+
+/// Class 0x6EC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x6ECSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6EC;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x6ECSettings, unk) == 0x0, "Class_0x6ECSettings::unk");
+static_assert(sizeof(Class_0x6ECSettings) == 0x8, "Class_0x6ECSettings size");
+
 /// Class 0x6ED "galacton_first", parent 0x181.
 struct GalactonFirstSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6ED;
@@ -7406,6 +20435,94 @@ static_assert(offsetof(GalactonFirstSettings, timer1) == 0xD5C, "GalactonFirstSe
 static_assert(offsetof(GalactonFirstSettings, timer2) == 0xD64, "GalactonFirstSettings::timer2");
 static_assert(sizeof(GalactonFirstSettings) == 0xD68, "GalactonFirstSettings size");
 
+/// Class 0x6EE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x6EESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6EE;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x6EESettings, unk) == 0x1C, "Class_0x6EESettings::unk");
+static_assert(sizeof(Class_0x6EESettings) == 0x50, "Class_0x6EESettings size");
+
+/// Class 0x6EF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x6EE.
+struct Class_0x6EFSettings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6EF;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x6EFSettings, unk) == 0x50, "Class_0x6EFSettings::unk");
+static_assert(sizeof(Class_0x6EFSettings) == 0x60, "Class_0x6EFSettings size");
+
+/// Class 0x6F0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x148.
+struct Class_0x6F0Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6F0;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x110.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x6F0Settings, unk) == 0x9C, "Class_0x6F0Settings::unk");
+static_assert(sizeof(Class_0x6F0Settings) == 0x110, "Class_0x6F0Settings size");
+
+/// Class 0x6F1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6F1Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F1;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6F1Settings, unk) == 0xE4, "Class_0x6F1Settings::unk");
+static_assert(sizeof(Class_0x6F1Settings) == 0x100, "Class_0x6F1Settings size");
+
+/// Class 0x6F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x6EE.
+struct Class_0x6F2Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F2;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x6F2Settings, unk) == 0x50, "Class_0x6F2Settings::unk");
+static_assert(sizeof(Class_0x6F2Settings) == 0x60, "Class_0x6F2Settings size");
+
+/// Class 0x6F3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x6EE.
+struct Class_0x6F3Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F3;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x80.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x6F3Settings, unk) == 0x50, "Class_0x6F3Settings::unk");
+static_assert(sizeof(Class_0x6F3Settings) == 0x80, "Class_0x6F3Settings size");
+
+/// Class 0x6F4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x6EE.
+struct Class_0x6F4Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F4;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0xC0.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x6F4Settings, unk) == 0x50, "Class_0x6F4Settings::unk");
+static_assert(sizeof(Class_0x6F4Settings) == 0xC0, "Class_0x6F4Settings size");
+
+/// Class 0x6F5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x6EE.
+struct Class_0x6F5Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F5;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x80.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x6F5Settings, unk) == 0x50, "Class_0x6F5Settings::unk");
+static_assert(sizeof(Class_0x6F5Settings) == 0x80, "Class_0x6F5Settings size");
+
 /// Class 0x6F6 (unnamed in the .fields), parent 0x148.
 struct Class_0x6F6Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x6F6;
@@ -7419,6 +20536,38 @@ struct Class_0x6F6Settings : Class_0x148Settings {
 static_assert(offsetof(Class_0x6F6Settings, vector) == 0xC0, "Class_0x6F6Settings::vector");
 static_assert(sizeof(Class_0x6F6Settings) == 0xD0, "Class_0x6F6Settings size");
 
+/// Class 0x6F7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x120 and parent from the class table, parent 0x148.
+struct Class_0x6F7Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6F7;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x120.
+    std::uint8_t unk[0x84];
+};
+static_assert(offsetof(Class_0x6F7Settings, unk) == 0x9C, "Class_0x6F7Settings::unk");
+static_assert(sizeof(Class_0x6F7Settings) == 0x120, "Class_0x6F7Settings size");
+
+/// Class 0x6F8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1F0 and parent from the class table, parent 0x6EE.
+struct Class_0x6F8Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6F8;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x1F0.
+    std::uint8_t unk[0x1A0];
+};
+static_assert(offsetof(Class_0x6F8Settings, unk) == 0x50, "Class_0x6F8Settings::unk");
+static_assert(sizeof(Class_0x6F8Settings) == 0x1F0, "Class_0x6F8Settings size");
+
+/// Class 0x6F9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x6F9Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6F9;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x6F9Settings, unk) == 0x0, "Class_0x6F9Settings::unk");
+static_assert(sizeof(Class_0x6F9Settings) == 0x14, "Class_0x6F9Settings size");
+
 /// Class 0x6FC "versa bolt", parent 0x47.
 struct VersaBoltSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6FC;
@@ -7426,6 +20575,89 @@ struct VersaBoltSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(VersaBoltSettings) == 0x5C, "VersaBoltSettings size");
+
+/// Class 0x6FD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x6FDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x6FD;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x6FDSettings, unk) == 0x0, "Class_0x6FDSettings::unk");
+static_assert(sizeof(Class_0x6FDSettings) == 0xC, "Class_0x6FDSettings size");
+
+/// Class 0x6FE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x6FESettings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x6FE;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x6FESettings, unk) == 0xE4, "Class_0x6FESettings::unk");
+static_assert(sizeof(Class_0x6FESettings) == 0x100, "Class_0x6FESettings size");
+
+/// Class 0x6FF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x6FFSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x6FF;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x6FFSettings) == 0x1C, "Class_0x6FFSettings size");
+
+/// Class 0x700, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x208.
+struct Class_0x700Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x700;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xB0.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x700Settings, unk) == 0x70, "Class_0x700Settings::unk");
+static_assert(sizeof(Class_0x700Settings) == 0xB0, "Class_0x700Settings size");
+
+/// Class 0x701, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x689.
+struct Class_0x701Settings : Class_0x689Settings {
+    static constexpr std::uint32_t kClassNumber = 0x701;
+    using Parent = Class_0x689Settings;
+
+};
+static_assert(sizeof(Class_0x701Settings) == 0x18, "Class_0x701Settings size");
+
+/// Class 0x702, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x684.
+struct Class_0x702Settings : Class_0x684Settings {
+    static constexpr std::uint32_t kClassNumber = 0x702;
+    using Parent = Class_0x684Settings;
+
+};
+static_assert(sizeof(Class_0x702Settings) == 0x18, "Class_0x702Settings size");
+
+/// Class 0x703, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x11D.
+struct Class_0x703Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x703;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x34.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x703Settings, unk) == 0x14, "Class_0x703Settings::unk");
+static_assert(sizeof(Class_0x703Settings) == 0x34, "Class_0x703Settings size");
+
+/// Class 0x704, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x704Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x704;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x704Settings) == 0x14, "Class_0x704Settings size");
+
+/// Class 0x705, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x920 and parent from the class table, parent 0x181.
+struct Class_0x705Settings : EnemyBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x705;
+    using Parent = EnemyBaseSettings;
+
+};
+static_assert(sizeof(Class_0x705Settings) == 0x920, "Class_0x705Settings size");
 
 /// Class 0x706 "armor pad", parent 0x47.
 struct ArmorPadSettings : MobyBaseUpdateSettings {
@@ -7435,6 +20667,17 @@ struct ArmorPadSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(ArmorPadSettings) == 0x5C, "ArmorPadSettings size");
 
+/// Class 0x707, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x707Settings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x707;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x707Settings, unk) == 0xE8, "Class_0x707Settings::unk");
+static_assert(sizeof(Class_0x707Settings) == 0x100, "Class_0x707Settings size");
+
 /// Class 0x708 "tb_gc_ringa", parent 0x54D.
 struct TbGCRingASettings : PlatformRotatingSettings {
     static constexpr std::uint32_t kClassNumber = 0x708;
@@ -7442,6 +20685,28 @@ struct TbGCRingASettings : PlatformRotatingSettings {
 
 };
 static_assert(sizeof(TbGCRingASettings) == 0x128, "TbGCRingASettings size");
+
+/// Class 0x709, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x160 and parent from the class table, parent 0x201.
+struct Class_0x709Settings : PlatformBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x709;
+    using Parent = PlatformBaseSettings;
+
+    /// Not understood yet: bytes 0x120 to 0x160.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x709Settings, unk) == 0x120, "Class_0x709Settings::unk");
+static_assert(sizeof(Class_0x709Settings) == 0x160, "Class_0x709Settings size");
+
+/// Class 0x70B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x263.
+struct Class_0x70BSettings : Class_0x263Settings {
+    static constexpr std::uint32_t kClassNumber = 0x70B;
+    using Parent = Class_0x263Settings;
+
+    /// Not understood yet: bytes 0x584 to 0x5C0.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x70BSettings, unk) == 0x584, "Class_0x70BSettings::unk");
+static_assert(sizeof(Class_0x70BSettings) == 0x5C0, "Class_0x70BSettings size");
 
 /// Class 0x70D "axiom_cargo", parent 0x47.
 struct AxiomCargoSettings : MobyBaseUpdateSettings {
@@ -7458,6 +20723,17 @@ static_assert(offsetof(AxiomCargoSettings, unk_0x60) == 0x60, "AxiomCargoSetting
 static_assert(offsetof(AxiomCargoSettings, unk_0x64) == 0x64, "AxiomCargoSettings::unk_0x64");
 static_assert(sizeof(AxiomCargoSettings) == 0x68, "AxiomCargoSettings size");
 
+/// Class 0x70E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x70ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x70E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x70ESettings, unk) == 0x5C, "Class_0x70ESettings::unk");
+static_assert(sizeof(Class_0x70ESettings) == 0x60, "Class_0x70ESettings size");
+
 /// Class 0x70F (unnamed in the .fields), parent 0x47.
 struct Class_0x70FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70F;
@@ -7470,6 +20746,37 @@ struct Class_0x70FSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x70FSettings, timer) == 0x120, "Class_0x70FSettings::timer");
 static_assert(sizeof(Class_0x70FSettings) == 0x124, "Class_0x70FSettings size");
+
+/// Class 0x710, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, no parent.
+struct Class_0x710Settings {
+    static constexpr std::uint32_t kClassNumber = 0x710;
+
+    /// Not understood yet: bytes 0x0 to 0x44.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x710Settings, unk) == 0x0, "Class_0x710Settings::unk");
+static_assert(sizeof(Class_0x710Settings) == 0x44, "Class_0x710Settings size");
+
+/// Class 0x711, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, parent 0x35C.
+struct Class_0x711Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x711;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0xC0.
+    std::uint8_t unk[0xA8];
+};
+static_assert(offsetof(Class_0x711Settings, unk) == 0x18, "Class_0x711Settings::unk");
+static_assert(sizeof(Class_0x711Settings) == 0xC0, "Class_0x711Settings size");
+
+/// Class 0x712, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x712Settings {
+    static constexpr std::uint32_t kClassNumber = 0x712;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x712Settings, unk) == 0x0, "Class_0x712Settings::unk");
+static_assert(sizeof(Class_0x712Settings) == 0x28, "Class_0x712Settings size");
 
 /// Class 0x713 "zapper", parent 0xCF.
 struct ZapperSettings : ControllerBaseUpdateSettings {
@@ -7523,6 +20830,17 @@ static_assert(offsetof(SpaceAttackControllerSettings, bomberChance) == 0x54, "Sp
 static_assert(offsetof(SpaceAttackControllerSettings, bombersPerWaveMaximum) == 0x58, "SpaceAttackControllerSettings::bombersPerWaveMaximum");
 static_assert(sizeof(SpaceAttackControllerSettings) == 0x5C, "SpaceAttackControllerSettings size");
 
+/// Class 0x715, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0xDA.
+struct Class_0x715Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x715;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xD0.
+    std::uint8_t unk[0xB4];
+};
+static_assert(offsetof(Class_0x715Settings, unk) == 0x1C, "Class_0x715Settings::unk");
+static_assert(sizeof(Class_0x715Settings) == 0xD0, "Class_0x715Settings size");
+
 /// Class 0x719 "custom weapon part pickup", parent 0xD8.
 struct CustomWeaponPartPickupSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x719;
@@ -7548,6 +20866,25 @@ struct RotatingMagbootLaserEmittersSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(RotatingMagbootLaserEmittersSettings, unk_0x60) == 0x60, "RotatingMagbootLaserEmittersSettings::unk_0x60");
 static_assert(sizeof(RotatingMagbootLaserEmittersSettings) == 0x64, "RotatingMagbootLaserEmittersSettings size");
 
+/// Class 0x71E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x70B.
+struct Class_0x71ESettings : Class_0x70BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x71E;
+    using Parent = Class_0x70BSettings;
+
+};
+static_assert(sizeof(Class_0x71ESettings) == 0x5C0, "Class_0x71ESettings size");
+
+/// Class 0x71F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x410 and parent from the class table, parent 0x665.
+struct Class_0x71FSettings : WinchCrankSettings {
+    static constexpr std::uint32_t kClassNumber = 0x71F;
+    using Parent = WinchCrankSettings;
+
+    /// Not understood yet: bytes 0x3CC to 0x410.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x71FSettings, unk) == 0x3CC, "Class_0x71FSettings::unk");
+static_assert(sizeof(Class_0x71FSettings) == 0x410, "Class_0x71FSettings size");
+
 /// Class 0x720 "sr_great_clock_elevator_standard", parent 0x26E.
 struct SrGreatClockElevatorStandardSettings : SimpleElevatorSettings {
     static constexpr std::uint32_t kClassNumber = 0x720;
@@ -7559,6 +20896,17 @@ struct SrGreatClockElevatorStandardSettings : SimpleElevatorSettings {
 };
 static_assert(offsetof(SrGreatClockElevatorStandardSettings, unk_0x184) == 0x184, "SrGreatClockElevatorStandardSettings::unk_0x184");
 static_assert(sizeof(SrGreatClockElevatorStandardSettings) == 0x188, "SrGreatClockElevatorStandardSettings size");
+
+/// Class 0x721, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xBC and parent from the class table, parent 0xDA.
+struct Class_0x721Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x721;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xBC.
+    std::uint8_t unk[0xA0];
+};
+static_assert(offsetof(Class_0x721Settings, unk) == 0x1C, "Class_0x721Settings::unk");
+static_assert(sizeof(Class_0x721Settings) == 0xBC, "Class_0x721Settings size");
 
 /// Class 0x722 (unnamed in the .fields), parent 0xCF.
 struct Class_0x722Settings : ControllerBaseUpdateSettings {
@@ -7572,6 +20920,77 @@ struct Class_0x722Settings : ControllerBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x722Settings, timer) == 0xA4C, "Class_0x722Settings::timer");
 static_assert(sizeof(Class_0x722Settings) == 0xA50, "Class_0x722Settings size");
+
+/// Class 0x723, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x70B.
+struct Class_0x723Settings : Class_0x70BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x723;
+    using Parent = Class_0x70BSettings;
+
+};
+static_assert(sizeof(Class_0x723Settings) == 0x5C0, "Class_0x723Settings size");
+
+/// Class 0x724, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, parent 0x4.
+struct Class_0x724Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x724;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xC.
+    std::uint8_t unk[0xB];
+};
+static_assert(offsetof(Class_0x724Settings, unk) == 0x1, "Class_0x724Settings::unk");
+static_assert(sizeof(Class_0x724Settings) == 0xC, "Class_0x724Settings size");
+
+/// Class 0x725, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x257.
+struct Class_0x725Settings : Class_0x257Settings {
+    static constexpr std::uint32_t kClassNumber = 0x725;
+    using Parent = Class_0x257Settings;
+
+    /// Not understood yet: bytes 0x8 to 0x80.
+    std::uint8_t unk[0x78];
+};
+static_assert(offsetof(Class_0x725Settings, unk) == 0x8, "Class_0x725Settings::unk");
+static_assert(sizeof(Class_0x725Settings) == 0x80, "Class_0x725Settings size");
+
+/// Class 0x726, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x726Settings {
+    static constexpr std::uint32_t kClassNumber = 0x726;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x726Settings, unk) == 0x0, "Class_0x726Settings::unk");
+static_assert(sizeof(Class_0x726Settings) == 0x20, "Class_0x726Settings size");
+
+/// Class 0x727, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x10 and parent from the class table, no parent.
+struct Class_0x727Settings {
+    static constexpr std::uint32_t kClassNumber = 0x727;
+
+    /// Not understood yet: bytes 0x0 to 0x10.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x727Settings, unk) == 0x0, "Class_0x727Settings::unk");
+static_assert(sizeof(Class_0x727Settings) == 0x10, "Class_0x727Settings size");
+
+/// Class 0x728, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x728Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x728;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x728Settings, unk) == 0x5C, "Class_0x728Settings::unk");
+static_assert(sizeof(Class_0x728Settings) == 0x60, "Class_0x728Settings size");
+
+/// Class 0x72A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, no parent.
+struct Class_0x72ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x72A;
+
+    /// Not understood yet: bytes 0x0 to 0x24.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x72ASettings, unk) == 0x0, "Class_0x72ASettings::unk");
+static_assert(sizeof(Class_0x72ASettings) == 0x24, "Class_0x72ASettings size");
 
 /// Class 0x72B "poison_fog", parent 0xCF.
 struct PoisonFogSettings : ControllerBaseUpdateSettings {
@@ -7601,6 +21020,27 @@ static_assert(offsetof(LandingPadBeamSettings, takeOffVolume) == 0x80, "LandingP
 static_assert(offsetof(LandingPadBeamSettings, respawnVolume) == 0x84, "LandingPadBeamSettings::respawnVolume");
 static_assert(sizeof(LandingPadBeamSettings) == 0x88, "LandingPadBeamSettings size");
 
+/// Class 0x72D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0xCF.
+struct Class_0x72DSettings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x72D;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x28.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x72DSettings, unk) == 0x10, "Class_0x72DSettings::unk");
+static_assert(sizeof(Class_0x72DSettings) == 0x28, "Class_0x72DSettings size");
+
+/// Class 0x72F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x72FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x72F;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x72FSettings, unk) == 0x0, "Class_0x72FSettings::unk");
+static_assert(sizeof(Class_0x72FSettings) == 0x20, "Class_0x72FSettings size");
+
 /// Class 0x730 "a_target", parent 0x11D.
 struct ATargetSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x730;
@@ -7609,6 +21049,81 @@ struct ATargetSettings : ClueBaseSettings {
 };
 static_assert(sizeof(ATargetSettings) == 0x14, "ATargetSettings size");
 
+/// Class 0x731, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x207.
+struct Class_0x731Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x731;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x731Settings, unk) == 0x1C, "Class_0x731Settings::unk");
+static_assert(sizeof(Class_0x731Settings) == 0x70, "Class_0x731Settings size");
+
+/// Class 0x732, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x207.
+struct Class_0x732Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x732;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x732Settings, unk) == 0x1C, "Class_0x732Settings::unk");
+static_assert(sizeof(Class_0x732Settings) == 0x70, "Class_0x732Settings size");
+
+/// Class 0x733, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x733Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x733;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x733Settings) == 0x14, "Class_0x733Settings size");
+
+/// Class 0x734, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x5C2.
+struct Class_0x734Settings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x734;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x734Settings, unk) == 0x20, "Class_0x734Settings::unk");
+static_assert(sizeof(Class_0x734Settings) == 0x34, "Class_0x734Settings size");
+
+/// Class 0x735, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x735Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x735;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x735Settings) == 0xB0, "Class_0x735Settings size");
+
+/// Class 0x736, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x736Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x736;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x736Settings) == 0xB0, "Class_0x736Settings size");
+
+/// Class 0x737, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x737Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x737;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x737Settings) == 0xB0, "Class_0x737Settings size");
+
+/// Class 0x738, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x738Settings {
+    static constexpr std::uint32_t kClassNumber = 0x738;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x738Settings, unk) == 0x0, "Class_0x738Settings::unk");
+static_assert(sizeof(Class_0x738Settings) == 0x40, "Class_0x738Settings size");
+
 /// Class 0x739 "occular_scanner", parent 0x47.
 struct OccularScannerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x739;
@@ -7616,6 +21131,17 @@ struct OccularScannerSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(OccularScannerSettings) == 0x5C, "OccularScannerSettings size");
+
+/// Class 0x73A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0xCF.
+struct Class_0x73ASettings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x73A;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x14.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x73ASettings, unk) == 0x10, "Class_0x73ASettings::unk");
+static_assert(sizeof(Class_0x73ASettings) == 0x14, "Class_0x73ASettings size");
 
 /// Class 0x73B "electric_arc_master", parent 0xCF.
 struct ElectricArcMasterSettings : ControllerBaseUpdateSettings {
@@ -7648,6 +21174,16 @@ static_assert(offsetof(ElectricArcMasterSettings, unk_0x3C) == 0x3C, "ElectricAr
 static_assert(offsetof(ElectricArcMasterSettings, unk_0x40) == 0x40, "ElectricArcMasterSettings::unk_0x40");
 static_assert(sizeof(ElectricArcMasterSettings) == 0x44, "ElectricArcMasterSettings size");
 
+/// Class 0x73C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x73CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x73C;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x73CSettings, unk) == 0x0, "Class_0x73CSettings::unk");
+static_assert(sizeof(Class_0x73CSettings) == 0x28, "Class_0x73CSettings size");
+
 /// Class 0x73D "water_tower_a", parent 0x56A.
 struct WaterTowerASettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x73D;
@@ -7656,23 +21192,16 @@ struct WaterTowerASettings : BreakableSettings {
 };
 static_assert(sizeof(WaterTowerASettings) == 0x238, "WaterTowerASettings size");
 
-/// Class 0x74B (unnamed in the .fields), parent 0x148.
-struct Class_0x74BSettings : Class_0x148Settings {
-    static constexpr std::uint32_t kClassNumber = 0x74B;
-    using Parent = Class_0x148Settings;
+/// Class 0x73E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x207.
+struct Class_0x73ESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x73E;
+    using Parent = Class_0x207Settings;
 
-    std::uint8_t _pad_0x9C[0x24];
-    /// A vector it works with.
-    /// Offset 0xC0, component(0x10) "Vector".
-    std::uint8_t vector[0x10];
-    std::uint8_t _pad_0xD0[0x40];
-    /// Counts down to zero.
-    /// Offset 0x110, float "Timer"; written by the game (runtime).
-    Luna::ReadOnly<float> timer;
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
 };
-static_assert(offsetof(Class_0x74BSettings, vector) == 0xC0, "Class_0x74BSettings::vector");
-static_assert(offsetof(Class_0x74BSettings, timer) == 0x110, "Class_0x74BSettings::timer");
-static_assert(sizeof(Class_0x74BSettings) == 0x114, "Class_0x74BSettings size");
+static_assert(offsetof(Class_0x73ESettings, unk) == 0x1C, "Class_0x73ESettings::unk");
+static_assert(sizeof(Class_0x73ESettings) == 0x60, "Class_0x73ESettings size");
 
 /// Class 0x73F (unnamed in the .fields), parent 0x74B.
 struct Class_0x73FSettings : Class_0x74BSettings {
@@ -7705,6 +21234,26 @@ struct KbGcPowerCordStraightMSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(KbGcPowerCordStraightMSettings, unk_0x5C) == 0x5C, "KbGcPowerCordStraightMSettings::unk_0x5C");
 static_assert(sizeof(KbGcPowerCordStraightMSettings) == 0x60, "KbGcPowerCordStraightMSettings size");
+
+/// Class 0x742, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, no parent.
+struct Class_0x742Settings {
+    static constexpr std::uint32_t kClassNumber = 0x742;
+
+    /// Not understood yet: bytes 0x0 to 0x1C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x742Settings, unk) == 0x0, "Class_0x742Settings::unk");
+static_assert(sizeof(Class_0x742Settings) == 0x1C, "Class_0x742Settings size");
+
+/// Class 0x743, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x743Settings {
+    static constexpr std::uint32_t kClassNumber = 0x743;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x743Settings, unk) == 0x0, "Class_0x743Settings::unk");
+static_assert(sizeof(Class_0x743Settings) == 0x1, "Class_0x743Settings size");
 
 /// Class 0x744 "puzzle_fancydoor", parent 0x54A.
 struct PuzzleFancyDoorSettings : DoorAnimatedSettings {
@@ -7756,6 +21305,14 @@ struct Class_0x747Settings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x747Settings, vector) == 0x970, "Class_0x747Settings::vector");
 static_assert(sizeof(Class_0x747Settings) == 0x980, "Class_0x747Settings size");
 
+/// Class 0x748, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x6B0.
+struct Class_0x748Settings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x748;
+    using Parent = Class_0x6B0Settings;
+
+};
+static_assert(sizeof(Class_0x748Settings) == 0x20, "Class_0x748Settings size");
+
 /// Class 0x749 "boss_trooper", parent 0x181.
 struct BossTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x749;
@@ -7771,6 +21328,14 @@ struct BossTrooperSettings : EnemyBaseSettings {
 static_assert(offsetof(BossTrooperSettings, unk_0xBE8) == 0xBE8, "BossTrooperSettings::unk_0xBE8");
 static_assert(offsetof(BossTrooperSettings, unk_0xBF0) == 0xBF0, "BossTrooperSettings::unk_0xBF0");
 static_assert(sizeof(BossTrooperSettings) == 0xBF4, "BossTrooperSettings size");
+
+/// Class 0x74A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x698.
+struct Class_0x74ASettings : Class_0x698Settings {
+    static constexpr std::uint32_t kClassNumber = 0x74A;
+    using Parent = Class_0x698Settings;
+
+};
+static_assert(sizeof(Class_0x74ASettings) == 0x40, "Class_0x74ASettings size");
 
 /// Class 0x74C "tumbler_puzzle", parent 0x47.
 struct TumblerPuzzleSettings : MobyBaseUpdateSettings {
@@ -7802,6 +21367,35 @@ struct SwarmBlockSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(SwarmBlockSettings, factor) == 0x68, "SwarmBlockSettings::factor");
 static_assert(sizeof(SwarmBlockSettings) == 0x6C, "SwarmBlockSettings size");
 
+/// Class 0x74E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, no parent.
+struct Class_0x74ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x74E;
+
+    /// Not understood yet: bytes 0x0 to 0x14.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x74ESettings, unk) == 0x0, "Class_0x74ESettings::unk");
+static_assert(sizeof(Class_0x74ESettings) == 0x14, "Class_0x74ESettings size");
+
+/// Class 0x74F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x19F.
+struct Class_0x74FSettings : MonitorBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x74F;
+    using Parent = MonitorBaseSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x74FSettings, unk) == 0x5C, "Class_0x74FSettings::unk");
+static_assert(sizeof(Class_0x74FSettings) == 0x60, "Class_0x74FSettings size");
+
+/// Class 0x750, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x750Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x750;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x750Settings) == 0x1C, "Class_0x750Settings size");
+
 /// Class 0x751 (unnamed in the .fields), parent 0x47.
 struct Class_0x751Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x751;
@@ -7825,6 +21419,16 @@ static_assert(offsetof(Class_0x751Settings, vector2) == 0xA0, "Class_0x751Settin
 static_assert(offsetof(Class_0x751Settings, damage) == 0x110, "Class_0x751Settings::damage");
 static_assert(sizeof(Class_0x751Settings) == 0x114, "Class_0x751Settings size");
 
+/// Class 0x752, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, no parent.
+struct Class_0x752Settings {
+    static constexpr std::uint32_t kClassNumber = 0x752;
+
+    /// Not understood yet: bytes 0x0 to 0x40.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x752Settings, unk) == 0x0, "Class_0x752Settings::unk");
+static_assert(sizeof(Class_0x752Settings) == 0x40, "Class_0x752Settings size");
+
 /// Class 0x753 (unnamed in the .fields), parent 0x47.
 struct Class_0x753Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x753;
@@ -7838,6 +21442,33 @@ struct Class_0x753Settings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x753Settings, timer) == 0x84, "Class_0x753Settings::timer");
 static_assert(sizeof(Class_0x753Settings) == 0x88, "Class_0x753Settings size");
 
+/// Class 0x754, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x263.
+struct Class_0x754Settings : Class_0x263Settings {
+    static constexpr std::uint32_t kClassNumber = 0x754;
+    using Parent = Class_0x263Settings;
+
+    /// Not understood yet: bytes 0x584 to 0x5C0.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x754Settings, unk) == 0x584, "Class_0x754Settings::unk");
+static_assert(sizeof(Class_0x754Settings) == 0x5C0, "Class_0x754Settings size");
+
+/// Class 0x755, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x754.
+struct Class_0x755Settings : Class_0x754Settings {
+    static constexpr std::uint32_t kClassNumber = 0x755;
+    using Parent = Class_0x754Settings;
+
+};
+static_assert(sizeof(Class_0x755Settings) == 0x5C0, "Class_0x755Settings size");
+
+/// Class 0x756, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x754.
+struct Class_0x756Settings : Class_0x754Settings {
+    static constexpr std::uint32_t kClassNumber = 0x756;
+    using Parent = Class_0x754Settings;
+
+};
+static_assert(sizeof(Class_0x756Settings) == 0x5C0, "Class_0x756Settings size");
+
 /// Class 0x757 "DerelictShip", parent 0x238.
 struct DerelictShipSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x757;
@@ -7845,6 +21476,60 @@ struct DerelictShipSettings : SpaceObjectBaseSettings {
 
 };
 static_assert(sizeof(DerelictShipSettings) == 0x4B0, "DerelictShipSettings size");
+
+/// Class 0x758, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x758Settings {
+    static constexpr std::uint32_t kClassNumber = 0x758;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x758Settings, unk) == 0x0, "Class_0x758Settings::unk");
+static_assert(sizeof(Class_0x758Settings) == 0x30, "Class_0x758Settings size");
+
+/// Class 0x759, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x759Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x759;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x759Settings, unk) == 0x5C, "Class_0x759Settings::unk");
+static_assert(sizeof(Class_0x759Settings) == 0x68, "Class_0x759Settings size");
+
+/// Class 0x75A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x18B.
+struct Class_0x75ASettings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x75A;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x80.
+    std::uint8_t unk[0x68];
+};
+static_assert(offsetof(Class_0x75ASettings, unk) == 0x18, "Class_0x75ASettings::unk");
+static_assert(sizeof(Class_0x75ASettings) == 0x80, "Class_0x75ASettings size");
+
+/// Class 0x75B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, parent 0x4.
+struct Class_0x75BSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x75B;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x4.
+    std::uint8_t unk[0x3];
+};
+static_assert(offsetof(Class_0x75BSettings, unk) == 0x1, "Class_0x75BSettings::unk");
+static_assert(sizeof(Class_0x75BSettings) == 0x4, "Class_0x75BSettings size");
+
+/// Class 0x75C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x75CSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x75C;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x75CSettings, unk) == 0x1C, "Class_0x75CSettings::unk");
+static_assert(sizeof(Class_0x75CSettings) == 0x50, "Class_0x75CSettings size");
 
 /// Class 0x75D "SpaceAttackController (Agorian)", parent 0x714.
 struct SpaceAttackControllerAgorianSettings : SpaceAttackControllerSettings {
@@ -7921,6 +21606,16 @@ struct Class_0x760Settings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x760Settings, timer) == 0xD8, "Class_0x760Settings::timer");
 static_assert(sizeof(Class_0x760Settings) == 0xDC, "Class_0x760Settings size");
 
+/// Class 0x761, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x761Settings {
+    static constexpr std::uint32_t kClassNumber = 0x761;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x761Settings, unk) == 0x0, "Class_0x761Settings::unk");
+static_assert(sizeof(Class_0x761Settings) == 0x8, "Class_0x761Settings size");
+
 /// Class 0x762 "jn_axm_planter_breakable", parent 0x569.
 struct JnAxmPlanterBreakableSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x762;
@@ -7928,6 +21623,27 @@ struct JnAxmPlanterBreakableSettings : DamageableSettings {
 
 };
 static_assert(sizeof(JnAxmPlanterBreakableSettings) == 0x200, "JnAxmPlanterBreakableSettings size");
+
+/// Class 0x763, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2040 and parent from the class table, no parent.
+struct Class_0x763Settings {
+    static constexpr std::uint32_t kClassNumber = 0x763;
+
+    /// Not understood yet: bytes 0x0 to 0x2040.
+    std::uint8_t unk[0x2040];
+};
+static_assert(offsetof(Class_0x763Settings, unk) == 0x0, "Class_0x763Settings::unk");
+static_assert(sizeof(Class_0x763Settings) == 0x2040, "Class_0x763Settings size");
+
+/// Class 0x764, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x390 and parent from the class table, parent 0x42D.
+struct Class_0x764Settings : Class_0x42DSettings {
+    static constexpr std::uint32_t kClassNumber = 0x764;
+    using Parent = Class_0x42DSettings;
+
+    /// Not understood yet: bytes 0x370 to 0x390.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x764Settings, unk) == 0x370, "Class_0x764Settings::unk");
+static_assert(sizeof(Class_0x764Settings) == 0x390, "Class_0x764Settings size");
 
 /// Class 0x765 "Vorselon's ship", parent 0x47.
 struct VorselonsShipSettings : MobyBaseUpdateSettings {
@@ -7947,6 +21663,75 @@ static_assert(offsetof(VorselonsShipSettings, unk_0x80) == 0x80, "VorselonsShipS
 static_assert(offsetof(VorselonsShipSettings, innerVolume) == 0xD4, "VorselonsShipSettings::innerVolume");
 static_assert(offsetof(VorselonsShipSettings, outerVolume) == 0xD8, "VorselonsShipSettings::outerVolume");
 static_assert(sizeof(VorselonsShipSettings) == 0xDC, "VorselonsShipSettings size");
+
+/// Class 0x766, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x14 and parent from the class table, parent 0x11D.
+struct Class_0x766Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x766;
+    using Parent = ClueBaseSettings;
+
+};
+static_assert(sizeof(Class_0x766Settings) == 0x14, "Class_0x766Settings size");
+
+/// Class 0x767, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x767Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x767;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x767Settings) == 0x1C, "Class_0x767Settings size");
+
+/// Class 0x768, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x768Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x768;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x768Settings, unk) == 0xE4, "Class_0x768Settings::unk");
+static_assert(sizeof(Class_0x768Settings) == 0x100, "Class_0x768Settings size");
+
+/// Class 0x769, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0xDA.
+struct Class_0x769Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x769;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x769Settings, unk) == 0x1C, "Class_0x769Settings::unk");
+static_assert(sizeof(Class_0x769Settings) == 0x40, "Class_0x769Settings size");
+
+/// Class 0x76A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x76ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x76A;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x76ASettings, unk) == 0x0, "Class_0x76ASettings::unk");
+static_assert(sizeof(Class_0x76ASettings) == 0xC, "Class_0x76ASettings size");
+
+/// Class 0x76B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x76BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x76B;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x76BSettings, unk) == 0x0, "Class_0x76BSettings::unk");
+static_assert(sizeof(Class_0x76BSettings) == 0x8, "Class_0x76BSettings size");
+
+/// Class 0x76C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x4.
+struct Class_0x76CSettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x76C;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x1C.
+    std::uint8_t unk[0x1B];
+};
+static_assert(offsetof(Class_0x76CSettings, unk) == 0x1, "Class_0x76CSettings::unk");
+static_assert(sizeof(Class_0x76CSettings) == 0x1C, "Class_0x76CSettings size");
 
 /// Class 0x76D "SpaceShockwaveMine", parent 0x238.
 struct SpaceShockwaveMineSettings : SpaceObjectBaseSettings {
@@ -7992,6 +21777,17 @@ static_assert(offsetof(Class_0x76ESettings, vector) == 0x4C0, "Class_0x76ESettin
 static_assert(offsetof(Class_0x76ESettings, timer) == 0x4E4, "Class_0x76ESettings::timer");
 static_assert(sizeof(Class_0x76ESettings) == 0x4E8, "Class_0x76ESettings size");
 
+/// Class 0x772, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x772Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x772;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x772Settings, unk) == 0xC4, "Class_0x772Settings::unk");
+static_assert(sizeof(Class_0x772Settings) == 0xD0, "Class_0x772Settings size");
+
 /// Class 0x773 "cluehbsambientmovement", parent 0x11D.
 struct ClueHBSAmbientMovementSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x773;
@@ -8023,6 +21819,58 @@ static_assert(offsetof(HsbAmbientSettings, unk_0xBE0) == 0xBE0, "HsbAmbientSetti
 static_assert(offsetof(HsbAmbientSettings, unk_0xBE4) == 0xBE4, "HsbAmbientSettings::unk_0xBE4");
 static_assert(sizeof(HsbAmbientSettings) == 0xBE8, "HsbAmbientSettings size");
 
+/// Class 0x776, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x776Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x776;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x776Settings) == 0x1C, "Class_0x776Settings size");
+
+/// Class 0x777, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x777Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x777;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x777Settings, unk) == 0x1C, "Class_0x777Settings::unk");
+static_assert(sizeof(Class_0x777Settings) == 0x40, "Class_0x777Settings size");
+
+/// Class 0x778, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, parent 0x207.
+struct Class_0x778Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x778;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x44.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x778Settings, unk) == 0x1C, "Class_0x778Settings::unk");
+static_assert(sizeof(Class_0x778Settings) == 0x44, "Class_0x778Settings size");
+
+/// Class 0x779, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x779Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x779;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x779Settings, unk) == 0x1C, "Class_0x779Settings::unk");
+static_assert(sizeof(Class_0x779Settings) == 0x20, "Class_0x779Settings size");
+
+/// Class 0x77A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x5C2.
+struct Class_0x77ASettings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x77A;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x77ASettings, unk) == 0x20, "Class_0x77ASettings::unk");
+static_assert(sizeof(Class_0x77ASettings) == 0x50, "Class_0x77ASettings size");
+
 /// Class 0x77B "boss_azimuth", parent 0x181.
 struct BossAzimuthSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x77B;
@@ -8034,6 +21882,91 @@ struct BossAzimuthSettings : EnemyBaseSettings {
 };
 static_assert(offsetof(BossAzimuthSettings, unk_0x9A0) == 0x9A0, "BossAzimuthSettings::unk_0x9A0");
 static_assert(sizeof(BossAzimuthSettings) == 0x9A4, "BossAzimuthSettings size");
+
+/// Class 0x77C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x77CSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x77C;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x77CSettings, unk) == 0x1C, "Class_0x77CSettings::unk");
+static_assert(sizeof(Class_0x77CSettings) == 0x20, "Class_0x77CSettings size");
+
+/// Class 0x7CE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x77C.
+struct Class_0x7CESettings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7CE;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x7CESettings, unk) == 0x20, "Class_0x7CESettings::unk");
+static_assert(sizeof(Class_0x7CESettings) == 0x50, "Class_0x7CESettings size");
+
+/// Class 0x77D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7CE.
+struct Class_0x77DSettings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x77D;
+    using Parent = Class_0x7CESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x77DSettings, unk) == 0x50, "Class_0x77DSettings::unk");
+static_assert(sizeof(Class_0x77DSettings) == 0x60, "Class_0x77DSettings size");
+
+/// Class 0x77F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, parent 0x77C.
+struct Class_0x77FSettings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x77F;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x3C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x77FSettings, unk) == 0x20, "Class_0x77FSettings::unk");
+static_assert(sizeof(Class_0x77FSettings) == 0x3C, "Class_0x77FSettings size");
+
+/// Class 0x780, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x208.
+struct Class_0x780Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x780;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xB0.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x780Settings, unk) == 0x70, "Class_0x780Settings::unk");
+static_assert(sizeof(Class_0x780Settings) == 0xB0, "Class_0x780Settings size");
+
+/// Class 0x7CD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x77C.
+struct Class_0x7CDSettings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7CD;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x7CDSettings, unk) == 0x20, "Class_0x7CDSettings::unk");
+static_assert(sizeof(Class_0x7CDSettings) == 0x60, "Class_0x7CDSettings size");
+
+/// Class 0x786, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7CD.
+struct Class_0x786Settings : Class_0x7CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x786;
+    using Parent = Class_0x7CDSettings;
+
+};
+static_assert(sizeof(Class_0x786Settings) == 0x60, "Class_0x786Settings size");
+
+/// Class 0x787, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x208.
+struct Class_0x787Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x787;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0xB0.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x787Settings, unk) == 0x70, "Class_0x787Settings::unk");
+static_assert(sizeof(Class_0x787Settings) == 0xB0, "Class_0x787Settings size");
 
 /// Class 0x788 "boss_cassy", parent 0x181.
 struct BossCassySettings : EnemyBaseSettings {
@@ -8084,6 +22017,43 @@ struct CamGcbSubconPuzzleChamButtonSettings : CamArgSettings {
 
 };
 static_assert(sizeof(CamGcbSubconPuzzleChamButtonSettings) == 0x50, "CamGcbSubconPuzzleChamButtonSettings size");
+
+/// Class 0x78B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1A0 and parent from the class table, parent 0x47.
+struct Class_0x78BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x78B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x1A0.
+    std::uint8_t unk[0x144];
+};
+static_assert(offsetof(Class_0x78BSettings, unk) == 0x5C, "Class_0x78BSettings::unk");
+static_assert(sizeof(Class_0x78BSettings) == 0x1A0, "Class_0x78BSettings size");
+
+/// Class 0x78C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x78CSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x78C;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x78CSettings) == 0x90, "Class_0x78CSettings size");
+
+/// Class 0x78D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x157.
+struct Class_0x78DSettings : Class_0x157Settings {
+    static constexpr std::uint32_t kClassNumber = 0x78D;
+    using Parent = Class_0x157Settings;
+
+};
+static_assert(sizeof(Class_0x78DSettings) == 0x90, "Class_0x78DSettings size");
+
+/// Class 0x78E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x78ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x78E;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x78ESettings, unk) == 0x0, "Class_0x78ESettings::unk");
+static_assert(sizeof(Class_0x78ESettings) == 0x4, "Class_0x78ESettings size");
 
 /// Class 0x78F "tb_gc_clanksub_zoniscreen", parent 0x19F.
 struct TbGcClankSubZoniScreenSettings : MonitorBaseSettings {
@@ -8147,6 +22117,52 @@ static_assert(offsetof(GcbSubconTubeSettings, unk_0x11C) == 0x11C, "GcbSubconTub
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x120) == 0x120, "GcbSubconTubeSettings::unk_0x120");
 static_assert(sizeof(GcbSubconTubeSettings) == 0x124, "GcbSubconTubeSettings size");
 
+/// Class 0x791, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x791Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x791;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x791Settings) == 0xB0, "Class_0x791Settings size");
+
+/// Class 0x792, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x792Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x792;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x792Settings) == 0x1C, "Class_0x792Settings size");
+
+/// Class 0x793, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x15A.
+struct Class_0x793Settings : Class_0x15ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x793;
+    using Parent = Class_0x15ASettings;
+
+};
+static_assert(sizeof(Class_0x793Settings) == 0xB0, "Class_0x793Settings size");
+
+/// Class 0x794, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0xDA.
+struct Class_0x794Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x794;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x794Settings, unk) == 0x1C, "Class_0x794Settings::unk");
+static_assert(sizeof(Class_0x794Settings) == 0x24, "Class_0x794Settings size");
+
+/// Class 0x795, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x148.
+struct Class_0x795Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x795;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x100.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x795Settings, unk) == 0x9C, "Class_0x795Settings::unk");
+static_assert(sizeof(Class_0x795Settings) == 0x100, "Class_0x795Settings size");
+
 /// Class 0x796 "space mission ship", parent 0x67D.
 struct SpaceMissionShipSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x796;
@@ -8171,6 +22187,50 @@ static_assert(offsetof(SpaceMissionShipSettings, attackController) == 0x514, "Sp
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x518) == 0x518, "SpaceMissionShipSettings::unk_0x518");
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x51C) == 0x51C, "SpaceMissionShipSettings::unk_0x51C");
 static_assert(sizeof(SpaceMissionShipSettings) == 0x520, "SpaceMissionShipSettings size");
+
+/// Class 0x797, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x18B.
+struct Class_0x797Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x797;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x797Settings, unk) == 0x18, "Class_0x797Settings::unk");
+static_assert(sizeof(Class_0x797Settings) == 0x30, "Class_0x797Settings size");
+
+/// Class 0x798, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x18B.
+struct Class_0x798Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x798;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x798Settings, unk) == 0x18, "Class_0x798Settings::unk");
+static_assert(sizeof(Class_0x798Settings) == 0x30, "Class_0x798Settings size");
+
+/// Class 0x799, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x148.
+struct Class_0x799Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x799;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xE0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x799Settings, unk) == 0x9C, "Class_0x799Settings::unk");
+static_assert(sizeof(Class_0x799Settings) == 0xE0, "Class_0x799Settings size");
+
+/// Class 0x79A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x79ASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x79A;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x79ASettings, unk) == 0x1C, "Class_0x79ASettings::unk");
+static_assert(sizeof(Class_0x79ASettings) == 0x30, "Class_0x79ASettings size");
 
 /// Class 0x79B "kb_gc_fixable_sconce_b", parent 0x569.
 struct KbGcFixableSconceBSettings : DamageableSettings {
@@ -8224,6 +22284,36 @@ struct DialogueFongoidPastSettings : ControllerBaseUpdateSettings {
 };
 static_assert(sizeof(DialogueFongoidPastSettings) == 0x10, "DialogueFongoidPastSettings size");
 
+/// Class 0x79F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x79FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x79F;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x79FSettings, unk) == 0x0, "Class_0x79FSettings::unk");
+static_assert(sizeof(Class_0x79FSettings) == 0x1, "Class_0x79FSettings size");
+
+/// Class 0x7A0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x7A0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7A0;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x7A0Settings, unk) == 0x0, "Class_0x7A0Settings::unk");
+static_assert(sizeof(Class_0x7A0Settings) == 0x1, "Class_0x7A0Settings size");
+
+/// Class 0x7A2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x7A2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7A2;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x7A2Settings, unk) == 0x0, "Class_0x7A2Settings::unk");
+static_assert(sizeof(Class_0x7A2Settings) == 0xC, "Class_0x7A2Settings size");
+
 /// Class 0x7A3 "hangar_chunk", parent 0xCF.
 struct HangarChunkSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A3;
@@ -8241,6 +22331,17 @@ struct HangarChunkSettings : ControllerBaseUpdateSettings {
 static_assert(offsetof(HangarChunkSettings, timer1) == 0x14, "HangarChunkSettings::timer1");
 static_assert(offsetof(HangarChunkSettings, timer2) == 0xC0, "HangarChunkSettings::timer2");
 static_assert(sizeof(HangarChunkSettings) == 0xC4, "HangarChunkSettings size");
+
+/// Class 0x7A4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0xCF.
+struct Class_0x7A4Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7A4;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x24.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7A4Settings, unk) == 0x10, "Class_0x7A4Settings::unk");
+static_assert(sizeof(Class_0x7A4Settings) == 0x24, "Class_0x7A4Settings size");
 
 /// Class 0x7A5 "SpaceJumpingFireball", parent 0x47.
 struct SpaceJumpingFireballSettings : MobyBaseUpdateSettings {
@@ -8272,6 +22373,60 @@ static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x94) == 0x94, "SpaceJu
 static_assert(offsetof(SpaceJumpingFireballSettings, timer) == 0xA4, "SpaceJumpingFireballSettings::timer");
 static_assert(sizeof(SpaceJumpingFireballSettings) == 0xA8, "SpaceJumpingFireballSettings size");
 
+/// Class 0x7A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, no parent.
+struct Class_0x7A6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7A6;
+
+    /// Not understood yet: bytes 0x0 to 0x2C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x7A6Settings, unk) == 0x0, "Class_0x7A6Settings::unk");
+static_assert(sizeof(Class_0x7A6Settings) == 0x2C, "Class_0x7A6Settings size");
+
+/// Class 0x7A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xE0 and parent from the class table, parent 0x47.
+struct Class_0x7A7Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7A7;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xE0.
+    std::uint8_t unk[0x84];
+};
+static_assert(offsetof(Class_0x7A7Settings, unk) == 0x5C, "Class_0x7A7Settings::unk");
+static_assert(sizeof(Class_0x7A7Settings) == 0xE0, "Class_0x7A7Settings size");
+
+/// Class 0x7A8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x7A8Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7A8;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7A8Settings, unk) == 0x1C, "Class_0x7A8Settings::unk");
+static_assert(sizeof(Class_0x7A8Settings) == 0x20, "Class_0x7A8Settings size");
+
+/// Class 0x7A9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x7A8.
+struct Class_0x7A9Settings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7A9;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x70.
+    std::uint8_t unk[0x50];
+};
+static_assert(offsetof(Class_0x7A9Settings, unk) == 0x20, "Class_0x7A9Settings::unk");
+static_assert(sizeof(Class_0x7A9Settings) == 0x70, "Class_0x7A9Settings size");
+
+/// Class 0x7AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x7AASettings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7AA;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7AASettings, unk) == 0xE4, "Class_0x7AASettings::unk");
+static_assert(sizeof(Class_0x7AASettings) == 0x100, "Class_0x7AASettings size");
+
 /// Class 0x7AB (unnamed in the .fields), parent 0x521.
 struct Class_0x7ABSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7AB;
@@ -8290,6 +22445,50 @@ static_assert(offsetof(Class_0x7ABSettings, vector) == 0xE0, "Class_0x7ABSetting
 static_assert(offsetof(Class_0x7ABSettings, timer) == 0x108, "Class_0x7ABSettings::timer");
 static_assert(sizeof(Class_0x7ABSettings) == 0x10C, "Class_0x7ABSettings size");
 
+/// Class 0x7AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x7A8.
+struct Class_0x7ACSettings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7AC;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x38.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x7ACSettings, unk) == 0x20, "Class_0x7ACSettings::unk");
+static_assert(sizeof(Class_0x7ACSettings) == 0x38, "Class_0x7ACSettings size");
+
+/// Class 0x7AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7A8.
+struct Class_0x7ADSettings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7AD;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x7ADSettings, unk) == 0x20, "Class_0x7ADSettings::unk");
+static_assert(sizeof(Class_0x7ADSettings) == 0x50, "Class_0x7ADSettings size");
+
+/// Class 0x7AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0xDA.
+struct Class_0x7AESettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7AE;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x7AESettings, unk) == 0x1C, "Class_0x7AESettings::unk");
+static_assert(sizeof(Class_0x7AESettings) == 0x24, "Class_0x7AESettings size");
+
+/// Class 0x7AF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x35C.
+struct Class_0x7AFSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7AF;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0xA0.
+    std::uint8_t unk[0x88];
+};
+static_assert(offsetof(Class_0x7AFSettings, unk) == 0x18, "Class_0x7AFSettings::unk");
+static_assert(sizeof(Class_0x7AFSettings) == 0xA0, "Class_0x7AFSettings size");
+
 /// Class 0x7B0 "kb_gc_platform_gun_hazard", parent 0x3ED.
 struct KbGcPlatformGunHazardSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x7B0;
@@ -8301,6 +22500,100 @@ struct KbGcPlatformGunHazardSettings : PlatformMovingSettings {
 };
 static_assert(offsetof(KbGcPlatformGunHazardSettings, unk_0x1C0) == 0x1C0, "KbGcPlatformGunHazardSettings::unk_0x1C0");
 static_assert(sizeof(KbGcPlatformGunHazardSettings) == 0x1C4, "KbGcPlatformGunHazardSettings size");
+
+/// Class 0x7B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x7B1Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7B1;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7B1Settings, unk) == 0xE4, "Class_0x7B1Settings::unk");
+static_assert(sizeof(Class_0x7B1Settings) == 0x100, "Class_0x7B1Settings size");
+
+/// Class 0x7B2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, no parent.
+struct Class_0x7B2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B2;
+
+    /// Not understood yet: bytes 0x0 to 0x28.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x7B2Settings, unk) == 0x0, "Class_0x7B2Settings::unk");
+static_assert(sizeof(Class_0x7B2Settings) == 0x28, "Class_0x7B2Settings size");
+
+/// Class 0x7B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x7B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B3;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x7B3Settings, unk) == 0x0, "Class_0x7B3Settings::unk");
+static_assert(sizeof(Class_0x7B3Settings) == 0x8, "Class_0x7B3Settings size");
+
+/// Class 0x7B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x207.
+struct Class_0x7B4Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B4;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x38.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7B4Settings, unk) == 0x1C, "Class_0x7B4Settings::unk");
+static_assert(sizeof(Class_0x7B4Settings) == 0x38, "Class_0x7B4Settings size");
+
+/// Class 0x7B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x7B5Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B5;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7B5Settings, unk) == 0x1C, "Class_0x7B5Settings::unk");
+static_assert(sizeof(Class_0x7B5Settings) == 0x30, "Class_0x7B5Settings size");
+
+/// Class 0x7B6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x7B6Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B6;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7B6Settings, unk) == 0x1C, "Class_0x7B6Settings::unk");
+static_assert(sizeof(Class_0x7B6Settings) == 0x30, "Class_0x7B6Settings size");
+
+/// Class 0x7B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0xDA.
+struct Class_0x7B7Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7B7;
+    using Parent = Class_0xDASettings;
+
+};
+static_assert(sizeof(Class_0x7B7Settings) == 0x1C, "Class_0x7B7Settings size");
+
+/// Class 0x7B8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x280 and parent from the class table, parent 0x2D6.
+struct Class_0x7B8Settings : Class_0x2D6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7B8;
+    using Parent = Class_0x2D6Settings;
+
+    /// Not understood yet: bytes 0x90 to 0x280.
+    std::uint8_t unk[0x1F0];
+};
+static_assert(offsetof(Class_0x7B8Settings, unk) == 0x90, "Class_0x7B8Settings::unk");
+static_assert(sizeof(Class_0x7B8Settings) == 0x280, "Class_0x7B8Settings size");
+
+/// Class 0x7B9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2A0 and parent from the class table, parent 0xCF.
+struct Class_0x7B9Settings : ControllerBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7B9;
+    using Parent = ControllerBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x10 to 0x2A0.
+    std::uint8_t unk[0x290];
+};
+static_assert(offsetof(Class_0x7B9Settings, unk) == 0x10, "Class_0x7B9Settings::unk");
+static_assert(sizeof(Class_0x7B9Settings) == 0x2A0, "Class_0x7B9Settings size");
 
 /// Class 0x7BB "SpaceComet", parent 0x47.
 struct SpaceCometSettings : MobyBaseUpdateSettings {
@@ -8512,6 +22805,304 @@ static_assert(offsetof(Class_0x7C1Settings, vector7) == 0xF0, "Class_0x7C1Settin
 static_assert(offsetof(Class_0x7C1Settings, vector8) == 0x100, "Class_0x7C1Settings::vector8");
 static_assert(sizeof(Class_0x7C1Settings) == 0x110, "Class_0x7C1Settings size");
 
+/// Class 0x7C2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x7C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C2;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x7C2Settings, unk) == 0x0, "Class_0x7C2Settings::unk");
+static_assert(sizeof(Class_0x7C2Settings) == 0x20, "Class_0x7C2Settings size");
+
+/// Class 0x7C3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xF0 and parent from the class table, parent 0x521.
+struct Class_0x7C3Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C3;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xF0.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x7C3Settings, unk) == 0xC4, "Class_0x7C3Settings::unk");
+static_assert(sizeof(Class_0x7C3Settings) == 0xF0, "Class_0x7C3Settings size");
+
+/// Class 0x7C4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x170 and parent from the class table, parent 0x208.
+struct Class_0x7C4Settings : Class_0x208Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C4;
+    using Parent = Class_0x208Settings;
+
+    /// Not understood yet: bytes 0x70 to 0x170.
+    std::uint8_t unk[0x100];
+};
+static_assert(offsetof(Class_0x7C4Settings, unk) == 0x70, "Class_0x7C4Settings::unk");
+static_assert(sizeof(Class_0x7C4Settings) == 0x170, "Class_0x7C4Settings size");
+
+/// Class 0x7C5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, parent 0x7A8.
+struct Class_0x7C5Settings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C5;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x44.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x7C5Settings, unk) == 0x20, "Class_0x7C5Settings::unk");
+static_assert(sizeof(Class_0x7C5Settings) == 0x44, "Class_0x7C5Settings size");
+
+/// Class 0x7C6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x7C6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C6;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x7C6Settings, unk) == 0x0, "Class_0x7C6Settings::unk");
+static_assert(sizeof(Class_0x7C6Settings) == 0x8, "Class_0x7C6Settings size");
+
+/// Class 0x7C7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x104 and parent from the class table, no parent.
+struct Class_0x7C7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7C7;
+
+    /// Not understood yet: bytes 0x0 to 0x104.
+    std::uint8_t unk[0x104];
+};
+static_assert(offsetof(Class_0x7C7Settings, unk) == 0x0, "Class_0x7C7Settings::unk");
+static_assert(sizeof(Class_0x7C7Settings) == 0x104, "Class_0x7C7Settings size");
+
+/// Class 0x7C8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x77C.
+struct Class_0x7C8Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7C8;
+    using Parent = Class_0x77CSettings;
+
+};
+static_assert(sizeof(Class_0x7C8Settings) == 0x20, "Class_0x7C8Settings size");
+
+/// Class 0x7C9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x77C.
+struct Class_0x7C9Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7C9;
+    using Parent = Class_0x77CSettings;
+
+};
+static_assert(sizeof(Class_0x7C9Settings) == 0x20, "Class_0x7C9Settings size");
+
+/// Class 0x7CA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x77C.
+struct Class_0x7CASettings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7CA;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7CASettings, unk) == 0x20, "Class_0x7CASettings::unk");
+static_assert(sizeof(Class_0x7CASettings) == 0x34, "Class_0x7CASettings size");
+
+/// Class 0x7CB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x7CBSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7CB;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7CBSettings, unk) == 0x1C, "Class_0x7CBSettings::unk");
+static_assert(sizeof(Class_0x7CBSettings) == 0x20, "Class_0x7CBSettings size");
+
+/// Class 0x7CC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x7CB.
+struct Class_0x7CCSettings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7CC;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x2C.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x7CCSettings, unk) == 0x20, "Class_0x7CCSettings::unk");
+static_assert(sizeof(Class_0x7CCSettings) == 0x2C, "Class_0x7CCSettings size");
+
+/// Class 0x7D0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7CD.
+struct Class_0x7D0Settings : Class_0x7CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D0;
+    using Parent = Class_0x7CDSettings;
+
+};
+static_assert(sizeof(Class_0x7D0Settings) == 0x60, "Class_0x7D0Settings size");
+
+/// Class 0x7D1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x7CB.
+struct Class_0x7D1Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D1;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x24.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7D1Settings, unk) == 0x20, "Class_0x7D1Settings::unk");
+static_assert(sizeof(Class_0x7D1Settings) == 0x24, "Class_0x7D1Settings size");
+
+/// Class 0x7D2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x77C.
+struct Class_0x7D2Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D2;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x7D2Settings, unk) == 0x20, "Class_0x7D2Settings::unk");
+static_assert(sizeof(Class_0x7D2Settings) == 0x30, "Class_0x7D2Settings size");
+
+/// Class 0x7D3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x7CE.
+struct Class_0x7D3Settings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D3;
+    using Parent = Class_0x7CESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x70.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x7D3Settings, unk) == 0x50, "Class_0x7D3Settings::unk");
+static_assert(sizeof(Class_0x7D3Settings) == 0x70, "Class_0x7D3Settings size");
+
+/// Class 0x7D4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x7CB.
+struct Class_0x7D4Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D4;
+    using Parent = Class_0x7CBSettings;
+
+};
+static_assert(sizeof(Class_0x7D4Settings) == 0x20, "Class_0x7D4Settings size");
+
+/// Class 0x7D5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x7CB.
+struct Class_0x7D5Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D5;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7D5Settings, unk) == 0x20, "Class_0x7D5Settings::unk");
+static_assert(sizeof(Class_0x7D5Settings) == 0x34, "Class_0x7D5Settings size");
+
+/// Class 0x7D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7CD.
+struct Class_0x7D6Settings : Class_0x7CDSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D6;
+    using Parent = Class_0x7CDSettings;
+
+};
+static_assert(sizeof(Class_0x7D6Settings) == 0x60, "Class_0x7D6Settings size");
+
+/// Class 0x7D7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x7CB.
+struct Class_0x7D7Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D7;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x28.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x7D7Settings, unk) == 0x20, "Class_0x7D7Settings::unk");
+static_assert(sizeof(Class_0x7D7Settings) == 0x28, "Class_0x7D7Settings size");
+
+/// Class 0x7D8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x7CB.
+struct Class_0x7D8Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D8;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x24.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7D8Settings, unk) == 0x20, "Class_0x7D8Settings::unk");
+static_assert(sizeof(Class_0x7D8Settings) == 0x24, "Class_0x7D8Settings size");
+
+/// Class 0x7D9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7CE.
+struct Class_0x7D9Settings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7D9;
+    using Parent = Class_0x7CESettings;
+
+};
+static_assert(sizeof(Class_0x7D9Settings) == 0x50, "Class_0x7D9Settings size");
+
+/// Class 0x7DA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x7DASettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7DA;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7DASettings, unk) == 0x1C, "Class_0x7DASettings::unk");
+static_assert(sizeof(Class_0x7DASettings) == 0x20, "Class_0x7DASettings size");
+
+/// Class 0x7DB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x7DA.
+struct Class_0x7DBSettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7DB;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0xB0.
+    std::uint8_t unk[0x90];
+};
+static_assert(offsetof(Class_0x7DBSettings, unk) == 0x20, "Class_0x7DBSettings::unk");
+static_assert(sizeof(Class_0x7DBSettings) == 0xB0, "Class_0x7DBSettings size");
+
+/// Class 0x7DC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7DA.
+struct Class_0x7DCSettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7DC;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x7DCSettings, unk) == 0x20, "Class_0x7DCSettings::unk");
+static_assert(sizeof(Class_0x7DCSettings) == 0x30, "Class_0x7DCSettings size");
+
+/// Class 0x7DD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4C and parent from the class table, parent 0x7DA.
+struct Class_0x7DDSettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7DD;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x4C.
+    std::uint8_t unk[0x2C];
+};
+static_assert(offsetof(Class_0x7DDSettings, unk) == 0x20, "Class_0x7DDSettings::unk");
+static_assert(sizeof(Class_0x7DDSettings) == 0x4C, "Class_0x7DDSettings size");
+
+/// Class 0x7DE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7DA.
+struct Class_0x7DESettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7DE;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x7DESettings, unk) == 0x20, "Class_0x7DESettings::unk");
+static_assert(sizeof(Class_0x7DESettings) == 0x60, "Class_0x7DESettings size");
+
+/// Class 0x7DF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x7DA.
+struct Class_0x7DFSettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7DF;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x34.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7DFSettings, unk) == 0x20, "Class_0x7DFSettings::unk");
+static_assert(sizeof(Class_0x7DFSettings) == 0x34, "Class_0x7DFSettings size");
+
+/// Class 0x7E0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x148.
+struct Class_0x7E0Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7E0;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x100.
+    std::uint8_t unk[0x64];
+};
+static_assert(offsetof(Class_0x7E0Settings, unk) == 0x9C, "Class_0x7E0Settings::unk");
+static_assert(sizeof(Class_0x7E0Settings) == 0x100, "Class_0x7E0Settings size");
+
+/// Class 0x7E1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x550 and parent from the class table, parent 0x7DA.
+struct Class_0x7E1Settings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7E1;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x550.
+    std::uint8_t unk[0x530];
+};
+static_assert(offsetof(Class_0x7E1Settings, unk) == 0x20, "Class_0x7E1Settings::unk");
+static_assert(sizeof(Class_0x7E1Settings) == 0x550, "Class_0x7E1Settings size");
+
 /// Class 0x7E2 (unnamed in the .fields), parent 0x18E.
 struct Class_0x7E2Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7E2;
@@ -8549,6 +23140,17 @@ static_assert(offsetof(TimePortalSettings, targetVolume) == 0x8C, "TimePortalSet
 static_assert(offsetof(TimePortalSettings, timer) == 0x90, "TimePortalSettings::timer");
 static_assert(sizeof(TimePortalSettings) == 0x94, "TimePortalSettings size");
 
+/// Class 0x7E4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x148.
+struct Class_0x7E4Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7E4;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0x110.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x7E4Settings, unk) == 0x9C, "Class_0x7E4Settings::unk");
+static_assert(sizeof(Class_0x7E4Settings) == 0x110, "Class_0x7E4Settings size");
+
 /// Class 0x7E5 (unnamed in the .fields), parent 0x148.
 struct Class_0x7E5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E5;
@@ -8561,6 +23163,39 @@ struct Class_0x7E5Settings : Class_0x148Settings {
 };
 static_assert(offsetof(Class_0x7E5Settings, vector) == 0x100, "Class_0x7E5Settings::vector");
 static_assert(sizeof(Class_0x7E5Settings) == 0x110, "Class_0x7E5Settings size");
+
+/// Class 0x7E6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x148.
+struct Class_0x7E6Settings : Class_0x148Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7E6;
+    using Parent = Class_0x148Settings;
+
+    /// Not understood yet: bytes 0x9C to 0xB0.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x7E6Settings, unk) == 0x9C, "Class_0x7E6Settings::unk");
+static_assert(sizeof(Class_0x7E6Settings) == 0xB0, "Class_0x7E6Settings size");
+
+/// Class 0x7E7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x7E7Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7E7;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7E7Settings, unk) == 0x5C, "Class_0x7E7Settings::unk");
+static_assert(sizeof(Class_0x7E7Settings) == 0x60, "Class_0x7E7Settings size");
+
+/// Class 0x7E8, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x540 and parent from the class table, parent 0x571.
+struct Class_0x7E8Settings : Class_0x571Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7E8;
+    using Parent = Class_0x571Settings;
+
+    /// Not understood yet: bytes 0x108 to 0x540.
+    std::uint8_t unk[0x438];
+};
+static_assert(offsetof(Class_0x7E8Settings, unk) == 0x108, "Class_0x7E8Settings::unk");
+static_assert(sizeof(Class_0x7E8Settings) == 0x540, "Class_0x7E8Settings size");
 
 /// Class 0x7E9 "bomb_emitter", parent 0x47.
 struct BombEmitterSettings : MobyBaseUpdateSettings {
@@ -8580,6 +23215,17 @@ static_assert(offsetof(BombEmitterSettings, timer1) == 0x60, "BombEmitterSetting
 static_assert(offsetof(BombEmitterSettings, timer2) == 0x70, "BombEmitterSettings::timer2");
 static_assert(sizeof(BombEmitterSettings) == 0x74, "BombEmitterSettings size");
 
+/// Class 0x7EA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x7EASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7EA;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7EASettings, unk) == 0x5C, "Class_0x7EASettings::unk");
+static_assert(sizeof(Class_0x7EASettings) == 0x60, "Class_0x7EASettings size");
+
 /// Class 0x7EB "tj_val_bomb_plate_c", parent 0x47.
 struct TjValBombPlateCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7EB;
@@ -8595,6 +23241,58 @@ struct MlTombliForceFieldEmitterSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(MlTombliForceFieldEmitterSettings) == 0x5C, "MlTombliForceFieldEmitterSettings size");
+
+/// Class 0x7EE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x4.
+struct Class_0x7EESettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7EE;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x38.
+    std::uint8_t unk[0x37];
+};
+static_assert(offsetof(Class_0x7EESettings, unk) == 0x1, "Class_0x7EESettings::unk");
+static_assert(sizeof(Class_0x7EESettings) == 0x38, "Class_0x7EESettings size");
+
+/// Class 0x7EF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x7EFSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7EF;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x7EFSettings, unk) == 0x1C, "Class_0x7EFSettings::unk");
+static_assert(sizeof(Class_0x7EFSettings) == 0x40, "Class_0x7EFSettings size");
+
+/// Class 0x7F0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x7F0Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7F0;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x7F0Settings) == 0x1C, "Class_0x7F0Settings size");
+
+/// Class 0x7F1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x205.
+struct Class_0x7F1Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7F1;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x28.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x7F1Settings, unk) == 0x1C, "Class_0x7F1Settings::unk");
+static_assert(sizeof(Class_0x7F1Settings) == 0x28, "Class_0x7F1Settings size");
+
+/// Class 0x7F2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x205.
+struct Class_0x7F2Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7F2;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x90.
+    std::uint8_t unk[0x74];
+};
+static_assert(offsetof(Class_0x7F2Settings, unk) == 0x1C, "Class_0x7F2Settings::unk");
+static_assert(sizeof(Class_0x7F2Settings) == 0x90, "Class_0x7F2Settings size");
 
 /// Class 0x7F3 "tj_val_floor_ring_c", parent 0x47.
 struct TjValFloorRingCSettings : MobyBaseUpdateSettings {
@@ -8631,6 +23329,38 @@ struct BreakingFloorSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(BreakingFloorSettings, timer1) == 0x70, "BreakingFloorSettings::timer1");
 static_assert(offsetof(BreakingFloorSettings, timer2) == 0x74, "BreakingFloorSettings::timer2");
 static_assert(sizeof(BreakingFloorSettings) == 0x78, "BreakingFloorSettings size");
+
+/// Class 0x7F5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x78 and parent from the class table, parent 0x47.
+struct Class_0x7F5Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7F5;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x78.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7F5Settings, unk) == 0x5C, "Class_0x7F5Settings::unk");
+static_assert(sizeof(Class_0x7F5Settings) == 0x78, "Class_0x7F5Settings size");
+
+/// Class 0x7F6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
+struct Class_0x7F6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7F6;
+
+    /// Not understood yet: bytes 0x0 to 0x30.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x7F6Settings, unk) == 0x0, "Class_0x7F6Settings::unk");
+static_assert(sizeof(Class_0x7F6Settings) == 0x30, "Class_0x7F6Settings size");
+
+/// Class 0x7F7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC10 and parent from the class table, parent 0x181.
+struct Class_0x7F7Settings : EnemyBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x7F7;
+    using Parent = EnemyBaseSettings;
+
+    /// Not understood yet: bytes 0x920 to 0xC10.
+    std::uint8_t unk[0x2F0];
+};
+static_assert(offsetof(Class_0x7F7Settings, unk) == 0x920, "Class_0x7F7Settings::unk");
+static_assert(sizeof(Class_0x7F7Settings) == 0xC10, "Class_0x7F7Settings size");
 
 /// Class 0x7F8 "timeslowcontroller", parent 0xCF.
 struct TimeSlowControllerSettings : ControllerBaseUpdateSettings {
@@ -8675,6 +23405,39 @@ static_assert(offsetof(TimeSlowControllerSettings, tintValueC) == 0x38, "TimeSlo
 static_assert(offsetof(TimeSlowControllerSettings, tintValueD) == 0x3C, "TimeSlowControllerSettings::tintValueD");
 static_assert(sizeof(TimeSlowControllerSettings) == 0x40, "TimeSlowControllerSettings size");
 
+/// Class 0x7F9, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x18E.
+struct Class_0x7F9Settings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x7F9;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x100.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7F9Settings, unk) == 0xE4, "Class_0x7F9Settings::unk");
+static_assert(sizeof(Class_0x7F9Settings) == 0x100, "Class_0x7F9Settings size");
+
+/// Class 0x7FA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x3C and parent from the class table, parent 0x7DA.
+struct Class_0x7FASettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x7FA;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x3C.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x7FASettings, unk) == 0x20, "Class_0x7FASettings::unk");
+static_assert(sizeof(Class_0x7FASettings) == 0x3C, "Class_0x7FASettings size");
+
+/// Class 0x7FB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x7FBSettings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7FB;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x7FBSettings, unk) == 0xE8, "Class_0x7FBSettings::unk");
+static_assert(sizeof(Class_0x7FBSettings) == 0x100, "Class_0x7FBSettings size");
+
 /// Class 0x7FC (unnamed in the .fields), parent 0x521.
 struct Class_0x7FCSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FC;
@@ -8687,6 +23450,39 @@ struct Class_0x7FCSettings : Class_0x521Settings {
 };
 static_assert(offsetof(Class_0x7FCSettings, timer) == 0xDC, "Class_0x7FCSettings::timer");
 static_assert(sizeof(Class_0x7FCSettings) == 0xE0, "Class_0x7FCSettings size");
+
+/// Class 0x7FD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x7FDSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7FD;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x7FDSettings, unk) == 0x1C, "Class_0x7FDSettings::unk");
+static_assert(sizeof(Class_0x7FDSettings) == 0x40, "Class_0x7FDSettings size");
+
+/// Class 0x7FE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x7FESettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7FE;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x7FESettings, unk) == 0x1C, "Class_0x7FESettings::unk");
+static_assert(sizeof(Class_0x7FESettings) == 0x20, "Class_0x7FESettings size");
+
+/// Class 0x7FF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x7FFSettings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x7FF;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x7FFSettings, unk) == 0x1C, "Class_0x7FFSettings::unk");
+static_assert(sizeof(Class_0x7FFSettings) == 0x40, "Class_0x7FFSettings size");
 
 /// Class 0x800 "security_module", parent 0x47.
 struct SecurityModuleSettings : MobyBaseUpdateSettings {
@@ -8746,6 +23542,16 @@ static_assert(offsetof(SecurityModuleSettings, unk_0x570) == 0x570, "SecurityMod
 static_assert(offsetof(SecurityModuleSettings, dropoffVolume) == 0x574, "SecurityModuleSettings::dropoffVolume");
 static_assert(sizeof(SecurityModuleSettings) == 0x578, "SecurityModuleSettings size");
 
+/// Class 0x801, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x801Settings {
+    static constexpr std::uint32_t kClassNumber = 0x801;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x801Settings, unk) == 0x0, "Class_0x801Settings::unk");
+static_assert(sizeof(Class_0x801Settings) == 0x20, "Class_0x801Settings size");
+
 /// Class 0x802 (unnamed in the .fields), parent 0x148.
 struct Class_0x802Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x802;
@@ -8764,6 +23570,17 @@ static_assert(offsetof(Class_0x802Settings, vector) == 0x110, "Class_0x802Settin
 static_assert(offsetof(Class_0x802Settings, timer) == 0x130, "Class_0x802Settings::timer");
 static_assert(sizeof(Class_0x802Settings) == 0x134, "Class_0x802Settings size");
 
+/// Class 0x803, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x47.
+struct Class_0x803Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x803;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xA0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x803Settings, unk) == 0x5C, "Class_0x803Settings::unk");
+static_assert(sizeof(Class_0x803Settings) == 0xA0, "Class_0x803Settings size");
+
 /// Class 0x804 "orvus_staff_chamber", parent 0x47.
 struct OrvusStaffChamberSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x804;
@@ -8771,6 +23588,17 @@ struct OrvusStaffChamberSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(OrvusStaffChamberSettings) == 0x5C, "OrvusStaffChamberSettings size");
+
+/// Class 0x805, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x18B.
+struct Class_0x805Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x805;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x38.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x805Settings, unk) == 0x18, "Class_0x805Settings::unk");
+static_assert(sizeof(Class_0x805Settings) == 0x38, "Class_0x805Settings size");
 
 /// Class 0x806 "orvus_staff_pickup", parent 0x47.
 struct OrvusStaffPickupSettings : MobyBaseUpdateSettings {
@@ -8787,6 +23615,50 @@ static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC0) == 0xC0, "OrvusStaffP
 static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC4) == 0xC4, "OrvusStaffPickupSettings::unk_0xC4");
 static_assert(sizeof(OrvusStaffPickupSettings) == 0xC8, "OrvusStaffPickupSettings size");
 
+/// Class 0x807, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x207.
+struct Class_0x807Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x807;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x807Settings, unk) == 0x1C, "Class_0x807Settings::unk");
+static_assert(sizeof(Class_0x807Settings) == 0x30, "Class_0x807Settings size");
+
+/// Class 0x808, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x207.
+struct Class_0x808Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x808;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x808Settings, unk) == 0x1C, "Class_0x808Settings::unk");
+static_assert(sizeof(Class_0x808Settings) == 0x20, "Class_0x808Settings size");
+
+/// Class 0x809, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x809Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x809;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x809Settings, unk) == 0x5C, "Class_0x809Settings::unk");
+static_assert(sizeof(Class_0x809Settings) == 0x60, "Class_0x809Settings size");
+
+/// Class 0x80A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x80ASettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x80A;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x80ASettings, unk) == 0x5C, "Class_0x80ASettings::unk");
+static_assert(sizeof(Class_0x80ASettings) == 0x68, "Class_0x80ASettings size");
+
 /// Class 0x80B "tb_gimlick_grindvine_spike_moby", parent 0x47.
 struct TbGimlickGrindvineSpikeMobySettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80B;
@@ -8794,6 +23666,50 @@ struct TbGimlickGrindvineSpikeMobySettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(TbGimlickGrindvineSpikeMobySettings) == 0x5C, "TbGimlickGrindvineSpikeMobySettings size");
+
+/// Class 0x80C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xB0 and parent from the class table, parent 0x47.
+struct Class_0x80CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x80C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xB0.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x80CSettings, unk) == 0x5C, "Class_0x80CSettings::unk");
+static_assert(sizeof(Class_0x80CSettings) == 0xB0, "Class_0x80CSettings size");
+
+/// Class 0x80D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x7DA.
+struct Class_0x80DSettings : Class_0x7DASettings {
+    static constexpr std::uint32_t kClassNumber = 0x80D;
+    using Parent = Class_0x7DASettings;
+
+    /// Not understood yet: bytes 0x20 to 0x60.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x80DSettings, unk) == 0x20, "Class_0x80DSettings::unk");
+static_assert(sizeof(Class_0x80DSettings) == 0x60, "Class_0x80DSettings size");
+
+/// Class 0x80E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x47.
+struct Class_0x80ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x80E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xA0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x80ESettings, unk) == 0x5C, "Class_0x80ESettings::unk");
+static_assert(sizeof(Class_0x80ESettings) == 0xA0, "Class_0x80ESettings size");
+
+/// Class 0x80F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x35C.
+struct Class_0x80FSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x80F;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x80.
+    std::uint8_t unk[0x68];
+};
+static_assert(offsetof(Class_0x80FSettings, unk) == 0x18, "Class_0x80FSettings::unk");
+static_assert(sizeof(Class_0x80FSettings) == 0x80, "Class_0x80FSettings size");
 
 /// Class 0x810 "large breakable crate", parent 0x291.
 struct LargeBreakableCrateSettings : BreakableCrateBaseSettings {
@@ -8815,6 +23731,17 @@ struct PollenPlantSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(PollenPlantSettings, timer) == 0x394, "PollenPlantSettings::timer");
 static_assert(sizeof(PollenPlantSettings) == 0x398, "PollenPlantSettings size");
+
+/// Class 0x812, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x812Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x812;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x812Settings, unk) == 0xC4, "Class_0x812Settings::unk");
+static_assert(sizeof(Class_0x812Settings) == 0xD0, "Class_0x812Settings size");
 
 /// Class 0x813 "combat modifier / exploding barrel", parent 0x56A.
 struct CombatModifierExplodingBarrelSettings : BreakableSettings {
@@ -8862,6 +23789,17 @@ struct BlueprintSettings : PickupSpecialBaseSettings {
 };
 static_assert(sizeof(BlueprintSettings) == 0xE8, "BlueprintSettings size");
 
+/// Class 0x817, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x207.
+struct Class_0x817Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x817;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x40.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x817Settings, unk) == 0x1C, "Class_0x817Settings::unk");
+static_assert(sizeof(Class_0x817Settings) == 0x40, "Class_0x817Settings size");
+
 /// Class 0x818 "lagoon_bird", parent 0x47.
 struct LagoonBirdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x818;
@@ -8877,6 +23815,36 @@ static_assert(offsetof(LagoonBirdSettings, unk_0x7C) == 0x7C, "LagoonBirdSetting
 static_assert(offsetof(LagoonBirdSettings, unk_0x80) == 0x80, "LagoonBirdSettings::unk_0x80");
 static_assert(sizeof(LagoonBirdSettings) == 0x84, "LagoonBirdSettings size");
 
+/// Class 0x81A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x510 and parent from the class table, parent 0x67D.
+struct Class_0x81ASettings : SpaceDriftingObjectBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x81A;
+    using Parent = SpaceDriftingObjectBaseSettings;
+
+};
+static_assert(sizeof(Class_0x81ASettings) == 0x510, "Class_0x81ASettings size");
+
+/// Class 0x81B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x2F6.
+struct Class_0x81BSettings : Class_0x2F6Settings {
+    static constexpr std::uint32_t kClassNumber = 0x81B;
+    using Parent = Class_0x2F6Settings;
+
+    /// Not understood yet: bytes 0x40 to 0x68.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x81BSettings, unk) == 0x40, "Class_0x81BSettings::unk");
+static_assert(sizeof(Class_0x81BSettings) == 0x68, "Class_0x81BSettings size");
+
+/// Class 0x81C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x263.
+struct Class_0x81CSettings : Class_0x263Settings {
+    static constexpr std::uint32_t kClassNumber = 0x81C;
+    using Parent = Class_0x263Settings;
+
+    /// Not understood yet: bytes 0x584 to 0x5C0.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x81CSettings, unk) == 0x584, "Class_0x81CSettings::unk");
+static_assert(sizeof(Class_0x81CSettings) == 0x5C0, "Class_0x81CSettings size");
+
 /// Class 0x81D "SpaceAttackController (Valkyrie)", parent 0x714.
 struct SpaceAttackControllerValkyrieSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x81D;
@@ -8889,6 +23857,64 @@ struct SpaceAttackControllerValkyrieSettings : SpaceAttackControllerSettings {
 static_assert(offsetof(SpaceAttackControllerValkyrieSettings, advancedShips) == 0x5C, "SpaceAttackControllerValkyrieSettings::advancedShips");
 static_assert(sizeof(SpaceAttackControllerValkyrieSettings) == 0x60, "SpaceAttackControllerValkyrieSettings size");
 
+/// Class 0x81E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x4.
+struct Class_0x81ESettings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x81E;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0x18.
+    std::uint8_t unk[0x17];
+};
+static_assert(offsetof(Class_0x81ESettings, unk) == 0x1, "Class_0x81ESettings::unk");
+static_assert(sizeof(Class_0x81ESettings) == 0x18, "Class_0x81ESettings size");
+
+/// Class 0x81F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x81FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x81F;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x81FSettings, unk) == 0x0, "Class_0x81FSettings::unk");
+static_assert(sizeof(Class_0x81FSettings) == 0x4, "Class_0x81FSettings size");
+
+/// Class 0x820, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
+struct Class_0x820Settings {
+    static constexpr std::uint32_t kClassNumber = 0x820;
+
+    /// Not understood yet: bytes 0x0 to 0x4.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x820Settings, unk) == 0x0, "Class_0x820Settings::unk");
+static_assert(sizeof(Class_0x820Settings) == 0x4, "Class_0x820Settings size");
+
+/// Class 0x821, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x821Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x821;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x821Settings) == 0x1C, "Class_0x821Settings size");
+
+/// Class 0x822, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x821.
+struct Class_0x822Settings : Class_0x821Settings {
+    static constexpr std::uint32_t kClassNumber = 0x822;
+    using Parent = Class_0x821Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x822Settings, unk) == 0x1C, "Class_0x822Settings::unk");
+static_assert(sizeof(Class_0x822Settings) == 0x20, "Class_0x822Settings size");
+
+/// Class 0x823, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x821.
+struct Class_0x823Settings : Class_0x821Settings {
+    static constexpr std::uint32_t kClassNumber = 0x823;
+    using Parent = Class_0x821Settings;
+
+};
+static_assert(sizeof(Class_0x823Settings) == 0x1C, "Class_0x823Settings size");
+
 /// Class 0x824 "orvus_door", parent 0x54A.
 struct OrvusDoorSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x824;
@@ -8900,6 +23926,50 @@ struct OrvusDoorSettings : DoorAnimatedSettings {
 };
 static_assert(offsetof(OrvusDoorSettings, unk_0x294) == 0x294, "OrvusDoorSettings::unk_0x294");
 static_assert(sizeof(OrvusDoorSettings) == 0x298, "OrvusDoorSettings size");
+
+/// Class 0x825, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x825Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x825;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x825Settings, unk) == 0xC4, "Class_0x825Settings::unk");
+static_assert(sizeof(Class_0x825Settings) == 0xD0, "Class_0x825Settings size");
+
+/// Class 0x826, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x826Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x826;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x826Settings, unk) == 0xC4, "Class_0x826Settings::unk");
+static_assert(sizeof(Class_0x826Settings) == 0xD0, "Class_0x826Settings size");
+
+/// Class 0x827, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x827Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x827;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x827Settings, unk) == 0xC4, "Class_0x827Settings::unk");
+static_assert(sizeof(Class_0x827Settings) == 0xD0, "Class_0x827Settings size");
+
+/// Class 0x828, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x11D.
+struct Class_0x828Settings : ClueBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x828;
+    using Parent = ClueBaseSettings;
+
+    /// Not understood yet: bytes 0x14 to 0x1C.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x828Settings, unk) == 0x14, "Class_0x828Settings::unk");
+static_assert(sizeof(Class_0x828Settings) == 0x1C, "Class_0x828Settings size");
 
 /// Class 0x829 "zf_gear_hazard", parent 0x54D.
 struct ZfGearHazardSettings : PlatformRotatingSettings {
@@ -8914,6 +23984,46 @@ struct ZfGearHazardSettings : PlatformRotatingSettings {
 static_assert(offsetof(ZfGearHazardSettings, speed) == 0x160, "ZfGearHazardSettings::speed");
 static_assert(sizeof(ZfGearHazardSettings) == 0x164, "ZfGearHazardSettings size");
 
+/// Class 0x82A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC0 and parent from the class table, no parent.
+struct Class_0x82ASettings {
+    static constexpr std::uint32_t kClassNumber = 0x82A;
+
+    /// Not understood yet: bytes 0x0 to 0xC0.
+    std::uint8_t unk[0xC0];
+};
+static_assert(offsetof(Class_0x82ASettings, unk) == 0x0, "Class_0x82ASettings::unk");
+static_assert(sizeof(Class_0x82ASettings) == 0xC0, "Class_0x82ASettings size");
+
+/// Class 0x82B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xA0 and parent from the class table, parent 0x47.
+struct Class_0x82BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x82B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0xA0.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x82BSettings, unk) == 0x5C, "Class_0x82BSettings::unk");
+static_assert(sizeof(Class_0x82BSettings) == 0xA0, "Class_0x82BSettings size");
+
+/// Class 0x82C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x754.
+struct Class_0x82CSettings : Class_0x754Settings {
+    static constexpr std::uint32_t kClassNumber = 0x82C;
+    using Parent = Class_0x754Settings;
+
+};
+static_assert(sizeof(Class_0x82CSettings) == 0x5C0, "Class_0x82CSettings size");
+
+/// Class 0x82F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5D0 and parent from the class table, parent 0x71E.
+struct Class_0x82FSettings : Class_0x71ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x82F;
+    using Parent = Class_0x71ESettings;
+
+    /// Not understood yet: bytes 0x5C0 to 0x5D0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x82FSettings, unk) == 0x5C0, "Class_0x82FSettings::unk");
+static_assert(sizeof(Class_0x82FSettings) == 0x5D0, "Class_0x82FSettings size");
+
 /// Class 0x830 (unnamed in the .fields), parent 0x47.
 struct Class_0x830Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x830;
@@ -8927,6 +24037,39 @@ struct Class_0x830Settings : MobyBaseUpdateSettings {
 static_assert(offsetof(Class_0x830Settings, timer) == 0x374, "Class_0x830Settings::timer");
 static_assert(sizeof(Class_0x830Settings) == 0x378, "Class_0x830Settings size");
 
+/// Class 0x831, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7A8.
+struct Class_0x831Settings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x831;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x831Settings, unk) == 0x20, "Class_0x831Settings::unk");
+static_assert(sizeof(Class_0x831Settings) == 0x30, "Class_0x831Settings size");
+
+/// Class 0x832, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x687.
+struct Class_0x832Settings : Class_0x687Settings {
+    static constexpr std::uint32_t kClassNumber = 0x832;
+    using Parent = Class_0x687Settings;
+
+    /// Not understood yet: bytes 0x18 to 0x2C.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x832Settings, unk) == 0x18, "Class_0x832Settings::unk");
+static_assert(sizeof(Class_0x832Settings) == 0x2C, "Class_0x832Settings size");
+
+/// Class 0x833, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x833Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x833;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x833Settings, unk) == 0x5C, "Class_0x833Settings::unk");
+static_assert(sizeof(Class_0x833Settings) == 0x60, "Class_0x833Settings size");
+
 /// Class 0x834 "lawrence", parent 0x47.
 struct LawrenceSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x834;
@@ -8939,6 +24082,17 @@ struct LawrenceSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(LawrenceSettings, timer) == 0x64, "LawrenceSettings::timer");
 static_assert(sizeof(LawrenceSettings) == 0x68, "LawrenceSettings size");
+
+/// Class 0x835, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, parent 0x4.
+struct Class_0x835Settings : Class_0x4Settings {
+    static constexpr std::uint32_t kClassNumber = 0x835;
+    using Parent = Class_0x4Settings;
+
+    /// Not understood yet: bytes 0x1 to 0xC.
+    std::uint8_t unk[0xB];
+};
+static_assert(offsetof(Class_0x835Settings, unk) == 0x1, "Class_0x835Settings::unk");
+static_assert(sizeof(Class_0x835Settings) == 0xC, "Class_0x835Settings size");
 
 /// Class 0x836 "gcc_clankbooth", parent 0x47.
 struct GccClankBoothSettings : MobyBaseUpdateSettings {
@@ -8964,6 +24118,74 @@ struct EmitterSettings : MobyBaseUpdateSettings {
 static_assert(offsetof(EmitterSettings, unk_0x6C) == 0x6C, "EmitterSettings::unk_0x6C");
 static_assert(sizeof(EmitterSettings) == 0x70, "EmitterSettings size");
 
+/// Class 0x838, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5D0 and parent from the class table, parent 0x723.
+struct Class_0x838Settings : Class_0x723Settings {
+    static constexpr std::uint32_t kClassNumber = 0x838;
+    using Parent = Class_0x723Settings;
+
+    /// Not understood yet: bytes 0x5C0 to 0x5D0.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x838Settings, unk) == 0x5C0, "Class_0x838Settings::unk");
+static_assert(sizeof(Class_0x838Settings) == 0x5D0, "Class_0x838Settings size");
+
+/// Class 0x839, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x755.
+struct Class_0x839Settings : Class_0x755Settings {
+    static constexpr std::uint32_t kClassNumber = 0x839;
+    using Parent = Class_0x755Settings;
+
+};
+static_assert(sizeof(Class_0x839Settings) == 0x5C0, "Class_0x839Settings size");
+
+/// Class 0x83A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x5C0 and parent from the class table, parent 0x81C.
+struct Class_0x83ASettings : Class_0x81CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x83A;
+    using Parent = Class_0x81CSettings;
+
+};
+static_assert(sizeof(Class_0x83ASettings) == 0x5C0, "Class_0x83ASettings size");
+
+/// Class 0x83B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x47.
+struct Class_0x83BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x83B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x90.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x83BSettings, unk) == 0x5C, "Class_0x83BSettings::unk");
+static_assert(sizeof(Class_0x83BSettings) == 0x90, "Class_0x83BSettings size");
+
+/// Class 0x83C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x35C.
+struct Class_0x83CSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x83C;
+    using Parent = Class_0x35CSettings;
+
+};
+static_assert(sizeof(Class_0x83CSettings) == 0x18, "Class_0x83CSettings size");
+
+/// Class 0x83D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x47.
+struct Class_0x83DSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x83D;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x70.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x83DSettings, unk) == 0x5C, "Class_0x83DSettings::unk");
+static_assert(sizeof(Class_0x83DSettings) == 0x70, "Class_0x83DSettings size");
+
+/// Class 0x83E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x47.
+struct Class_0x83ESettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x83E;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x90.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x83ESettings, unk) == 0x5C, "Class_0x83ESettings::unk");
+static_assert(sizeof(Class_0x83ESettings) == 0x90, "Class_0x83ESettings size");
+
 /// Class 0x83F "grindvine_tree", parent 0x47.
 struct GrindvineTreeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83F;
@@ -8971,6 +24193,28 @@ struct GrindvineTreeSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(GrindvineTreeSettings) == 0x5C, "GrindvineTreeSettings size");
+
+/// Class 0x840, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x840Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x840;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x840Settings, unk) == 0x18, "Class_0x840Settings::unk");
+static_assert(sizeof(Class_0x840Settings) == 0x1C, "Class_0x840Settings size");
+
+/// Class 0x841, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x207.
+struct Class_0x841Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x841;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x841Settings, unk) == 0x1C, "Class_0x841Settings::unk");
+static_assert(sizeof(Class_0x841Settings) == 0x70, "Class_0x841Settings size");
 
 /// Class 0x842 "SpaceFlotsam", parent 0x556.
 struct SpaceFlotsamSettings : SpaceAsteroidSettings {
@@ -8980,6 +24224,28 @@ struct SpaceFlotsamSettings : SpaceAsteroidSettings {
 };
 static_assert(sizeof(SpaceFlotsamSettings) == 0x52C, "SpaceFlotsamSettings size");
 
+/// Class 0x843, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, parent 0x77C.
+struct Class_0x843Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x843;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x48.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x843Settings, unk) == 0x20, "Class_0x843Settings::unk");
+static_assert(sizeof(Class_0x843Settings) == 0x48, "Class_0x843Settings size");
+
+/// Class 0x844, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7CB.
+struct Class_0x844Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x844;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x844Settings, unk) == 0x20, "Class_0x844Settings::unk");
+static_assert(sizeof(Class_0x844Settings) == 0x30, "Class_0x844Settings size");
+
 /// Class 0x845 "sr_gc_boss_glass_outer", parent 0x47.
 struct SrGcBossGlassOuterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x845;
@@ -8987,6 +24253,52 @@ struct SrGcBossGlassOuterSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(SrGcBossGlassOuterSettings) == 0x5C, "SrGcBossGlassOuterSettings size");
+
+/// Class 0x846, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7CB.
+struct Class_0x846Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x846;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x846Settings, unk) == 0x20, "Class_0x846Settings::unk");
+static_assert(sizeof(Class_0x846Settings) == 0x30, "Class_0x846Settings size");
+
+/// Class 0x847, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x77C.
+struct Class_0x847Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x847;
+    using Parent = Class_0x77CSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x847Settings, unk) == 0x20, "Class_0x847Settings::unk");
+static_assert(sizeof(Class_0x847Settings) == 0x50, "Class_0x847Settings size");
+
+/// Class 0x848, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x77C.
+struct Class_0x848Settings : Class_0x77CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x848;
+    using Parent = Class_0x77CSettings;
+
+};
+static_assert(sizeof(Class_0x848Settings) == 0x20, "Class_0x848Settings size");
+
+/// Class 0x849, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7CE.
+struct Class_0x849Settings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x849;
+    using Parent = Class_0x7CESettings;
+
+};
+static_assert(sizeof(Class_0x849Settings) == 0x50, "Class_0x849Settings size");
+
+/// Class 0x84A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7CE.
+struct Class_0x84ASettings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x84A;
+    using Parent = Class_0x7CESettings;
+
+};
+static_assert(sizeof(Class_0x84ASettings) == 0x50, "Class_0x84ASettings size");
 
 /// Class 0x84B "test_az_monitor", parent 0x47.
 struct TestAzMonitorSettings : MobyBaseUpdateSettings {
@@ -9000,6 +24312,114 @@ struct TestAzMonitorSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(TestAzMonitorSettings, timer) == 0x7C, "TestAzMonitorSettings::timer");
 static_assert(sizeof(TestAzMonitorSettings) == 0x80, "TestAzMonitorSettings size");
+
+/// Class 0x84C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x84CSettings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x84C;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x84CSettings, unk) == 0xE8, "Class_0x84CSettings::unk");
+static_assert(sizeof(Class_0x84CSettings) == 0x100, "Class_0x84CSettings size");
+
+/// Class 0x84D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7CB.
+struct Class_0x84DSettings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x84D;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x84DSettings, unk) == 0x20, "Class_0x84DSettings::unk");
+static_assert(sizeof(Class_0x84DSettings) == 0x30, "Class_0x84DSettings size");
+
+/// Class 0x84E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7CB.
+struct Class_0x84ESettings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x84E;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x84ESettings, unk) == 0x20, "Class_0x84ESettings::unk");
+static_assert(sizeof(Class_0x84ESettings) == 0x30, "Class_0x84ESettings size");
+
+/// Class 0x84F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7CE.
+struct Class_0x84FSettings : Class_0x7CESettings {
+    static constexpr std::uint32_t kClassNumber = 0x84F;
+    using Parent = Class_0x7CESettings;
+
+};
+static_assert(sizeof(Class_0x84FSettings) == 0x50, "Class_0x84FSettings size");
+
+/// Class 0x850, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x7CB.
+struct Class_0x850Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x850;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x30.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x850Settings, unk) == 0x20, "Class_0x850Settings::unk");
+static_assert(sizeof(Class_0x850Settings) == 0x30, "Class_0x850Settings size");
+
+/// Class 0x851, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x6EE.
+struct Class_0x851Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x851;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x851Settings, unk) == 0x50, "Class_0x851Settings::unk");
+static_assert(sizeof(Class_0x851Settings) == 0x60, "Class_0x851Settings size");
+
+/// Class 0x852, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x852Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x852;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x852Settings) == 0x1C, "Class_0x852Settings size");
+
+/// Class 0x853, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x207.
+struct Class_0x853Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x853;
+    using Parent = Class_0x207Settings;
+
+};
+static_assert(sizeof(Class_0x853Settings) == 0x1C, "Class_0x853Settings size");
+
+/// Class 0x854, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x6EE.
+struct Class_0x854Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x854;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x90.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x854Settings, unk) == 0x50, "Class_0x854Settings::unk");
+static_assert(sizeof(Class_0x854Settings) == 0x90, "Class_0x854Settings size");
+
+/// Class 0x855, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x110 and parent from the class table, parent 0x532.
+struct Class_0x855Settings : Class_0x532Settings {
+    static constexpr std::uint32_t kClassNumber = 0x855;
+    using Parent = Class_0x532Settings;
+
+};
+static_assert(sizeof(Class_0x855Settings) == 0x110, "Class_0x855Settings size");
+
+/// Class 0x856, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, no parent.
+struct Class_0x856Settings {
+    static constexpr std::uint32_t kClassNumber = 0x856;
+
+    /// Not understood yet: bytes 0x0 to 0x20.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x856Settings, unk) == 0x0, "Class_0x856Settings::unk");
+static_assert(sizeof(Class_0x856Settings) == 0x20, "Class_0x856Settings size");
 
 /// Class 0x857 (unnamed in the .fields), parent 0x47.
 struct Class_0x857Settings : MobyBaseUpdateSettings {
@@ -9065,6 +24485,17 @@ struct ClueNoLedgeGrabSettings : ClueBaseSettings {
 };
 static_assert(sizeof(ClueNoLedgeGrabSettings) == 0x14, "ClueNoLedgeGrabSettings size");
 
+/// Class 0x85C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x85CSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x85C;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x85CSettings, unk) == 0x5C, "Class_0x85CSettings::unk");
+static_assert(sizeof(Class_0x85CSettings) == 0x68, "Class_0x85CSettings size");
+
 /// Class 0x85D "kb_gc_c_pedestal_a", parent 0x47.
 struct KbGcCPedestalASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x85D;
@@ -9085,6 +24516,17 @@ struct LowerTowerSettings : BreakableSettings {
 static_assert(offsetof(LowerTowerSettings, unk_0x248) == 0x248, "LowerTowerSettings::unk_0x248");
 static_assert(sizeof(LowerTowerSettings) == 0x24C, "LowerTowerSettings size");
 
+/// Class 0x85F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x85FSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x85F;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x85FSettings, unk) == 0x5C, "Class_0x85FSettings::unk");
+static_assert(sizeof(Class_0x85FSettings) == 0x60, "Class_0x85FSettings size");
+
 /// Class 0x860 "clueduncanhoverboothack", parent 0x11D.
 struct ClueDuncanHoverbootHackSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x860;
@@ -9092,6 +24534,16 @@ struct ClueDuncanHoverbootHackSettings : ClueBaseSettings {
 
 };
 static_assert(sizeof(ClueDuncanHoverbootHackSettings) == 0x14, "ClueDuncanHoverbootHackSettings size");
+
+/// Class 0x862, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x862Settings {
+    static constexpr std::uint32_t kClassNumber = 0x862;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x862Settings, unk) == 0x0, "Class_0x862Settings::unk");
+static_assert(sizeof(Class_0x862Settings) == 0xC, "Class_0x862Settings size");
 
 /// Class 0x863 "burner platform", parent 0x47.
 struct BurnerPlatformSettings : MobyBaseUpdateSettings {
@@ -9110,6 +24562,61 @@ static_assert(offsetof(BurnerPlatformSettings, timing) == 0x70, "BurnerPlatformS
 static_assert(offsetof(BurnerPlatformSettings, timer) == 0x7C, "BurnerPlatformSettings::timer");
 static_assert(sizeof(BurnerPlatformSettings) == 0x80, "BurnerPlatformSettings size");
 
+/// Class 0x864, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0x521.
+struct Class_0x864Settings : Class_0x521Settings {
+    static constexpr std::uint32_t kClassNumber = 0x864;
+    using Parent = Class_0x521Settings;
+
+    /// Not understood yet: bytes 0xC4 to 0xD0.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x864Settings, unk) == 0xC4, "Class_0x864Settings::unk");
+static_assert(sizeof(Class_0x864Settings) == 0xD0, "Class_0x864Settings size");
+
+/// Class 0x865, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x58 and parent from the class table, parent 0x35C.
+struct Class_0x865Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x865;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x58.
+    std::uint8_t unk[0x40];
+};
+static_assert(offsetof(Class_0x865Settings, unk) == 0x18, "Class_0x865Settings::unk");
+static_assert(sizeof(Class_0x865Settings) == 0x58, "Class_0x865Settings size");
+
+/// Class 0x866, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x866Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x866;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x866Settings, unk) == 0x1C, "Class_0x866Settings::unk");
+static_assert(sizeof(Class_0x866Settings) == 0x30, "Class_0x866Settings size");
+
+/// Class 0x867, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x35C.
+struct Class_0x867Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x867;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x2C.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x867Settings, unk) == 0x18, "Class_0x867Settings::unk");
+static_assert(sizeof(Class_0x867Settings) == 0x2C, "Class_0x867Settings size");
+
+/// Class 0x868, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x868Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x868;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x868Settings, unk) == 0x1C, "Class_0x868Settings::unk");
+static_assert(sizeof(Class_0x868Settings) == 0x30, "Class_0x868Settings size");
+
 /// Class 0x869 "ratchet_rcf_simple", parent 0xF6.
 struct RatchetRcfSimpleSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x869;
@@ -9118,6 +24625,17 @@ struct RatchetRcfSimpleSettings : HEROHeroCharacterSettings {
 };
 static_assert(sizeof(RatchetRcfSimpleSettings) == 0x190C, "RatchetRcfSimpleSettings size");
 
+/// Class 0x86A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x7A8.
+struct Class_0x86ASettings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x86A;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x38.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x86ASettings, unk) == 0x20, "Class_0x86ASettings::unk");
+static_assert(sizeof(Class_0x86ASettings) == 0x38, "Class_0x86ASettings size");
+
 /// Class 0x86B "dcs_galacton_tease_galacton", parent 0x187.
 struct DcsGalactonTeaseGalactonSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x86B;
@@ -9125,6 +24643,28 @@ struct DcsGalactonTeaseGalactonSettings : NPCBaseSettings {
 
 };
 static_assert(sizeof(DcsGalactonTeaseGalactonSettings) == 0xD2C, "DcsGalactonTeaseGalactonSettings size");
+
+/// Class 0x86C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x2C and parent from the class table, parent 0x5C2.
+struct Class_0x86CSettings : Class_0x5C2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x86C;
+    using Parent = Class_0x5C2Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x2C.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x86CSettings, unk) == 0x20, "Class_0x86CSettings::unk");
+static_assert(sizeof(Class_0x86CSettings) == 0x2C, "Class_0x86CSettings size");
+
+/// Class 0x86D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x7A8.
+struct Class_0x86DSettings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x86D;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x50.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x86DSettings, unk) == 0x20, "Class_0x86DSettings::unk");
+static_assert(sizeof(Class_0x86DSettings) == 0x50, "Class_0x86DSettings size");
 
 /// Class 0x86E "sr_gc_mnemonic_chamber_lower_arm_broken", parent 0x47.
 struct SrGcMnemonicChamberLowerArmBrokenSettings : MobyBaseUpdateSettings {
@@ -9142,6 +24682,38 @@ struct NefariousSecurityCardSettings : PickupSpecialBaseSettings {
 };
 static_assert(sizeof(NefariousSecurityCardSettings) == 0xE8, "NefariousSecurityCardSettings size");
 
+/// Class 0x870, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x870Settings {
+    static constexpr std::uint32_t kClassNumber = 0x870;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x870Settings, unk) == 0x0, "Class_0x870Settings::unk");
+static_assert(sizeof(Class_0x870Settings) == 0x1, "Class_0x870Settings size");
+
+/// Class 0x872, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD30 and parent from the class table, parent 0x187.
+struct Class_0x872Settings : NPCBaseSettings {
+    static constexpr std::uint32_t kClassNumber = 0x872;
+    using Parent = NPCBaseSettings;
+
+    /// Not understood yet: bytes 0xD2C to 0xD30.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x872Settings, unk) == 0xD2C, "Class_0x872Settings::unk");
+static_assert(sizeof(Class_0x872Settings) == 0xD30, "Class_0x872Settings size");
+
+/// Class 0x873, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, parent 0x207.
+struct Class_0x873Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x873;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x38.
+    std::uint8_t unk[0x1C];
+};
+static_assert(offsetof(Class_0x873Settings, unk) == 0x1C, "Class_0x873Settings::unk");
+static_assert(sizeof(Class_0x873Settings) == 0x38, "Class_0x873Settings size");
+
 /// Class 0x874 "cassy_npc_trap", parent 0x187.
 struct CassyNpcTrapSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x874;
@@ -9149,6 +24721,69 @@ struct CassyNpcTrapSettings : NPCBaseSettings {
 
 };
 static_assert(sizeof(CassyNpcTrapSettings) == 0xD2C, "CassyNpcTrapSettings size");
+
+/// Class 0x875, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x207.
+struct Class_0x875Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x875;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x875Settings, unk) == 0x1C, "Class_0x875Settings::unk");
+static_assert(sizeof(Class_0x875Settings) == 0x50, "Class_0x875Settings size");
+
+/// Class 0x876, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x205.
+struct Class_0x876Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x876;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x876Settings, unk) == 0x1C, "Class_0x876Settings::unk");
+static_assert(sizeof(Class_0x876Settings) == 0x50, "Class_0x876Settings size");
+
+/// Class 0x877, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, parent 0x205.
+struct Class_0x877Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x877;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x70.
+    std::uint8_t unk[0x54];
+};
+static_assert(offsetof(Class_0x877Settings, unk) == 0x1C, "Class_0x877Settings::unk");
+static_assert(sizeof(Class_0x877Settings) == 0x70, "Class_0x877Settings size");
+
+/// Class 0x878, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0xD1.
+struct Class_0x878Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x878;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x80.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x878Settings, unk) == 0x50, "Class_0x878Settings::unk");
+static_assert(sizeof(Class_0x878Settings) == 0x80, "Class_0x878Settings size");
+
+/// Class 0x879, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x7CB.
+struct Class_0x879Settings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x879;
+    using Parent = Class_0x7CBSettings;
+
+};
+static_assert(sizeof(Class_0x879Settings) == 0x20, "Class_0x879Settings size");
+
+/// Class 0x87A, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x120 and parent from the class table, parent 0x18E.
+struct Class_0x87ASettings : Class_0x18ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x87A;
+    using Parent = Class_0x18ESettings;
+
+    /// Not understood yet: bytes 0xE4 to 0x120.
+    std::uint8_t unk[0x3C];
+};
+static_assert(offsetof(Class_0x87ASettings, unk) == 0xE4, "Class_0x87ASettings::unk");
+static_assert(sizeof(Class_0x87ASettings) == 0x120, "Class_0x87ASettings size");
 
 /// Class 0x87B "nef_trooper_pingpong", parent 0x47.
 struct NefTrooperPingpongSettings : MobyBaseUpdateSettings {
@@ -9173,6 +24808,57 @@ static_assert(offsetof(NefTrooperPingpongSettings, unk_0x78) == 0x78, "NefTroope
 static_assert(offsetof(NefTrooperPingpongSettings, unk_0x7C) == 0x7C, "NefTrooperPingpongSettings::unk_0x7C");
 static_assert(sizeof(NefTrooperPingpongSettings) == 0x80, "NefTrooperPingpongSettings size");
 
+/// Class 0x87C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, parent 0x35C.
+struct Class_0x87CSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x87C;
+    using Parent = Class_0x35CSettings;
+
+};
+static_assert(sizeof(Class_0x87CSettings) == 0x18, "Class_0x87CSettings size");
+
+/// Class 0x87D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x205.
+struct Class_0x87DSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x87D;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x30.
+    std::uint8_t unk[0x14];
+};
+static_assert(offsetof(Class_0x87DSettings, unk) == 0x1C, "Class_0x87DSettings::unk");
+static_assert(sizeof(Class_0x87DSettings) == 0x30, "Class_0x87DSettings size");
+
+/// Class 0x87E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x38 and parent from the class table, no parent.
+struct Class_0x87ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x87E;
+
+    /// Not understood yet: bytes 0x0 to 0x38.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x87ESettings, unk) == 0x0, "Class_0x87ESettings::unk");
+static_assert(sizeof(Class_0x87ESettings) == 0x38, "Class_0x87ESettings size");
+
+/// Class 0x87F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x35C.
+struct Class_0x87FSettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x87F;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x87FSettings, unk) == 0x18, "Class_0x87FSettings::unk");
+static_assert(sizeof(Class_0x87FSettings) == 0x30, "Class_0x87FSettings size");
+
+/// Class 0x880, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0x207.
+struct Class_0x880Settings : Class_0x207Settings {
+    static constexpr std::uint32_t kClassNumber = 0x880;
+    using Parent = Class_0x207Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x880Settings, unk) == 0x1C, "Class_0x880Settings::unk");
+static_assert(sizeof(Class_0x880Settings) == 0x24, "Class_0x880Settings size");
+
 /// Class 0x882 "moon hill / crater", parent 0x47.
 struct MoonHillCraterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x882;
@@ -9196,6 +24882,17 @@ struct PlanterSettings : MobyBaseUpdateSettings {
 };
 static_assert(sizeof(PlanterSettings) == 0x5C, "PlanterSettings size");
 
+/// Class 0x884, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x34 and parent from the class table, parent 0x205.
+struct Class_0x884Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x884;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x34.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x884Settings, unk) == 0x1C, "Class_0x884Settings::unk");
+static_assert(sizeof(Class_0x884Settings) == 0x34, "Class_0x884Settings size");
+
 /// Class 0x885 "fishnet", parent 0x54A.
 struct FishnetSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x885;
@@ -9203,6 +24900,44 @@ struct FishnetSettings : DoorAnimatedSettings {
 
 };
 static_assert(sizeof(FishnetSettings) == 0x10C, "FishnetSettings size");
+
+/// Class 0x886, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x6EE.
+struct Class_0x886Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x886;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x60.
+    std::uint8_t unk[0x10];
+};
+static_assert(offsetof(Class_0x886Settings, unk) == 0x50, "Class_0x886Settings::unk");
+static_assert(sizeof(Class_0x886Settings) == 0x60, "Class_0x886Settings size");
+
+/// Class 0x887, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x698.
+struct Class_0x887Settings : Class_0x698Settings {
+    static constexpr std::uint32_t kClassNumber = 0x887;
+    using Parent = Class_0x698Settings;
+
+};
+static_assert(sizeof(Class_0x887Settings) == 0x40, "Class_0x887Settings size");
+
+/// Class 0x888, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x7A8.
+struct Class_0x888Settings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x888;
+    using Parent = Class_0x7A8Settings;
+
+};
+static_assert(sizeof(Class_0x888Settings) == 0x20, "Class_0x888Settings size");
+
+/// Class 0x889, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x35C.
+struct Class_0x889Settings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x889;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x1C.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x889Settings, unk) == 0x18, "Class_0x889Settings::unk");
+static_assert(sizeof(Class_0x889Settings) == 0x1C, "Class_0x889Settings size");
 
 /// Class 0x88A "forcefield_doors", parent 0x548.
 struct ForcefieldDoorsSettings : DoorSettings {
@@ -9212,6 +24947,88 @@ struct ForcefieldDoorsSettings : DoorSettings {
 };
 static_assert(sizeof(ForcefieldDoorsSettings) == 0x10C, "ForcefieldDoorsSettings size");
 
+/// Class 0x88B, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x88BSettings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x88B;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x88BSettings, unk) == 0x5C, "Class_0x88BSettings::unk");
+static_assert(sizeof(Class_0x88BSettings) == 0x60, "Class_0x88BSettings size");
+
+/// Class 0x88C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x48 and parent from the class table, no parent.
+struct Class_0x88CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x88C;
+
+    /// Not understood yet: bytes 0x0 to 0x48.
+    std::uint8_t unk[0x48];
+};
+static_assert(offsetof(Class_0x88CSettings, unk) == 0x0, "Class_0x88CSettings::unk");
+static_assert(sizeof(Class_0x88CSettings) == 0x48, "Class_0x88CSettings size");
+
+/// Class 0x88D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x28 and parent from the class table, parent 0x7A8.
+struct Class_0x88DSettings : Class_0x7A8Settings {
+    static constexpr std::uint32_t kClassNumber = 0x88D;
+    using Parent = Class_0x7A8Settings;
+
+    /// Not understood yet: bytes 0x20 to 0x28.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x88DSettings, unk) == 0x20, "Class_0x88DSettings::unk");
+static_assert(sizeof(Class_0x88DSettings) == 0x28, "Class_0x88DSettings size");
+
+/// Class 0x88E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x88ESettings {
+    static constexpr std::uint32_t kClassNumber = 0x88E;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x88ESettings, unk) == 0x0, "Class_0x88ESettings::unk");
+static_assert(sizeof(Class_0x88ESettings) == 0xC, "Class_0x88ESettings size");
+
+/// Class 0x88F, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, no parent.
+struct Class_0x88FSettings {
+    static constexpr std::uint32_t kClassNumber = 0x88F;
+
+    /// Not understood yet: bytes 0x0 to 0xC.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x88FSettings, unk) == 0x0, "Class_0x88FSettings::unk");
+static_assert(sizeof(Class_0x88FSettings) == 0xC, "Class_0x88FSettings size");
+
+/// Class 0x890, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x890Settings {
+    static constexpr std::uint32_t kClassNumber = 0x890;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x890Settings, unk) == 0x0, "Class_0x890Settings::unk");
+static_assert(sizeof(Class_0x890Settings) == 0x18, "Class_0x890Settings size");
+
+/// Class 0x891, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
+struct Class_0x891Settings {
+    static constexpr std::uint32_t kClassNumber = 0x891;
+
+    /// Not understood yet: bytes 0x0 to 0x8.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x891Settings, unk) == 0x0, "Class_0x891Settings::unk");
+static_assert(sizeof(Class_0x891Settings) == 0x8, "Class_0x891Settings size");
+
+/// Class 0x892, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4D0 and parent from the class table, no parent.
+struct Class_0x892Settings {
+    static constexpr std::uint32_t kClassNumber = 0x892;
+
+    /// Not understood yet: bytes 0x0 to 0x4D0.
+    std::uint8_t unk[0x4D0];
+};
+static_assert(offsetof(Class_0x892Settings, unk) == 0x0, "Class_0x892Settings::unk");
+static_assert(sizeof(Class_0x892Settings) == 0x4D0, "Class_0x892Settings size");
+
 /// Class 0x893 "security_platform", parent 0x47.
 struct SecurityPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x893;
@@ -9219,6 +25036,37 @@ struct SecurityPlatformSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(SecurityPlatformSettings) == 0x5C, "SecurityPlatformSettings size");
+
+/// Class 0x894, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1 and parent from the class table, no parent.
+struct Class_0x894Settings {
+    static constexpr std::uint32_t kClassNumber = 0x894;
+
+    /// Not understood yet: bytes 0x0 to 0x1.
+    std::uint8_t unk[0x1];
+};
+static_assert(offsetof(Class_0x894Settings, unk) == 0x0, "Class_0x894Settings::unk");
+static_assert(sizeof(Class_0x894Settings) == 0x1, "Class_0x894Settings size");
+
+/// Class 0x895, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
+struct Class_0x895Settings {
+    static constexpr std::uint32_t kClassNumber = 0x895;
+
+    /// Not understood yet: bytes 0x0 to 0x70.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x895Settings, unk) == 0x0, "Class_0x895Settings::unk");
+static_assert(sizeof(Class_0x895Settings) == 0x70, "Class_0x895Settings size");
+
+/// Class 0x896, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0x47.
+struct Class_0x896Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x896;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x60.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x896Settings, unk) == 0x5C, "Class_0x896Settings::unk");
+static_assert(sizeof(Class_0x896Settings) == 0x60, "Class_0x896Settings size");
 
 /// Class 0x897 "simple idle character", parent 0x47.
 struct SimpleIdleCharacterSettings : MobyBaseUpdateSettings {
@@ -9232,6 +25080,17 @@ struct SimpleIdleCharacterSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(SimpleIdleCharacterSettings, timer) == 0x6C, "SimpleIdleCharacterSettings::timer");
 static_assert(sizeof(SimpleIdleCharacterSettings) == 0x70, "SimpleIdleCharacterSettings size");
+
+/// Class 0x898, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x68 and parent from the class table, parent 0x47.
+struct Class_0x898Settings : MobyBaseUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x898;
+    using Parent = MobyBaseUpdateSettings;
+
+    /// Not understood yet: bytes 0x5C to 0x68.
+    std::uint8_t unk[0xC];
+};
+static_assert(offsetof(Class_0x898Settings, unk) == 0x5C, "Class_0x898Settings::unk");
+static_assert(sizeof(Class_0x898Settings) == 0x68, "Class_0x898Settings size");
 
 /// Class 0x899 "Agorian satellite / champion ship", parent 0x238.
 struct AgorianSatelliteChampionShipSettings : SpaceObjectBaseSettings {
@@ -9297,6 +25156,36 @@ static_assert(offsetof(SpaceValkyrieBossCarinaSettings, unk_0x51C) == 0x51C, "Sp
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, unk_0x530) == 0x530, "SpaceValkyrieBossCarinaSettings::unk_0x530");
 static_assert(sizeof(SpaceValkyrieBossCarinaSettings) == 0x534, "SpaceValkyrieBossCarinaSettings size");
 
+/// Class 0x89C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x89CSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x89C;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x89CSettings) == 0x1C, "Class_0x89CSettings size");
+
+/// Class 0x89D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x40 and parent from the class table, parent 0x7CB.
+struct Class_0x89DSettings : Class_0x7CBSettings {
+    static constexpr std::uint32_t kClassNumber = 0x89D;
+    using Parent = Class_0x7CBSettings;
+
+    /// Not understood yet: bytes 0x20 to 0x40.
+    std::uint8_t unk[0x20];
+};
+static_assert(offsetof(Class_0x89DSettings, unk) == 0x20, "Class_0x89DSettings::unk");
+static_assert(sizeof(Class_0x89DSettings) == 0x40, "Class_0x89DSettings size");
+
+/// Class 0x89E, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x35C.
+struct Class_0x89ESettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x89E;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x50.
+    std::uint8_t unk[0x38];
+};
+static_assert(offsetof(Class_0x89ESettings, unk) == 0x18, "Class_0x89ESettings::unk");
+static_assert(sizeof(Class_0x89ESettings) == 0x50, "Class_0x89ESettings size");
+
 /// Class 0x89F (unnamed in the .fields), parent 0x47.
 struct Class_0x89FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x89F;
@@ -9309,6 +25198,28 @@ struct Class_0x89FSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(Class_0x89FSettings, timer) == 0x84, "Class_0x89FSettings::timer");
 static_assert(sizeof(Class_0x89FSettings) == 0x88, "Class_0x89FSettings size");
+
+/// Class 0x8A0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xD0 and parent from the class table, parent 0xDA.
+struct Class_0x8A0Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x8A0;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0xD0.
+    std::uint8_t unk[0xB4];
+};
+static_assert(offsetof(Class_0x8A0Settings, unk) == 0x1C, "Class_0x8A0Settings::unk");
+static_assert(sizeof(Class_0x8A0Settings) == 0xD0, "Class_0x8A0Settings size");
+
+/// Class 0x8A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x80 and parent from the class table, parent 0x6EE.
+struct Class_0x8A1Settings : Class_0x6EESettings {
+    static constexpr std::uint32_t kClassNumber = 0x8A1;
+    using Parent = Class_0x6EESettings;
+
+    /// Not understood yet: bytes 0x50 to 0x80.
+    std::uint8_t unk[0x30];
+};
+static_assert(offsetof(Class_0x8A1Settings, unk) == 0x50, "Class_0x8A1Settings::unk");
+static_assert(sizeof(Class_0x8A1Settings) == 0x80, "Class_0x8A1Settings size");
 
 /// Class 0x8A2 "pa_speaker", parent 0x47.
 struct PaSpeakerSettings : MobyBaseUpdateSettings {
@@ -9326,6 +25237,17 @@ struct NavClueAzimuthBackstabSettings : ClueBaseSettings {
 };
 static_assert(sizeof(NavClueAzimuthBackstabSettings) == 0x14, "NavClueAzimuthBackstabSettings size");
 
+/// Class 0x8A4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x44 and parent from the class table, parent 0x205.
+struct Class_0x8A4Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8A4;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x44.
+    std::uint8_t unk[0x28];
+};
+static_assert(offsetof(Class_0x8A4Settings, unk) == 0x1C, "Class_0x8A4Settings::unk");
+static_assert(sizeof(Class_0x8A4Settings) == 0x44, "Class_0x8A4Settings size");
+
 /// Class 0x8A5 "bucket_of_win_timepuzzle", parent 0x47.
 struct BucketOfWinTimePuzzleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A5;
@@ -9338,6 +25260,28 @@ struct BucketOfWinTimePuzzleSettings : MobyBaseUpdateSettings {
 };
 static_assert(offsetof(BucketOfWinTimePuzzleSettings, timer) == 0x80, "BucketOfWinTimePuzzleSettings::timer");
 static_assert(sizeof(BucketOfWinTimePuzzleSettings) == 0x84, "BucketOfWinTimePuzzleSettings size");
+
+/// Class 0x8A6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x24 and parent from the class table, parent 0xDA.
+struct Class_0x8A6Settings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x8A6;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x24.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x8A6Settings, unk) == 0x1C, "Class_0x8A6Settings::unk");
+static_assert(sizeof(Class_0x8A6Settings) == 0x24, "Class_0x8A6Settings size");
+
+/// Class 0x8A7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, parent 0x18B.
+struct Class_0x8A7Settings : Class_0x18BSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8A7;
+    using Parent = Class_0x18BSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x30.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x8A7Settings, unk) == 0x18, "Class_0x8A7Settings::unk");
+static_assert(sizeof(Class_0x8A7Settings) == 0x30, "Class_0x8A7Settings size");
 
 /// Class 0x8A8 "SpaceBillboard", parent 0x238.
 struct SpaceBillboardSettings : SpaceObjectBaseSettings {
@@ -9407,6 +25351,124 @@ static_assert(offsetof(InfoControllerSettings, title) == 0xB0, "InfoControllerSe
 static_assert(offsetof(InfoControllerSettings, body) == 0xB4, "InfoControllerSettings::body");
 static_assert(sizeof(InfoControllerSettings) == 0xB8, "InfoControllerSettings size");
 
+/// Class 0x8AA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, parent 0x1A3.
+struct Class_0x8AASettings : Class_0x1A3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AA;
+    using Parent = Class_0x1A3Settings;
+
+    /// Not understood yet: bytes 0x4 to 0xC.
+    std::uint8_t unk[0x8];
+};
+static_assert(offsetof(Class_0x8AASettings, unk) == 0x4, "Class_0x8AASettings::unk");
+static_assert(sizeof(Class_0x8AASettings) == 0xC, "Class_0x8AASettings size");
+
+/// Class 0x8AB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x8ABSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AB;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x8ABSettings) == 0x1C, "Class_0x8ABSettings size");
+
+/// Class 0x8AC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x205.
+struct Class_0x8ACSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AC;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x20.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x8ACSettings, unk) == 0x1C, "Class_0x8ACSettings::unk");
+static_assert(sizeof(Class_0x8ACSettings) == 0x20, "Class_0x8ACSettings size");
+
+/// Class 0x8AD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x50 and parent from the class table, parent 0x205.
+struct Class_0x8ADSettings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AD;
+    using Parent = Class_0x205Settings;
+
+    /// Not understood yet: bytes 0x1C to 0x50.
+    std::uint8_t unk[0x34];
+};
+static_assert(offsetof(Class_0x8ADSettings, unk) == 0x1C, "Class_0x8ADSettings::unk");
+static_assert(sizeof(Class_0x8ADSettings) == 0x50, "Class_0x8ADSettings size");
+
+/// Class 0x8AE, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x100 and parent from the class table, parent 0x5E5.
+struct Class_0x8AESettings : Class_0x5E5Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AE;
+    using Parent = Class_0x5E5Settings;
+
+    /// Not understood yet: bytes 0xE8 to 0x100.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x8AESettings, unk) == 0xE8, "Class_0x8AESettings::unk");
+static_assert(sizeof(Class_0x8AESettings) == 0x100, "Class_0x8AESettings size");
+
+/// Class 0x8AF, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x6B0.
+struct Class_0x8AFSettings : Class_0x6B0Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8AF;
+    using Parent = Class_0x6B0Settings;
+
+};
+static_assert(sizeof(Class_0x8AFSettings) == 0x20, "Class_0x8AFSettings size");
+
+/// Class 0x8B0, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x1C and parent from the class table, parent 0x205.
+struct Class_0x8B0Settings : Class_0x205Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8B0;
+    using Parent = Class_0x205Settings;
+
+};
+static_assert(sizeof(Class_0x8B0Settings) == 0x1C, "Class_0x8B0Settings size");
+
+/// Class 0x8B1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x74 and parent from the class table, parent 0xD1.
+struct Class_0x8B1Settings : CamArgSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8B1;
+    using Parent = CamArgSettings;
+
+    /// Not understood yet: bytes 0x50 to 0x74.
+    std::uint8_t unk[0x24];
+};
+static_assert(offsetof(Class_0x8B1Settings, unk) == 0x50, "Class_0x8B1Settings::unk");
+static_assert(sizeof(Class_0x8B1Settings) == 0x74, "Class_0x8B1Settings size");
+
+/// Class 0x8B2, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x18 and parent from the class table, no parent.
+struct Class_0x8B2Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8B2;
+
+    /// Not understood yet: bytes 0x0 to 0x18.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x8B2Settings, unk) == 0x0, "Class_0x8B2Settings::unk");
+static_assert(sizeof(Class_0x8B2Settings) == 0x18, "Class_0x8B2Settings size");
+
+/// Class 0x8B3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x16C and parent from the class table, no parent.
+struct Class_0x8B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8B3;
+
+    /// Not understood yet: bytes 0x0 to 0x16C.
+    std::uint8_t unk[0x16C];
+};
+static_assert(offsetof(Class_0x8B3Settings, unk) == 0x0, "Class_0x8B3Settings::unk");
+static_assert(sizeof(Class_0x8B3Settings) == 0x16C, "Class_0x8B3Settings size");
+
+/// Class 0x8B4, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, parent 0x6.
+struct Class_0x8B4Settings : IGGGameObjectUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8B4;
+    using Parent = IGGGameObjectUpdateSettings;
+
+};
+static_assert(sizeof(Class_0x8B4Settings) == 0x8, "Class_0x8B4Settings size");
+
+/// Class 0x8B5, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0xC and parent from the class table, parent 0x6.
+struct Class_0x8B5Settings : IGGGameObjectUpdateSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8B5;
+    using Parent = IGGGameObjectUpdateSettings;
+
+    /// Not understood yet: bytes 0x8 to 0xC.
+    std::uint8_t unk[0x4];
+};
+static_assert(offsetof(Class_0x8B5Settings, unk) == 0x8, "Class_0x8B5Settings::unk");
+static_assert(sizeof(Class_0x8B5Settings) == 0xC, "Class_0x8B5Settings size");
+
 /// Class 0x8B6 "ClueNoWater", parent 0x11D.
 struct ClueNoWaterSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B6;
@@ -9414,6 +25476,16 @@ struct ClueNoWaterSettings : ClueBaseSettings {
 
 };
 static_assert(sizeof(ClueNoWaterSettings) == 0x14, "ClueNoWaterSettings size");
+
+/// Class 0x8B7, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
+struct Class_0x8B7Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8B7;
+
+    /// Not understood yet: bytes 0x0 to 0x70.
+    std::uint8_t unk[0x70];
+};
+static_assert(offsetof(Class_0x8B7Settings, unk) == 0x0, "Class_0x8B7Settings::unk");
+static_assert(sizeof(Class_0x8B7Settings) == 0x70, "Class_0x8B7Settings size");
 
 /// Class 0x8B8 "controller_nefarious_disguise", parent 0xCF.
 struct ControllerNefariousDisguiseSettings : ControllerBaseUpdateSettings {
@@ -9430,6 +25502,47 @@ struct LightningPillarSettings : MobyBaseUpdateSettings {
 
 };
 static_assert(sizeof(LightningPillarSettings) == 0x5C, "LightningPillarSettings size");
+
+/// Class 0x8BA, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, parent 0x35C.
+struct Class_0x8BASettings : Class_0x35CSettings {
+    static constexpr std::uint32_t kClassNumber = 0x8BA;
+    using Parent = Class_0x35CSettings;
+
+    /// Not understood yet: bytes 0x18 to 0x90.
+    std::uint8_t unk[0x78];
+};
+static_assert(offsetof(Class_0x8BASettings, unk) == 0x18, "Class_0x8BASettings::unk");
+static_assert(sizeof(Class_0x8BASettings) == 0x90, "Class_0x8BASettings size");
+
+/// Class 0x8BB, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x60 and parent from the class table, parent 0xDA.
+struct Class_0x8BBSettings : Class_0xDASettings {
+    static constexpr std::uint32_t kClassNumber = 0x8BB;
+    using Parent = Class_0xDASettings;
+
+    /// Not understood yet: bytes 0x1C to 0x60.
+    std::uint8_t unk[0x44];
+};
+static_assert(offsetof(Class_0x8BBSettings, unk) == 0x1C, "Class_0x8BBSettings::unk");
+static_assert(sizeof(Class_0x8BBSettings) == 0x60, "Class_0x8BBSettings size");
+
+/// Class 0x8BC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x257.
+struct Class_0x8BCSettings : Class_0x257Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8BC;
+    using Parent = Class_0x257Settings;
+
+    /// Not understood yet: bytes 0x8 to 0x20.
+    std::uint8_t unk[0x18];
+};
+static_assert(offsetof(Class_0x8BCSettings, unk) == 0x8, "Class_0x8BCSettings::unk");
+static_assert(sizeof(Class_0x8BCSettings) == 0x20, "Class_0x8BCSettings size");
+
+/// Class 0x8BD, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x20 and parent from the class table, parent 0x3B3.
+struct Class_0x8BDSettings : Class_0x3B3Settings {
+    static constexpr std::uint32_t kClassNumber = 0x8BD;
+    using Parent = Class_0x3B3Settings;
+
+};
+static_assert(sizeof(Class_0x8BDSettings) == 0x20, "Class_0x8BDSettings size");
 
 /// Class 0x8BE "space mission NPC", parent 0x4C4.
 struct SpaceMissionNPCSettings : SpaceNPCSettings {

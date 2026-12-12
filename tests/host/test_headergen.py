@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools" / "headergen"))
 
 import fields as F  # noqa: E402
 import headergen as H  # noqa: E402
+import decls as D  # noqa: E402
 
 CLASSES = ROOT / "external" / "relunacy" / "ReLunacy.Engine" / "Resources" / "Classes"
 HEADER = """\
@@ -237,6 +238,54 @@ class Layout(unittest.TestCase):
             src = pathlib.Path(tmp) / "t.cpp"
             src.write_text("#include <luna/games/test/classes.h>\n"
                            "static_assert(sizeof(Luna::Games::Test::ChildSettings) == 0x24, \"size\");\n")
+            r = subprocess.run([cxx(), "-std=c++17", "-fsyntax-only", "-Wall", "-Wextra", "-Werror",
+                                "-I", str(ROOT / "sdk" / "include"), "-I", tmp, str(src)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+
+class Skeletons(unittest.TestCase):
+    """Classes missing from the .fields come from decls/ as opaque skeletons,
+    and .fields classes can inherit from them."""
+
+    def make(self):
+        ff = F.parse(HEADER + textwrap.dedent("""\
+            class 0x10 Base
+            {
+                [0x4, u32] Number
+            }
+            class 0x12 Leaf : 0x11
+            {
+                [0x20, float] Speed
+            }
+            """), "test.fields")
+        skel = [D.Skeleton(0x11, "Class_0x11", "unknown", 0x10, 0x1A, "", "")]
+        return H.Generator(ff, "Test", "Test game", "test.fields", skeletons=skel)
+
+    def test_layout(self):
+        g = self.make()
+        text = g.generate()
+        self.assertIn("struct Class_0x11Settings : BaseSettings {", text)
+        self.assertIn("    std::uint8_t unk[0x12];\n", text)          # 0x8 .. 0x1A
+        self.assertIn('static_assert(sizeof(Class_0x11Settings) == 0x1C, "Class_0x11Settings size");', text)
+        self.assertIn("struct LeafSettings : Class_0x11Settings {", text)
+        self.assertIn("    Class_0x11 = 0x11,", text)
+        self.assertEqual(g.layout(0x12).omitted, [])
+        self.assertEqual(H.known_from(g).class_numbers, {0x10, 0x12})
+
+    @unittest.skipUnless(cxx(), "no C++ compiler")
+    def test_compiles(self):
+        text = self.make().generate()
+        with tempfile.TemporaryDirectory() as tmp:
+            inc = pathlib.Path(tmp) / "luna" / "games" / "test"
+            inc.mkdir(parents=True)
+            (inc / "classes.h").write_text(text)
+            src = pathlib.Path(tmp) / "t.cpp"
+            src.write_text("#include <luna/games/test/classes.h>\n"
+                           "using namespace Luna::Games::Test;\n"
+                           "static_assert(sizeof(LeafSettings) == 0x24, \"size\");\n"
+                           "static_assert(std::is_convertible<Luna::Ptr32<LeafSettings>, "
+                           "Luna::Ptr32<BaseSettings>>::value, \"to base\");\n")
             r = subprocess.run([cxx(), "-std=c++17", "-fsyntax-only", "-Wall", "-Wextra", "-Werror",
                                 "-I", str(ROOT / "sdk" / "include"), "-I", tmp, str(src)],
                                capture_output=True, text=True)
