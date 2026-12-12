@@ -199,7 +199,30 @@ bool parse_range(Str s, Range<AppVersion>& out, const char*& error) {
 }
 
 bool parse_range(Str s, Range<SemVer>& out, const char*& error) {
-    return parse_range_impl(s, out, error, parse_semver);
+    s = trim(s);
+    if (s.n == 0 || s[0] != '^') return parse_range_impl(s, out, error, parse_semver);
+    // ^X.Y.Z: from X.Y.Z up to the next release that changes the leftmost
+    // non-zero part, excluding that release's pre-releases (bound -0, the
+    // lowest pre-release). As npm: ^1.2.3 = [1.2.3,2.0.0-0),
+    // ^0.2.3 = [0.2.3,0.3.0-0), ^0.0.3 = [0.0.3,0.0.4-0).
+    out = Range<SemVer>{};
+    if (!parse_semver(Str(s.p + 1, s.n - 1), out.lo, error)) return false;
+    out.has_lo = out.lo_inclusive = out.has_hi = true;
+    SemVer& hi = out.hi;
+    const SemVer& lo = out.lo;
+    std::uint32_t* bump = lo.major ? &hi.major : lo.minor ? &hi.minor : &hi.patch;
+    hi.major = lo.major ? lo.major : 0;
+    hi.minor = lo.major ? 0 : lo.minor;
+    hi.patch = 0;
+    if (!lo.major && !lo.minor) hi.patch = lo.patch;
+    if (*bump == 0xFFFFFFFFu) {
+        error = "version too large for '^'";
+        return false;
+    }
+    ++*bump;
+    hi.pre[0] = '0';
+    hi.pre[1] = '\0';
+    return true;
 }
 
 }  // namespace luna

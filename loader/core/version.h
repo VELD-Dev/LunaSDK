@@ -11,6 +11,9 @@
 //   "[1.0.0,)"        1.0.0 and higher      "(,1.2.0]"  up to 1.2.0 included
 // '[' and ']' include the bound, '(' and ')' exclude it; an open end takes
 // '(' or ')'. Spaces around the bounds are allowed.
+// Mod (semver) ranges also take "^1.2.0": same major version, 1.2.0 or later,
+// pre-releases of those included, the next major's excluded (npm's caret:
+// [1.2.0,2.0.0-0); for 0.x, the leftmost non-zero part stays fixed).
 #ifndef LUNA_LOADER_CORE_VERSION_H
 #define LUNA_LOADER_CORE_VERSION_H
 

@@ -129,6 +129,23 @@ static void test_versions() {
     CHECK(s.contains(sv("1.9.9")) && !s.contains(sv("2.0.0")) && !s.contains(sv("1.0.0-rc.1")));
     CHECK(s.contains(sv("2.0.0-beta")));   // 2.0.0-beta < 2.0.0 in semver order, so it is inside
     CHECK(!parse_range("[1.0,)", s, e));   // semver bounds are full versions
+
+    // Caret.
+    CHECK(parse_range("^1.2.0", s, e));
+    CHECK(s.contains(sv("1.2.0")) && s.contains(sv("1.9.0")) && s.contains(sv("1.3.0-beta.1")));
+    CHECK(!s.contains(sv("1.2.0-beta")) && !s.contains(sv("1.1.9")));
+    CHECK(!s.contains(sv("2.0.0-alpha")) && !s.contains(sv("2.0.0")));
+    CHECK(parse_range(" ^1.2.0-beta ", s, e) && s.contains(sv("1.2.0-beta")) && s.contains(sv("1.2.0-rc.1")));
+    CHECK(parse_range("^0.2.3", s, e));
+    CHECK(s.contains(sv("0.2.9")) && !s.contains(sv("0.3.0-0")) && !s.contains(sv("0.3.0")));
+    CHECK(parse_range("^0.0.3", s, e));
+    CHECK(s.contains(sv("0.0.3")) && !s.contains(sv("0.0.4-beta")) && !s.contains(sv("0.0.4")));
+    CHECK(!parse_range("^1.2", s, e));
+    CHECK(!parse_range("^4294967295.0.0", s, e));
+    CHECK_STR(e, "version too large for '^'");
+    CHECK(!parse_range("^[1.0.0,)", s, e));
+    Range<AppVersion> ga;
+    CHECK(!parse_range("^01.20", ga, e));   // not for game versions
 }
 
 // ---- JSON ------------------------------------------------------------------
@@ -228,6 +245,7 @@ static void test_manifest() {
         "dependencies": [
             "me.lib:[1.0.0,2.0.0)",
             "other.mod",
+            "third.mod:^2.1.0",
         ],
     })j", m, err));
     CHECK_STR(err, "");
@@ -238,7 +256,8 @@ static void test_manifest() {
     CHECK(m.api == 1 && m.priority == -5 && m.unsafe);
     CHECK(m.game_count == 6);
     CHECK_STR(m.games[1].title_id, "NPEA00453");
-    CHECK(m.dependency_count == 2);
+    CHECK(m.dependency_count == 3);
+    CHECK(m.dependencies[2].versions.contains(sv("2.5.0")) && !m.dependencies[2].versions.contains(sv("3.0.0-rc.1")));
     CHECK_STR(m.dependencies[0].guid, "me.lib");
     CHECK_STR(m.dependencies[0].range_text, "[1.0.0,2.0.0)");
     CHECK(m.dependencies[0].versions.contains(sv("1.5.0")) && !m.dependencies[0].versions.contains(sv("2.0.0")));

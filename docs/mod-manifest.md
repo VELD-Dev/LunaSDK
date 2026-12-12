@@ -43,7 +43,8 @@ object.
   "icon": "assets/icon.png",
   "dependencies": [
     "me.mylib:[1.0.0,2.0.0)",      // 1.0.0 included to 2.0.0 excluded
-    "other.mod"                    // any version
+    "other.mod",                   // any version
+    "third.mod:^2.1.0"             // 2.1.0 or later 2.x, pre-releases included
   ]
 }
 ```
@@ -77,12 +78,27 @@ and an open end takes `(` or `)`:
 | `[01.00,)` | 01.00 and higher |
 | `(,01.20]` | up to 01.20 included |
 | `(01.00,)` / `(,01.20)` | strictly higher than 01.00 / strictly lower than 01.20 |
+| `^1.2.0` | mods only: 1.2.0 or any later 1.x, pre-releases included (`1.3.0-beta`); not 2.0.0 or its pre-releases |
 
 Game ranges compare the game's `APP_VER` (`01.20`) number by number, and
 leading zeros don't count (`01.20` = `1.20`). Dependency ranges compare
 semver versions, and their bounds are full semver versions (`1.0.0`, not
 `1.0`). In semver order a pre-release comes before its release, so
 `2.0.0-beta` is inside `[1.0.0,2.0.0)`.
+
+**Caret (`^`)**, for dependencies only: "compatible with". The leftmost
+non-zero part stays fixed, as in npm:
+
+| Caret | Same as | Accepts |
+|---|---|---|
+| `^1.2.0` | `[1.2.0,2.0.0-0)` | 1.2.0, 1.2.5, 1.9.0, 1.3.0-beta; not 1.2.0-beta, 2.0.0-alpha, 2.0.0 |
+| `^0.2.3` | `[0.2.3,0.3.0-0)` | 0.2.3 to 0.2.x (in 0.x, a minor version may break things) |
+| `^0.0.3` | `[0.0.3,0.0.4-0)` | 0.0.3 and its later builds only |
+| `^1.2.0-beta` | `[1.2.0-beta,2.0.0-0)` | also the 1.2.0 pre-releases from beta on |
+
+`-0` is the lowest possible pre-release, so the upper bound excludes the
+next major version's pre-releases too. To include 1.2.0's own pre-releases,
+start from one (`^1.2.0-0`).
 
 ## Which mods load, and in which order
 
