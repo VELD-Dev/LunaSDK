@@ -1,0 +1,67 @@
+"""Tests for tools/symbols/gamestable.py (the loader's game version table)."""
+
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "symbols"))
+
+import gamestable as GT  # noqa: E402
+
+
+def fn(code, insn, status="named"):
+    return {"name": f"f_{code:x}", "kind": "function", "code": code, "first_insn": insn, "status": status}
+
+
+class CheckWords(unittest.TestCase):
+    def test_verified_first_then_spread(self):
+        syms = [fn(0x1000, 1, "verified"), fn(0x2000, 2, "verified")]
+        syms += [fn(0x10000 + 4 * k, k) for k in range(100)]
+        syms.append({"name": "g", "kind": "global", "code": 0x5000, "first_insn": 9})
+        syms.append(fn(0x6000, None))
+        words = GT.check_words(syms, limit=6)
+        self.assertEqual(len(words), 6)
+        self.assertIn((0x1000, 1), words)
+        self.assertIn((0x2000, 2), words)
+        self.assertEqual(words, sorted(words))
+        named = [w for w in words if w[0] >= 0x10000]
+        self.assertEqual(named, [(0x10000, 0), (0x10000 + 4 * 25, 25), (0x10000 + 4 * 50, 50),
+                                 (0x10000 + 4 * 75, 75)])
+
+    def test_few_symbols(self):
+        self.assertEqual(GT.check_words([fn(0x10, 7)], limit=32), [(0x10, 7)])
+        self.assertEqual(GT.check_words([]), [])
+
+
+class Generate(unittest.TestCase):
+    DATA = {"game": "acit", "title": 'R&C "x" é', "title_id": "NPUA80966", "app_ver": "01.20",
+            "eboot_sha1": "ab", "symbols": [fn(0x10280, 0x38400000, "verified")]}
+
+    def test_output(self):
+        text = GT.generate([("NPUA80966-01.20.yaml", self.DATA)])
+        self.assertIn("{0x00010280u, 0x38400000u},", text)
+        self.assertIn('"R&C \\"x\\" \\303\\251"', text)
+        self.assertIn('"NPUA80966", "01.20", "ab", kChecks0, 1},', text)
+        self.assertIn("const std::size_t kGameVersionCount = 1;", text)
+
+    def test_missing_key(self):
+        data = dict(self.DATA)
+        del data["title_id"]
+        with self.assertRaises(SystemExit):
+            GT.generate([("x.yaml", data)])
+
+    def test_real_symbols(self):
+        path = ROOT / "symbols" / "acit" / "NPUA80966-01.20.yaml"
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / "games.gen.cpp"
+            self.assertEqual(GT.main(["-o", str(out), str(path)]), 0)
+            text = out.read_text()
+        self.assertEqual(text.count("u, 0x"), GT.CHECKS)
+        # The entry point (verified) is always checked.
+        self.assertIn("{0x00010280u, 0x38400000u},", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

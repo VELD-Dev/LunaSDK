@@ -1,0 +1,50 @@
+// Which mods load, and in which order.
+//
+// A mod is skipped, with the reason, when its manifest is missing or
+// invalid, it targets another game, it needs a newer API, its id is already
+// taken by a mod in an earlier folder (folders are read in name order), or a
+// dependency is missing, too old, skipped or in a cycle. The others load
+// dependencies first; among the mods whose dependencies are met, the lowest
+// priority, then the smallest id (byte order), loads first.
+#ifndef LUNA_LOADER_CORE_ORDER_H
+#define LUNA_LOADER_CORE_ORDER_H
+
+#include <cstddef>
+#include <cstdint>
+
+#include "manifest.h"
+#include "text.h"
+
+namespace luna {
+
+constexpr std::size_t kMaxMods = 64;
+constexpr std::size_t kReasonMax = 160;
+
+struct Mod {
+    char folder[kFileMax] = {};
+    bool has_manifest = false;   // false: the reason says why
+    Manifest manifest;
+    bool skipped = false;
+    char reason[kReasonMax] = {};
+};
+
+struct Target {
+    Str game_key, title_id, app_ver;
+    std::int32_t api;            // the loader's LUNA_API_VERSION
+};
+
+// Decides for mods[0..count): sets skipped/reason, and writes the indices of
+// the mods to load, in order, to order[]. Returns how many.
+std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& target, std::size_t* order);
+
+// After mods[failed] failed to load: skips, with a reason, every mod in
+// order[from..order_count) that depends on it, directly or not. Returns how many.
+std::size_t skip_dependents(Mod* mods, std::size_t mod_count, const std::size_t* order, std::size_t from,
+                            std::size_t order_count, std::size_t failed);
+
+// Sorts mods[0..count) by folder name (byte order).
+void sort_by_folder(Mod* mods, std::size_t count);
+
+}  // namespace luna
+
+#endif  // LUNA_LOADER_CORE_ORDER_H

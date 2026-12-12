@@ -1,6 +1,6 @@
 # Host tests: pure Python, no compiler needed; registered in both
 # configurations so `ctest` always covers them.
-foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind)
+foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind test_gamestable)
     add_test(NAME host.${module}
              COMMAND ${LUNA_PYTHON} -m unittest -v ${module}
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -43,3 +43,14 @@ add_test(NAME host.headers_compile
          COMMAND ${CMAKE_CXX_COMPILER} -std=c++17 -fsyntax-only -Wall -Wextra -Werror
                  -I "${PROJECT_SOURCE_DIR}/sdk/include"
                  "${CMAKE_CURRENT_SOURCE_DIR}/headers/include_all.cpp")
+
+# Phase 4: the loader's portable core (loader/core), built for the host.
+if(NOT LUNA_PPU)
+    set(_luna_core "${PROJECT_SOURCE_DIR}/loader/core")
+    add_executable(loader_core_tests loader_core/test_core.cpp
+                   ${_luna_core}/text.cpp ${_luna_core}/json.cpp ${_luna_core}/manifest.cpp
+                   ${_luna_core}/order.cpp ${_luna_core}/detect.cpp)
+    target_include_directories(loader_core_tests PRIVATE "${_luna_core}")
+    target_compile_options(loader_core_tests PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME host.loader_core COMMAND loader_core_tests)
+endif()

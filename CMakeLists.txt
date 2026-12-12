@@ -17,6 +17,7 @@ add_subdirectory(tests/host)
 
 if(LUNA_PPU)
     include(LunaPrx)
+    include(LunaMod)
     add_subdirectory(loader)
     add_subdirectory(tests/ingame)
 endif()

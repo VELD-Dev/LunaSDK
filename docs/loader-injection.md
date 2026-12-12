@@ -52,7 +52,8 @@ delivery.
 `EBOOT.BIN`, in `/dev_hdd0/game/<TITLE_ID>/USRDIR/`; mods go in
 `USRDIR/mods/`, one folder per mod: the loader loads
 `USRDIR/mods/*/*.sprx` (the folder may hold the mod's other files; layout
-settled 2026-12-12).
+settled 2026-12-12). Each folder holds a `mod.json` that names the module
+(docs/mod-manifest.md, phase 4).
 Not `/dev_hdd0/tmp/`: RPCS3 empties it at every boot ("Empty
 /dev_hdd0/tmp/", default on, `rpcs3/Emu/System.cpp`), which made the first
 phase 0 run fail with `CELL_ENOENT`. The bootstrap is built per title for
@@ -60,3 +61,30 @@ this reason (`loader/bootstrap/CMakeLists.txt`). Disc releases keep their
 EBOOT on `/dev_bdvd`. For them, the loader and mods are loaded from the
 game data cache on the HDD (decision of 2026-12-12); the exact folder
 (RPCS3 and console) is checked when the first disc title is added.
+
+## What the loader does (phase 4)
+
+`LunaModLoader.sprx` is built from `loader/core/` (`loader.cpp` holds
+`module_start`). In order:
+
+1. **Detection.** It reads the check words of every supported version
+   (first instructions of known functions, taken from `symbols/` at build
+   time by `tools/symbols/gamestable.py`) and picks the version where all
+   of them match. Without a match it writes "unknown game or version ... no
+   mods loaded" to the TTY and stops. It reads those addresses directly,
+   without probing them first: lv2 has a page-attribute syscall (351), but
+   PSL1GHT does not document its arguments, so it is not used. This is safe
+   while the bootstrap only runs inside an EBOOT the RPCS3 patch matched by
+   hash. On console the delivery may change that (still open).
+2. **Log.** It opens `USRDIR/luna.log` (overwritten at each boot); every
+   line also goes to the TTY, prefixed `[Luna]`.
+3. **Mods.** It lists the folders of `USRDIR/mods/`, reads each
+   `mod.json`, decides the order (docs/mod-manifest.md), then loads and
+   starts each module with syscalls 480 and 481, using the bootstrap's
+   handshake. A mod that fails is logged and skipped, together with the mods
+   that depend on it. The others still load.
+4. It stays resident (`module_start` returns 0): the hooks (phase 5) and the
+   mod API (phase 6) will live in it.
+
+The symbol table is compiled into the loader (decision of 2026-12-12), and
+not read from a file at startup.

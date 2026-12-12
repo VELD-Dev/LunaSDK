@@ -1,0 +1,6 @@
+{
+  "id": "broken-manifest",
+  "version": "1.0.0"
+  "api": 1,
+  "games": ["acit"]
+}

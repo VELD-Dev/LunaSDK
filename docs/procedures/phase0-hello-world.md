@@ -11,7 +11,7 @@ Pilot: A Crack in Time, `NPUA80966` 01.20 (`docs/pilot.md`).
 distrobox enter ps3dev -- env PS3DEV=$HOME/ps3dev tools/build-phase0.sh
 ```
 
-Expected: `build/ppu/tests/ingame/LunaModLoader.sprx` (about 1 KB),
+Expected: `build/ppu/tests/ingame/hello.sprx` (about 1 KB),
 `build/ppu/loader/bootstrap/bootstrap-NPUA80966.bin` (about 500 bytes),
 `build/ppu/loader/bootstrap/NPUA80966_patch.yml`, and
 `ctest` reporting 3/3 tests passed.
@@ -20,7 +20,7 @@ Expected: `build/ppu/tests/ingame/LunaModLoader.sprx` (about 1 KB),
 
 ```sh
 cfg=~/.var/app/net.rpcs3.RPCS3/config/rpcs3
-cp build/ppu/tests/ingame/LunaModLoader.sprx $cfg/dev_hdd0/game/NPUA80966/USRDIR/
+cp build/ppu/tests/ingame/hello.sprx $cfg/dev_hdd0/game/NPUA80966/USRDIR/LunaModLoader.sprx
 ```
 
 The loader sits next to the game's `EBOOT.BIN`. Not in `/dev_hdd0/tmp/`:
