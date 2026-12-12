@@ -81,6 +81,78 @@ The build reads each mod's hook targets from the ELF (`.luna.hooks`) into
 `mod.json` (`hooks`, docs/mod-manifest.md): `luna install` adds their stubs
 to the RPCS3 patch.
 
+## Game memory
+
+`Ptr32<T>` is a game pointer: mods run in the game's process, so it is
+used like a C++ pointer (`p->field`, `*p`, `p[i]`, `if (p)`).
+
+```cpp
+Level level = Luna::Global<Level_Current>();          // a reference to the global
+auto sizes = Luna::GlobalPtr<ClassTable_Sizes>();     // null if it cannot be resolved
+std::uint32_t handle = ...;
+auto moby = Luna::Call<Moby_FromHandle>(Luna::AddressOf(handle));
+```
+
+`Luna::Global<G>()` resolves the global's name once (`globals.h`).
+`Luna::AddressOf(x)` gives the game a pointer to an object of the mod, for
+functions that take one. `Luna::GameInfo()` describes the running game
+(title, version, EBOOT hash).
+
+## Files
+
+Paths are relative to the mod's own folder (`USRDIR/mods/<folder>/`) or,
+with `Luna::Files::Root::Config`, to `USRDIR/modconfigs/`. Names of
+`[A-Za-z0-9_.-]` joined by `/`; no `..`, nothing absolute. Results are
+`LUNA_OK` or a negative `LUNA_E_*` (`Luna::Files::ErrorText`).
+
+```cpp
+char text[1024];
+if (Luna::Files::ReadText("data/table.json", text, sizeof text) == LUNA_OK) { ... }
+Luna::Files::WriteText("out/log.txt", "hello\n");      // creates out/
+Luna::Files::List("data", [](const char* name, bool is_folder) { Luna::Log("%s", name); });
+```
+
+## JSON
+
+`Luna::Json::Document<N>` parses with the loader's parser: the text is
+modified in place and the strings point into it, so it must outlive the
+document. Comments and trailing commas are accepted; numbers are integers
+(`AsInt`) or doubles (`AsFloat`). Accessors are safe on missing values and
+take a fallback. `Luna::Json::Writer` writes indented JSON into a buffer.
+
+```cpp
+Luna::Json::Document<64> doc;
+if (doc.Parse(text)) {
+    int speed = doc.Root().Get("speed").AsInt(10);
+} else {
+    Luna::Log("line %u: %s", doc.ErrorLine(), doc.Error());
+}
+```
+
+## Configuration
+
+BepInEx-style: each setting is bound once, with a default and a
+description, and read through its entry.
+
+```cpp
+Luna::ConfigEntry<int> lives;
+
+void Luna::OnLoad() {
+    auto& cfg = Luna::ConfigManager::InitConfig();   // USRDIR/modconfigs/<guid>.json
+    lives = cfg.Bind("lives", 3, "Extra lives at start");
+}
+// later: lives.Value(), lives.Set(5), Luna::ConfigManager::InitConfig().Save()
+```
+
+Types: `bool`, integers, `float`/`double`, `const char*` (127 characters at
+most). A key whose value in the file is missing or of another type takes
+the default (an invalid one is logged). After `OnLoad`, the file is written
+if any key was missing: it is created on the first run, and completed when
+a new version of the mod binds new keys. Each key gets its description and
+default as `//` comments (the loader's parser reads them; strict JSON tools
+do not). Keys in the file that the mod no longer binds are kept if they are
+plain values. At most 64 keys, 47 characters each; the file at most 16 KiB.
+
 ## Types across the boundary
 
 Integers, enums, `bool`, `float`/`double` and the 4-byte Luna wrappers
@@ -99,7 +171,9 @@ before an integer; none of the current hook or call tests has one.
 
 | File | Role |
 |---|---|
-| `sdk/include/luna/luna.h` | the API: `Call`, the hook macros, `Log`, `OnLoad` |
+| `sdk/include/luna/luna.h` | the API: `Call`, the hook macros, `Global`, `AddressOf`, `Log`, `OnLoad` |
+| `sdk/include/luna/files.h`, `json.h`, `config.h` | files, JSON, configuration |
 | `sdk/src/runtime.cpp` | `module_start`, hook registration, `Log`, name resolution |
+| `sdk/src/files.cpp`, `json.cpp`, `config.cpp` | their implementation (`json.cpp`, `config.cpp` host-tested: `tests/host/sdk`) |
 | `sdk/prx/prx.ld` | `.luna.hookreg` (hook records, between `__luna_hookreg_start` and `__luna_hookreg_end`) |
 | `tests/ingame/sdk/smoke.cpp` | build check of every macro (not an example mod) |

@@ -60,6 +60,11 @@ std::size_t plan_load_order(Mod* mods, std::size_t count, const Target& t, std::
                  static_cast<int>(t.api));
             continue;
         }
+        if (m.manifest.unsafe && !(Str(m.manifest.eboot_sha1) == t.eboot_sha1)) {
+            skip(m, "unsafe mod built against another EBOOT (eboot_sha1 %s, running %S)", m.manifest.eboot_sha1,
+                 &t.eboot_sha1);
+            continue;
+        }
         for (std::size_t j = 0; j < i; ++j) {
             if (mods[j].has_manifest && !mods[j].skipped && Str(mods[j].manifest.guid) == Str(m.manifest.guid)) {
                 skip(m, "guid already used by the mod in folder '%s'", mods[j].folder);

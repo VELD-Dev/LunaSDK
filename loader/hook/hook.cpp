@@ -154,17 +154,23 @@ std::int32_t hook_function(LunaMod* mod, const char* name, LunaHookFn prefix, Lu
     if (!name || (!prefix && !postfix)) return LUNA_E_ARGS;
     const FunctionEntry* f = g_game ? find_function(*g_game, hash_name(name, cstrlen(name))) : nullptr;
     if (!f) return LUNA_E_NO_SYMBOL;
+    return hook_code(mod, f->code, prefix, postfix, user, priority, out);
+}
+
+std::int32_t hook_code(LunaMod* mod, std::uint32_t code, LunaHookFn prefix, LunaHookFn postfix, void* user,
+                       std::int32_t priority, LunaHook** out) {
+    if (!code || (!prefix && !postfix)) return LUNA_E_ARGS;
     std::uint32_t slot = g_slots;
     for (std::uint32_t i = 0; i < g_slots; ++i)
-        if (g_dir[4 + i] == f->code) {
+        if (g_dir[4 + i] == code) {
             slot = i;
             break;
         }
     if (slot == g_slots) return LUNA_E_NO_STUB;
-    Site* s = find_site(Kind::Code, f->code);
+    Site* s = find_site(Kind::Code, code);
     bool created = !s;
     if (created) {
-        s = new_site(Kind::Code, f->code);
+        s = new_site(Kind::Code, code);
         if (!s) return LUNA_E_FULL;
         s->slot = slot;
     }
@@ -240,6 +246,29 @@ std::uint32_t resolve(const char* name) {
     if (!name || !g_game) return 0;
     const FunctionEntry* f = find_function(*g_game, hash_name(name, cstrlen(name)));
     return f ? f->opd : 0;
+}
+
+std::uint32_t resolve_global(const char* name) {
+    if (!name || !g_game) return 0;
+    const GlobalEntry* g = find_global(*g_game, hash_name(name, cstrlen(name)));
+    return g ? g->address : 0;
+}
+
+void write_memory(std::uint32_t address, const void* data, std::uint32_t size) {
+    const auto* src = static_cast<const std::uint8_t*>(data);
+    while (size) {
+        std::uint32_t word = address & ~3u, at = address & 3u;
+        std::uint32_t n = 4 - at < size ? 4 - at : size;
+        std::uint32_t v = n == 4 ? 0 : platform::read32(word);
+        for (std::uint32_t k = 0; k < n; ++k) {
+            std::uint32_t shift = 8 * (3 - (at + k));   // big-endian
+            v = (v & ~(0xFFu << shift)) | (static_cast<std::uint32_t>(src[k]) << shift);
+        }
+        platform::write32(word, v);
+        address += n;
+        src += n;
+        size -= n;
+    }
 }
 
 LunaMod* owner(const LunaHook* hook) { return hook ? hook->mod : nullptr; }

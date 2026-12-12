@@ -333,8 +333,40 @@ static void test_resolve() {
     CHECK(found == 0x00CC0000);
 }
 
+static void test_globals_and_memory_writes() {
+    setup();
+    GlobalEntry g[] = {{h("Level_Current"), 0x00EF7D90}};
+    g_game.globals = g;
+    g_game.global_count = 1;
+    CHECK(hook::resolve_global("Level_Current") == 0x00EF7D90);
+    CHECK(hook::resolve_global("Nope") == 0);
+    // Unaligned, across two words: bytes merged into the words around them.
+    g_mem[0x1000] = 0x11223344;
+    g_mem[0x1004] = 0x55667788;
+    const std::uint8_t data[] = {0xAA, 0xBB, 0xCC};
+    hook::write_memory(0x1002, data, 3);
+    CHECK(g_mem[0x1000] == 0x1122AABB);
+    CHECK(g_mem[0x1004] == 0xCC667788);
+    const std::uint8_t word[] = {1, 2, 3, 4};
+    hook::write_memory(0x1004, word, 4);
+    CHECK(g_mem[0x1004] == 0x01020304);
+}
+
+static void test_hook_code_by_address() {
+    setup();
+    Tag p{"p"};
+    CHECK(hook::hook_code(kMod1, kFuncA, prefix, nullptr, &p, 0, nullptr) == LUNA_OK);
+    CHECK(hook::hook_code(kMod1, kFuncNoStub, prefix, nullptr, &p, 0, nullptr) == LUNA_E_NO_STUB);
+    CHECK(hook::hook_code(kMod1, 0, prefix, nullptr, &p, 0, nullptr) == LUNA_E_ARGS);
+    LunaHookContext ctx = call_code(1, 3);   // FuncA is slot 1 in kDirectory
+    CHECK(events() == "pre:p original");
+    CHECK(ctx.ret == 6);
+}
+
 int main() {
     test_resolve();
+    test_globals_and_memory_writes();
+    test_hook_code_by_address();
     test_hash_name();
     test_code_hook_activation();
     test_errors();

@@ -8,9 +8,10 @@
 #define LUNA_VERSION_H
 
 /// Raised whenever the loader API gains something a mod may depend on.
-#define LUNA_API_VERSION 1
+/// 2: phase 6 (game info, globals, files, JSON, unsafe hooks).
+#define LUNA_API_VERSION 2
 
 /// The loader's own version, for the log.
-#define LUNA_LOADER_VERSION "0.1.0"
+#define LUNA_LOADER_VERSION "0.2.0"
 
 #endif  // LUNA_VERSION_H

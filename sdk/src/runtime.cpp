@@ -11,6 +11,7 @@
 #include <luna/luna.h>
 #include <luna/version.h>
 
+#include "internal.h"
 #include "text.h"
 
 extern "C" const Luna::detail::HookRecord __luna_hookreg_start[];   // sdk/prx/prx.ld
@@ -25,6 +26,7 @@ namespace Luna {
 
 const LunaApi& Api() { return *g_api; }
 LunaMod* Self() { return g_self; }
+const LunaGameInfo& GameInfo() { return *g_api->game; }
 
 void Log(const char* format, ...) {
     char storage[256];
@@ -40,6 +42,8 @@ __attribute__((weak)) void OnLoad() {}
 
 namespace detail {
 
+std::uint32_t resolve_global(const char* name) { return g_api ? g_api->resolve_global(g_self, name) : 0; }
+
 bool resolve(const char* name, GameDescriptor& out) {
     std::uint32_t opd = g_api ? g_api->resolve(g_self, name) : 0;   // the loader logs failures
     if (!opd) return false;
@@ -51,6 +55,14 @@ bool resolve(const char* name, GameDescriptor& out) {
 }
 
 }  // namespace detail
+
+namespace Json::detail {
+std::int32_t parse(char* text, std::size_t size, LunaJsonNode* nodes, std::size_t capacity, LunaJsonError& error) {
+    error = LunaJsonError{};
+    return Api().json_parse(text, static_cast<std::uint32_t>(size), nodes, static_cast<std::uint32_t>(capacity),
+                            &error);
+}
+}  // namespace Json::detail
 }  // namespace Luna
 
 extern "C" __attribute__((weak)) int module_start(std::uint64_t, void* argp) {
@@ -63,6 +75,7 @@ extern "C" __attribute__((weak)) int module_start(std::uint64_t, void* argp) {
     for (const auto* r = __luna_hookreg_start; r < __luna_hookreg_end; ++r)
         g_api->hook_function(g_self, r->name, r->prefix, r->postfix, nullptr, r->priority, nullptr);
     Luna::OnLoad();
+    Luna::detail::config_after_load();
     return 0;   // resident
 }
 

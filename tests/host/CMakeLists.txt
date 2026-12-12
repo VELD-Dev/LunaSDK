@@ -61,4 +61,12 @@ if(NOT LUNA_PPU)
                                "${PROJECT_SOURCE_DIR}/sdk/include")
     target_compile_options(loader_hook_tests PRIVATE -Wall -Wextra -Werror)
     add_test(NAME host.loader_hook COMMAND loader_hook_tests)
+
+    # Phase 6: the SDK runtime's portable parts (sdk/src json.cpp, config.cpp).
+    add_executable(sdk_tests sdk/test_sdk.cpp "${PROJECT_SOURCE_DIR}/sdk/src/json.cpp"
+                   "${PROJECT_SOURCE_DIR}/sdk/src/config.cpp" ${_luna_core}/text.cpp ${_luna_core}/json.cpp)
+    target_include_directories(sdk_tests PRIVATE "${PROJECT_SOURCE_DIR}/sdk/include" "${PROJECT_SOURCE_DIR}/sdk/src"
+                               "${_luna_core}")
+    target_compile_options(sdk_tests PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME host.sdk COMMAND sdk_tests)
 endif()

@@ -37,6 +37,7 @@ struct Manifest {
     std::int32_t api = 0;        // minimum loader API version
     std::int32_t priority = 0;   // lower loads first
     bool unsafe = false;         // uses Luna::Unsafe (raw addresses, unknown symbols)
+    char eboot_sha1[41] = {};    // the EBOOT an unsafe mod was built against ("" = none)
     GameTarget games[kMaxGames];
     std::size_t game_count = 0;
     Dependency dependencies[kMaxDependencies];

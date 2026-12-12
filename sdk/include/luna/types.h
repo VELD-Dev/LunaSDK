@@ -18,6 +18,13 @@
 
 namespace Luna {
 
+namespace detail {
+struct PtrAccess;   // luna.h: builds Ptr32s from addresses (AddressOf, Luna::Unsafe)
+template <class T> struct Deref { using type = T&; };
+template <> struct Deref<void> { using type = void; };
+template <> struct Deref<const void> { using type = void; };
+}  // namespace detail
+
 /// A field the game writes at run time ("runtime" in the .fields). Mods read
 /// it; writing it would race with the game, so there is no assignment.
 template <class T>
@@ -66,7 +73,8 @@ private:
     std::uint32_t address_;
 };
 
-/// A 4-byte game pointer to `T` (the game's address space, not the mod's).
+/// A 4-byte game pointer to `T`. Mods run in the game's process, so it is
+/// used like a C++ pointer: `hero->classNumber`, `*p`, `p[i]`, `if (p)`.
 /// Like a C++ pointer, it converts implicitly to a pointer to any base class
 /// of `T` (a class's parents, classes.h): single, non-virtual inheritance puts
 /// the base at offset 0, so the address is the same.
@@ -78,7 +86,18 @@ struct Ptr32 {
 
     std::uint32_t address() const { return address_; }
 
+    T* get() const { return reinterpret_cast<T*>(static_cast<std::uintptr_t>(address_)); }
+    T* operator->() const { return get(); }
+    template <class U = T>
+    typename detail::Deref<U>::type operator*() const { return *get(); }
+    template <class U = T>
+    typename detail::Deref<U>::type operator[](std::size_t i) const { return get()[i]; }
+    explicit operator bool() const { return address_ != 0; }
+    bool operator==(Ptr32 o) const { return address_ == o.address_; }
+    bool operator!=(Ptr32 o) const { return address_ != o.address_; }
+
 private:
+    friend struct detail::PtrAccess;
     std::uint32_t address_;
 };
 

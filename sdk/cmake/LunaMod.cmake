@@ -16,7 +16,9 @@
 #              [DESCRIPTION <text>]
 #              [API <minimum loader API>]     default: LUNA_API_VERSION
 #              [PRIORITY <integer>]           lower loads first; default 0
-#              [UNSAFE]                       the mod uses Luna::Unsafe
+#              [UNSAFE]                       the mod uses Luna::Unsafe (luna/unsafe.h)
+#              [EBOOT_SHA1 <sha1>]            UNSAFE: the EBOOT it is built against;
+#                                             default: the one symbols/ file of its GAMES title
 #              [DEPENDS <guid[:range]>...]    e.g. "me.lib:[1.0.0,2.0.0)"
 #              [ICON <png file>]
 #              [FILES <extra files...>])      copied next to the module
@@ -25,6 +27,9 @@
 #   The functions the mod declares with LUNA_CODE_HOOK_TARGET are added to
 #   the staged mod.json as "hooks" after each build.
 #   The loader checks the ranges; quote them in CMake.
+#   An UNSAFE mod is compiled with LUNA_UNSAFE (luna/unsafe.h needs it), and
+#   its mod.json names the EBOOT it was built against ("eboot_sha1"): the
+#   loader loads it on that EBOOT only.
 
 include_guard(GLOBAL)
 include("${CMAKE_CURRENT_LIST_DIR}/LunaPrx.cmake")
@@ -81,7 +86,7 @@ endfunction()
 function(luna_add_mod target)
     # PARSE_ARGV, not ${ARGN}: an unbalanced '[' in a range would swallow the
     # following keywords.
-    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;API;PRIORITY;ICON"
+    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;API;PRIORITY;ICON;EBOOT_SHA1"
                           "SOURCES;GAMES;DEPENDS;FILES")
     foreach(_required GUID VERSION GAMES SOURCES)
         if(NOT MOD_${_required})
@@ -112,7 +117,9 @@ function(luna_add_mod target)
     string(SUBSTRING "${MOD_GUID}" 0 27 _module_name)
     # The SDK runtime (sdk/src/runtime.cpp: module_start, hooks, Luna::Log)
     # and the loader's text formatter and memcpy/memset, compiled into each mod.
-    set(_runtime "${LUNA_SDK_ROOT}/sdk/src/runtime.cpp" "${LUNA_SDK_ROOT}/loader/core/text.cpp"
+    set(_runtime "${LUNA_SDK_ROOT}/sdk/src/runtime.cpp" "${LUNA_SDK_ROOT}/sdk/src/files.cpp"
+                 "${LUNA_SDK_ROOT}/sdk/src/json.cpp" "${LUNA_SDK_ROOT}/sdk/src/config.cpp"
+                 "${LUNA_SDK_ROOT}/loader/core/text.cpp"
                  "${LUNA_SDK_ROOT}/loader/core/rt.cpp")
     luna_add_prx(${target} NAME "${_module_name}" OUTPUT_NAME "${MOD_GUID}" SOURCES ${MOD_SOURCES} ${_runtime})
     target_include_directories(${target}_objects PRIVATE "${LUNA_SDK_ROOT}/sdk/include")
@@ -134,6 +141,30 @@ function(luna_add_mod target)
     string(JSON _json SET "${_json}" priority "${MOD_PRIORITY}")
     if(MOD_UNSAFE)
         string(JSON _json SET "${_json}" unsafe true)
+        if(NOT MOD_EBOOT_SHA1)
+            # The symbol file of the (single) targeted title: its eboot_sha1.
+            list(LENGTH MOD_GAMES _n)
+            list(GET MOD_GAMES 0 _game)
+            string(SUBSTRING "${_game}" 0 9 _title)
+            file(GLOB _symfiles "${LUNA_SDK_ROOT}/symbols/*/${_title}-*.yaml")
+            list(LENGTH _symfiles _nsym)
+            if(NOT _n EQUAL 1 OR NOT _nsym EQUAL 1)
+                message(FATAL_ERROR "luna_add_mod(${target}): an UNSAFE mod targets one EBOOT: give EBOOT_SHA1, "
+                                    "or a single GAMES title with a single symbols/ file")
+            endif()
+            file(STRINGS "${_symfiles}" _line REGEX "^eboot_sha1: *[0-9a-f]+")
+            string(REGEX REPLACE "^eboot_sha1: *([0-9a-f]+).*" "\\1" MOD_EBOOT_SHA1 "${_line}")
+        endif()
+        if(NOT MOD_EBOOT_SHA1 MATCHES "^[0-9a-f]+$")
+            message(FATAL_ERROR "luna_add_mod(${target}): EBOOT_SHA1 '${MOD_EBOOT_SHA1}' is not 40 lowercase hex digits")
+        endif()
+        string(LENGTH "${MOD_EBOOT_SHA1}" _len)
+        if(NOT _len EQUAL 40)
+            message(FATAL_ERROR "luna_add_mod(${target}): EBOOT_SHA1 '${MOD_EBOOT_SHA1}' is not 40 lowercase hex digits")
+        endif()
+        _luna_json_string(_v "${MOD_EBOOT_SHA1}")
+        string(JSON _json SET "${_json}" eboot_sha1 "${_v}")
+        target_compile_definitions(${target}_objects PRIVATE LUNA_UNSAFE=1)
     else()
         string(JSON _json SET "${_json}" unsafe false)
     endif()

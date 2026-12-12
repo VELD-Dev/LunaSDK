@@ -38,8 +38,11 @@ public:
     Buf& add(char c);
     Buf& add_dec(std::int64_t v);
     Buf& add_hex(std::uint64_t v, int min_digits = 1);   // without 0x
+    // Up to six decimals, at least one ("2.0", "0.333333"); exponent form
+    // below 1e-5 and from 1e15 ("1.5e20"). Valid JSON except nan and inf.
+    Buf& add_float(double v);
     // %s (const char*), %S (Str*), %d (int), %u (unsigned), %x (unsigned, 0x + hex),
-    // %X (u64, 0x + hex), %% ; one argument per conversion, in order.
+    // %X (u64, 0x + hex), %f (double, add_float), %% ; one argument per conversion, in order.
     Buf& fmt(const char* format, ...);
     Buf& vfmt(const char* format, va_list ap);
 

@@ -24,8 +24,8 @@ constexpr std::uint32_t kMaxSlots = 0x4000;              // the patch's 64 KiB t
 
 namespace platform {
 std::uint32_t read32(std::uint32_t address);
-// The only write to the game's memory (CLAUDE.md rule 4): hook table slots
-// and vtable entries, both writable data.
+// The only write to the game's memory (CLAUDE.md rule 4): hook table slots,
+// vtable entries, and unsafe mods' writes (write_memory).
 void write32(std::uint32_t address, std::uint32_t value);
 void call(LunaHookContext* ctx);           // the original, see luna_call_original
 std::uint32_t code_entry();                // luna_code_hook_entry
@@ -42,12 +42,20 @@ void reset();   // host tests
 
 std::int32_t hook_function(LunaMod* mod, const char* name, LunaHookFn prefix, LunaHookFn postfix,
                            void* user, std::int32_t priority, LunaHook** out);
+// A code hook on the function whose code starts at `code` (unsafe mods).
+std::int32_t hook_code(LunaMod* mod, std::uint32_t code, LunaHookFn prefix, LunaHookFn postfix, void* user,
+                       std::int32_t priority, LunaHook** out);
 std::int32_t hook_vtable(LunaMod* mod, std::uint32_t class_id, std::uint32_t slot, LunaHookFn prefix,
                          LunaHookFn postfix, void* user, std::int32_t priority, LunaHook** out);
 std::int32_t unhook(LunaHook* hook);
 void call_original(LunaHookContext* ctx);
 // The function's descriptor address, 0 if unknown or none.
 std::uint32_t resolve(const char* name);
+// A global's address, 0 if unknown.
+std::uint32_t resolve_global(const char* name);
+// Writes size bytes at address, word by word through platform::write32
+// (unsafe mods' Luna::Unsafe::Write).
+void write_memory(std::uint32_t address, const void* data, std::uint32_t size);
 
 // For the loader's messages: the mod that owns a hook.
 LunaMod* owner(const LunaHook* hook);

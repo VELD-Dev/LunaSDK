@@ -1,7 +1,8 @@
 // Which mods load, and in which order.
 //
 // A mod is skipped, with the reason, when its manifest is missing or
-// invalid, it targets another game, it needs a newer API, its guid is already
+// invalid, it targets another game, it needs a newer API, it is unsafe and was
+// built against another EBOOT, its guid is already
 // taken by a mod in an earlier folder (folders are read in name order), or a
 // dependency is missing, outside the required version range, skipped or in a
 // cycle. The others load
@@ -33,6 +34,7 @@ struct Target {
     Str title_id;                // "NPUA80966"
     AppVersion app_ver;          // 01.20
     std::int32_t api;            // the loader's LUNA_API_VERSION
+    Str eboot_sha1;              // of the running EBOOT (unsafe mods load only on theirs)
 };
 
 // Decides for mods[0..count): sets skipped/reason, and writes the indices of

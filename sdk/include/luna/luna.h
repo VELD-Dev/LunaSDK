@@ -43,7 +43,23 @@ void Log(const char* format, ...) __attribute__((format(printf, 1, 2)));
 /// after its hooks are installed, before the game starts.
 void OnLoad();
 
+/// The running game (title, version, EBOOT hash).
+const LunaGameInfo& GameInfo();
+
 namespace detail {
+
+struct PtrAccess {
+    template <class T>
+    static Ptr32<T> make(std::uint32_t address) {
+        Ptr32<T> p;
+        p.address_ = address;
+        return p;
+    }
+};
+
+std::uint32_t resolve_global(const char* name);   // runtime.cpp; logs failures
+
+template <class G> inline std::uint32_t g_global = 0;
 
 // ---- ABI ------------------------------------------------------------------
 //
@@ -397,6 +413,27 @@ struct Hook<Fn, Self, R(A...)> {
 
 }  // namespace detail
 
+/// A pointer the game can use to an object of the mod (its stack or data),
+/// to pass to a game function that takes one: `Luna::AddressOf(handle)`.
+template <class T>
+Ptr32<T> AddressOf(T& object) {
+    return detail::PtrAccess::make<T>(static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(&object)));
+}
+
+/// A game global, by its generated descriptor (globals.h):
+/// `Luna::Global<Level_Current>()` is a reference to the variable. Null
+/// (and logged) if the name cannot be resolved; check with GlobalPtr.
+template <class G>
+Ptr32<typename G::Type> GlobalPtr() {
+    std::uint32_t& a = detail::g_global<G>;
+    if (!a) a = detail::resolve_global(G::kName);
+    return detail::PtrAccess::make<typename G::Type>(a);
+}
+template <class G>
+typename G::Type& Global() {
+    return *GlobalPtr<G>().get();
+}
+
 /// Calls a game function: `Luna::Call<Hero_Get>(0)`. A hookable function
 /// runs through its hooks, this mod's included.
 template <class Fn, class... Args>
@@ -471,5 +508,9 @@ detail::SkipWith<T> Skip(T value) {
 #define LUNA_POSTFIX(Fn, Params, ...) LUNA_POSTFIX_PRIO(Fn, 0, Params, __VA_ARGS__)
 #define LUNA_POSTFIX_PRIO(Fn, Prio, Params, ...) \
     LUNA_DETAIL_POSTFIX(LUNA_DETAIL_CAT(luna_hook_, __COUNTER__), Fn, Prio, Params, __VA_ARGS__)
+
+#include <luna/config.h>
+#include <luna/files.h>
+#include <luna/json.h>
 
 #endif  // LUNA_LUNA_H

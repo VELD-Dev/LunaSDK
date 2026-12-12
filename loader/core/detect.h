@@ -23,6 +23,12 @@ struct FunctionEntry {
     std::uint32_t opd;
 };
 
+// A verified or named global: its address. Sorted by hash.
+struct GlobalEntry {
+    std::uint64_t hash;
+    std::uint32_t address;
+};
+
 // A class's vtable in the EBOOT's static data. Sorted by class.
 struct VtableEntry {
     std::uint16_t class_id;
@@ -42,6 +48,9 @@ struct GameVersion {
     std::size_t function_count;
     const VtableEntry* vtables;
     std::size_t vtable_count;
+    std::uint32_t toc = 0;                     // the game's r2 (most functions')
+    const GlobalEntry* globals = nullptr;
+    std::size_t global_count = 0;
 };
 
 constexpr std::uint64_t hash_name(const char* s, std::size_t n) {
@@ -53,6 +62,7 @@ constexpr std::uint64_t hash_name(const char* s, std::size_t n) {
 // nullptr if the version has no function or class of that name or number.
 const FunctionEntry* find_function(const GameVersion& g, std::uint64_t hash);
 const VtableEntry* find_vtable(const GameVersion& g, std::uint32_t class_id);
+const GlobalEntry* find_global(const GameVersion& g, std::uint64_t hash);
 
 extern const GameVersion kGameVersions[];
 extern const std::size_t kGameVersionCount;

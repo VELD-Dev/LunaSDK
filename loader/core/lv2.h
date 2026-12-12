@@ -20,6 +20,7 @@ constexpr int kFsOpendir = 805;
 constexpr int kFsReaddir = 806;
 constexpr int kFsClosedir = 807;
 constexpr int kFsStat = 808;
+constexpr int kFsMkdir = 811;
 
 // Open flags (PSL1GHT lv2/sysfs.h).
 constexpr int kOpenRead = 0;
@@ -46,6 +47,7 @@ std::int32_t opendir(const char* path, std::int32_t& fd);
 std::int32_t readdir(std::int32_t fd, Dirent& entry, std::uint64_t& got);   // got 0: end
 std::int32_t closedir(std::int32_t fd);
 bool exists(const char* path);
+std::int32_t mkdir(const char* path);   // mode 0777
 
 // Loads a PRX (syscall 480): its id, or a negative error.
 std::int32_t prx_load(const char* path);

@@ -80,6 +80,45 @@ Buf& Buf::add_hex(std::uint64_t v, int min_digits) {
     return *this;
 }
 
+Buf& Buf::add_float(double v) {
+    if (v != v) return add("nan");
+    if (v < 0) {
+        add('-');
+        v = -v;
+    }
+    if (v > 1.7976931348623157e308) return add("inf");
+    int exp10 = 0;
+    if (v != 0 && (v >= 1e15 || v < 1e-5)) {   // exponent form
+        while (v >= 10) {
+            v /= 10;
+            ++exp10;
+        }
+        while (v < 1) {
+            v *= 10;
+            --exp10;
+        }
+    }
+    // Six decimals, rounded, trailing zeros dropped (at least one decimal).
+    std::uint64_t whole = static_cast<std::uint64_t>(v);
+    std::uint64_t frac = static_cast<std::uint64_t>((v - static_cast<double>(whole)) * 1e6 + 0.5);
+    if (frac >= 1000000) {
+        ++whole;
+        frac -= 1000000;
+    }
+    if (exp10 && whole >= 10) {   // 9.9999999e5 rounded up to 10.0e5
+        whole /= 10;
+        ++exp10;
+    }
+    add_dec(static_cast<std::int64_t>(whole)).add('.');
+    char digits[6];
+    for (int k = 5; k >= 0; --k, frac /= 10) digits[k] = static_cast<char>('0' + frac % 10);
+    int last = 5;
+    while (last > 0 && digits[last] == '0') --last;
+    for (int k = 0; k <= last; ++k) add(digits[k]);
+    if (exp10) add('e').add_dec(exp10);
+    return *this;
+}
+
 Buf& Buf::fmt(const char* f, ...) {
     va_list ap;
     va_start(ap, f);
@@ -101,6 +140,7 @@ Buf& Buf::vfmt(const char* f, va_list ap) {
         case 'u': add_dec(va_arg(ap, unsigned)); break;
         case 'x': add("0x").add_hex(va_arg(ap, unsigned)); break;
         case 'X': add("0x").add_hex(va_arg(ap, std::uint64_t)); break;
+        case 'f': add_float(va_arg(ap, double)); break;
         case '%': add('%'); break;
         default: add('%').add(*f); break;
         }

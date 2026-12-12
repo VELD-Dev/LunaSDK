@@ -52,6 +52,27 @@ def functions(symbols: list[dict], path: str = "") -> list[tuple[int, int, int, 
     return sorted(out)
 
 
+def globals_(symbols: list[dict], path: str = "") -> list[tuple[int, int, str]]:
+    """(hash, address, name) of every verified or named global, by hash."""
+    out, seen = [], {}
+    for e in symbols:
+        if e.get("kind") != "global" or e.get("address") is None or e.get("status") not in ("verified", "named"):
+            continue
+        h = fnv1a64(e["name"])
+        if h in seen:
+            raise SystemExit(f"gamestable: {path}: globals '{seen[h]}' and '{e['name']}' have the same hash")
+        seen[h] = e["name"]
+        out.append((h, int(e["address"]), e["name"]))
+    return sorted(out)
+
+
+def game_toc(symbols: list[dict]) -> int:
+    """The TOC most functions use (the game's r2)."""
+    import collections
+    c = collections.Counter(int(e["toc"]) for e in symbols if e.get("kind") == "function" and e.get("toc"))
+    return c.most_common(1)[0][0] if c else 0
+
+
 def vtables(symbols_path: str, game: str, decls_root: str | None) -> list[tuple[int, int, int]]:
     """(class, vtable address, slots) of every class with a vtable and a slot count."""
     import csv
@@ -119,6 +140,8 @@ def generate(files: list[tuple[str, dict]], decls_root: str | None = None) -> st
             raise SystemExit(f"gamestable: {path}: no function with a first_insn to check")
         fns = functions(data.get("symbols") or [], path)
         vts = vtables(path, str(data["game"]), decls_root)
+        gls = globals_(data.get("symbols") or [], path)
+        toc = game_toc(data.get("symbols") or [])
         out.append(f"// {os.path.basename(path)}")
         out.append(f"constexpr CheckWord kChecks{k}[] = {{")
         out += [f"    {{0x{a:08X}u, 0x{w:08X}u}}," for a, w in words]
@@ -129,9 +152,13 @@ def generate(files: list[tuple[str, dict]], decls_root: str | None = None) -> st
         out.append(f"constexpr VtableEntry kVtables{k}[] = {{")
         out += [f"    {{0x{c:X}u, {n}u, 0x{a:08X}u}}," for c, a, n in vts] or ["    {0, 0, 0},"]
         out += ["};", ""]
+        out.append(f"constexpr GlobalEntry kGlobals{k}[] = {{")
+        out += [f"    {{0x{h:016X}ull, 0x{a:08X}u}},  // {n}" for h, a, n in gls] or ["    {0, 0},"]
+        out += ["};", ""]
         entries.append(f"    {{{c_string(data['game'])}, {c_string(data['title'])}, {c_string(data['title_id'])}, "
                        f"{c_string(str(data['app_ver']))}, {c_string(str(data['eboot_sha1']))}, "
-                       f"kChecks{k}, {len(words)}, kFunctions{k}, {len(fns)}, kVtables{k}, {len(vts)}}},")
+                       f"kChecks{k}, {len(words)}, kFunctions{k}, {len(fns)}, kVtables{k}, {len(vts)}, "
+                       f"0x{toc:08X}u, kGlobals{k}, {len(gls)}}},")
     out += ["}  // namespace", "", "const GameVersion kGameVersions[] = {"] + entries + ["};"]
     out += [f"const std::size_t kGameVersionCount = {len(files)};", "", "}  // namespace luna", ""]
     return "\n".join(out)

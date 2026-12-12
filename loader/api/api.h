@@ -8,10 +8,14 @@
 
 struct LunaMod {
     const char* guid;
+    const char* folder = nullptr;   // USRDIR/mods/<folder>
+    bool unsafe = false;            // manifest "unsafe": true
 };
 
 namespace luna::api {
 
+// The running game and its folders; set by the loader before any mod starts.
+void init(const LunaGameInfo& game, const char* usrdir);
 const LunaApi& table();
 const char* error_text(std::int32_t error);
 

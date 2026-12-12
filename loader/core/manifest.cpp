@@ -145,6 +145,18 @@ bool parse_manifest(char* text, std::size_t size, Manifest& m, Buf& error) {
     if (!ok) return false;
     if (auto n = r.field("unsafe", json::Type::Bool, false, ok)) m.unsafe = n->boolean;
     if (!ok) return false;
+    if (auto n = r.field("eboot_sha1", json::Type::String, false, ok)) {
+        bool hex = n->text.n == 40;
+        for (std::size_t k = 0; hex && k < 40; ++k) {
+            char c = n->text.p[k];
+            hex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
+        }
+        if (!hex) return r.bad("eboot_sha1", "must be 40 lowercase hexadecimal digits");
+        copy(m.eboot_sha1, sizeof m.eboot_sha1, n->text);
+    }
+    if (!ok) return false;
+    if (m.unsafe && !m.eboot_sha1[0])
+        return r.bad("eboot_sha1", "required when 'unsafe' is true: the EBOOT the mod was built against");
 
     if (auto n = r.field("games", json::Type::Array, true, ok)) {
         if (n->count == 0) return r.bad("games", "lists no game");

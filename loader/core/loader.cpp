@@ -138,6 +138,8 @@ bool load(const char* mods_dir, Mod& m, std::size_t index) {
     }
     std::int32_t result = 0;
     g_luna_mods[index].guid = m.manifest.guid;
+    g_luna_mods[index].folder = m.folder;
+    g_luna_mods[index].unsafe = m.manifest.unsafe;
     g_starts[index] = LunaStart{LUNA_START_MAGIC, sizeof(LunaStart), &api::table(), &g_luna_mods[index]};
     std::int32_t r = lv2::prx_start(id, result, &g_starts[index]);
     // module_start: 0 = stays resident, 1 = done (and may be unloaded).
@@ -174,6 +176,9 @@ void run(const void* directory) {
     Buf(log_path, sizeof log_path).fmt("%s/luna.log", usrdir);
     log::open_file(log_path);
     log::line("game: %s (%s %s)", g.title, g.title_id, g.app_ver);
+    static char usrdir_keep[kPathMax];
+    copy(usrdir_keep, sizeof usrdir_keep, Str(usrdir));
+    api::init(LunaGameInfo{g.game, g.title, g.title_id, g.app_ver, g.eboot_sha1, g.toc}, usrdir_keep);
     int stubs = hook::init(&g, static_cast<const std::uint32_t*>(directory));
     if (stubs < 0)
         log::line("no hook directory from the bootstrap (older Luna patch?): code hooks unavailable");
@@ -183,12 +188,20 @@ void run(const void* directory) {
     std::size_t count = scan(mods_dir);
     sort_by_folder(g_mods, count);
     read_manifests(mods_dir, count);
-    Target t{Str(g.title_id), AppVersion{}, LUNA_API_VERSION};
+    Target t{Str(g.title_id), AppVersion{}, LUNA_API_VERSION, Str(g.eboot_sha1)};
     parse_app_version(Str(g.app_ver), t.app_ver);   // checked by gamestable.py
     std::size_t n = plan_load_order(g_mods, count, t, g_order);
     log::line("%u mod folders, %u to load", unsigned(count), unsigned(n));
     for (std::size_t i = 0; i < count; ++i)
         if (g_mods[i].skipped) log::line("skipped %s: %s", g_mods[i].folder, g_mods[i].reason);
+    {
+        char list[256];
+        Buf u(list, sizeof list);
+        for (std::size_t k = 0; k < n; ++k)
+            if (g_mods[g_order[k]].manifest.unsafe) u.add(u.size() ? ", " : "").add(Str(g_mods[g_order[k]].manifest.guid));
+        if (u.size())
+            log::line("warning: unsafe mods (raw addresses, unknown symbols; this EBOOT only): %s", list);
+    }
 
     std::size_t loaded = 0;
     for (std::size_t k = 0; k < n; ++k) {

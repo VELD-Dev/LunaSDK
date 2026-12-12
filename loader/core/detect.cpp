@@ -35,6 +35,18 @@ const FunctionEntry* find_function(const GameVersion& g, std::uint64_t hash) {
     return lo < g.function_count && g.functions[lo].hash == hash ? &g.functions[lo] : nullptr;
 }
 
+const GlobalEntry* find_global(const GameVersion& g, std::uint64_t hash) {
+    std::size_t lo = 0, hi = g.global_count;
+    while (lo < hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        if (g.globals[mid].hash < hash)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return lo < g.global_count && g.globals[lo].hash == hash ? &g.globals[lo] : nullptr;
+}
+
 const VtableEntry* find_vtable(const GameVersion& g, std::uint32_t class_id) {
     std::size_t lo = 0, hi = g.vtable_count;
     while (lo < hi) {

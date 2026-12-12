@@ -58,7 +58,8 @@ object.
 | `version` | yes | [Semver 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally `-prerelease` and `+build` (`2.0.0-beta.1`). Compared by semver precedence: `1.0.0-beta` < `1.0.0`, and build metadata is ignored. |
 | `api` | yes | The oldest loader API the mod works with (`LUNA_API_VERSION`, `sdk/include/luna/version.h`). |
 | `priority` | no | Integer, default 0. Lower loads first. |
-| `unsafe` | no | `true` if the mod uses `Luna::Unsafe` (raw addresses, unknown symbols). Default `false`. The loader logs a warning for such mods. Phase 6 adds the other checks. |
+| `unsafe` | no | `true` if the mod uses `Luna::Unsafe` (raw addresses, unknown symbols). Default `false`. The loader lists such mods at startup with a warning, loads them only on the EBOOT named by `eboot_sha1`, and refuses the unsafe API functions (`hook_address`, `write_memory`) to the other mods. |
+| `eboot_sha1` | if `unsafe` | SHA-1 of the decrypted EBOOT the mod was built against (40 lowercase hex digits; the `eboot_sha1` of `symbols/<game>/<TITLE>-<version>.yaml`). `luna_add_mod(... UNSAFE)` writes it. |
 | `games` | yes | The game versions the mod is made for, as `TITLEID:range` or a bare `TITLEID` for any version. Up to 16 entries. |
 | `icon` | no | Path of an image (PNG) inside the mod's folder: `/` separates folders, and `..` is not allowed. The loader does not use it. Mod managers will. |
 | `dependencies` | no | `guid:range` or a bare `guid` for any version. Up to 16 entries, one per guid. |

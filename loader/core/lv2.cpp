@@ -64,6 +64,8 @@ bool exists(const char* path) {
     return s32(sc(kFsStat, p(path), p(stat))) == 0;
 }
 
+std::int32_t mkdir(const char* path) { return s32(sc(kFsMkdir, p(path), 0777)); }
+
 std::int32_t prx_load(const char* path) { return s32(sc(kPrxLoadModule, p(path), 0, 0)); }
 
 std::int32_t prx_start(std::int32_t id, std::int32_t& result, const void* argp) {

@@ -52,6 +52,18 @@ class Names(unittest.TestCase):
             GT.functions(syms + [dict(fn(0x50, 1, "named"), name="a")])
 
 
+class Globals(unittest.TestCase):
+    def test_globals_and_toc(self):
+        syms = [{"name": "G", "kind": "global", "address": 0xEF7D90, "status": "verified"},
+                {"name": "H", "kind": "global", "address": 0x10, "status": "unknown"},
+                dict(fn(0x10, 1), toc=0xD34770), dict(fn(0x20, 1), toc=0xD34770), dict(fn(0x30, 1), toc=0x1)]
+        self.assertEqual(GT.globals_(syms), [(GT.fnv1a64("G"), 0xEF7D90, "G")])
+        self.assertEqual(GT.game_toc(syms), 0xD34770)
+        text = GT.generate([("x.yaml", dict(Generate.DATA, symbols=Generate.DATA["symbols"] + syms))])
+        self.assertIn(f"{{0x{GT.fnv1a64('G'):016X}ull, 0x00EF7D90u}},  // G", text)
+        self.assertIn("0x00D34770u, kGlobals0, 1},", text)
+
+
 class Generate(unittest.TestCase):
     DATA = {"game": "acit", "title": 'R&C "x" é', "title_id": "NPUA80966", "app_ver": "01.20",
             "eboot_sha1": "ab", "symbols": [fn(0x10280, 0x38400000, "verified")]}
@@ -60,7 +72,8 @@ class Generate(unittest.TestCase):
         text = GT.generate([("NPUA80966-01.20.yaml", self.DATA)])
         self.assertIn("{0x00010280u, 0x38400000u},", text)
         self.assertIn('"R&C \\"x\\" \\303\\251"', text)
-        self.assertIn('"NPUA80966", "01.20", "ab", kChecks0, 1, kFunctions0, 1, kVtables0, 0},', text)
+        self.assertIn('"NPUA80966", "01.20", "ab", kChecks0, 1, kFunctions0, 1, kVtables0, 0, '
+                      '0x00000000u, kGlobals0, 0},', text)
         self.assertIn(f"{{0x{GT.fnv1a64('f_10280'):016X}ull, 0x00010280u, 0x00000000u}},  // f_10280", text)
         self.assertIn("const std::size_t kGameVersionCount = 1;", text)
 

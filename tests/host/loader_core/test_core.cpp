@@ -52,6 +52,24 @@ static void test_text() {
     CHECK(compare(Str("B"), Str("a")) < 0);   // byte order, not case-folded
     CHECK(Str("mod.sprx").ends_with(".sprx"));
 
+    char fb[64];
+    auto f = [&](double v) {
+        Buf x(fb, sizeof fb);
+        x.add_float(v);
+        return std::string(x.c_str());
+    };
+    CHECK(f(2.0) == "2.0");
+    CHECK(f(-0.25) == "-0.25");
+    CHECK(f(1.0 / 3) == "0.333333");
+    CHECK(f(0.9999999) == "1.0");
+    CHECK(f(1.5e20) == "1.5e20");
+    CHECK(f(2.5e-7) == "2.5e-7");
+    CHECK(f(0.0) == "0.0");
+    CHECK(f(123456.5) == "123456.5");
+    Buf fm(fb, sizeof fb);
+    fm.fmt("%f", 0.5);
+    CHECK_STR(fb, "0.5");
+
     char small[4];
     CHECK(!copy(small, sizeof small, Str("abcd")));
     CHECK_STR(small, "abc");
@@ -207,17 +225,36 @@ static void test_json() {
     CHECK(e.line == 1 && e.column == 9);
     CHECK(!parse("{\n  \"a\" 1\n}", doc, e, t));
     CHECK(e.line == 2 && std::strcmp(e.message, "':' expected") == 0);
-    CHECK(!parse("[1.5]", doc, e, t));
+    CHECK(!parse("[1.]", doc, e, t));
+    CHECK(!parse("[1e]", doc, e, t));
+    CHECK(!parse("[99999999999999999999]", doc, e, t));   // integer out of range
     CHECK(!parse("[01]", doc, e, t));
     CHECK(!parse("\"abc", doc, e, t));
     CHECK(!parse("{} x", doc, e, t));
     CHECK(!parse("\"\\ud800\"", doc, e, t));
     CHECK(!parse("", doc, e, t));
 
+    // Numbers with a fraction or an exponent: Float.
+    CHECK(parse("[1.5, -0.25, 2e3, 1E-2, 7, 12345678901234567890123.0, 0.000001]", doc, e, t));
+    n = doc.child(doc.root());
+    CHECK(n->type == json::Type::Float && n->number == 1.5 && n->integer == 1);
+    n = doc.next(n);
+    CHECK(n->type == json::Type::Float && n->number == -0.25);
+    n = doc.next(n);
+    CHECK(n->type == json::Type::Float && n->number == 2000.0);
+    n = doc.next(n);
+    CHECK(n->type == json::Type::Float && n->number > 0.00999999 && n->number < 0.01000001);
+    n = doc.next(n);
+    CHECK(n->type == json::Type::Int && n->integer == 7 && n->number == 7.0);
+    n = doc.next(n);
+    CHECK(n->type == json::Type::Float && n->number > 1.2345678e22 && n->number < 1.2345679e22);
+    n = doc.next(n);
+    CHECK(n->number > 0.00000099999 && n->number < 0.00000100001);
+
     json::Node few[3];
     json::Document small(few, 3);
     CHECK(!parse("[1, 2, 3]", small, e, t));
-    CHECK(std::strcmp(e.message, "too many values") == 0);
+    CHECK(std::strcmp(e.message, "too many values") == 0 && e.too_many);
 
     std::string deep(40, '[');
     deep += std::string(40, ']');
@@ -251,6 +288,7 @@ static void test_manifest() {
         "api": 1,
         "priority": -5,
         "unsafe": true,  // uses unsafe features
+        "eboot_sha1": "aaaaaaaaaabbbbbbbbbbccccccccccdddddddddd",
         "games": [
             "NPUA80966:[01.00,)",
             "NPEA00453:(,01.20]",
@@ -273,6 +311,7 @@ static void test_manifest() {
     CHECK_STR(m.version_text, "1.4.2-beta.1");
     CHECK(m.version.minor == 4);
     CHECK(m.api == 1 && m.priority == -5 && m.unsafe);
+    CHECK_STR(m.eboot_sha1, "aaaaaaaaaabbbbbbbbbbccccccccccdddddddddd");
     CHECK(m.game_count == 6);
     CHECK_STR(m.games[1].title_id, "NPEA00453");
     CHECK(m.dependency_count == 4);
@@ -302,6 +341,10 @@ static void test_manifest() {
     CHECK(manifest(with("").c_str(), m, err) && !m.unsafe && m.priority == 0);
     CHECK(manifest(with(R"(, "module": "y.sprx")").c_str(), m, err));
     CHECK_STR(m.module, "y.sprx");
+    CHECK(!manifest(R"({"guid": "a", "name": "A", "version": "1.0.0", "api": 1, "games": ["NPUA80966"], "unsafe": true})", m, err));
+    CHECK(err.find("eboot_sha1") != std::string::npos);
+    CHECK(!manifest(R"({"guid": "a", "name": "A", "version": "1.0.0", "api": 1, "games": ["NPUA80966"], "eboot_sha1": "ABC"})", m, err));
+    CHECK(!manifest(R"({"guid": "a", "name": "A", "version": "1.0.0", "api": 1.5, "games": ["NPUA80966"]})", m, err));
 
     CHECK(!manifest(R"({"name": "A", "version": "1.0.0", "api": 1, "games": ["NPUA80966"]})", m, err));
     CHECK_STR(err, "'guid': missing");
@@ -369,7 +412,7 @@ static std::string mf(const char* guid, int priority, const char* deps = "[]",
 }
 
 static std::string plan(std::size_t* order, std::size_t& n) {
-    Target t{"NPUA80966", av("01.20"), 1};
+    Target t{"NPUA80966", av("01.20"), 1, Str("aaaaaaaaaabbbbbbbbbbccccccccccdddddddddd")};
     n = plan_load_order(g_mods, g_count, t, order);
     std::string s;
     for (std::size_t i = 0; i < n; ++i) s += std::string(s.empty() ? "" : " ") + g_mods[order[i]].manifest.guid;
@@ -444,6 +487,17 @@ static void test_order() {
     CHECK_STR(by_folder("b")->reason, "dependency 'base' failed to load");
     CHECK_STR(by_folder("c")->reason, "dependency 'plugin' failed to load");
     CHECK(!by_folder("d")->skipped);
+
+    // Unsafe mods load only on the EBOOT they were built against.
+    g_count = 0;
+    const char* unsafe_ok = R"({"guid": "u1", "name": "u", "version": "1.0.0", "api": 1, "games": ["NPUA80966"], )"
+                            R"("unsafe": true, "eboot_sha1": "aaaaaaaaaabbbbbbbbbbccccccccccdddddddddd"})";
+    const char* unsafe_other = R"({"guid": "u2", "name": "u", "version": "1.0.0", "api": 1, "games": ["NPUA80966"], )"
+                               R"("unsafe": true, "eboot_sha1": "0000000000bbbbbbbbbbccccccccccdddddddddd"})";
+    add("a", unsafe_ok);
+    add("b", unsafe_other);
+    CHECK_STR(plan(order, n), "u1");
+    CHECK(std::strncmp(by_folder("b")->reason, "unsafe mod built against another EBOOT", 38) == 0);
 }
 
 // ---- detection -------------------------------------------------------------

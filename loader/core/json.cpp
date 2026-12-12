@@ -64,6 +64,7 @@ private:
     std::int32_t alloc() {
         if (d_.used_ == d_.cap_) {
             fail("too many values");
+            e_.too_many = true;
             return -1;
         }
         d_.nodes_[d_.used_] = Node{};
@@ -157,23 +158,73 @@ private:
         return true;
     }
 
-    bool number(std::int64_t& out) {
+    bool digit() const { return i_ < n_ && s_[i_] >= '0' && s_[i_] <= '9'; }
+
+    // An integer (is_float false: `out`, exact) or a number with a fraction
+    // or an exponent (is_float true: `real`, to about 15 digits).
+    bool number(std::int64_t& out, double& real, bool& is_float) {
         bool neg = false;
         if (s_[i_] == '-') {
             neg = true;
             ++i_;
         }
-        if (i_ >= n_ || s_[i_] < '0' || s_[i_] > '9') return fail("invalid number");
+        if (!digit()) return fail("invalid number");
         if (s_[i_] == '0' && i_ + 1 < n_ && s_[i_ + 1] >= '0' && s_[i_ + 1] <= '9')
             return fail("invalid number (leading zero)");
-        std::uint64_t v = 0;
-        while (i_ < n_ && s_[i_] >= '0' && s_[i_] <= '9') {
-            v = v * 10 + static_cast<std::uint64_t>(s_[i_++] - '0');
-            if (v > 0x7FFFFFFFFFFFFFFFull) return fail("number out of range");
+        std::uint64_t m = 0;       // the first 19 significant digits
+        int exp10 = 0;             // value = m * 10^exp10
+        bool overflow = false;     // more than 19 digits before the point
+        int kept = 0;
+        while (digit()) {
+            if (kept < 19) {
+                m = m * 10 + static_cast<std::uint64_t>(s_[i_] - '0');
+                if (m) ++kept;
+            } else {
+                ++exp10;
+                overflow = true;
+            }
+            ++i_;
         }
-        if (i_ < n_ && (s_[i_] == '.' || s_[i_] == 'e' || s_[i_] == 'E'))
-            return fail("only integers are supported");
-        out = neg ? -static_cast<std::int64_t>(v) : static_cast<std::int64_t>(v);
+        is_float = false;
+        if (i_ < n_ && s_[i_] == '.') {
+            ++i_;
+            if (!digit()) return fail("invalid number (digit expected after '.')");
+            while (digit()) {
+                if (kept < 19) {
+                    m = m * 10 + static_cast<std::uint64_t>(s_[i_] - '0');
+                    if (m) ++kept;
+                    --exp10;
+                }
+                ++i_;
+            }
+            is_float = true;
+        }
+        if (i_ < n_ && (s_[i_] == 'e' || s_[i_] == 'E')) {
+            ++i_;
+            bool eneg = false;
+            if (i_ < n_ && (s_[i_] == '+' || s_[i_] == '-')) eneg = s_[i_++] == '-';
+            if (!digit()) return fail("invalid number (digit expected in the exponent)");
+            int e = 0;
+            while (digit()) {
+                if (e < 10000) e = e * 10 + (s_[i_] - '0');
+                ++i_;
+            }
+            exp10 += eneg ? -e : e;
+            is_float = true;
+        }
+        if (!is_float) {
+            if (overflow || m > 0x7FFFFFFFFFFFFFFFull) return fail("number out of range");
+            out = neg ? -static_cast<std::int64_t>(m) : static_cast<std::int64_t>(m);
+            return true;
+        }
+        double v = static_cast<double>(m);
+        static const double kPow[] = {1e1, 1e2, 1e4, 1e8, 1e16, 1e32, 1e64, 1e128, 1e256};
+        int e = exp10 < 0 ? -exp10 : exp10;
+        if (e > 511) e = 511;   // beyond: 0 or inf either way
+        for (int k = 0; k < 9 && e; ++k, e >>= 1)
+            if (e & 1) v = exp10 < 0 ? v / kPow[k] : v * kPow[k];
+        real = neg ? -v : v;
+        out = static_cast<std::int64_t>(real > 9.2e18 ? 0 : real < -9.2e18 ? 0 : real);
         return true;
     }
 
@@ -258,10 +309,14 @@ private:
         }
         if (c == 'n') return literal("null") ? me : -1;
         if (c == '-' || (c >= '0' && c <= '9')) {
-            n->type = Type::Int;
-            std::int64_t v;
-            if (!number(v)) return -1;
-            d_.nodes_[me].integer = v;
+            std::int64_t v = 0;
+            double real = 0;
+            bool is_float = false;
+            if (!number(v, real, is_float)) return -1;
+            Node& node = d_.nodes_[me];
+            node.type = is_float ? Type::Float : Type::Int;
+            node.integer = v;
+            node.number = is_float ? real : static_cast<double>(v);
             return me;
         }
         fail("value expected");
