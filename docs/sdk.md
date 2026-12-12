@@ -17,6 +17,15 @@ Game functions are always named by their generated descriptor
 (`Class_SizeOf`, `Hero_Get`, ...). The loader finds the descriptor's name
 in the running game's symbol table: no address appears in a mod.
 
+## Starting a mod
+
+Copy `sdk/template/` anywhere and follow its README: set `PS3DEV` and
+`LUNA_SDK` (this checkout), change the GUID and name in its
+`CMakeLists.txt`, then `cmake --preset ppu && cmake --build --preset ppu`.
+The target `<name>_install` installs the staged mod into RPCS3 (`luna
+install`, which regenerates the patch with the mod's hook stubs). CI builds
+the template as an outside project (`ppu.template_builds`).
+
 ## Lifetime
 
 The runtime's `module_start` keeps the loader's API, installs every hook

@@ -75,3 +75,8 @@ luna_add_mod(luna_sdk_smoke_unsafe GUID sdk-smoke-unsafe VERSION 1.0.0 GAMES NPX
 add_test(NAME ppu.sdk_smoke_unsafe_manifest
          COMMAND ${LUNA_PYTHON} -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(not (m['unsafe'] and m['eboot_sha1'] == '4bd056916d41d060ea784c9bfd6790af56c71ed3' and m['hooks'] == ['0x0021703C','0x00669840','sub_21D45C','sub_4FB5C']))"
                  "${LUNA_STAGE_DIR}/mods/sdk-smoke-unsafe/mod.json")
+
+# The mod template builds as an outside project (sdk/template).
+add_test(NAME ppu.template_builds
+         COMMAND "${CMAKE_COMMAND}" "-DSDK=${PROJECT_SOURCE_DIR}" "-DBIN=${CMAKE_CURRENT_BINARY_DIR}/template-build"
+                 "-DPS3DEV=${PS3DEV}" "-DPYTHON=${LUNA_PYTHON}" -P "${CMAKE_CURRENT_SOURCE_DIR}/template_build.cmake")

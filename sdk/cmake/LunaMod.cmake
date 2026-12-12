@@ -24,6 +24,10 @@
 #              [FILES <extra files...>])      copied next to the module
 #   Builds <guid>.sprx, writes its mod.json (docs/mod-manifest.md) and stages
 #   both, with the icon and the extra files, in <build>/USRDIR/mods/<guid>/.
+#   Target <target>_install (not built by default) installs the staged mod
+#   into RPCS3 with tools/luna/luna.py install, for each GAMES title that has
+#   a symbol file; LUNA_RPCS3 sets RPCS3's configuration folder (default:
+#   luna.py's), LUNA_SDK_BUILD the SDK's PPU build folder (bootstrap blob).
 #   The functions the mod declares with LUNA_CODE_HOOK_TARGET are added to
 #   the staged mod.json as "hooks" after each build.
 #   The loader checks the ranges; quote them in CMake.
@@ -35,6 +39,16 @@ include_guard(GLOBAL)
 include("${CMAKE_CURRENT_LIST_DIR}/LunaPrx.cmake")
 
 set(LUNA_STAGE_DIR "${CMAKE_BINARY_DIR}/USRDIR")
+
+# Where `luna install` finds the bootstrap blob: this build when it is the
+# SDK's own, else the SDK checkout's build/ppu-local.
+if(CMAKE_PROJECT_NAME STREQUAL "LunaSDK")
+    set(_luna_sdk_build_default "${CMAKE_BINARY_DIR}")
+else()
+    set(_luna_sdk_build_default "${LUNA_SDK_ROOT}/build/ppu-local")
+endif()
+set(LUNA_SDK_BUILD "${_luna_sdk_build_default}" CACHE PATH "LunaSDK PPU build folder (holds loader/bootstrap)")
+set(LUNA_RPCS3 "" CACHE PATH "RPCS3 configuration folder for <mod>_install (empty: luna.py's default)")
 
 # The API version mods are built against (sdk/include/luna/version.h).
 file(STRINGS "${LUNA_SDK_ROOT}/sdk/include/luna/version.h" _luna_api_line
@@ -203,4 +217,24 @@ function(luna_add_mod target)
         COMMAND ${LUNA_PYTHON} "${LUNA_SDK_ROOT}/tools/luna/luna.py" hooks-from-elf
                 --elf "${_elf}" --manifest "${_dir}/mod.json"
         VERBATIM)
+
+    set(_install)
+    set(_rpcs3)
+    if(LUNA_RPCS3)
+        set(_rpcs3 --rpcs3 "${LUNA_RPCS3}")
+    endif()
+    # Titles by regex: a range like [01.00,) keeps CMake from splitting the list.
+    string(REGEX MATCHALL "[A-Z][A-Z][A-Z][A-Z][0-9][0-9][0-9][0-9][0-9]" _titles "${MOD_GAMES}")
+    list(REMOVE_DUPLICATES _titles)
+    foreach(_title IN LISTS _titles)
+        file(GLOB _symfiles "${LUNA_SDK_ROOT}/symbols/*/${_title}-*.yaml")
+        if(_symfiles)
+            list(APPEND _install COMMAND ${LUNA_PYTHON} "${LUNA_SDK_ROOT}/tools/luna/luna.py" -t ${_title}
+                 ${_rpcs3} --build "${LUNA_SDK_BUILD}" install "${_dir}")
+        endif()
+    endforeach()
+    if(_install)
+        add_custom_target(${target}_install ${_install} DEPENDS ${target} VERBATIM
+                          COMMENT "Installing ${MOD_GUID} into RPCS3")
+    endif()
 endfunction()
