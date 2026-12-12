@@ -144,7 +144,7 @@ instruction shows its arguments in the registers (r3, r4, … and f1, f2, … fo
 floats). If each register holds what the signature predicts, the signature is
 right. A value that does not fit shows where the reading is wrong. One passing native supports the method
 used for all 1046 typed natives; each native that passes becomes `verified`.
-Each of 7a–7c gives one hit, then remove its breakpoints. A sub-step that does
+Each of 7a–7c gives one hit, then remove its breakpoints. 7a is required; 7b (12-byte result) and 7c (floats) are optional: no script seen so far calls them. A sub-step that does
 not hit within a few minutes of play (with a level load) is skipped: note it.
 
 **7a. `on_enter`** (`Lua_on_enter_1`, `0x22750C`):
@@ -199,3 +199,4 @@ number between A and Z.
 | 5 | 2026-12-11 | Zolar Forest, read with `ps3mem.py mobies --class SimplePathFollower --show`: mobies 0–2 speed 5, angle 0 = ReLunacy Fish_Bridge_A/B/C (layer 0 #0–2, ref `0xF000`–`0xF002`); mobies `0x27`–`0x2A` speed 10, angle 360 = pterodactyl1–4 (layer 0 #39–42, ref `0xF027`–`0xF02A`) | Pass |
 | 6 | 2026-12-12 | Hits 1–3 at LR = `0x227540` (`script_on_enter`, one call to `Moby_FromHandle`, so `on_enter` ran three times): H = `0x02D102D0`, R = `0x4AB1FA80`; hit 4 at LR = `0x2284F0` (`script_deactivate`): H = `0x02F502F4`, R = `0x4AB23080`. Read with `ps3mem.py`: P = `0x4AADC280`, N = `0x4EB`; indices `0x2D0`, `0x2F4` ≤ N; P + index × `0x180` = R; R + 0x44 = H in both cases (R + 0x40: Ratchet `0x4A4E0C00`, PromptTeleporter `0x4A4EE700`) | Pass |
 | 7a | 2026-12-12 | Entry of `0x22750C`: LR = `0x291F70`; r3 = B = `0xD000F704`; r4 = `0x02D102D0` (Ratchet, step 6); r5 = `0x00940093`; r6 = `0xD000F700` = B − 4, word there = 3. Return (`0x291F70`): r3 = B; B holds `0x4B377680 0x00000000` (read with `ps3mem.py`) | Pass |
+| 7b, 7c | 2026-12-12 | Not run: no known script calls `get_pos` on a moby or `randint`. Their cases (12-byte result, floats) stay `named`; phase 6 checks them by calling the natives from a test mod | Skipped |
