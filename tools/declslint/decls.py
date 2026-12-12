@@ -105,6 +105,7 @@ class Function:
     slot: int | None = None         # vtable slot this function fills
     classes: list[int] = dataclasses.field(default_factory=list)   # ... in these classes' vtables
     lua: str | None = None          # the Lua function it implements (tolua++ binding)
+    glue: bool = False              # ... as the binding's glue (a lua_CFunction), not its native
 
     @property
     def symbol(self) -> str:
@@ -321,7 +322,7 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
         where = f"{rel}/functions.yaml: {e.get('name', f'#{i}')}"
         name, status, doc, evidence = r.common(
             where, e, {"name", "class", "status", "signature", "hookable", "doc", "evidence", "aliases",
-                       "slot", "classes", "lua"},
+                       "slot", "classes", "lua", "glue"},
             {"name", "status", "signature"})
         cls = e.get("class")
         if cls is not None and (not isinstance(cls, str) or not IDENT.fullmatch(cls)):
@@ -367,7 +368,14 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
         if lua is not None and (not isinstance(lua, str) or not LUA_NAME.fullmatch(lua)):
             r.issue(where, f"lua {lua!r} must be a Lua name (module.function)", "lua")
             lua = None
-        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases, slot, in_classes, lua))
+        glue = e.get("glue", False)
+        if not isinstance(glue, bool):
+            r.issue(where, "'glue' must be true or false", "syntax")
+            glue = False
+        if glue and lua is None:
+            r.issue(where, "a glue names the Lua function it binds ('lua')", "lua")
+        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases, slot, in_classes,
+                                  lua, glue))
 
     globals_ = []
     for i, e in enumerate(gdata["globals"]):

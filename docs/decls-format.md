@@ -108,7 +108,9 @@ functions:
   call the function, as tolua++ registers it (`module.name` inside a module,
   `class..op` for an operator). The function is that binding's native: Lua
   calls it with the arguments shown. One Lua name can have several natives
-  (C++ overloads); headergen gives each a `kLuaName`. These entries come from
+  (C++ overloads); headergen gives each a `kLuaName`. With **`glue: true`**
+  the function is the binding's glue instead (a `lua_CFunction`,
+  `s32 (void* L)`, `kLuaGlue`). These entries come from
   `tools/symbols/luabind.py decls`: see [luabind.md](luabind.md).
 
   ```yaml

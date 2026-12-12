@@ -220,8 +220,11 @@ class Check(unittest.TestCase):
               - { name: Lua_b, status: named, doc: x, evidence: y, signature: "void ()", lua: ProcGen.spawn_moby }
               - { name: Lua_c, status: named, doc: x, evidence: y, signature: "void ()", lua: lua_vector..add }
               - { name: Lua_d, status: named, doc: x, evidence: y, signature: "void ()", lua: "not a name" }
+              - { name: Lua_e, status: named, doc: x, evidence: y, signature: "s32 (void* L)", lua: a, glue: true }
+              - { name: Lua_f, status: named, doc: x, evidence: y, signature: "s32 (void* L)", glue: true }
+              - { name: Lua_g, status: named, doc: x, evidence: y, signature: "s32 (void* L)", lua: a, glue: 1 }
             """)
-        self.assertEqual(rules(issues), ["lua"])
+        self.assertEqual(rules(issues), ["lua", "lua", "syntax"])
 
     def test_struct_layout(self):
         _, issues = load(functions="game: acit", types="""\

@@ -92529,6 +92529,7 @@ struct sub_4FB5C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "FixTimeGameConfig.GetValueForLevel";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92542,6 +92543,7 @@ struct sub_21D45C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_f32v12";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92555,6 +92557,7 @@ struct sub_21D304 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_f32v16";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92568,6 +92571,7 @@ struct sub_21D5DC {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_lua_vector";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92581,6 +92585,7 @@ struct sub_22762C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "on_interact";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92594,6 +92599,7 @@ struct sub_2275AC {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "on_disengage";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92607,6 +92613,7 @@ struct sub_2270D0 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92620,6 +92627,7 @@ struct sub_226F24 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92633,6 +92641,7 @@ struct sub_226F94 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92646,6 +92655,7 @@ struct sub_226DD4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92659,6 +92669,7 @@ struct sub_226CB8 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_spinner_sprinter";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92671,6 +92682,7 @@ struct sub_21F04C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "help";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92684,6 +92696,7 @@ struct sub_21C528 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "camera_shake";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92697,6 +92710,7 @@ struct sub_2244C0 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "register_fx_slave";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92710,6 +92724,7 @@ struct sub_2330BC {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hero_give_gold_bolt";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92723,6 +92738,7 @@ struct sub_241208 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hero_look_at_moby";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92736,6 +92752,7 @@ struct sub_240D84 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "is_cranking";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92749,6 +92766,7 @@ struct sub_2409F0 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "is_using_jump_pad";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92762,6 +92780,7 @@ struct sub_22A4D4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hoverboot_band";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92775,6 +92794,7 @@ struct sub_22A300 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "head_lookat";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92788,6 +92808,7 @@ struct sub_2258C8 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "spawn_hydra_tank";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92801,6 +92822,7 @@ struct sub_225648 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "spawn_toreshi_war_grok";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92814,6 +92836,7 @@ struct sub_23EC3C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "boss_register_cam";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92827,6 +92850,7 @@ struct sub_23EAD0 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "boss_unregister_cam";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92840,6 +92864,7 @@ struct sub_23E690 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "vx99_attack_path";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92853,6 +92878,7 @@ struct sub_23D770 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "nefarious_follow_lawrence";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92866,6 +92892,7 @@ struct sub_229ECC {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "nefarious_spawn_swarmers";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92879,6 +92906,7 @@ struct sub_225558 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "skydive_init";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92892,6 +92920,7 @@ struct sub_229DD4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "skydive_spawn_missile";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92905,6 +92934,7 @@ struct sub_229CD4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "skydive_spawn_radial_mine";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92918,6 +92948,7 @@ struct sub_23D0E0 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "npc_interact";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92931,6 +92962,7 @@ struct sub_23CC60 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "npc_set_target";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92944,6 +92976,7 @@ struct sub_23C6C8 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "sigmund_set_clone_pad";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92957,6 +92990,7 @@ struct sub_23C0E8 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "npc_set_face_moby";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92970,6 +93004,7 @@ struct sub_23906C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "swarm_set_override_target";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92983,6 +93018,7 @@ struct sub_21DE6C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "nef_swarmer_fill_template";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -92996,6 +93032,7 @@ struct sub_27B68 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_settarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93009,6 +93046,7 @@ struct sub_27A88 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_addtarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93022,6 +93060,7 @@ struct sub_276C4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_removetarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93035,6 +93074,7 @@ struct sub_25D98 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_skydive";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93048,6 +93088,7 @@ struct sub_27004 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_bombingrun";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93061,6 +93102,7 @@ struct sub_26CA4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_setcollisionignore";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93074,6 +93116,7 @@ struct sub_2677C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_interact";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93087,6 +93130,7 @@ struct sub_2755C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "azimuth_backstab";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93100,6 +93144,7 @@ struct sub_271E8 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "azimuth_set_chase_distance";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93113,6 +93158,7 @@ struct sub_25D50 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_ally_settarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93126,6 +93172,7 @@ struct sub_25D54 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_ally_addtarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93139,6 +93186,7 @@ struct sub_25D64 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_ally_removetarget";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93152,6 +93200,7 @@ struct sub_26130 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_set_face_moby";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93165,6 +93214,7 @@ struct sub_236F10 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "attach_battery_bot";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93178,6 +93228,7 @@ struct sub_230C70 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "restore_orvus_chamber";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93191,6 +93242,7 @@ struct sub_230160 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "clone_pad_set_reset_pod";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93204,6 +93256,7 @@ struct sub_22FD18 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "clank_station_warp";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93217,6 +93270,7 @@ struct sub_236A1C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "qwark_start_smashers";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93230,6 +93284,7 @@ struct sub_22BB1C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_grab_junk";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93243,6 +93298,7 @@ struct sub_228B44 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_match_aphelions";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93256,6 +93312,7 @@ struct sub_22B28C {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "blob_scripted_combine";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93269,6 +93326,7 @@ struct sub_243A50 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_floor";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93282,6 +93340,7 @@ struct sub_244A70 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_blink";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93295,6 +93354,7 @@ struct sub_2448F4 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_wall";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93308,6 +93368,7 @@ struct sub_244770 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_wlat";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93321,6 +93382,7 @@ struct sub_244F98 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_moving";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 
@@ -93334,6 +93396,7 @@ struct sub_4FB458 {
     static constexpr Luna::Status kStatus = Luna::Status::Unknown;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_dist";
+    static constexpr bool kLuaGlue = false;
     using Signature = Luna::RawSignature;
 };
 

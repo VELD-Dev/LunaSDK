@@ -21,7 +21,10 @@ one parameter register; otherwise the reason is given instead.
 usertypes as opaque structs, and each native as Lua_<module>_<name>[_<k>] with
 `lua: <module>.<name>` (k: the overload, in registration order). A native whose
 signature is not known is declared unknown (sub_<HEX>, signature raw) with its
-`lua` name. Entries already declared are left as they are.
+`lua` name. Each glue is declared too, as Lua_glue_<module>_<name>[_<k>]
+(`lua`, `glue: true`, signature `s32 (void* L)`: a lua_CFunction), so every
+script function can be called through a Lua state even when its native is not
+declared. Entries already declared are left as they are.
 
 The tolua++ functions are found by name in the symbol file (decls: tolua_*).
 """
@@ -397,6 +400,8 @@ EVIDENCE = ("Static analysis {date} (tools/symbols/luabind.py): called by the to
             "registered as the Lua function '{lua}'; signature read from the glue's argument registers.")
 TYPE_EVIDENCE = ("Static analysis {date} (tools/symbols/luabind.py): tolua++ usertype name in the glues' "
                  "push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.")
+GLUE_EVIDENCE = ("Static analysis {date} (tools/symbols/luabind.py): passed as a lua_CFunction to "
+                 "tolua_function by {opener:#x}, registering the Lua function '{lua}'.")
 SCALAR = {"float": "float", "int": "s32", "bool": "bool", "string": "char*", "value": "s32"}
 
 
@@ -404,8 +409,8 @@ def lua_name(module: str, name: str) -> str:
     return f"{module}.{name}" if module else name
 
 
-def decl_name(lua: str, k: int | None) -> str:
-    return "Lua_" + re.sub(r"[^A-Za-z0-9_]", "_", lua) + (f"_{k}" if k else "")
+def decl_name(lua: str, k: int | None, glue: bool = False) -> str:
+    return ("Lua_glue_" if glue else "Lua_") + re.sub(r"[^A-Za-z0-9_]", "_", lua) + (f"_{k}" if k else "")
 
 
 def usertype_sizes(glues: dict) -> tuple[dict[str, int], list[str]]:
@@ -469,7 +474,8 @@ def c_signature(a: dict, sizes: dict[str, int]) -> tuple[str | None, str | None]
 
 def plan_decls(r: dict, have_types: set[str], have_functions: set[str], have_symbols: set[int],
                descriptors: dict[int, int], date: str):
-    """(struct items, function items, [(name, code, opd, glue)], problems)."""
+    """(struct items, function items, [(name, code, opd, glue)], problems).
+    A symbol whose code is its own glue is a glue entry."""
     glues = r["glues"]
     sizes, problems = usertype_sizes(glues)
     structs = []
@@ -492,6 +498,24 @@ def plan_decls(r: dict, have_types: set[str], have_functions: set[str], have_sym
             if n is not None:
                 users.setdefault(n, set()).add(lua)
     functions, symbols = [], []
+    for lua, xs in regs.items():
+        for k, x in enumerate(xs, 1):
+            if x["glue"] in have_symbols:
+                continue
+            name = decl_name(lua, k if len(xs) > 1 else None, glue=True)
+            if name in have_functions:
+                problems.append(f"{name}: already declared for another address")
+                continue
+            over = f" (overload {k} of {len(xs)})" if len(xs) > 1 else ""
+            functions.append("\n".join([
+                f"  - name: {name}", "    status: named", f"    lua: {lua}", "    glue: true",
+                '    signature: "s32 (void* L)"',
+                f'    doc: "tolua++ glue of the Lua function `{lua}`{over}: reads the arguments from the Lua '
+                f'stack of L, calls the native, pushes the results; returns how many."',
+                "    evidence: >-",
+                f"      {GLUE_EVIDENCE.format(date=date, opener=x['opener'], lua=lua)}", ""]))
+            symbols.append((name, x["glue"], x["glue_opd"], x["glue"]))
+            have_symbols.add(x["glue"])
     for lua, xs in regs.items():
         if lua.startswith("tolua."):
             continue            # tolua++'s own library (tolua_bnd_*): the glue is the function
@@ -563,8 +587,8 @@ def run_decls(a, img: Image, r: dict) -> int:
         if sg:
             lines.append(f'    signature: "{sg}"')
         status = "unknown" if name.startswith("sub_") else "named"
-        lines += [f"    status: {status}",
-                  f'    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue {glue:#x}"']
+        how = "passed to tolua_function as a glue" if glue == native else f"called by the tolua++ glue {glue:#x}"
+        lines += [f"    status: {status}", f'    evidence: "Static analysis: .opd descriptor; {how}"']
         blocks.append("\n".join(lines))
     for name, key, lines in (("types.yaml", "structs", structs), ("functions.yaml", "functions", functions)):
         path = os.path.join(directory, name)

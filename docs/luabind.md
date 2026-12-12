@@ -55,10 +55,7 @@ structs exactly as the glues do (`lwz`; `ld`; `ld` and the upper half of the nex
 GPR; returned through a hidden pointer), so the opaque usertype structs below
 call correctly.
 
-Not read (2026-12-12, ACIT): 41 glues call more than one function (the
-usertype `new` constructors and some with default arguments); 12 need more
-than eight parameter registers; 11 do the work themselves (no native); 4
-more. Their natives are not declared, or are `unknown` with their `lua` name.
+Not read: see [Not covered yet](#not-covered-yet-second-pass).
 
 ## What `decls` writes
 
@@ -76,6 +73,12 @@ python3 tools/symbols/luabind.py decls  --game acit --symbols symbols/acit/NPUA8
   the real names are not in the binary. The `Lua_` prefix keeps them apart from
   other functions. The exact Lua name is the `lua` field, which Phase 6 uses to
   make `Lua::<name>(...)` overload sets.
+- **Glues**: every glue, status `named`, as `Lua_glue_<module>_<name>[_<k>]`
+  with `lua` and `glue: true`, signature `s32 (void* L)`. A glue is a
+  `lua_CFunction`, so this signature is certain. Push the arguments on `L`,
+  call the glue, and read its results (the return value is how many). This
+  covers every script function, including those whose native is not
+  declared. Headergen gives them `kLuaGlue = true`.
 - If the signature could not be read, the native is declared `unknown`
   (`sub_<HEX>`, `signature: raw`), still with its `lua` name.
 - **Symbol file**: each native's `.opd` descriptor, code, TOC, first
@@ -89,3 +92,23 @@ is skipped. `--check` reports what it would add.
 
 Integer signedness is not checked: a number argument converted with `fctiwz`
 is `s32`, and an integer result is assumed to be `s32` too.
+
+## Not covered yet (second pass)
+
+The first pass (2026-12-12, A Crack in Time 01.20) reads 1095 of the 1163
+glues. Every glue is declared, so every script function can be called
+through a Lua state. A native is declared with its signature only when the
+glue shows it plainly. A **second pass is planned later in development**
+(action plan, phase 6) for:
+
+| Glues | Case | Today |
+| ---: | --- | --- |
+| 36 | The glue calls more than one function (besides the 5 `tolua.*` below): usertype `new` constructors (through the Lua allocator 0x50E6E8), defaults built by a call, some helpers | glue only |
+| 12 | The native takes more than eight register arguments (the rest go on the stack) | native `unknown` |
+| 11 | The glue does the work itself (no native) | glue only |
+| 4 | r3 points into the glue's frame, but no copy of it is pushed | native `unknown` |
+| (63 natives) | Read, but an argument is a usertype of unknown name, or similar | native `unknown`, reason in its `doc` |
+| 5 | `tolua.*`, tolua++'s own library | glue only |
+
+The pass also covers integer signedness, and an in-game check of a sample of
+natives (an RPCS3 procedure in `docs/procedures/`).

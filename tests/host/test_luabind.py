@@ -181,16 +181,23 @@ class Luabind(unittest.TestCase):
         self.assertEqual(problems, [])
         items = yaml.safe_load("functions:\n" + "\n".join(functions))["functions"]
         by = {f["name"]: f for f in items}
-        self.assertEqual(set(by), {"Lua_get_cam_pos", "Lua_is_far_1", "Lua_is_far_2"})
+        self.assertEqual(set(by), {"Lua_get_cam_pos", "Lua_is_far_1", "Lua_is_far_2",
+                                   "Lua_glue_get_cam_pos", "Lua_glue_is_far_1", "Lua_glue_is_far_2"})
+        self.assertEqual((by["Lua_glue_is_far_2"]["signature"], by["Lua_glue_is_far_2"]["glue"]),
+                         ("s32 (void* L)", True))
         self.assertEqual(by["Lua_is_far_2"]["lua"], "is_far")
         self.assertEqual(by["Lua_is_far_2"]["signature"], "bool (moby_handle arg1)")
         self.assertEqual(by["Lua_is_far_1"]["signature"], "bool (float arg1)")
         types = yaml.safe_load("structs:\n" + "\n".join(structs))["structs"]
         self.assertEqual({t["name"]: t["size"] for t in types}, {"lua_vector": 12, "moby_handle": 4})
-        self.assertEqual({s[0]: s[1] for s in symbols}["Lua_get_cam_pos"], self.where["native_cam"])
+        sym = {s[0]: s[1:] for s in symbols}
+        self.assertEqual(sym["Lua_get_cam_pos"][0], self.where["native_cam"])
+        w = self.where
+        self.assertEqual(sym["Lua_glue_get_cam_pos"], (w["glue_cam"], self.img.descriptors[w["glue_cam"]], w["glue_cam"]))
         # Already in the symbol file: nothing new.
         again = LB.plan_decls(self.r, {"lua_vector", "moby_handle"}, set(),
-                              {self.where[n] for n in ("native_cam", "native_far", "native_far2")},
+                              {self.where[n] for n in ("native_cam", "native_far", "native_far2",
+                                                       "glue_cam", "glue_far", "glue_far2")},
                               self.img.descriptors, "2026-12-12")
         self.assertEqual(again, ([], [], [], []))
 
