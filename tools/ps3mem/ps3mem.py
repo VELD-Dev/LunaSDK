@@ -205,17 +205,21 @@ class Game:
         self.names = {n: lay.struct[:-len("Settings")] for n, lay in self.layouts.items()}
 
     def address(self, text: str) -> int:
-        m = re.fullmatch(r"([A-Za-z_][\w:]*)?\s*(?:([+-])?\s*(0x[0-9A-Fa-f]+|\d+))?", text.strip())
-        if not m or not (m.group(1) or m.group(3)):
+        """A sum of terms: numbers (hex or decimal) and symbol names, joined by
+        + or -, e.g. `Moby_Table+0x18` or `0x4AB1FA80+0x44`."""
+        terms = re.findall(r"\s*([+-]?)\s*([A-Za-z_][\w:]*|0x[0-9A-Fa-f]+|\d+)\s*", text)
+        if not text.strip() or "".join(sign + t for sign, t in terms) != re.sub(r"\s+", "", text) \
+                or any(sign == "" and i for i, (sign, _) in enumerate(terms)):
             raise Ps3MemError(f"bad address {text!r}")
         value = 0
-        if m.group(1):
-            if m.group(1) not in self.symbols:
-                raise Ps3MemError(f"unknown symbol {m.group(1)!r}")
-            value = self.symbols[m.group(1)]
-        if m.group(3):
-            n = int(m.group(3), 0)
-            value = value - n if m.group(2) == "-" else value + n
+        for sign, t in terms:
+            if t[0].isdigit():
+                n = int(t, 0)
+            elif t in self.symbols:
+                n = self.symbols[t]
+            else:
+                raise Ps3MemError(f"unknown symbol {t!r}")
+            value = value - n if sign == "-" else value + n
         return value
 
     def class_name(self, number: int) -> str:

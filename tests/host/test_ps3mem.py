@@ -60,8 +60,10 @@ class Game(unittest.TestCase):
         self.assertEqual(g.address("Moby_Table"), 0x1000)
         self.assertEqual(g.address("Moby_Table+0x18"), 0x1018)
         self.assertEqual(g.address("0xF5CE00"), 0xF5CE00)
+        self.assertEqual(g.address("0x4AB1FA80+0x44"), 0x4AB1FAC4)
+        self.assertEqual(g.address("Moby_Table + 0x20 - 8"), 0x1018)
         self.assertEqual(g.checks, [(0x2000, 0xF821FF81)])
-        for bad in ("Nope", "+", "Moby_Table*2"):
+        for bad in ("Nope", "+", "Moby_Table*2", "", "0x10 0x20", "Moby_Table+"):
             with self.assertRaises(M.Ps3MemError):
                 g.address(bad)
         self.assertEqual(g.class_name(0x337), "Follower")
