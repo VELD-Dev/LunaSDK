@@ -107,6 +107,31 @@ Passes if the values match: the "load-in-place" assumption holds (the
 If ReLunacy is not at hand, plausible floats (not huge or `NaN`, the same
 for objects that move alike) are a weaker pass: note it as such.
 
+## 6. Handle → moby (`Moby_FromHandle`)
+
+`Moby_FromHandle` (`0x4F950C`) takes a pointer to a handle and returns the
+moby, or 0 if the handle is stale. It has one `blr`, at `0x4F9558`. There,
+`r10` still holds the handle (loaded at `0x4F9514`) and `r3` the result.
+It has 1741 direct callers, many of them script bindings, so it should hit
+during play, at the latest when a script runs (a cutscene, an ally order, a
+level event).
+
+1. Breakpoint on `0x4F9558`. Play until it hits.
+2. Note `r10` (handle H), `r3` (result R) and `LR` (the caller).
+3. Leave the game paused on the breakpoint and tell Claude H and R: it reads
+   the moby table with `tools/ps3mem/ps3mem.py` while the game is paused.
+   Or by hand: read `Moby_Table` (`0xF5CE00`) + 0 = P (the array) and
+   + 0x18 = N (last index).
+4. Resume, and repeat 2–3 for two more hits, preferably from different
+   callers (different `LR`).
+
+Expected, for each hit:
+
+- if R ≠ 0: R = P + (H & 0xFFFF) × 0x180, (H & 0xFFFF) ≤ N, and the word at
+  R + 0x44 equals H;
+- if R = 0: (H & 0xFFFF) > N, or the word at P + (H & 0xFFFF) × 0x180 + 0x44
+  differs from H (the moby was replaced).
+
 ## Results
 
 | Step | Date | Values read | Result |
