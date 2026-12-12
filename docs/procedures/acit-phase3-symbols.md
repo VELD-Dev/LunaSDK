@@ -132,6 +132,57 @@ Expected, for each hit:
 - if R = 0: (H & 0xFFFF) > N, or the word at P + (H & 0xFFFF) × 0x180 + 0x44
   differs from H (the moby was replaced).
 
+## 7. Lua natives (`Lua_on_enter_1`, `Lua_get_pos_2`, `Lua_randint`)
+
+The script functions' natives and their signatures come from static analysis
+of their tolua++ glues (`docs/luabind.md`). This step checks a few in game:
+whether the glue really calls that native, and whether the arguments and the
+result sit where the signature says. One passing native supports the method
+used for all 1046 typed natives; each native that passes becomes `verified`.
+Each of 7a–7c gives one hit, then remove its breakpoints. A sub-step that does
+not hit within a few minutes of play (with a level load) is skipped: note it.
+
+**7a. `on_enter`** (`Lua_on_enter_1`, `0x22750C`):
+`event_handle (moby_handle arg1, volume_handle arg2, s32* arg3)`. Step 6
+showed it runs at level load. The `event_handle` result goes through a hidden
+pointer in `r3`, so the arguments start at `r4`.
+
+1. Breakpoint on `0x22750C`. Load a level (or reload a save).
+2. On the hit, note `LR`, `r3` (B, the result buffer), `r4` (H), `r5`, `r6`,
+   and the word at `r6`.
+3. Leave the game paused and tell Claude H (or check H as in step 6, 3).
+4. Breakpoint on the address in `LR`, resume, and on the hit read the two
+   words at B.
+
+Expected: `LR` = `0x291F70` (in the glue `Lua_glue_on_enter_1`); `r6` = B − 4;
+the word at `r6` is a small positive integer (the Lua stack index of the
+callback, most likely 3); H is a live moby handle (step 6's test passes:
+P + (H & 0xFFFF) × 0x180 + 0x44 holds H); `r5` ≠ 0 (a volume handle); after
+the return, B holds a nonzero 8-byte `event_handle`.
+
+**7b. `get_pos` on a moby** (`Lua_get_pos_2`, `0x4FAC14`):
+`lua_vector (moby_handle arg1)`. The 12-byte result also goes through `r3`.
+
+1. Breakpoint on `0x4FAC14`. Play (scripted events, cutscenes, allies).
+2. On the hit, note `LR`, `r3` (B) and `r4` (H).
+3. Breakpoint on the address in `LR`, resume, read the three words at B.
+
+Expected: `LR` = `0x51F62C` (in `Lua_glue_get_pos_2`); H is a live moby handle
+(as in 7a); after the return, the three words at B are three ordinary floats
+(world coordinates: finite, magnitudes from about 0.1 to a few thousand). Tell
+Claude H and the three words: it compares them with the moby's data in memory.
+
+**7c. `randint`** (`Lua_randint`, `0x4F9B04`): `float (s32 arg1, s32 arg2)`.
+The two numbers arrive as integers in `r3` and `r4`, and the result comes
+back as a float in `f1`.
+
+1. Breakpoint on `0x4F9B04`. Play.
+2. On the hit, note `LR`, `r3` (A) and `r4` (Z).
+3. Breakpoint on `0x51EAE0`, resume, and note `f1`.
+
+Expected: `LR` = `0x51EAE0`; A ≤ Z, both small integers; `f1` is a whole
+number between A and Z.
+
 ## Results
 
 | Step | Date | Values read | Result |
