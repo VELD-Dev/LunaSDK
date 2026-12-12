@@ -134,10 +134,15 @@ Expected, for each hit:
 
 ## 7. Lua natives (`Lua_on_enter_1`, `Lua_get_pos_2`, `Lua_randint`)
 
-The script functions' natives and their signatures come from static analysis
-of their tolua++ glues (`docs/luabind.md`). This step checks a few in game:
-whether the glue really calls that native, and whether the arguments and the
-result sit where the signature says. One passing native supports the method
+What this checks, in short: every Lua function has a *glue* (what Lua calls:
+it takes the arguments off the Lua stack) and a *native* (the C++ function the
+glue then calls with plain C values). Scripts already show that the Lua side
+works. The natives' addresses and C++ signatures were read from the glues'
+code only (`docs/luabind.md`). The SDK lets mods call the natives directly
+from C++, so those signatures have to be right. Pausing on the native's first
+instruction shows its arguments in the registers (r3, r4, … and f1, f2, … for
+floats). If each register holds what the signature predicts, the signature is
+right. A value that does not fit shows where the reading is wrong. One passing native supports the method
 used for all 1046 typed natives; each native that passes becomes `verified`.
 Each of 7a–7c gives one hit, then remove its breakpoints. A sub-step that does
 not hit within a few minutes of play (with a level load) is skipped: note it.
@@ -155,8 +160,8 @@ pointer in `r3`, so the arguments start at `r4`.
    words at B.
 
 Expected: `LR` = `0x291F70` (in the glue `Lua_glue_on_enter_1`); `r6` = B − 4;
-the word at `r6` is a small positive integer (the Lua stack index of the
-callback, most likely 3); H is a live moby handle (step 6's test passes:
+the word at `r6` is 3 (the callback, the third Lua argument, is passed as
+its Lua stack index); H is a live moby handle (step 6's test passes:
 P + (H & 0xFFFF) × 0x180 + 0x44 holds H); `r5` ≠ 0 (a volume handle); after
 the return, B holds a nonzero 8-byte `event_handle`.
 

@@ -1566,7 +1566,9 @@ struct LUNA_NAMED Lua_get_lockstrafe_invert_x {
     using Signature = bool();
 };
 
-/// Native of the Lua function `on_enter` (overload 1 of 2).
+/// Native of the Lua function `on_enter` (overload 1 of 2): runs the Lua function given as the
+/// third argument when the moby arg1 enters the volume arg2. arg3 points to the callback's Lua
+/// stack index (a tolua++ lua_Object), which is 3.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x291eb4, registered as the Lua function 'on_enter'; signature read from
 /// the glue's argument registers.
@@ -1581,7 +1583,9 @@ struct LUNA_NAMED Lua_on_enter_1 {
     using Signature = event_handle(moby_handle arg1, volume_handle arg2, Luna::Ptr32<std::int32_t> arg3);
 };
 
-/// Native of the Lua function `on_enter` (overload 2 of 2).
+/// Native of the Lua function `on_enter` (overload 2 of 2): runs the Lua function given as the
+/// third argument when the moby arg1 enters the area arg2. arg3 points to the callback's Lua
+/// stack index (a tolua++ lua_Object), which is 3.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x291fdc, registered as the Lua function 'on_enter'; signature read from
 /// the glue's argument registers.
