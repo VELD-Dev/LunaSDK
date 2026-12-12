@@ -168,5 +168,19 @@ class ClassPlan(unittest.TestCase):
         self.assertEqual(plan[2]["parent_name"], "Mid")
 
 
+class SlotPlan(unittest.TestCase):
+    def test_names_come_from_the_introducing_class(self):
+        table = {0x6: (-1, 8, 0xC1), 0x47: (0x6, 0x20, 0xC2), 0x337: (0x47, 0x40, 0xC3), 0x55: (-1, 8, 0xC4)}
+        d = D.Decls("t", "", [
+            D.Function("sub_100", None, "unknown", None, False, "", "", [], 6, [0x337]),
+            D.Function("sub_200", None, "unknown", None, False, "", "", [], 6, [0x55]),
+            D.Function("sub_300", None, "unknown", None, False, "", "", [], 7, [0x47]),
+        ], [], [], [], [], [D.Vtable(0x47, "named", 8, {6: "Update"}, "", ""), D.Vtable(0x55, "named", 7, {}, "", "")])
+        syms = {"symbols": [{"name": f"sub_{c}", "kind": "function", "code": int(c, 16)} for c in ("100", "200")]}
+        p = S.slot_plan(d, syms, table, {0x337: "Leaf"})
+        self.assertEqual([(x["decl"], x["classes"], x["name"]) for x in p],
+                         [("sub_100", ["Leaf"], "Update"), ("sub_200", ["Class_0x55"], "")])
+
+
 if __name__ == "__main__":
     unittest.main()

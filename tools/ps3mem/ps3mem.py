@@ -254,7 +254,7 @@ def load_game(game: str, symbols_path: str | None) -> Game:
             raise Ps3MemError(f"symbols/{game} has {len(files)} symbol files: pass --symbols")
         symbols_path = os.path.join(ROOT, "symbols", game, files[0])
     with open(symbols_path, encoding="utf-8") as fh:
-        symbols = yaml.safe_load(fh) or {}
+        symbols = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     table = {}
     table_path = symbols_path[:-len(".yaml")] + "-classes.csv"
     if os.path.exists(table_path):

@@ -84,6 +84,9 @@ class DeclsGenerator:
 
     def function(self, f: D.Function, checker: D.Checker, indent: str) -> list[str]:
         out = doc_lines(([f.doc] if f.doc.strip() else []) + status_doc(f), indent)
+        if f.slot is not None:
+            out += doc_lines([f"Vtable slot {f.slot} (+{hx(4 * f.slot)}) of class(es) "
+                              + ", ".join(hx(c) for c in f.classes) + ", not inherited from their parent."], indent)
         if not f.hookable:
             out += doc_lines(["Callable, not hookable."], indent)
         attr = "LUNA_NAMED " if f.status == "named" else ""
@@ -93,6 +96,10 @@ class DeclsGenerator:
         out.append(f"{indent}    static constexpr bool kHookable = {'true' if f.hookable else 'false'};")
         if f.cls:
             out.append(f"{indent}    static constexpr ClassNumber kClass = ClassNumber::{f.cls};")
+        if f.slot is not None:
+            out.append(f"{indent}    static constexpr std::uint32_t kSlot = {f.slot};")
+            out.append(f"{indent}    static constexpr std::uint32_t kClasses[] = {{"
+                       + ", ".join(hx(c) for c in f.classes) + "};")
         out.append(f"{indent}    using Signature = {self.signature(f, checker)};")
         out.append(f"{indent}}};")
         return out

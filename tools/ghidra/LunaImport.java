@@ -6,11 +6,14 @@
 // Every global gets a primary label with its name, the same comment and a
 // bookmark of category LUNA. So LunaExport.java exports them back unchanged.
 //
-// For every class of the plan ("classes": the .fields classes of the class
-// table): the label Class::vtable with a plate comment, and, when its vtable
-// slot 6 (Update) differs from its parent's, the function there is named
-// Class::Update. Only functions that still have Ghidra's default name are
-// renamed; these get no LUNA tag (they are not declared in decls/).
+// For every class of the plan ("classes": .fields classes and skeletons of the
+// class table): the label Class::vtable with a plate comment. For every vtable
+// slot function ("slots", declared in decls/ with `slot`): a plate comment
+// giving its slot and classes, and, when decls/ names that slot (types.yaml
+// vtables `names`, e.g. slot 6 Update below MobyBaseUpdate), the name
+// Class::Name. Only functions that still have Ghidra's default name are
+// renamed, and only comments that are empty or written by this script are
+// replaced; these get no LUNA tag (they are unknown declarations in decls/).
 //
 // Usage: LunaImport.java <plan.json>   (asks for the file if no argument)
 //@category LunaSDK
@@ -31,11 +34,10 @@ import ghidra.program.model.symbol.SymbolTable;
 import java.io.File;
 import java.io.FileReader;
 import java.io.Reader;
-import java.util.HashMap;
-import java.util.Map;
 
 public class LunaImport extends GhidraScript {
     static final String MARK = "LUNA";
+    static final String SLOT_PREFIX = "Vtable slot";
 
     @Override
     public void run() throws Exception {
@@ -76,56 +78,68 @@ public class LunaImport extends GhidraScript {
             currentProgram.getBookmarkManager().setBookmark(a, BookmarkType.NOTE, MARK, "LunaSDK global");
             ng++;
         }
-        int nv = 0, nu = 0;
+        int nv = 0, nu = 0, nc = 0;
         if (plan.has("classes")) {
             SymbolTable st = currentProgram.getSymbolTable();
-            Map<Long, String> updateOwner = new HashMap<>();
             for (JsonElement e : plan.getAsJsonArray("classes")) {
                 JsonObject o = e.getAsJsonObject();
                 String name = o.get("name").getAsString();
                 long number = o.get("number").getAsLong();
                 Address vt = toAddr(o.get("vtable").getAsLong());
-                long pvt = o.get("parent_vtable").getAsLong();
                 Namespace ns = NamespaceUtils.createNamespaceHierarchy(name, null, currentProgram,
                     SourceType.USER_DEFINED);
                 st.createLabel(vt, "vtable", ns, SourceType.USER_DEFINED);
                 String parent = o.get("parent").getAsLong() < 0 ? "none"
                     : String.format("0x%X %s", o.get("parent").getAsLong(), o.get("parent_name").getAsString());
+                long slots = o.has("slots") ? o.get("slots").getAsLong() : 0;
                 currentProgram.getListing().setComment(vt, CodeUnit.PLATE_COMMENT, String.format(
                     "Vtable of class 0x%X %s (size 0x%X, parent %s), from the class table "
-                    + "(symbols/<game>/<version>-classes.csv). Entries are .opd descriptor addresses; "
-                    + "slot 6 (+0x18) is Update.", number, name, o.get("size").getAsLong(), parent));
+                    + "(symbols/<game>/<version>-classes.csv). Entries are .opd descriptor addresses%s. "
+                    + "Below MobyBaseUpdate (0x47), slot 6 (+0x18) is Update.", number, name,
+                    o.get("size").getAsLong(), parent,
+                    slots > 0 ? String.format("; %d slots (decls/<game>/types.yaml)", slots) : ""));
                 nv++;
-                long slot = getInt(vt.add(0x18)) & 0xFFFFFFFFL;
-                long parentSlot = pvt == 0 ? 0 : getInt(toAddr(pvt + 0x18)) & 0xFFFFFFFFL;
-                if (slot == 0 || slot == parentSlot) {
-                    continue;
-                }
-                Address code = toAddr(getInt(toAddr(slot)) & 0xFFFFFFFFL);
-                if (updateOwner.containsKey(code.getOffset())) {
-                    println("Update " + code + " also introduced by " + name + " (named after "
-                        + updateOwner.get(code.getOffset()) + ")");
-                    continue;
+            }
+        }
+        if (plan.has("slots")) {
+            for (JsonElement e : plan.getAsJsonArray("slots")) {
+                JsonObject o = e.getAsJsonObject();
+                Address code = toAddr(o.get("code").getAsLong());
+                long slot = o.get("slot").getAsLong();
+                StringBuilder classes = new StringBuilder();
+                String first = null;
+                for (JsonElement c : o.getAsJsonArray("classes")) {
+                    classes.append(classes.length() > 0 ? ", " : "").append(c.getAsString());
+                    first = first == null ? c.getAsString() : first;
                 }
                 Function f = getFunctionAt(code);
                 if (f == null) {
                     f = createFunction(code, null);
                 }
-                if (f == null || f.getSymbol().getSource() != SourceType.DEFAULT
-                        && !f.getName().startsWith(".opd.FUN_")) {
+                if (f == null) {
+                    println("cannot create a function at " + code + " (" + o.get("decl").getAsString() + ")");
                     continue;
                 }
-                f.setParentNamespace(ns);
-                f.setName("Update", SourceType.USER_DEFINED);
-                currentProgram.getListing().setComment(code, CodeUnit.PLATE_COMMENT, String.format(
-                    "Update of class 0x%X %s: slot 6 of %s::vtable (.opd %s), not inherited from "
-                    + "its parent. Named from the class table, not declared in decls/.",
-                    number, name, name, toAddr(slot)));
-                updateOwner.put(code.getOffset(), name);
-                nu++;
+                String name = o.get("name").getAsString();
+                String old = currentProgram.getListing().getComment(CodeUnit.PLATE_COMMENT, code);
+                if (old == null || old.startsWith(SLOT_PREFIX) || old.startsWith("Update of class ")) {
+                    currentProgram.getListing().setComment(code, CodeUnit.PLATE_COMMENT, String.format(
+                        SLOT_PREFIX + " %d (+0x%X)%s of %s, not inherited from the parent. Declared in decls/ as %s "
+                        + "(status %s).", slot, 4 * slot, name.isEmpty() ? "" : ", " + name, classes,
+                        o.get("decl").getAsString(), o.get("status").getAsString()));
+                    nc++;
+                }
+                boolean isDefault = f.getSymbol().getSource() == SourceType.DEFAULT
+                    || f.getName().startsWith(".opd.FUN_");
+                if (!name.isEmpty() && isDefault) {
+                    f.setParentNamespace(NamespaceUtils.createNamespaceHierarchy(first, null, currentProgram,
+                        SourceType.USER_DEFINED));
+                    f.setName(name, SourceType.USER_DEFINED);
+                    nu++;
+                }
             }
         }
         println("LunaImport: " + nf + " function(s), " + ng + " global(s), " + nv + " vtable(s), "
-            + nu + " Update function(s) named");
+            + nc + " slot comment(s), " + nu + " slot function(s) named");
     }
 }

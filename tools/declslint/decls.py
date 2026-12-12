@@ -100,6 +100,8 @@ class Function:
     doc: str
     evidence: str
     aliases: list[str]
+    slot: int | None = None         # vtable slot this function fills
+    classes: list[int] = dataclasses.field(default_factory=list)   # ... in these classes' vtables
 
     @property
     def symbol(self) -> str:
@@ -163,6 +165,18 @@ class Skeleton:
 
 
 @dataclasses.dataclass
+class Vtable:
+    """The vtable of a class (.fields class or skeleton): its slot count and
+    the names of the slots it introduces."""
+    cls: int
+    status: str
+    slots: int
+    names: dict[int, str]
+    doc: str
+    evidence: str
+
+
+@dataclasses.dataclass
 class Decls:
     game: str
     directory: str
@@ -171,6 +185,7 @@ class Decls:
     enums: list[Enum]
     structs: list[Struct]
     classes: list[Skeleton] = dataclasses.field(default_factory=list)
+    vtables: list[Vtable] = dataclasses.field(default_factory=list)
 
 
 @dataclasses.dataclass
@@ -241,7 +256,7 @@ class _Reader:
             return {k: [] for k in keys}
         try:
             with open(path, encoding="utf-8") as fh:
-                data = yaml.safe_load(fh) or {}
+                data = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
         except yaml.YAMLError as e:
             self.issue(where, f"YAML: {e}".replace("\n", " "), "syntax")
             return {k: [] for k in keys}
@@ -296,13 +311,14 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
     r = _Reader(directory, rel)
     fdata = r.file("functions.yaml", ("functions",))
     gdata = r.file("globals.yaml", ("globals",))
-    tdata = r.file("types.yaml", ("enums", "structs", "classes"))
+    tdata = r.file("types.yaml", ("enums", "structs", "classes", "vtables"))
 
     functions = []
     for i, e in enumerate(fdata["functions"]):
         where = f"{rel}/functions.yaml: {e.get('name', f'#{i}')}"
         name, status, doc, evidence = r.common(
-            where, e, {"name", "class", "status", "signature", "hookable", "doc", "evidence", "aliases"},
+            where, e, {"name", "class", "status", "signature", "hookable", "doc", "evidence", "aliases",
+                       "slot", "classes"},
             {"name", "status", "signature"})
         cls = e.get("class")
         if cls is not None and (not isinstance(cls, str) or not IDENT.fullmatch(cls)):
@@ -332,7 +348,19 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
             r.issue(where, "an unknown function is named sub_<code address in hex>", "name")
         if status == "unknown" and cls:
             r.issue(where, "an unknown function has no class", "class")
-        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases))
+        slot, in_classes = None, []
+        if "slot" in e or "classes" in e:
+            slot = _int(e.get("slot"))
+            in_classes = [_int(c) for c in e.get("classes") or []] if isinstance(e.get("classes"), list) else []
+            if slot is None or slot < 0:
+                r.issue(where, "slot must be a non-negative integer", "slot")
+                slot = None
+            if not in_classes or None in in_classes:
+                r.issue(where, "a slot function lists the class numbers whose vtable holds it ('classes')", "slot")
+                in_classes = [c for c in in_classes if c is not None]
+            if cls:
+                r.issue(where, "a slot function has no 'class': it belongs to every class in 'classes'", "slot")
+        functions.append(Function(name, cls, status, sig, hookable, doc, evidence, aliases, slot, in_classes))
 
     globals_ = []
     for i, e in enumerate(gdata["globals"]):
@@ -430,7 +458,39 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
             size = 1
         classes.append(Skeleton(number, name, status, parent, size, doc, evidence))
 
-    return Decls(os.path.basename(directory), rel, functions, globals_, enums, structs, classes), r.issues
+    vtables = []
+    for i, e in enumerate(tdata["vtables"]):
+        number = _int(e.get("class"))
+        where = f"{rel}/types.yaml: vtable {number:#x}" if number is not None else f"{rel}/types.yaml: vtables #{i}"
+        if number is None or number < 0:
+            r.issue(where, "class must be a class number", "syntax")
+            continue
+        e = dict(e)
+        e["name"] = "vtable"    # for common(): no name of its own
+        e.setdefault("doc", f"Vtable of class {number:#x}.")   # nothing more to say unless given
+        _, status, doc, evidence = r.common(where, e, {"class", "name", "status", "slots", "names", "doc", "evidence"},
+                                            {"class", "status", "slots"})
+        slots = _int(e.get("slots"))
+        if slots is None or slots <= 0:
+            r.issue(where, "slots must be a positive integer", "slot")
+            slots = 1
+        names = {}
+        raw = e.get("names") or {}
+        if not isinstance(raw, dict):
+            r.issue(where, "'names' must be a mapping slot: Name", "syntax")
+            raw = {}
+        for k, v in raw.items():
+            n = _int(k)
+            if n is None or not 0 <= n < slots:
+                r.issue(where, f"slot {k!r} is not in the vtable", "slot")
+            elif not isinstance(v, str) or not IDENT.fullmatch(v) or v in CPP_KEYWORDS:
+                r.issue(where, f"slot name {v!r} is not a valid identifier", "name")
+            else:
+                names[n] = v
+        vtables.append(Vtable(number, status, slots, names, doc, evidence))
+
+    return (Decls(os.path.basename(directory), rel, functions, globals_, enums, structs, classes, vtables),
+            r.issues)
 
 
 @dataclasses.dataclass
@@ -604,6 +664,24 @@ class Checker:
             elif self.known.class_numbers and k.number in self.known.class_numbers:
                 self.issue(where, "class is in the .fields: they describe it, not a skeleton", "clash")
             numbers.add(k.number)
+        vt = {}
+        for v in d.vtables:
+            where = f"{rel}/types.yaml: vtable {v.cls:#x}"
+            if v.cls in vt:
+                self.issue(where, "vtable declared twice", "duplicate")
+            elif self.known.class_numbers and v.cls not in self.known.class_numbers and v.cls not in numbers:
+                self.issue(where, "class is neither a .fields class nor a skeleton", "slot")
+            vt[v.cls] = v
+        for f in d.functions:
+            if f.slot is None:
+                continue
+            where = f"{rel}/functions.yaml: {f.symbol}"
+            for c in f.classes:
+                if c not in vt:
+                    self.issue(where, f"class {c:#x} has no vtable declared", "slot")
+                elif f.slot >= vt[c].slots:
+                    self.issue(where, f"slot {f.slot} is past the end of class {c:#x}'s vtable "
+                                      f"({vt[c].slots} slots)", "slot")
         for k in d.classes:
             if k.parent is not None and self.known.class_numbers \
                     and k.parent not in numbers and k.parent not in self.known.class_numbers:
@@ -623,7 +701,7 @@ def check_symbols(d: Decls, path: str, rel: str | None = None) -> tuple[list[Iss
     rel = rel or path
     issues: list[Issue] = []
     with open(path, encoding="utf-8") as fh:
-        data = yaml.safe_load(fh) or {}
+        data = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     entries: dict[str, dict] = {}
     for e in data.get("symbols") or []:
         if isinstance(e, dict) and isinstance(e.get("name"), str):

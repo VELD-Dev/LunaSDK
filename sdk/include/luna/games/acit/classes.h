@@ -1971,6 +1971,8 @@ static_assert(sizeof(Class_0x0Settings) == 0x14, "Class_0x0Settings size");
 struct Class_0x1Settings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x1;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -1982,6 +1984,8 @@ static_assert(sizeof(Class_0x1Settings) == 0x18, "Class_0x1Settings size");
 struct Class_0x2Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x2;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x2Settings) == 0x18, "Class_0x2Settings size");
@@ -2019,6 +2023,8 @@ static_assert(sizeof(Class_0x5Settings) == 0x8, "Class_0x5Settings size");
 /// Class 0x6 "IGG_GameObjectUpdate", no parent.
 struct IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x0[0x4];
     /// Filled in by the game.
@@ -2560,6 +2566,10 @@ static_assert(sizeof(Class_0x46Settings) == 0x50, "Class_0x46Settings size");
 struct MobyBaseUpdateSettings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x47;
     using Parent = IGGGameObjectUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
+    /// Vtable slot introduced by this class (+0x18).
+    static constexpr std::uint32_t kSlotUpdate = 6;
 
     std::uint8_t _pad_0x8[0x8];
     /// Offset 0x10, u8 "Base flag".
@@ -2654,6 +2664,8 @@ static_assert(sizeof(Class_0x4CSettings) == 0x300, "Class_0x4CSettings size");
 struct PlatformGrappleBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
 };
 static_assert(sizeof(PlatformGrappleBaseSettings) == 0x5C, "PlatformGrappleBaseSettings size");
@@ -2673,6 +2685,8 @@ static_assert(sizeof(Class_0x4ESettings) == 0x10, "Class_0x4ESettings size");
 struct PlatformGrappleCatapultSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4F;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Volume "Target volume".
@@ -2716,6 +2730,8 @@ static_assert(sizeof(Class_0x51Settings) == 0x100, "Class_0x51Settings size");
 struct Class_0x52Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x118];
     /// Counts down to zero.
@@ -2748,6 +2764,8 @@ static_assert(sizeof(Class_0x54Settings) == 0xC, "Class_0x54Settings size");
 /// Class 0x55, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x30 and parent from the class table, no parent.
 struct Class_0x55Settings {
     static constexpr std::uint32_t kClassNumber = 0x55;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x0 to 0x30.
     std::uint8_t unk[0x30];
@@ -3931,6 +3949,8 @@ static_assert(sizeof(Class_0xCESettings) == 0x380, "Class_0xCESettings size");
 struct ControllerBaseUpdateSettings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xCF;
     using Parent = IGGGameObjectUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x8[0x4];
     /// How far the controller reaches or is active from.
@@ -3955,6 +3975,8 @@ static_assert(sizeof(Class_0xD0Settings) == 0x20, "Class_0xD0Settings size");
 struct CamArgSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD1;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// 0 cuts; other values blend.
@@ -3990,6 +4012,8 @@ static_assert(sizeof(CamArgSettings) == 0x50, "CamArgSettings size");
 struct CamArgFollowPathSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0xD2;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x50[0x10];
     /// Offset 0x60, Path "Camera path".
@@ -4069,6 +4093,8 @@ static_assert(sizeof(Class_0xD4Settings) == 0x290, "Class_0xD4Settings size");
 struct Class_0xD5Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -4080,6 +4106,8 @@ static_assert(sizeof(Class_0xD5Settings) == 0x78, "Class_0xD5Settings size");
 struct Class_0xD6Settings : Class_0xD5Settings {
     static constexpr std::uint32_t kClassNumber = 0xD6;
     using Parent = Class_0xD5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(Class_0xD6Settings) == 0x78, "Class_0xD6Settings size");
@@ -4088,6 +4116,8 @@ static_assert(sizeof(Class_0xD6Settings) == 0x78, "Class_0xD6Settings size");
 struct PickupBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0xD7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float.
@@ -4154,6 +4184,8 @@ static_assert(sizeof(PickupBaseSettings) == 0xD0, "PickupBaseSettings size");
 struct PickupSpecialBaseSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xD8;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0xD0[0x10];
     /// Offset 0xE0, Controller "Reveal camera".
@@ -4170,6 +4202,8 @@ static_assert(sizeof(PickupSpecialBaseSettings) == 0xE8, "PickupSpecialBaseSetti
 struct Class_0xD9Settings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0xD9;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -4181,6 +4215,8 @@ static_assert(sizeof(Class_0xD9Settings) == 0x18, "Class_0xD9Settings size");
 struct Class_0xDASettings : Class_0xD9Settings {
     static constexpr std::uint32_t kClassNumber = 0xDA;
     using Parent = Class_0xD9Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -4192,6 +4228,8 @@ static_assert(sizeof(Class_0xDASettings) == 0x1C, "Class_0xDASettings size");
 struct Class_0xDBSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0xDB;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0xD0.
     std::uint8_t unk[0xB4];
@@ -4202,6 +4240,8 @@ static_assert(sizeof(Class_0xDBSettings) == 0xD0, "Class_0xDBSettings size");
 /// Class 0xDC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
 struct Class_0xDCSettings {
     static constexpr std::uint32_t kClassNumber = 0xDC;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 3;
 
     /// Not understood yet: bytes 0x0 to 0x8.
     std::uint8_t unk[0x8];
@@ -4213,6 +4253,8 @@ static_assert(sizeof(Class_0xDCSettings) == 0x8, "Class_0xDCSettings size");
 struct Class_0xDDSettings : Class_0xDCSettings {
     static constexpr std::uint32_t kClassNumber = 0xDD;
     using Parent = Class_0xDCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 3;
 
     /// Not understood yet: bytes 0x8 to 0x50.
     std::uint8_t unk[0x48];
@@ -4292,6 +4334,8 @@ static_assert(sizeof(Class_0xE4Settings) == 0x8, "Class_0xE4Settings size");
 struct PlayerBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x52E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Assumed because used by the script functions default_follow_cam_pos, get_follow_cam_dist, get_follow_cam_pitch.
     /// Offset 0x5C, Controller "Player camera?"; written by the game (runtime).
@@ -4304,6 +4348,8 @@ static_assert(sizeof(PlayerBaseSettings) == 0x60, "PlayerBaseSettings size");
 struct HEROHeroBaseSettings : PlayerBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xE5;
     using Parent = PlayerBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0x60[0xC];
     /// Used by the script function is_hoverboot_thrusting.
@@ -4396,6 +4442,8 @@ static_assert(sizeof(Class_0xF0Settings) == 0xF0, "Class_0xF0Settings size");
 /// Class 0xFC, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x128 and parent from the class table, no parent.
 struct Class_0xFCSettings {
     static constexpr std::uint32_t kClassNumber = 0xFC;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x0 to 0x128.
     std::uint8_t unk[0x128];
@@ -4407,6 +4455,8 @@ static_assert(sizeof(Class_0xFCSettings) == 0x128, "Class_0xFCSettings size");
 struct Class_0xF2Settings : Class_0xFCSettings {
     static constexpr std::uint32_t kClassNumber = 0xF2;
     using Parent = Class_0xFCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x128 to 0x190.
     std::uint8_t unk[0x68];
@@ -4438,6 +4488,8 @@ static_assert(sizeof(Class_0xF5Settings) == 0x8, "Class_0xF5Settings size");
 struct HEROHeroCharacterSettings : HEROHeroBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0xF6;
     using Parent = HEROHeroBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 80;
 
     std::uint8_t _pad_0x70[0x114C];
     /// Used by the script function ratchet_arm_nefarious_disguise.
@@ -4504,6 +4556,8 @@ static_assert(sizeof(HEROHeroCharacterSettings) == 0x190C, "HEROHeroCharacterSet
 struct RatchetSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0xF7;
     using Parent = HEROHeroCharacterSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 85;
 
     std::uint8_t _pad_0x190C[0xC04];
     /// Used by the script functions is_hoverbooting, is_hoverboot_thrusting, ratchet_deactivate_nefarious_disguise.
@@ -4781,6 +4835,8 @@ static_assert(sizeof(Class_0x119Settings) == 0xB0, "Class_0x119Settings size");
 struct Class_0x11ASettings : Class_0x4Settings {
     static constexpr std::uint32_t kClassNumber = 0x11A;
     using Parent = Class_0x4Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1 to 0x160.
     std::uint8_t unk[0x15F];
@@ -4811,6 +4867,8 @@ static_assert(sizeof(Class_0x11CSettings) == 0x33, "Class_0x11CSettings size");
 /// Class 0x11D "ClueBase", no parent.
 struct ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x11D;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x0[0x8];
     /// The Clue's volume, filled in by the game.
@@ -4834,6 +4892,8 @@ static_assert(sizeof(ClueBaseSettings) == 0x14, "ClueBaseSettings size");
 struct ClueGravitySettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x11E;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Volume the gravity acts in, instead of the Clue's own.
     /// Offset 0x14, ref "Gravity volume".
@@ -4867,6 +4927,8 @@ static_assert(sizeof(ClueGravitySettings) == 0x24, "ClueGravitySettings size");
 struct Class_0x11FSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x11F;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x1C.
     std::uint8_t unk[0x8];
@@ -4878,6 +4940,8 @@ static_assert(sizeof(Class_0x11FSettings) == 0x1C, "Class_0x11FSettings size");
 struct ClueGrindRailSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x120;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, Path "Grindpath".
     Luna::Handle<Luna::Ref::Path> grindpath;
@@ -4892,6 +4956,8 @@ static_assert(sizeof(ClueGrindRailSettings) == 0x1C, "ClueGrindRailSettings size
 struct ClueWindSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x121;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x8];
     /// Offset 0x1C, ref.
@@ -4907,6 +4973,8 @@ static_assert(sizeof(ClueWindSettings) == 0x24, "ClueWindSettings size");
 struct ClueLedgeGrabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x122;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x14;
@@ -4921,6 +4989,8 @@ static_assert(sizeof(ClueLedgeGrabSettings) == 0x1C, "ClueLedgeGrabSettings size
 struct ClueWaterSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x123;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueWaterSettings) == 0x14, "ClueWaterSettings size");
@@ -4929,6 +4999,8 @@ static_assert(sizeof(ClueWaterSettings) == 0x14, "ClueWaterSettings size");
 struct Class_0x124Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x124;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x28.
     std::uint8_t unk[0x14];
@@ -4940,6 +5012,8 @@ static_assert(sizeof(Class_0x124Settings) == 0x28, "Class_0x124Settings size");
 struct ClueQuicksandSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x125;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x1C];
     /// Offset 0x30, ref.
@@ -4952,6 +5026,8 @@ static_assert(sizeof(ClueQuicksandSettings) == 0x34, "ClueQuicksandSettings size
 struct ClueLavaSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x126;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueLavaSettings) == 0x14, "ClueLavaSettings size");
@@ -4960,6 +5036,8 @@ static_assert(sizeof(ClueLavaSettings) == 0x14, "ClueLavaSettings size");
 struct ClueFallToDeathSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x127;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueFallToDeathSettings) == 0x14, "ClueFallToDeathSettings size");
@@ -4968,6 +5046,8 @@ static_assert(sizeof(ClueFallToDeathSettings) == 0x14, "ClueFallToDeathSettings 
 struct Class_0x128Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x128;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x1C.
     std::uint8_t unk[0x8];
@@ -4979,6 +5059,8 @@ static_assert(sizeof(Class_0x128Settings) == 0x1C, "Class_0x128Settings size");
 struct ClueDeathSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x129;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, u32.
     std::uint32_t unk_0x14;
@@ -4990,6 +5072,8 @@ static_assert(sizeof(ClueDeathSettings) == 0x18, "ClueDeathSettings size");
 struct Class_0x12ASettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12A;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x24.
     std::uint8_t unk[0x10];
@@ -5001,6 +5085,8 @@ static_assert(sizeof(Class_0x12ASettings) == 0x24, "Class_0x12ASettings size");
 struct Class_0x12BSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12B;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x28.
     std::uint8_t unk[0x14];
@@ -5012,6 +5098,8 @@ static_assert(sizeof(Class_0x12BSettings) == 0x28, "Class_0x12BSettings size");
 struct Class_0x12CSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12C;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x12CSettings) == 0x14, "Class_0x12CSettings size");
@@ -5020,6 +5108,8 @@ static_assert(sizeof(Class_0x12CSettings) == 0x14, "Class_0x12CSettings size");
 struct Class_0x12DSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12D;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -5031,6 +5121,8 @@ static_assert(sizeof(Class_0x12DSettings) == 0x18, "Class_0x12DSettings size");
 struct ClueSwingshotEquipSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x12E;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueSwingshotEquipSettings) == 0x14, "ClueSwingshotEquipSettings size");
@@ -5049,6 +5141,8 @@ static_assert(sizeof(Class_0x12FSettings) == 0x18, "Class_0x12FSettings size");
 struct ClueHudMapSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x130;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x4];
     /// Offset 0x18, Volume.
@@ -5077,6 +5171,8 @@ static_assert(sizeof(ClueHudMapSettings) == 0x48, "ClueHudMapSettings size");
 struct Class_0x131Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x131;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x1C.
     std::uint8_t unk[0x8];
@@ -5088,6 +5184,8 @@ static_assert(sizeof(Class_0x131Settings) == 0x1C, "Class_0x131Settings size");
 struct Class_0x132Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x132;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0xD4.
     std::uint8_t unk[0xC0];
@@ -5099,6 +5197,8 @@ static_assert(sizeof(Class_0x132Settings) == 0xD4, "Class_0x132Settings size");
 struct Class_0x133Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x133;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x133Settings) == 0x14, "Class_0x133Settings size");
@@ -5107,6 +5207,8 @@ static_assert(sizeof(Class_0x133Settings) == 0x14, "Class_0x133Settings size");
 struct Class_0x134Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x134;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x134Settings) == 0x14, "Class_0x134Settings size");
@@ -5115,6 +5217,8 @@ static_assert(sizeof(Class_0x134Settings) == 0x14, "Class_0x134Settings size");
 struct Class_0x136Settings : Class_0x11ASettings {
     static constexpr std::uint32_t kClassNumber = 0x136;
     using Parent = Class_0x11ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x160 to 0x4D0.
     std::uint8_t unk[0x370];
@@ -5137,6 +5241,8 @@ static_assert(sizeof(Class_0x137Settings) == 0x24, "Class_0x137Settings size");
 struct Class_0x138Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x138;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     /// Not understood yet: bytes 0x5C to 0x560.
     std::uint8_t unk[0x504];
@@ -5158,6 +5264,8 @@ static_assert(sizeof(Class_0x139Settings) == 0x18, "Class_0x139Settings size");
 struct AlarmControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x13A;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, ref.
@@ -5173,6 +5281,8 @@ static_assert(sizeof(AlarmControllerSettings) == 0x1C, "AlarmControllerSettings 
 struct Class_0x13BSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x13B;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -5215,6 +5325,8 @@ static_assert(sizeof(Class_0x13ESettings) == 0x60, "Class_0x13ESettings size");
 struct Class_0x13FSettings : Class_0x11ASettings {
     static constexpr std::uint32_t kClassNumber = 0x13F;
     using Parent = Class_0x11ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x160 to 0x2C0.
     std::uint8_t unk[0x160];
@@ -5236,6 +5348,8 @@ static_assert(sizeof(Class_0x140Settings) == 0xC, "Class_0x140Settings size");
 struct CharacterBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x160;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 81;
 
     std::uint8_t _pad_0x5C[0x14];
     /// Used by the script functions set_anim_modifier, npc_set_speed, ally_set_speed.
@@ -5354,6 +5468,8 @@ static_assert(sizeof(CharacterBaseSettings) == 0x81C, "CharacterBaseSettings siz
 struct Class_0x141Settings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x141;
     using Parent = CharacterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 94;
 
     std::uint8_t _pad_0x81C[0x354];
     /// Used by the script function ally_setawareness.
@@ -5451,6 +5567,8 @@ static_assert(sizeof(Class_0x141Settings) == 0x114C, "Class_0x141Settings size")
 struct Class_0x142Settings : Class_0x13FSettings {
     static constexpr std::uint32_t kClassNumber = 0x142;
     using Parent = Class_0x13FSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x142Settings) == 0x2C0, "Class_0x142Settings size");
@@ -5459,6 +5577,8 @@ static_assert(sizeof(Class_0x142Settings) == 0x2C0, "Class_0x142Settings size");
 struct Class_0x144Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x144;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x144Settings) == 0x1C, "Class_0x144Settings size");
@@ -5467,6 +5587,8 @@ static_assert(sizeof(Class_0x144Settings) == 0x1C, "Class_0x144Settings size");
 struct Class_0x145Settings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x145;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -5478,6 +5600,8 @@ static_assert(sizeof(Class_0x145Settings) == 0x2C, "Class_0x145Settings size");
 struct Class_0x147Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x147;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -5489,6 +5613,8 @@ static_assert(sizeof(Class_0x147Settings) == 0x20, "Class_0x147Settings size");
 struct Class_0x148Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x148;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Handle of a Moby it follows.
@@ -5512,6 +5638,8 @@ static_assert(sizeof(Class_0x148Settings) == 0x9C, "Class_0x148Settings size");
 struct Class_0x149Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x149;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xB0.
     std::uint8_t unk[0x14];
@@ -5523,6 +5651,8 @@ static_assert(sizeof(Class_0x149Settings) == 0xB0, "Class_0x149Settings size");
 struct Class_0x14ASettings : Class_0x149Settings {
     static constexpr std::uint32_t kClassNumber = 0x14A;
     using Parent = Class_0x149Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0xB0[0x30];
     /// A vector it works with.
@@ -5630,6 +5760,8 @@ static_assert(sizeof(Class_0x153Settings) == 0x28, "Class_0x153Settings size");
 struct WeaponBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x154;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x5C[0x10C];
     /// Counts down to zero.
@@ -5643,6 +5775,8 @@ static_assert(sizeof(WeaponBaseSettings) == 0x16C, "WeaponBaseSettings size");
 struct Class_0x157Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x157;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x90.
     std::uint8_t unk[0x74];
@@ -5654,6 +5788,8 @@ static_assert(sizeof(Class_0x157Settings) == 0x90, "Class_0x157Settings size");
 struct Class_0x15ASettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x15A;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
     /// Not understood yet: bytes 0x1C to 0xB0.
     std::uint8_t unk[0x94];
@@ -5665,6 +5801,8 @@ static_assert(sizeof(Class_0x15ASettings) == 0xB0, "Class_0x15ASettings size");
 struct Class_0x15BSettings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x15B;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x15BSettings) == 0xB0, "Class_0x15BSettings size");
@@ -5673,6 +5811,8 @@ static_assert(sizeof(Class_0x15BSettings) == 0xB0, "Class_0x15BSettings size");
 struct SimpleAnimatedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x15C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, u32 "Animation-like index".
@@ -5737,6 +5877,8 @@ static_assert(sizeof(Class_0x170Settings) == 0xC, "Class_0x170Settings size");
 struct EnemyBattlefieldControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x171;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(EnemyBattlefieldControllerSettings) == 0x10, "EnemyBattlefieldControllerSettings size");
@@ -5755,6 +5897,8 @@ static_assert(sizeof(Class_0x172Settings) == 0x8, "Class_0x172Settings size");
 struct EnemyFirepointControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x173;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     std::uint8_t _pad_0x10[0x4];
     /// Area of the firepoints it hands out.
@@ -5813,6 +5957,8 @@ static_assert(sizeof(Class_0x180Settings) == 0x10, "Class_0x180Settings size");
 struct EnemyBaseSettings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x181;
     using Parent = CharacterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x81C[0x24];
     /// 1: the enemy waits, deactivated, for a script or a spawner.
@@ -5909,6 +6055,8 @@ static_assert(sizeof(EnemyBaseSettings) == 0x920, "EnemyBaseSettings size");
 struct EnemyBurrowerBeetleSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x182;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 100;
 
 };
 static_assert(sizeof(EnemyBurrowerBeetleSettings) == 0x920, "EnemyBurrowerBeetleSettings size");
@@ -5937,6 +6085,8 @@ static_assert(sizeof(Class_0x184Settings) == 0x4, "Class_0x184Settings size");
 struct RotaterBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x185;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(RotaterBaseSettings) == 0x5C, "RotaterBaseSettings size");
@@ -5956,6 +6106,8 @@ static_assert(sizeof(Class_0x186Settings) == 0xB0, "Class_0x186Settings size");
 struct NPCBaseSettings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x187;
     using Parent = CharacterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
     struct Component_0x910 {
         std::uint8_t _pad_0x0[0x58];
@@ -6165,6 +6317,8 @@ static_assert(sizeof(NPCBaseSettings) == 0xD2C, "NPCBaseSettings size");
 struct Class_0x18BSettings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x18B;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -6176,6 +6330,8 @@ static_assert(sizeof(Class_0x18BSettings) == 0x18, "Class_0x18BSettings size");
 struct Class_0x18CSettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x18C;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x18CSettings) == 0x18, "Class_0x18CSettings size");
@@ -6184,6 +6340,8 @@ static_assert(sizeof(Class_0x18CSettings) == 0x18, "Class_0x18CSettings size");
 struct Class_0x18DSettings : Class_0x18CSettings {
     static constexpr std::uint32_t kClassNumber = 0x18D;
     using Parent = Class_0x18CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -6195,6 +6353,8 @@ static_assert(sizeof(Class_0x18DSettings) == 0x1C, "Class_0x18DSettings size");
 struct Class_0x18ESettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x18E;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -6213,6 +6373,8 @@ static_assert(sizeof(Class_0x18ESettings) == 0xE4, "Class_0x18ESettings size");
 struct Class_0x190Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x190;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -6224,6 +6386,8 @@ static_assert(sizeof(Class_0x190Settings) == 0x60, "Class_0x190Settings size");
 struct Class_0x191Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x191;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x191Settings) == 0x1C, "Class_0x191Settings size");
@@ -6232,6 +6396,8 @@ static_assert(sizeof(Class_0x191Settings) == 0x1C, "Class_0x191Settings size");
 struct ClankSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x192;
     using Parent = HEROHeroCharacterSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 83;
 
     std::uint8_t _pad_0x190C[0x788];
     /// A scale it moves or sizes something by.
@@ -6245,6 +6411,8 @@ static_assert(sizeof(ClankSettings) == 0x2098, "ClankSettings size");
 struct Class_0x195Settings : EnemyBattlefieldControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x195;
     using Parent = EnemyBattlefieldControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0xAC.
     std::uint8_t unk[0x9C];
@@ -6256,6 +6424,8 @@ static_assert(sizeof(Class_0x195Settings) == 0xAC, "Class_0x195Settings size");
 struct Class_0x196Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x196;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x48];
     /// A scale it moves or sizes something by.
@@ -6274,6 +6444,8 @@ static_assert(sizeof(Class_0x196Settings) == 0xBC, "Class_0x196Settings size");
 struct Class_0x197Settings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x197;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     /// Not understood yet: bytes 0xD0 to 0x100.
     std::uint8_t unk[0x30];
@@ -6285,6 +6457,8 @@ static_assert(sizeof(Class_0x197Settings) == 0x100, "Class_0x197Settings size");
 struct SmugglerSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x198;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 83;
 
 
     // Omitted [0xD24, ref]: in the parent's bytes (inherited fields belong to the parent) (.fields line 483).
@@ -6295,6 +6469,8 @@ static_assert(sizeof(SmugglerSettings) == 0xD2C, "SmugglerSettings size");
 struct Class_0x199Settings : Class_0x13FSettings {
     static constexpr std::uint32_t kClassNumber = 0x199;
     using Parent = Class_0x13FSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x2C0 to 0x2D0.
     std::uint8_t unk[0x10];
@@ -6306,6 +6482,8 @@ static_assert(sizeof(Class_0x199Settings) == 0x2D0, "Class_0x199Settings size");
 struct SwampFlyerWaspSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x19A;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(SwampFlyerWaspSettings) == 0x920, "SwampFlyerWaspSettings size");
@@ -6314,6 +6492,8 @@ static_assert(sizeof(SwampFlyerWaspSettings) == 0x920, "SwampFlyerWaspSettings s
 struct MonitorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x19F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
 };
 static_assert(sizeof(MonitorBaseSettings) == 0x5C, "MonitorBaseSettings size");
@@ -6322,6 +6502,8 @@ static_assert(sizeof(MonitorBaseSettings) == 0x5C, "MonitorBaseSettings size");
 struct Class_0x1A0Settings : MonitorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x1A0;
     using Parent = MonitorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -6332,6 +6514,8 @@ static_assert(sizeof(Class_0x1A0Settings) == 0x78, "Class_0x1A0Settings size");
 /// Class 0x1A1, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
 struct Class_0x1A1Settings {
     static constexpr std::uint32_t kClassNumber = 0x1A1;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x0 to 0x4.
     std::uint8_t unk[0x4];
@@ -6352,6 +6536,8 @@ static_assert(sizeof(Class_0x1A2Settings) == 0x4, "Class_0x1A2Settings size");
 /// Class 0x1A3, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x4 and parent from the class table, no parent.
 struct Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x1A3;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x0 to 0x4.
     std::uint8_t unk[0x4];
@@ -6363,6 +6549,8 @@ static_assert(sizeof(Class_0x1A3Settings) == 0x4, "Class_0x1A3Settings size");
 struct Class_0x1A4Settings : Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x1A4;
     using Parent = Class_0x1A3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x4 to 0x14.
     std::uint8_t unk[0x10];
@@ -6374,6 +6562,8 @@ static_assert(sizeof(Class_0x1A4Settings) == 0x14, "Class_0x1A4Settings size");
 struct Class_0x1A5Settings : Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x1A5;
     using Parent = Class_0x1A3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x4 to 0x14.
     std::uint8_t unk[0x10];
@@ -6385,6 +6575,8 @@ static_assert(sizeof(Class_0x1A5Settings) == 0x14, "Class_0x1A5Settings size");
 struct Class_0x1A6Settings : Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x1A6;
     using Parent = Class_0x1A3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x4 to 0x14.
     std::uint8_t unk[0x10];
@@ -7236,6 +7428,8 @@ static_assert(sizeof(Class_0x1FASettings) == 0x100, "Class_0x1FASettings size");
 struct Class_0x1FDSettings : SimpleAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x1FD;
     using Parent = SimpleAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x70[0x18];
     /// Counts down to zero.
@@ -7249,6 +7443,8 @@ static_assert(sizeof(Class_0x1FDSettings) == 0x8C, "Class_0x1FDSettings size");
 struct PlatformBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x201;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0xC0];
     /// Used by the script function gear_hazard_set_speed.
@@ -7262,6 +7458,8 @@ static_assert(sizeof(PlatformBaseSettings) == 0x120, "PlatformBaseSettings size"
 struct SoundEnvironmentSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x202;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Plays while the listener is inside.
@@ -7343,6 +7541,8 @@ static_assert(sizeof(Class_0x204Settings) == 0x10, "Class_0x204Settings size");
 struct Class_0x35CSettings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x35C;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -7354,6 +7554,8 @@ static_assert(sizeof(Class_0x35CSettings) == 0x18, "Class_0x35CSettings size");
 struct Class_0x205Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x205;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -7365,6 +7567,8 @@ static_assert(sizeof(Class_0x205Settings) == 0x1C, "Class_0x205Settings size");
 struct Class_0x206Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x206;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x206Settings) == 0x1C, "Class_0x206Settings size");
@@ -7373,6 +7577,8 @@ static_assert(sizeof(Class_0x206Settings) == 0x1C, "Class_0x206Settings size");
 struct Class_0x207Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x207;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -7383,6 +7589,8 @@ static_assert(sizeof(Class_0x207Settings) == 0x1C, "Class_0x207Settings size");
 /// Class 0x208, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x70 and parent from the class table, no parent.
 struct Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x208;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x0 to 0x70.
     std::uint8_t unk[0x70];
@@ -7394,6 +7602,8 @@ static_assert(sizeof(Class_0x208Settings) == 0x70, "Class_0x208Settings size");
 struct Class_0x4C8Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x4C8;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xA0.
     std::uint8_t unk[0x30];
@@ -7405,6 +7615,8 @@ static_assert(sizeof(Class_0x4C8Settings) == 0xA0, "Class_0x4C8Settings size");
 struct Class_0x209Settings : Class_0x4C8Settings {
     static constexpr std::uint32_t kClassNumber = 0x209;
     using Parent = Class_0x4C8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0xA0 to 0x100.
     std::uint8_t unk[0x60];
@@ -7416,6 +7628,8 @@ static_assert(sizeof(Class_0x209Settings) == 0x100, "Class_0x209Settings size");
 struct Class_0x20ASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x20A;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -7427,6 +7641,8 @@ static_assert(sizeof(Class_0x20ASettings) == 0x70, "Class_0x20ASettings size");
 struct Class_0x20BSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x20B;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x90 to 0xA0.
     std::uint8_t unk[0x10];
@@ -7438,6 +7654,8 @@ static_assert(sizeof(Class_0x20BSettings) == 0xA0, "Class_0x20BSettings size");
 struct Class_0x20CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// The damage it deals, built at run time.
@@ -7461,6 +7679,8 @@ static_assert(sizeof(Class_0x20DSettings) == 0x50, "Class_0x20DSettings size");
 struct Class_0x20ESettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x20E;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 36;
 
     std::uint8_t _pad_0x10[0x1670];
     /// Counts down to zero.
@@ -7484,6 +7704,8 @@ static_assert(sizeof(Class_0x20FSettings) == 0x8, "Class_0x20FSettings size");
 struct PickupGoldBoltSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x210;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0xE8[0x1C];
     /// 3 by default.
@@ -7497,6 +7719,8 @@ static_assert(sizeof(PickupGoldBoltSettings) == 0x108, "PickupGoldBoltSettings s
 struct MoveGameObjectControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x211;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(MoveGameObjectControllerSettings) == 0x10, "MoveGameObjectControllerSettings size");
@@ -7505,6 +7729,8 @@ static_assert(sizeof(MoveGameObjectControllerSettings) == 0x10, "MoveGameObjectC
 struct ButtonSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x541;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(ButtonSettings) == 0x5C, "ButtonSettings size");
@@ -7513,6 +7739,8 @@ static_assert(sizeof(ButtonSettings) == 0x5C, "ButtonSettings size");
 struct ButtonPressureSettings : ButtonSettings {
     static constexpr std::uint32_t kClassNumber = 0x213;
     using Parent = ButtonSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x5C[0xDC];
     /// Offset 0x138, Moby.
@@ -7534,6 +7762,8 @@ static_assert(sizeof(ButtonPressureSettings) == 0x178, "ButtonPressureSettings s
 /// Class 0x214, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
 struct Class_0x214Settings {
     static constexpr std::uint32_t kClassNumber = 0x214;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 2;
 
     /// Not understood yet: bytes 0x0 to 0x8.
     std::uint8_t unk[0x8];
@@ -7545,6 +7775,8 @@ static_assert(sizeof(Class_0x214Settings) == 0x8, "Class_0x214Settings size");
 struct Class_0x215Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x215;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x215Settings) == 0x90, "Class_0x215Settings size");
@@ -7585,6 +7817,8 @@ static_assert(sizeof(Class_0x21ASettings) == 0x20, "Class_0x21ASettings size");
 struct PickupBoltSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x21B;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0xD0[0x14];
     /// Offset 0xE4, float "Bolt Value".
@@ -7607,6 +7841,8 @@ static_assert(sizeof(Class_0x21CSettings) == 0x60, "Class_0x21CSettings size");
 struct PlatformBuoyantSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x21D;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x120[0x60];
     /// Used by the script function platform_set_water.
@@ -7629,6 +7865,8 @@ static_assert(sizeof(PlatformBuoyantSettings) == 0x1D0, "PlatformBuoyantSettings
 struct Class_0x21ESettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x21E;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x80.
     std::uint8_t unk[0x68];
@@ -7640,6 +7878,8 @@ static_assert(sizeof(Class_0x21ESettings) == 0x80, "Class_0x21ESettings size");
 struct Class_0x21FSettings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x21F;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x21FSettings) == 0x80, "Class_0x21FSettings size");
@@ -7648,6 +7888,8 @@ static_assert(sizeof(Class_0x21FSettings) == 0x80, "Class_0x21FSettings size");
 struct VendorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x220;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     struct Component_0x1C0 {
         std::uint8_t _pad_0x0[0x58];
@@ -7719,6 +7961,8 @@ static_assert(sizeof(VendorBaseSettings) == 0x2A8, "VendorBaseSettings size");
 struct VendorArmorSettings : VendorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x221;
     using Parent = VendorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x2A8[0x10];
     /// Offset 0x2B8, Controller "Camera".
@@ -7734,6 +7978,8 @@ static_assert(sizeof(VendorArmorSettings) == 0x2C0, "VendorArmorSettings size");
 struct Class_0x222Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x222;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 25;
 
     /// Not understood yet: bytes 0x10 to 0x18.
     std::uint8_t unk[0x8];
@@ -7745,6 +7991,8 @@ static_assert(sizeof(Class_0x222Settings) == 0x18, "Class_0x222Settings size");
 struct Class_0x223Settings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x223;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x223Settings) == 0x1C, "Class_0x223Settings size");
@@ -7753,6 +8001,8 @@ static_assert(sizeof(Class_0x223Settings) == 0x1C, "Class_0x223Settings size");
 struct Class_0x224Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x224;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -7764,6 +8014,8 @@ static_assert(sizeof(Class_0x224Settings) == 0x30, "Class_0x224Settings size");
 struct BridgeBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x225;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     /// Used by the script function bridge_is_extended.
     /// Offset 0x5C, u16.
@@ -7783,6 +8035,8 @@ static_assert(sizeof(BridgeBaseSettings) == 0x74, "BridgeBaseSettings size");
 struct Class_0x226Settings : BridgeBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x226;
     using Parent = BridgeBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     /// Not understood yet: bytes 0x74 to 0x88.
     std::uint8_t unk[0x14];
@@ -7794,6 +8048,8 @@ static_assert(sizeof(Class_0x226Settings) == 0x88, "Class_0x226Settings size");
 struct Class_0x227Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x227;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -7805,6 +8061,8 @@ static_assert(sizeof(Class_0x227Settings) == 0x20, "Class_0x227Settings size");
 struct CamArgFixedZoomSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x22E;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(CamArgFixedZoomSettings) == 0x50, "CamArgFixedZoomSettings size");
@@ -7813,6 +8071,8 @@ static_assert(sizeof(CamArgFixedZoomSettings) == 0x50, "CamArgFixedZoomSettings 
 struct Class_0x234Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x234;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -7824,6 +8084,8 @@ static_assert(sizeof(Class_0x234Settings) == 0x20, "Class_0x234Settings size");
 struct SpaceObjectBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x238;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float.
@@ -7869,6 +8131,8 @@ static_assert(sizeof(SpaceObjectBaseSettings) == 0x4B0, "SpaceObjectBaseSettings
 struct Class_0x23ASettings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x23A;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -7880,6 +8144,8 @@ static_assert(sizeof(Class_0x23ASettings) == 0x20, "Class_0x23ASettings size");
 struct Class_0x23BSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x23B;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -7891,6 +8157,8 @@ static_assert(sizeof(Class_0x23BSettings) == 0x20, "Class_0x23BSettings size");
 struct Class_0x23CSettings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x23C;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0x110.
     std::uint8_t unk[0xA0];
@@ -7922,6 +8190,8 @@ static_assert(sizeof(Class_0x23ESettings) == 0x8, "Class_0x23ESettings size");
 struct Class_0x23FSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x23F;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -7933,6 +8203,8 @@ static_assert(sizeof(Class_0x23FSettings) == 0x30, "Class_0x23FSettings size");
 struct Class_0x240Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x240;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
@@ -7944,6 +8216,8 @@ static_assert(sizeof(Class_0x240Settings) == 0xC0, "Class_0x240Settings size");
 struct Class_0x242Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x242;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x242Settings) == 0x1C, "Class_0x242Settings size");
@@ -7952,6 +8226,8 @@ static_assert(sizeof(Class_0x242Settings) == 0x1C, "Class_0x242Settings size");
 struct Class_0x244Settings : Class_0x13FSettings {
     static constexpr std::uint32_t kClassNumber = 0x244;
     using Parent = Class_0x13FSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x2C0 to 0x2D0.
     std::uint8_t unk[0x10];
@@ -7963,6 +8239,8 @@ static_assert(sizeof(Class_0x244Settings) == 0x2D0, "Class_0x244Settings size");
 struct ShotTargetBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x245;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, float "Range".
@@ -7994,6 +8272,8 @@ static_assert(sizeof(ShotTargetBaseSettings) == 0x98, "ShotTargetBaseSettings si
 struct ShotTargetSwingSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x246;
     using Parent = ShotTargetBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(ShotTargetSwingSettings) == 0x98, "ShotTargetSwingSettings size");
@@ -8043,6 +8323,8 @@ static_assert(sizeof(Class_0x24BSettings) == 0xA0, "Class_0x24BSettings size");
 struct PathFollowerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x24C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     struct Component_0xB0 {
         std::uint8_t _pad_0x0[0x1C];
@@ -8149,6 +8431,8 @@ static_assert(sizeof(PathFollowerSettings) == 0x54C, "PathFollowerSettings size"
 struct TaxiSettings : PathFollowerSettings {
     static constexpr std::uint32_t kClassNumber = 0x24D;
     using Parent = PathFollowerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x54C[0x70];
     /// Prompt shown when the taxi is at volume 1
@@ -8174,6 +8458,8 @@ static_assert(sizeof(TaxiSettings) == 0x5CC, "TaxiSettings size");
 struct Class_0x24ESettings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x24E;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -8185,6 +8471,8 @@ static_assert(sizeof(Class_0x24ESettings) == 0x18, "Class_0x24ESettings size");
 struct Class_0x24FSettings : Class_0x24ESettings {
     static constexpr std::uint32_t kClassNumber = 0x24F;
     using Parent = Class_0x24ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x24FSettings) == 0x18, "Class_0x24FSettings size");
@@ -8193,6 +8481,8 @@ static_assert(sizeof(Class_0x24FSettings) == 0x18, "Class_0x24FSettings size");
 struct Class_0x251Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x251;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x48.
     std::uint8_t unk[0x2C];
@@ -8204,6 +8494,8 @@ static_assert(sizeof(Class_0x251Settings) == 0x48, "Class_0x251Settings size");
 struct Class_0x252Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x252;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x48.
     std::uint8_t unk[0x2C];
@@ -8215,6 +8507,8 @@ static_assert(sizeof(Class_0x252Settings) == 0x48, "Class_0x252Settings size");
 struct Class_0x253Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x253;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -8226,6 +8520,8 @@ static_assert(sizeof(Class_0x253Settings) == 0x50, "Class_0x253Settings size");
 struct Class_0x255Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x255;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -8236,6 +8532,8 @@ static_assert(sizeof(Class_0x255Settings) == 0x60, "Class_0x255Settings size");
 /// Class 0x256, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
 struct Class_0x256Settings {
     static constexpr std::uint32_t kClassNumber = 0x256;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
     /// Not understood yet: bytes 0x0 to 0x8.
     std::uint8_t unk[0x8];
@@ -8247,6 +8545,8 @@ static_assert(sizeof(Class_0x256Settings) == 0x8, "Class_0x256Settings size");
 struct Class_0x257Settings : Class_0x256Settings {
     static constexpr std::uint32_t kClassNumber = 0x257;
     using Parent = Class_0x256Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
 };
 static_assert(sizeof(Class_0x257Settings) == 0x8, "Class_0x257Settings size");
@@ -8255,6 +8555,8 @@ static_assert(sizeof(Class_0x257Settings) == 0x8, "Class_0x257Settings size");
 struct Class_0x258Settings : Class_0x257Settings {
     static constexpr std::uint32_t kClassNumber = 0x258;
     using Parent = Class_0x257Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
     /// Not understood yet: bytes 0x8 to 0xE0.
     std::uint8_t unk[0xD8];
@@ -8266,6 +8568,8 @@ static_assert(sizeof(Class_0x258Settings) == 0xE0, "Class_0x258Settings size");
 struct Class_0x259Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x259;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0x120 to 0x5C0.
     std::uint8_t unk[0x4A0];
@@ -8277,6 +8581,8 @@ static_assert(sizeof(Class_0x259Settings) == 0x5C0, "Class_0x259Settings size");
 struct Class_0x25ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x25A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x18];
     /// Counts down to zero.
@@ -8290,6 +8596,8 @@ static_assert(sizeof(Class_0x25ASettings) == 0x78, "Class_0x25ASettings size");
 struct PlatformGrappleExtendingSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x25B;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Path.
@@ -8305,6 +8613,8 @@ static_assert(sizeof(PlatformGrappleExtendingSettings) == 0x470, "PlatformGrappl
 struct CamArgIndexedPathSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x260;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x50[0x10];
     /// The hero's progress along it drives the camera.
@@ -8324,6 +8634,8 @@ static_assert(sizeof(CamArgIndexedPathSettings) == 0x6C, "CamArgIndexedPathSetti
 struct Class_0x261Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x261;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x1D0.
     std::uint8_t unk[0x174];
@@ -8335,6 +8647,8 @@ static_assert(sizeof(Class_0x261Settings) == 0x1D0, "Class_0x261Settings size");
 struct Class_0x262Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x262;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x262Settings) == 0xB0, "Class_0x262Settings size");
@@ -8343,6 +8657,8 @@ static_assert(sizeof(Class_0x262Settings) == 0xB0, "Class_0x262Settings size");
 struct Class_0x263Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x263;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x4B0[0xC8];
     /// Counts down to zero.
@@ -8361,6 +8677,8 @@ static_assert(sizeof(Class_0x263Settings) == 0x584, "Class_0x263Settings size");
 struct Class_0x264Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x264;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x34];
     /// A vector it works with.
@@ -8379,6 +8697,8 @@ static_assert(sizeof(Class_0x264Settings) == 0xF4, "Class_0x264Settings size");
 struct Class_0x265Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x265;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -8390,6 +8710,8 @@ static_assert(sizeof(Class_0x265Settings) == 0x50, "Class_0x265Settings size");
 struct Class_0x266Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x266;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -8401,6 +8723,8 @@ static_assert(sizeof(Class_0x266Settings) == 0x50, "Class_0x266Settings size");
 struct Class_0x267Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x267;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -8423,6 +8747,8 @@ static_assert(sizeof(Class_0x268Settings) == 0x70, "Class_0x268Settings size");
 struct ArenaCrateSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x269;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x3C];
     /// Counts down to zero.
@@ -8447,6 +8773,8 @@ static_assert(sizeof(Class_0x26ASettings) == 0x60, "Class_0x26ASettings size");
 struct Class_0x26BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x26B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x6C0.
     std::uint8_t unk[0x664];
@@ -8458,6 +8786,8 @@ static_assert(sizeof(Class_0x26BSettings) == 0x6C0, "Class_0x26BSettings size");
 struct Class_0x26CSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x26C;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -8479,6 +8809,8 @@ static_assert(sizeof(Class_0x26DSettings) == 0x14, "Class_0x26DSettings size");
 struct SimpleElevatorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x26E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Used by the script function elevator_is_moving.
     /// Offset 0x5C, u16.
@@ -8538,6 +8870,8 @@ static_assert(sizeof(SimpleElevatorSettings) == 0x180, "SimpleElevatorSettings s
 struct Class_0x271Settings : Class_0x252Settings {
     static constexpr std::uint32_t kClassNumber = 0x271;
     using Parent = Class_0x252Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x48 to 0x70.
     std::uint8_t unk[0x28];
@@ -8549,6 +8883,8 @@ static_assert(sizeof(Class_0x271Settings) == 0x70, "Class_0x271Settings size");
 struct Class_0x272Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x272;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -8560,6 +8896,8 @@ static_assert(sizeof(Class_0x272Settings) == 0x30, "Class_0x272Settings size");
 struct Class_0x273Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x273;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x14];
     /// A vector it works with.
@@ -8573,6 +8911,8 @@ static_assert(sizeof(Class_0x273Settings) == 0xC0, "Class_0x273Settings size");
 struct Class_0x274Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x274;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
@@ -8584,6 +8924,8 @@ static_assert(sizeof(Class_0x274Settings) == 0x170, "Class_0x274Settings size");
 struct Class_0x275Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x275;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x34.
     std::uint8_t unk[0x18];
@@ -8595,6 +8937,8 @@ static_assert(sizeof(Class_0x275Settings) == 0x34, "Class_0x275Settings size");
 struct Class_0x276Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x276;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -8606,6 +8950,8 @@ static_assert(sizeof(Class_0x276Settings) == 0x60, "Class_0x276Settings size");
 struct Class_0x277Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x277;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x5C.
     std::uint8_t unk[0x40];
@@ -8617,6 +8963,8 @@ static_assert(sizeof(Class_0x277Settings) == 0x5C, "Class_0x277Settings size");
 struct Class_0x279Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x279;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -8628,6 +8976,8 @@ static_assert(sizeof(Class_0x279Settings) == 0x70, "Class_0x279Settings size");
 struct Class_0x27ASettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x27A;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x38.
     std::uint8_t unk[0x1C];
@@ -8639,6 +8989,8 @@ static_assert(sizeof(Class_0x27ASettings) == 0x38, "Class_0x27ASettings size");
 struct Class_0x27BSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x27B;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -8649,6 +9001,8 @@ static_assert(sizeof(Class_0x27BSettings) == 0x20, "Class_0x27BSettings size");
 /// Class 0x27C, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x8 and parent from the class table, no parent.
 struct Class_0x27CSettings {
     static constexpr std::uint32_t kClassNumber = 0x27C;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 2;
 
     /// Not understood yet: bytes 0x0 to 0x8.
     std::uint8_t unk[0x8];
@@ -8690,6 +9044,8 @@ static_assert(sizeof(Class_0x281Settings) == 0xC, "Class_0x281Settings size");
 struct Class_0x282Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x282;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x28.
     std::uint8_t unk[0xC];
@@ -8701,6 +9057,8 @@ static_assert(sizeof(Class_0x282Settings) == 0x28, "Class_0x282Settings size");
 struct Class_0x284Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x284;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x90.
     std::uint8_t unk[0x40];
@@ -8712,6 +9070,8 @@ static_assert(sizeof(Class_0x284Settings) == 0x90, "Class_0x284Settings size");
 struct Class_0x285Settings : SimpleAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x285;
     using Parent = SimpleAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x70 to 0x88.
     std::uint8_t unk[0x18];
@@ -8723,6 +9083,8 @@ static_assert(sizeof(Class_0x285Settings) == 0x88, "Class_0x285Settings size");
 struct Class_0x286Settings : Class_0xD9Settings {
     static constexpr std::uint32_t kClassNumber = 0x286;
     using Parent = Class_0xD9Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -8734,6 +9096,8 @@ static_assert(sizeof(Class_0x286Settings) == 0x24, "Class_0x286Settings size");
 struct Class_0x287Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x287;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x3A4];
     /// A vector it works with.
@@ -8756,6 +9120,8 @@ static_assert(sizeof(Class_0x287Settings) == 0x43C, "Class_0x287Settings size");
 struct Class_0x289Settings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x289;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xD0 to 0xE0.
     std::uint8_t unk[0x10];
@@ -8767,6 +9133,8 @@ static_assert(sizeof(Class_0x289Settings) == 0xE0, "Class_0x289Settings size");
 struct Class_0x28ASettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x28A;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xD0 to 0x110.
     std::uint8_t unk[0x40];
@@ -8778,6 +9146,8 @@ static_assert(sizeof(Class_0x28ASettings) == 0x110, "Class_0x28ASettings size");
 struct Class_0x28CSettings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x28C;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x28CSettings) == 0x80, "Class_0x28CSettings size");
@@ -8786,6 +9156,8 @@ static_assert(sizeof(Class_0x28CSettings) == 0x80, "Class_0x28CSettings size");
 struct Class_0x28DSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x28D;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 15;
 
     /// Not understood yet: bytes 0x90 to 0xC0.
     std::uint8_t unk[0x30];
@@ -8797,6 +9169,8 @@ static_assert(sizeof(Class_0x28DSettings) == 0xC0, "Class_0x28DSettings size");
 struct Class_0x28ESettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x28E;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -8808,6 +9182,8 @@ static_assert(sizeof(Class_0x28ESettings) == 0x60, "Class_0x28ESettings size");
 struct AphelionShipHeroSettings : HEROHeroBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x28F;
     using Parent = HEROHeroBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     struct Component_0x70 {
         std::uint8_t _pad_0x0[0x58];
@@ -9003,6 +9379,8 @@ static_assert(sizeof(AphelionShipHeroSettings) == 0x1A08, "AphelionShipHeroSetti
 struct StationaryLaserSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x290;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Offset 0x5C, u16 "State"; written by the game (runtime).
     Luna::ReadOnly<std::uint16_t> state;
@@ -9046,6 +9424,8 @@ static_assert(sizeof(StationaryLaserSettings) == 0xF0, "StationaryLaserSettings 
 struct DamageableSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x569;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     /// Whether the object is there, given the state of its level segment.
     /// Offset 0x5C, SpawnRule "Spawn rule".
@@ -9082,6 +9462,8 @@ static_assert(sizeof(DamageableSettings) == 0x200, "DamageableSettings size");
 struct BreakableSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56A;
     using Parent = DamageableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x200[0x8];
     /// Pieces fly further on some hits.
@@ -9104,6 +9486,8 @@ static_assert(sizeof(BreakableSettings) == 0x238, "BreakableSettings size");
 struct BreakableCrateBaseSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x291;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x238[0x320];
     /// Counts down to zero.
@@ -9126,6 +9510,8 @@ static_assert(sizeof(BreakableCrateBaseSettings) == 0x580, "BreakableCrateBaseSe
 struct BreakableBombCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x292;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x580[0x20];
     /// A vector it works with.
@@ -9143,6 +9529,8 @@ static_assert(sizeof(BreakableBombCrateSettings) == 0x5B4, "BreakableBombCrateSe
 struct Class_0x295Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x295;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xA0.
     std::uint8_t unk[0x30];
@@ -9154,6 +9542,8 @@ static_assert(sizeof(Class_0x295Settings) == 0xA0, "Class_0x295Settings size");
 struct ActorBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x296;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Used by the script function actor_set_color.
@@ -9260,6 +9650,8 @@ static_assert(sizeof(Class_0x298Settings) == 0x1A8, "Class_0x298Settings size");
 struct Class_0x299Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x299;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 17;
 
     /// Not understood yet: bytes 0x90 to 0x150.
     std::uint8_t unk[0xC0];
@@ -9271,6 +9663,8 @@ static_assert(sizeof(Class_0x299Settings) == 0x150, "Class_0x299Settings size");
 struct Class_0x29ASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x29A;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -9282,6 +9676,8 @@ static_assert(sizeof(Class_0x29ASettings) == 0x2C, "Class_0x29ASettings size");
 struct Class_0x29BSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x29B;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x29BSettings) == 0x1C, "Class_0x29BSettings size");
@@ -9290,6 +9686,8 @@ static_assert(sizeof(Class_0x29BSettings) == 0x1C, "Class_0x29BSettings size");
 struct Class_0x29DSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x29D;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -9301,6 +9699,8 @@ static_assert(sizeof(Class_0x29DSettings) == 0x50, "Class_0x29DSettings size");
 struct Class_0x2A0Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x2A0;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -9312,6 +9712,8 @@ static_assert(sizeof(Class_0x2A0Settings) == 0x24, "Class_0x2A0Settings size");
 struct Class_0x2A1Settings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2A1;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     /// Not understood yet: bytes 0x580 to 0x590.
     std::uint8_t unk[0x10];
@@ -9323,6 +9725,8 @@ static_assert(sizeof(Class_0x2A1Settings) == 0x590, "Class_0x2A1Settings size");
 struct PadBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2B6;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(PadBaseSettings) == 0x5C, "PadBaseSettings size");
@@ -9331,6 +9735,8 @@ static_assert(sizeof(PadBaseSettings) == 0x5C, "PadBaseSettings size");
 struct Class_0x2B8Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x2B8;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -9342,6 +9748,8 @@ static_assert(sizeof(Class_0x2B8Settings) == 0x20, "Class_0x2B8Settings size");
 struct Class_0x2B9Settings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x2B9;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -9463,6 +9871,8 @@ static_assert(sizeof(Class_0x2C4Settings) == 0x10, "Class_0x2C4Settings size");
 struct ShotTargetHookSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2C5;
     using Parent = ShotTargetBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(ShotTargetHookSettings) == 0x98, "ShotTargetHookSettings size");
@@ -9503,6 +9913,8 @@ static_assert(sizeof(Class_0x2C8Settings) == 0x20, "Class_0x2C8Settings size");
 struct AphelionZoniSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2C9;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x5C];
     /// Offset 0xB8, text "Flyoff Prompt".
@@ -9633,6 +10045,8 @@ static_assert(sizeof(Class_0x2CASettings) == 0x38, "Class_0x2CASettings size");
 struct Class_0x2CBSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x2CB;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x2CBSettings) == 0x1C, "Class_0x2CBSettings size");
@@ -9641,6 +10055,8 @@ static_assert(sizeof(Class_0x2CBSettings) == 0x1C, "Class_0x2CBSettings size");
 struct Class_0x2CDSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x2CD;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -9652,6 +10068,8 @@ static_assert(sizeof(Class_0x2CDSettings) == 0x30, "Class_0x2CDSettings size");
 struct Class_0x2CESettings : Class_0x2CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x2CE;
     using Parent = Class_0x2CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
 };
 static_assert(sizeof(Class_0x2CESettings) == 0x30, "Class_0x2CESettings size");
@@ -9660,6 +10078,8 @@ static_assert(sizeof(Class_0x2CESettings) == 0x30, "Class_0x2CESettings size");
 struct Class_0x2CFSettings : Class_0xDCSettings {
     static constexpr std::uint32_t kClassNumber = 0x2CF;
     using Parent = Class_0xDCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 3;
 
     /// Not understood yet: bytes 0x8 to 0x20.
     std::uint8_t unk[0x18];
@@ -9671,6 +10091,8 @@ static_assert(sizeof(Class_0x2CFSettings) == 0x20, "Class_0x2CFSettings size");
 struct CameraSwayControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D0;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x24];
     /// Offset 0x34, Area.
@@ -9683,6 +10105,8 @@ static_assert(sizeof(CameraSwayControllerSettings) == 0x38, "CameraSwayControlle
 struct Class_0x2D1Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x2D1;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -9694,6 +10118,8 @@ static_assert(sizeof(Class_0x2D1Settings) == 0x30, "Class_0x2D1Settings size");
 struct PlatformFloatingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D3;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
 };
 static_assert(sizeof(PlatformFloatingSettings) == 0x120, "PlatformFloatingSettings size");
@@ -9702,6 +10128,8 @@ static_assert(sizeof(PlatformFloatingSettings) == 0x120, "PlatformFloatingSettin
 struct BreakableMetalCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2D4;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(BreakableMetalCrateSettings) == 0x580, "BreakableMetalCrateSettings size");
@@ -9719,6 +10147,8 @@ static_assert(sizeof(Class_0x2D5Settings) == 0x30, "Class_0x2D5Settings size");
 /// Class 0x2D6, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x90 and parent from the class table, no parent.
 struct Class_0x2D6Settings {
     static constexpr std::uint32_t kClassNumber = 0x2D6;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x0 to 0x90.
     std::uint8_t unk[0x90];
@@ -9740,6 +10170,8 @@ static_assert(sizeof(Class_0x2D9Settings) == 0x28, "Class_0x2D9Settings size");
 struct Class_0x2DASettings : Class_0x28DSettings {
     static constexpr std::uint32_t kClassNumber = 0x2DA;
     using Parent = Class_0x28DSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
     /// Not understood yet: bytes 0xC0 to 0xD0.
     std::uint8_t unk[0x10];
@@ -9761,6 +10193,8 @@ static_assert(sizeof(Class_0x2DBSettings) == 0x8, "Class_0x2DBSettings size");
 struct Class_0x2DDSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x2DD;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -9772,6 +10206,8 @@ static_assert(sizeof(Class_0x2DDSettings) == 0x30, "Class_0x2DDSettings size");
 struct Class_0x2E1Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x2E1;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -9783,6 +10219,8 @@ static_assert(sizeof(Class_0x2E1Settings) == 0x100, "Class_0x2E1Settings size");
 struct CamArgGravTubeSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E2;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(CamArgGravTubeSettings) == 0x50, "CamArgGravTubeSettings size");
@@ -9791,6 +10229,8 @@ static_assert(sizeof(CamArgGravTubeSettings) == 0x50, "CamArgGravTubeSettings si
 struct Class_0x2E6Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x2E6;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x50.
     std::uint8_t unk[0x38];
@@ -9802,6 +10242,8 @@ static_assert(sizeof(Class_0x2E6Settings) == 0x50, "Class_0x2E6Settings size");
 struct BreakableAmmoCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E7;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(BreakableAmmoCrateSettings) == 0x580, "BreakableAmmoCrateSettings size");
@@ -9810,6 +10252,8 @@ static_assert(sizeof(BreakableAmmoCrateSettings) == 0x580, "BreakableAmmoCrateSe
 struct Class_0x2E8Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E8;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
     /// Not understood yet: bytes 0x18 to 0x74.
     std::uint8_t unk[0x5C];
@@ -9821,6 +10265,8 @@ static_assert(sizeof(Class_0x2E8Settings) == 0x74, "Class_0x2E8Settings size");
 struct Class_0x2E9Settings : EnemyFirepointControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x2E9;
     using Parent = EnemyFirepointControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 26;
 
     /// Not understood yet: bytes 0x61C to 0x620.
     std::uint8_t unk[0x4];
@@ -9832,6 +10278,8 @@ static_assert(sizeof(Class_0x2E9Settings) == 0x620, "Class_0x2E9Settings size");
 struct MachineBurnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2EC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x14];
     /// For how long does the fire last ?
@@ -9863,6 +10311,8 @@ static_assert(sizeof(MachineBurnerSettings) == 0x84, "MachineBurnerSettings size
 struct Class_0x2EDSettings : VendorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2ED;
     using Parent = VendorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0x2A8 to 0x2C0.
     std::uint8_t unk[0x18];
@@ -9874,6 +10324,8 @@ static_assert(sizeof(Class_0x2EDSettings) == 0x2C0, "Class_0x2EDSettings size");
 struct Class_0x2EFSettings : SimpleAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x2EF;
     using Parent = SimpleAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x70 to 0x88.
     std::uint8_t unk[0x18];
@@ -9885,6 +10337,8 @@ static_assert(sizeof(Class_0x2EFSettings) == 0x88, "Class_0x2EFSettings size");
 struct Class_0x2F2Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x2F2;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x90 to 0x130.
     std::uint8_t unk[0xA0];
@@ -9896,6 +10350,8 @@ static_assert(sizeof(Class_0x2F2Settings) == 0x130, "Class_0x2F2Settings size");
 struct Class_0x2F3Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2F3;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
@@ -9907,6 +10363,8 @@ static_assert(sizeof(Class_0x2F3Settings) == 0x88, "Class_0x2F3Settings size");
 struct Class_0x2F5Settings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x2F5;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xD0 to 0xF0.
     std::uint8_t unk[0x20];
@@ -9918,6 +10376,8 @@ static_assert(sizeof(Class_0x2F5Settings) == 0xF0, "Class_0x2F5Settings size");
 struct Class_0x2F6Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x2F6;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x40.
     std::uint8_t unk[0x28];
@@ -9929,6 +10389,8 @@ static_assert(sizeof(Class_0x2F6Settings) == 0x40, "Class_0x2F6Settings size");
 struct Class_0x2FASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x2FA;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xD8.
     std::uint8_t unk[0x7C];
@@ -9940,6 +10402,8 @@ static_assert(sizeof(Class_0x2FASettings) == 0xD8, "Class_0x2FASettings size");
 struct Class_0x2FCSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x2FC;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x2FCSettings) == 0x1C, "Class_0x2FCSettings size");
@@ -10038,6 +10502,8 @@ static_assert(sizeof(Class_0x305Settings) == 0x40, "Class_0x305Settings size");
 struct Class_0x306Settings : Class_0x222Settings {
     static constexpr std::uint32_t kClassNumber = 0x306;
     using Parent = Class_0x222Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 25;
 
 };
 static_assert(sizeof(Class_0x306Settings) == 0x18, "Class_0x306Settings size");
@@ -10046,6 +10512,8 @@ static_assert(sizeof(Class_0x306Settings) == 0x18, "Class_0x306Settings size");
 struct Class_0x308Settings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x308;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0xCC];
     /// Counts down to zero.
@@ -10059,6 +10527,8 @@ static_assert(sizeof(Class_0x308Settings) == 0x12C, "Class_0x308Settings size");
 struct Class_0x309Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x309;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xE0.
     std::uint8_t unk[0x70];
@@ -10070,6 +10540,8 @@ static_assert(sizeof(Class_0x309Settings) == 0xE0, "Class_0x309Settings size");
 struct Class_0x30CSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x30C;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x44];
     /// A vector it works with.
@@ -10087,6 +10559,8 @@ static_assert(sizeof(Class_0x30CSettings) == 0x100, "Class_0x30CSettings size");
 struct Class_0x30DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x30D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x2C];
     /// Counts down to zero.
@@ -10100,6 +10574,8 @@ static_assert(sizeof(Class_0x30DSettings) == 0x8C, "Class_0x30DSettings size");
 struct Class_0x30ESettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x30E;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -10111,6 +10587,8 @@ static_assert(sizeof(Class_0x30ESettings) == 0x40, "Class_0x30ESettings size");
 struct Class_0x311Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x311;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -10122,6 +10600,8 @@ static_assert(sizeof(Class_0x311Settings) == 0x2C, "Class_0x311Settings size");
 struct Class_0x314Settings : HEROHeroBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x314;
     using Parent = HEROHeroBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0x70 to 0x78.
     std::uint8_t unk[0x8];
@@ -10133,6 +10613,8 @@ static_assert(sizeof(Class_0x314Settings) == 0x78, "Class_0x314Settings size");
 struct Class_0x315Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x315;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x94];
     /// Counts down to zero.
@@ -10150,6 +10632,8 @@ static_assert(sizeof(Class_0x315Settings) == 0xF8, "Class_0x315Settings size");
 struct HazardFlameColumnSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x316;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xF4];
     /// Path the burner moves along
@@ -10163,6 +10647,8 @@ static_assert(sizeof(HazardFlameColumnSettings) == 0x154, "HazardFlameColumnSett
 struct Class_0x317Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x317;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x317Settings) == 0x18, "Class_0x317Settings size");
@@ -10171,6 +10657,8 @@ static_assert(sizeof(Class_0x317Settings) == 0x18, "Class_0x317Settings size");
 struct Class_0x318Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x318;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Joint of the Moby.
     /// Offset 0x120, u32 "Joint".
@@ -10183,6 +10671,8 @@ static_assert(sizeof(Class_0x318Settings) == 0x124, "Class_0x318Settings size");
 struct GrindRailElectroRingSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x319;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(GrindRailElectroRingSettings) == 0x5C, "GrindRailElectroRingSettings size");
@@ -10191,6 +10681,8 @@ static_assert(sizeof(GrindRailElectroRingSettings) == 0x5C, "GrindRailElectroRin
 struct Class_0x31ASettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x31A;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x170.
     std::uint8_t unk[0x50];
@@ -10202,6 +10694,8 @@ static_assert(sizeof(Class_0x31ASettings) == 0x170, "Class_0x31ASettings size");
 struct Class_0x31BSettings : Class_0x2CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x31B;
     using Parent = Class_0x2CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x30 to 0x38.
     std::uint8_t unk[0x8];
@@ -10213,6 +10707,8 @@ static_assert(sizeof(Class_0x31BSettings) == 0x38, "Class_0x31BSettings size");
 struct Class_0x31CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x31C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x104];
     /// A vector it works with.
@@ -10246,6 +10742,8 @@ static_assert(sizeof(Class_0x31ESettings) == 0x40, "Class_0x31ESettings size");
 struct Class_0x31FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x31F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -10257,6 +10755,8 @@ static_assert(sizeof(Class_0x31FSettings) == 0x60, "Class_0x31FSettings size");
 struct Class_0x320Settings : Class_0x24ESettings {
     static constexpr std::uint32_t kClassNumber = 0x320;
     using Parent = Class_0x24ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -10268,6 +10768,8 @@ static_assert(sizeof(Class_0x320Settings) == 0x24, "Class_0x320Settings size");
 struct Class_0x323Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x323;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x90 to 0xC0.
     std::uint8_t unk[0x30];
@@ -10279,6 +10781,8 @@ static_assert(sizeof(Class_0x323Settings) == 0xC0, "Class_0x323Settings size");
 struct Class_0x326Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x326;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
@@ -10290,6 +10794,8 @@ static_assert(sizeof(Class_0x326Settings) == 0x80, "Class_0x326Settings size");
 struct Class_0x327Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x327;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -10301,6 +10807,8 @@ static_assert(sizeof(Class_0x327Settings) == 0x78, "Class_0x327Settings size");
 struct Class_0x329Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x329;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x74.
     std::uint8_t unk[0x58];
@@ -10312,6 +10820,8 @@ static_assert(sizeof(Class_0x329Settings) == 0x74, "Class_0x329Settings size");
 struct Class_0x32ESettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x32E;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -10323,6 +10833,8 @@ static_assert(sizeof(Class_0x32ESettings) == 0x40, "Class_0x32ESettings size");
 struct Class_0x330Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x330;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x330Settings) == 0x90, "Class_0x330Settings size");
@@ -10331,6 +10843,8 @@ static_assert(sizeof(Class_0x330Settings) == 0x90, "Class_0x330Settings size");
 struct Class_0x331Settings : Class_0x2CESettings {
     static constexpr std::uint32_t kClassNumber = 0x331;
     using Parent = Class_0x2CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x30 to 0x50.
     std::uint8_t unk[0x20];
@@ -10342,6 +10856,8 @@ static_assert(sizeof(Class_0x331Settings) == 0x50, "Class_0x331Settings size");
 struct Class_0x332Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x332;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
@@ -10353,6 +10869,8 @@ static_assert(sizeof(Class_0x332Settings) == 0x80, "Class_0x332Settings size");
 struct CamArgOpeningViewSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x333;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x50[0x10];
     /// <=0 uses game's default FoV
@@ -10372,6 +10890,8 @@ static_assert(sizeof(CamArgOpeningViewSettings) == 0x68, "CamArgOpeningViewSetti
 struct Class_0x336Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x336;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x28.
     std::uint8_t unk[0x18];
@@ -10383,6 +10903,8 @@ static_assert(sizeof(Class_0x336Settings) == 0x28, "Class_0x336Settings size");
 struct SimplePathFollowerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x337;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xB4];
     /// The path followed.
@@ -10409,6 +10931,8 @@ static_assert(sizeof(SimplePathFollowerSettings) == 0x158, "SimplePathFollowerSe
 struct Class_0x339Settings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x339;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xE8 to 0xF0.
     std::uint8_t unk[0x8];
@@ -10420,6 +10944,8 @@ static_assert(sizeof(Class_0x339Settings) == 0xF0, "Class_0x339Settings size");
 struct Class_0x33ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x33A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x44];
     /// A vector it works with.
@@ -10433,6 +10959,8 @@ static_assert(sizeof(Class_0x33ASettings) == 0xB0, "Class_0x33ASettings size");
 struct Class_0x33BSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x33B;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0xB4];
     /// A vector it works with.
@@ -10451,6 +10979,8 @@ static_assert(sizeof(Class_0x33BSettings) == 0x1270, "Class_0x33BSettings size")
 struct Class_0x33DSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x33D;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x20];
     /// A vector it works with.
@@ -10468,6 +10998,8 @@ static_assert(sizeof(Class_0x33DSettings) == 0x50, "Class_0x33DSettings size");
 struct Class_0x33ESettings : Class_0x330Settings {
     static constexpr std::uint32_t kClassNumber = 0x33E;
     using Parent = Class_0x330Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x33ESettings) == 0x90, "Class_0x33ESettings size");
@@ -10516,6 +11048,8 @@ static_assert(sizeof(Class_0x343Settings) == 0x4, "Class_0x343Settings size");
 struct Class_0x345Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x345;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -10577,6 +11111,8 @@ static_assert(sizeof(Class_0x34ASettings) == 0x1, "Class_0x34ASettings size");
 struct Class_0x34BSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x34B;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -10588,6 +11124,8 @@ static_assert(sizeof(Class_0x34BSettings) == 0x50, "Class_0x34BSettings size");
 struct Class_0x34CSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x34C;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x34CSettings) == 0x1C, "Class_0x34CSettings size");
@@ -10596,6 +11134,8 @@ static_assert(sizeof(Class_0x34CSettings) == 0x1C, "Class_0x34CSettings size");
 struct Class_0x34DSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x34D;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -10607,6 +11147,8 @@ static_assert(sizeof(Class_0x34DSettings) == 0x24, "Class_0x34DSettings size");
 struct Class_0x34ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x34E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x8];
     /// Counts down to zero.
@@ -10620,6 +11162,8 @@ static_assert(sizeof(Class_0x34ESettings) == 0x68, "Class_0x34ESettings size");
 struct Class_0x34FSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x34F;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x34FSettings) == 0x90, "Class_0x34FSettings size");
@@ -10628,6 +11172,8 @@ static_assert(sizeof(Class_0x34FSettings) == 0x90, "Class_0x34FSettings size");
 struct Class_0x350Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x350;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -10639,6 +11185,8 @@ static_assert(sizeof(Class_0x350Settings) == 0x30, "Class_0x350Settings size");
 struct TjAgoArenaCrowdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x358;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(TjAgoArenaCrowdSettings) == 0x5C, "TjAgoArenaCrowdSettings size");
@@ -10647,6 +11195,8 @@ static_assert(sizeof(TjAgoArenaCrowdSettings) == 0x5C, "TjAgoArenaCrowdSettings 
 struct Class_0x359Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x359;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -10658,6 +11208,8 @@ static_assert(sizeof(Class_0x359Settings) == 0x60, "Class_0x359Settings size");
 struct Class_0x35BSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x35B;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Counts down to zero.
@@ -10671,6 +11223,8 @@ static_assert(sizeof(Class_0x35BSettings) == 0x18, "Class_0x35BSettings size");
 struct Class_0x35DSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x35D;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -10682,6 +11236,8 @@ static_assert(sizeof(Class_0x35DSettings) == 0x30, "Class_0x35DSettings size");
 struct CarSpawnerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x35E;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Offset 0x10, u8 "Active"; written by the game (runtime).
     Luna::ReadOnly<std::uint8_t> active;
@@ -10734,6 +11290,8 @@ static_assert(sizeof(CarSpawnerSettings) == 0x58, "CarSpawnerSettings size");
 struct Class_0x35FSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x35F;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x35FSettings) == 0x1C, "Class_0x35FSettings size");
@@ -10742,6 +11300,8 @@ static_assert(sizeof(Class_0x35FSettings) == 0x1C, "Class_0x35FSettings size");
 struct CamArgFixedSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x360;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x50[0x10];
     /// <=0 use game's default FoV.
@@ -10809,6 +11369,8 @@ static_assert(sizeof(Class_0x365Settings) == 0x30, "Class_0x365Settings size");
 struct TurretBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x366;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(TurretBaseSettings) == 0x5C, "TurretBaseSettings size");
@@ -10817,6 +11379,8 @@ static_assert(sizeof(TurretBaseSettings) == 0x5C, "TurretBaseSettings size");
 struct Class_0x368Settings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x368;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xE8 to 0xF0.
     std::uint8_t unk[0x8];
@@ -10828,6 +11392,8 @@ static_assert(sizeof(Class_0x368Settings) == 0xF0, "Class_0x368Settings size");
 struct SoundEmitterSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x369;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Plays at the controller.
@@ -10854,6 +11420,8 @@ static_assert(sizeof(SoundEmitterSettings) == 0x28, "SoundEmitterSettings size")
 struct Class_0x36BSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x36B;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -10865,6 +11433,8 @@ static_assert(sizeof(Class_0x36BSettings) == 0x60, "Class_0x36BSettings size");
 struct Class_0x36CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x36C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
@@ -10892,6 +11462,8 @@ static_assert(sizeof(Class_0x36CSettings) == 0xD8, "Class_0x36CSettings size");
 struct Class_0x36DSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x36D;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
@@ -10913,6 +11485,8 @@ static_assert(sizeof(Class_0x36ESettings) == 0x10, "Class_0x36ESettings size");
 struct PlatformGrappleTwoAxisSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x36F;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x464];
     /// A vector it works with.
@@ -10943,6 +11517,8 @@ static_assert(sizeof(Class_0x370Settings) == 0x40, "Class_0x370Settings size");
 struct EnemyGroupControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x371;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     std::uint8_t _pad_0x10[0x8C];
     /// Offset 0x9C, Pod.
@@ -10955,6 +11531,8 @@ static_assert(sizeof(EnemyGroupControllerSettings) == 0xA0, "EnemyGroupControlle
 struct Class_0x372Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x372;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -10966,6 +11544,8 @@ static_assert(sizeof(Class_0x372Settings) == 0x2C, "Class_0x372Settings size");
 struct TempCollisionDisableSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x373;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(TempCollisionDisableSettings) == 0x5C, "TempCollisionDisableSettings size");
@@ -10974,6 +11554,8 @@ static_assert(sizeof(TempCollisionDisableSettings) == 0x5C, "TempCollisionDisabl
 struct Class_0x376Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x376;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
@@ -10985,6 +11567,8 @@ static_assert(sizeof(Class_0x376Settings) == 0xA0, "Class_0x376Settings size");
 struct Class_0x377Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x377;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -10996,6 +11580,8 @@ static_assert(sizeof(Class_0x377Settings) == 0x70, "Class_0x377Settings size");
 struct Class_0x379Settings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x379;
     using Parent = IGGGameObjectUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x379Settings) == 0x8, "Class_0x379Settings size");
@@ -11004,6 +11590,8 @@ static_assert(sizeof(Class_0x379Settings) == 0x8, "Class_0x379Settings size");
 struct Class_0x37ASettings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x37A;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x50.
     std::uint8_t unk[0x38];
@@ -11015,6 +11603,8 @@ static_assert(sizeof(Class_0x37ASettings) == 0x50, "Class_0x37ASettings size");
 struct Class_0x37BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x37B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
@@ -11026,6 +11616,8 @@ static_assert(sizeof(Class_0x37BSettings) == 0x100, "Class_0x37BSettings size");
 struct Class_0x37DSettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x37D;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -11037,6 +11629,8 @@ static_assert(sizeof(Class_0x37DSettings) == 0x24, "Class_0x37DSettings size");
 struct Class_0x37ESettings : RotaterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x37E;
     using Parent = RotaterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
@@ -11048,6 +11642,8 @@ static_assert(sizeof(Class_0x37ESettings) == 0xC0, "Class_0x37ESettings size");
 struct Class_0x37FSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x37F;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x37FSettings) == 0x1C, "Class_0x37FSettings size");
@@ -11056,6 +11652,8 @@ static_assert(sizeof(Class_0x37FSettings) == 0x1C, "Class_0x37FSettings size");
 struct Class_0x380Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x380;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -11067,6 +11665,8 @@ static_assert(sizeof(Class_0x380Settings) == 0x50, "Class_0x380Settings size");
 struct PlatformBoltCrankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x384;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// The bolt crank that drives the platform.
     /// Offset 0x5C, Moby "Bolt crank".
@@ -11089,6 +11689,8 @@ static_assert(sizeof(Class_0x385Settings) == 0x50, "Class_0x385Settings size");
 struct Class_0x386Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x386;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x350.
     std::uint8_t unk[0x2F4];
@@ -11100,6 +11702,8 @@ static_assert(sizeof(Class_0x386Settings) == 0x350, "Class_0x386Settings size");
 struct ShakingPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x388;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(ShakingPlantSettings) == 0x5C, "ShakingPlantSettings size");
@@ -11108,6 +11712,8 @@ static_assert(sizeof(ShakingPlantSettings) == 0x5C, "ShakingPlantSettings size")
 struct Class_0x389Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x389;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x38.
     std::uint8_t unk[0x28];
@@ -11127,6 +11733,8 @@ static_assert(sizeof(Class_0x38DSettings) == 0x1, "Class_0x38DSettings size");
 struct Class_0x38FSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x38F;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x38FSettings) == 0x1C, "Class_0x38FSettings size");
@@ -11135,6 +11743,8 @@ static_assert(sizeof(Class_0x38FSettings) == 0x1C, "Class_0x38FSettings size");
 struct Class_0x390Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x390;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -11146,6 +11756,8 @@ static_assert(sizeof(Class_0x390Settings) == 0x70, "Class_0x390Settings size");
 struct SimpleMotionSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x391;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Used by the script functions simplemotion_set_dest, simplemotion_set_offset.
@@ -11175,6 +11787,8 @@ static_assert(sizeof(SimpleMotionSettings) == 0x74, "SimpleMotionSettings size")
 struct Class_0x392Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x392;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
@@ -11206,6 +11820,8 @@ static_assert(sizeof(Class_0x394Settings) == 0x4, "Class_0x394Settings size");
 struct Class_0x396Settings : Class_0x2CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x396;
     using Parent = Class_0x2CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x30 to 0x34.
     std::uint8_t unk[0x4];
@@ -11217,6 +11833,8 @@ static_assert(sizeof(Class_0x396Settings) == 0x34, "Class_0x396Settings size");
 struct Class_0x397Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x397;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xB0.
     std::uint8_t unk[0x40];
@@ -11228,6 +11846,8 @@ static_assert(sizeof(Class_0x397Settings) == 0xB0, "Class_0x397Settings size");
 struct Class_0x399Settings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x399;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x88.
     std::uint8_t unk[0x6C];
@@ -11239,6 +11859,8 @@ static_assert(sizeof(Class_0x399Settings) == 0x88, "Class_0x399Settings size");
 struct Class_0x39ESettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x39E;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -11250,6 +11872,8 @@ static_assert(sizeof(Class_0x39ESettings) == 0x50, "Class_0x39ESettings size");
 struct Class_0x39FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x39F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x3A0.
     std::uint8_t unk[0x344];
@@ -11261,6 +11885,8 @@ static_assert(sizeof(Class_0x39FSettings) == 0x3A0, "Class_0x39FSettings size");
 struct Class_0x3A3Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x3A3;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x3A3Settings) == 0x18, "Class_0x3A3Settings size");
@@ -11269,6 +11895,8 @@ static_assert(sizeof(Class_0x3A3Settings) == 0x18, "Class_0x3A3Settings size");
 struct Class_0x3A4Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3A4;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x30.
     std::uint8_t unk[0x20];
@@ -11280,6 +11908,8 @@ static_assert(sizeof(Class_0x3A4Settings) == 0x30, "Class_0x3A4Settings size");
 struct Class_0x3A5Settings : Class_0x149Settings {
     static constexpr std::uint32_t kClassNumber = 0x3A5;
     using Parent = Class_0x149Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xB0 to 0x540.
     std::uint8_t unk[0x490];
@@ -11291,6 +11921,8 @@ static_assert(sizeof(Class_0x3A5Settings) == 0x540, "Class_0x3A5Settings size");
 struct Class_0x3A6Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x3A6;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x3A6Settings) == 0x1C, "Class_0x3A6Settings size");
@@ -11299,6 +11931,8 @@ static_assert(sizeof(Class_0x3A6Settings) == 0x1C, "Class_0x3A6Settings size");
 struct PromptTeleporterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3A7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     struct Component_0x80 {
         std::uint8_t _pad_0x0[0x58];
@@ -11369,6 +12003,8 @@ static_assert(sizeof(PromptTeleporterSettings) == 0x13C, "PromptTeleporterSettin
 struct Class_0x3A8Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3A8;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -11380,6 +12016,8 @@ static_assert(sizeof(Class_0x3A8Settings) == 0x78, "Class_0x3A8Settings size");
 struct Class_0x3A9Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3A9;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -11391,6 +12029,8 @@ static_assert(sizeof(Class_0x3A9Settings) == 0x40, "Class_0x3A9Settings size");
 struct Class_0x3AASettings : Class_0x3A9Settings {
     static constexpr std::uint32_t kClassNumber = 0x3AA;
     using Parent = Class_0x3A9Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x3AASettings) == 0x40, "Class_0x3AASettings size");
@@ -11399,6 +12039,8 @@ static_assert(sizeof(Class_0x3AASettings) == 0x40, "Class_0x3AASettings size");
 struct Class_0x3ABSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3AB;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x140.
     std::uint8_t unk[0x20];
@@ -11410,6 +12052,8 @@ static_assert(sizeof(Class_0x3ABSettings) == 0x140, "Class_0x3ABSettings size");
 struct Class_0x3ACSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x3AC;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x90 to 0xB0.
     std::uint8_t unk[0x20];
@@ -11421,6 +12065,8 @@ static_assert(sizeof(Class_0x3ACSettings) == 0xB0, "Class_0x3ACSettings size");
 struct Class_0x3ADSettings : EnemyGroupControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x3AD;
     using Parent = EnemyGroupControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     /// Not understood yet: bytes 0xA0 to 0xB8.
     std::uint8_t unk[0x18];
@@ -11432,6 +12078,8 @@ static_assert(sizeof(Class_0x3ADSettings) == 0xB8, "Class_0x3ADSettings size");
 struct Class_0x3AFSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x3AF;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x3AFSettings) == 0x90, "Class_0x3AFSettings size");
@@ -11440,6 +12088,8 @@ static_assert(sizeof(Class_0x3AFSettings) == 0x90, "Class_0x3AFSettings size");
 struct PadFlingSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B0;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x60];
     /// Offset 0xBC, text "Prompt text".
@@ -11464,6 +12114,8 @@ static_assert(sizeof(PadFlingSettings) == 0xD0, "PadFlingSettings size");
 struct SpawnerBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B1;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x2C];
     /// Offset 0x88, ref.
@@ -11476,6 +12128,8 @@ static_assert(sizeof(SpawnerBaseSettings) == 0x8C, "SpawnerBaseSettings size");
 struct VendorWeaponSettings : VendorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B2;
     using Parent = VendorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(VendorWeaponSettings) == 0x2A8, "VendorWeaponSettings size");
@@ -11484,6 +12138,8 @@ static_assert(sizeof(VendorWeaponSettings) == 0x2A8, "VendorWeaponSettings size"
 struct Class_0x3B3Settings : Class_0x256Settings {
     static constexpr std::uint32_t kClassNumber = 0x3B3;
     using Parent = Class_0x256Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x8 to 0x20.
     std::uint8_t unk[0x18];
@@ -11495,6 +12151,8 @@ static_assert(sizeof(Class_0x3B3Settings) == 0x20, "Class_0x3B3Settings size");
 struct Class_0x3B4Settings : Class_0x3B3Settings {
     static constexpr std::uint32_t kClassNumber = 0x3B4;
     using Parent = Class_0x3B3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -11506,6 +12164,8 @@ static_assert(sizeof(Class_0x3B4Settings) == 0x60, "Class_0x3B4Settings size");
 struct Class_0x3B5Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x3B5;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x3B5Settings) == 0x1C, "Class_0x3B5Settings size");
@@ -11514,6 +12174,8 @@ static_assert(sizeof(Class_0x3B5Settings) == 0x1C, "Class_0x3B5Settings size");
 struct Class_0x3B7Settings : Class_0x28DSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B7;
     using Parent = Class_0x28DSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 15;
 
 };
 static_assert(sizeof(Class_0x3B7Settings) == 0xC0, "Class_0x3B7Settings size");
@@ -11522,6 +12184,8 @@ static_assert(sizeof(Class_0x3B7Settings) == 0xC0, "Class_0x3B7Settings size");
 struct Class_0x3B8Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3B8;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Counts down to zero.
@@ -11540,6 +12204,8 @@ static_assert(sizeof(Class_0x3B8Settings) == 0x6C, "Class_0x3B8Settings size");
 struct DoorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x548;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, ref.
@@ -11577,6 +12243,8 @@ static_assert(sizeof(DoorSettings) == 0x10C, "DoorSettings size");
 struct DoorSlideSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x3BB;
     using Parent = DoorSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x10C[0x44];
     /// Volume that triggers the beginning of the closing animation
@@ -11594,6 +12262,8 @@ static_assert(sizeof(DoorSlideSettings) == 0x15C, "DoorSlideSettings size");
 struct Class_0x3BDSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3BD;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x90.
     std::uint8_t unk[0x74];
@@ -11605,6 +12275,8 @@ static_assert(sizeof(Class_0x3BDSettings) == 0x90, "Class_0x3BDSettings size");
 struct Class_0x3BFSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x3BF;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x3BFSettings) == 0x1C, "Class_0x3BFSettings size");
@@ -11613,6 +12285,8 @@ static_assert(sizeof(Class_0x3BFSettings) == 0x1C, "Class_0x3BFSettings size");
 struct Class_0x3C0Settings : Class_0x274Settings {
     static constexpr std::uint32_t kClassNumber = 0x3C0;
     using Parent = Class_0x274Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x170[0x40];
     /// A vector it works with.
@@ -11631,6 +12305,8 @@ static_assert(sizeof(Class_0x3C0Settings) == 0x1C8, "Class_0x3C0Settings size");
 struct Class_0x3C1Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3C1;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xB8.
     std::uint8_t unk[0x5C];
@@ -11642,6 +12318,8 @@ static_assert(sizeof(Class_0x3C1Settings) == 0xB8, "Class_0x3C1Settings size");
 struct Class_0x3C3Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x3C3;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -11653,6 +12331,8 @@ static_assert(sizeof(Class_0x3C3Settings) == 0x24, "Class_0x3C3Settings size");
 struct Class_0x3C5Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3C5;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x3C5Settings) == 0x1C, "Class_0x3C5Settings size");
@@ -11661,6 +12341,8 @@ static_assert(sizeof(Class_0x3C5Settings) == 0x1C, "Class_0x3C5Settings size");
 struct Class_0x3C7Settings : Class_0x149Settings {
     static constexpr std::uint32_t kClassNumber = 0x3C7;
     using Parent = Class_0x149Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xB0 to 0x490.
     std::uint8_t unk[0x3E0];
@@ -11672,6 +12354,8 @@ static_assert(sizeof(Class_0x3C7Settings) == 0x490, "Class_0x3C7Settings size");
 struct DropShipBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3C8;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     std::uint8_t _pad_0x5C[0x44];
     /// A vector it works with.
@@ -11700,6 +12384,8 @@ static_assert(sizeof(DropShipBaseSettings) == 0x10C, "DropShipBaseSettings size"
 struct Class_0x3CASettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3CA;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -11711,6 +12397,8 @@ static_assert(sizeof(Class_0x3CASettings) == 0x20, "Class_0x3CASettings size");
 struct SwingCamSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CC;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(SwingCamSettings) == 0x50, "SwingCamSettings size");
@@ -11719,6 +12407,8 @@ static_assert(sizeof(SwingCamSettings) == 0x50, "SwingCamSettings size");
 struct ShotTargetHangSettings : ShotTargetBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CD;
     using Parent = ShotTargetBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(ShotTargetHangSettings) == 0x98, "ShotTargetHangSettings size");
@@ -11727,6 +12417,8 @@ static_assert(sizeof(ShotTargetHangSettings) == 0x98, "ShotTargetHangSettings si
 struct Class_0x3CFSettings : BridgeBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3CF;
     using Parent = BridgeBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     /// Not understood yet: bytes 0x74 to 0xA0.
     std::uint8_t unk[0x2C];
@@ -11738,6 +12430,8 @@ static_assert(sizeof(Class_0x3CFSettings) == 0xA0, "Class_0x3CFSettings size");
 struct FxControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3D0;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// The effect to play.
@@ -11921,6 +12615,8 @@ static_assert(sizeof(Class_0x3D8Settings) == 0x80, "Class_0x3D8Settings size");
 struct Class_0x3D9Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x3D9;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x68.
     std::uint8_t unk[0x18];
@@ -11932,6 +12628,8 @@ static_assert(sizeof(Class_0x3D9Settings) == 0x68, "Class_0x3D9Settings size");
 struct Class_0x3DBSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x3DB;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x3DBSettings) == 0x90, "Class_0x3DBSettings size");
@@ -11940,6 +12638,8 @@ static_assert(sizeof(Class_0x3DBSettings) == 0x90, "Class_0x3DBSettings size");
 struct Class_0x3DCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3DC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
@@ -11951,6 +12651,8 @@ static_assert(sizeof(Class_0x3DCSettings) == 0xF0, "Class_0x3DCSettings size");
 struct Class_0x3DDSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3DD;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0xD0.
     std::uint8_t unk[0xB4];
@@ -11962,6 +12664,8 @@ static_assert(sizeof(Class_0x3DDSettings) == 0xD0, "Class_0x3DDSettings size");
 struct Class_0x3DFSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x3DF;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -11983,6 +12687,8 @@ static_assert(sizeof(Class_0x3E0Settings) == 0xA0, "Class_0x3E0Settings size");
 struct Class_0x3E1Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E1;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
@@ -11994,6 +12700,8 @@ static_assert(sizeof(Class_0x3E1Settings) == 0x100, "Class_0x3E1Settings size");
 struct Class_0x3E2Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E2;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x3E2Settings) == 0x18, "Class_0x3E2Settings size");
@@ -12002,6 +12710,8 @@ static_assert(sizeof(Class_0x3E2Settings) == 0x18, "Class_0x3E2Settings size");
 struct Class_0x3E3Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3E3;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x48.
     std::uint8_t unk[0x2C];
@@ -12013,6 +12723,8 @@ static_assert(sizeof(Class_0x3E3Settings) == 0x48, "Class_0x3E3Settings size");
 struct Class_0x3E4Settings : Class_0x330Settings {
     static constexpr std::uint32_t kClassNumber = 0x3E4;
     using Parent = Class_0x330Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x3E4Settings) == 0x90, "Class_0x3E4Settings size");
@@ -12021,6 +12733,8 @@ static_assert(sizeof(Class_0x3E4Settings) == 0x90, "Class_0x3E4Settings size");
 struct Class_0x3E5Settings : Class_0x144Settings {
     static constexpr std::uint32_t kClassNumber = 0x3E5;
     using Parent = Class_0x144Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -12032,6 +12746,8 @@ static_assert(sizeof(Class_0x3E5Settings) == 0x20, "Class_0x3E5Settings size");
 struct Class_0x3E6Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E6;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x130.
     std::uint8_t unk[0xD4];
@@ -12043,6 +12759,8 @@ static_assert(sizeof(Class_0x3E6Settings) == 0x130, "Class_0x3E6Settings size");
 struct PhysicsObjectSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3E7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(PhysicsObjectSettings) == 0x5C, "PhysicsObjectSettings size");
@@ -12051,6 +12769,8 @@ static_assert(sizeof(PhysicsObjectSettings) == 0x5C, "PhysicsObjectSettings size
 struct Class_0x3EASettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x3EA;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x3EASettings) == 0x90, "Class_0x3EASettings size");
@@ -12059,6 +12779,8 @@ static_assert(sizeof(Class_0x3EASettings) == 0x90, "Class_0x3EASettings size");
 struct Class_0x3EBSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x3EB;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -12070,6 +12792,8 @@ static_assert(sizeof(Class_0x3EBSettings) == 0x2C, "Class_0x3EBSettings size");
 struct Class_0x3ECSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3EC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -12081,6 +12805,8 @@ static_assert(sizeof(Class_0x3ECSettings) == 0x60, "Class_0x3ECSettings size");
 struct PlatformMovingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x3ED;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x120[0x60];
     /// Offset 0x180, Volume "End volume".
@@ -12112,6 +12838,8 @@ static_assert(sizeof(PlatformMovingSettings) == 0x1A0, "PlatformMovingSettings s
 struct WeatherControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3EF;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x50];
     /// Offset 0x60, Area.
@@ -12124,6 +12852,8 @@ static_assert(sizeof(WeatherControllerSettings) == 0x64, "WeatherControllerSetti
 struct Class_0x3F2Settings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x3F2;
     using Parent = DoorSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x10C to 0x120.
     std::uint8_t unk[0x14];
@@ -12135,6 +12865,8 @@ static_assert(sizeof(Class_0x3F2Settings) == 0x120, "Class_0x3F2Settings size");
 struct Class_0x3F6Settings : Class_0x3B3Settings {
     static constexpr std::uint32_t kClassNumber = 0x3F6;
     using Parent = Class_0x3B3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x20 to 0x130.
     std::uint8_t unk[0x110];
@@ -12146,6 +12878,8 @@ static_assert(sizeof(Class_0x3F6Settings) == 0x130, "Class_0x3F6Settings size");
 struct Class_0x3F7Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x3F7;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x3F7Settings) == 0x1C, "Class_0x3F7Settings size");
@@ -12154,6 +12888,8 @@ static_assert(sizeof(Class_0x3F7Settings) == 0x1C, "Class_0x3F7Settings size");
 struct Class_0x3F8Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x3F8;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -12165,6 +12901,8 @@ static_assert(sizeof(Class_0x3F8Settings) == 0x70, "Class_0x3F8Settings size");
 struct Class_0x3F9Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x3F9;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
@@ -12187,6 +12925,8 @@ static_assert(sizeof(Class_0x3FASettings) == 0x18, "Class_0x3FASettings size");
 struct PlatformGrappleSlidingSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x400;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Path.
@@ -12199,6 +12939,8 @@ static_assert(sizeof(PlatformGrappleSlidingSettings) == 0x46C, "PlatformGrappleS
 struct Class_0x401Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x401;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -12210,6 +12952,8 @@ static_assert(sizeof(Class_0x401Settings) == 0x24, "Class_0x401Settings size");
 struct CamArgFixedFollowSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x402;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x50[0x14];
     /// The Moby the camera turns to follow.
@@ -12230,6 +12974,8 @@ static_assert(sizeof(CamArgFixedFollowSettings) == 0x74, "CamArgFixedFollowSetti
 struct Class_0x403Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x403;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -12241,6 +12987,8 @@ static_assert(sizeof(Class_0x403Settings) == 0x68, "Class_0x403Settings size");
 struct SimpleRotatedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x404;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Rotates the objects around axis:
     /// Offset 0x5C, Axis "Rotation Axis".
@@ -12281,6 +13029,8 @@ static_assert(sizeof(SimpleRotatedSettings) == 0x7C, "SimpleRotatedSettings size
 struct Class_0x406Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x406;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x406Settings) == 0x18, "Class_0x406Settings size");
@@ -12289,6 +13039,8 @@ static_assert(sizeof(Class_0x406Settings) == 0x18, "Class_0x406Settings size");
 struct Class_0x408Settings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x408;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xE8 to 0x110.
     std::uint8_t unk[0x28];
@@ -12300,6 +13052,8 @@ static_assert(sizeof(Class_0x408Settings) == 0x110, "Class_0x408Settings size");
 struct Class_0x40ASettings : Class_0x252Settings {
     static constexpr std::uint32_t kClassNumber = 0x40A;
     using Parent = Class_0x252Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x48 to 0x54.
     std::uint8_t unk[0xC];
@@ -12311,6 +13065,8 @@ static_assert(sizeof(Class_0x40ASettings) == 0x54, "Class_0x40ASettings size");
 struct Class_0x40BSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x40B;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -12322,6 +13078,8 @@ static_assert(sizeof(Class_0x40BSettings) == 0x40, "Class_0x40BSettings size");
 struct Class_0x40CSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x40C;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x30];
     /// A vector it works with.
@@ -12345,6 +13103,8 @@ static_assert(sizeof(Class_0x40DSettings) == 0x50, "Class_0x40DSettings size");
 struct Class_0x40ESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x40E;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -12356,6 +13116,8 @@ static_assert(sizeof(Class_0x40ESettings) == 0x40, "Class_0x40ESettings size");
 struct Class_0x410Settings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x410;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xD8.
     std::uint8_t unk[0x7C];
@@ -12367,6 +13129,8 @@ static_assert(sizeof(Class_0x410Settings) == 0xD8, "Class_0x410Settings size");
 struct Class_0x411Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x411;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x140.
     std::uint8_t unk[0x130];
@@ -12378,6 +13142,8 @@ static_assert(sizeof(Class_0x411Settings) == 0x140, "Class_0x411Settings size");
 struct Class_0x412Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x412;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x120[0x80];
     /// A vector it works with.
@@ -12400,6 +13166,8 @@ static_assert(sizeof(Class_0x412Settings) == 0x200, "Class_0x412Settings size");
 struct Class_0x413Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x413;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -12541,6 +13309,8 @@ static_assert(sizeof(Class_0x423Settings) == 0x4, "Class_0x423Settings size");
 struct BoltCrankBaseSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x425;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 65;
 
     std::uint8_t _pad_0x5C[0x324];
     /// Used by the script function crank_reset.
@@ -12594,6 +13364,8 @@ static_assert(sizeof(BoltCrankBaseSettings) == 0x3CC, "BoltCrankBaseSettings siz
 struct Class_0x426Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x426;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x184];
     /// A vector it works with.
@@ -12612,6 +13384,8 @@ static_assert(sizeof(Class_0x426Settings) == 0x20C, "Class_0x426Settings size");
 struct Class_0x427Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x427;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -12623,6 +13397,8 @@ static_assert(sizeof(Class_0x427Settings) == 0x50, "Class_0x427Settings size");
 struct Class_0x428Settings : Class_0x257Settings {
     static constexpr std::uint32_t kClassNumber = 0x428;
     using Parent = Class_0x257Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
     /// Not understood yet: bytes 0x8 to 0x60.
     std::uint8_t unk[0x58];
@@ -12634,6 +13410,8 @@ static_assert(sizeof(Class_0x428Settings) == 0x60, "Class_0x428Settings size");
 struct Class_0x429Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x429;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x40.
     std::uint8_t unk[0x28];
@@ -12645,6 +13423,8 @@ static_assert(sizeof(Class_0x429Settings) == 0x40, "Class_0x429Settings size");
 struct Class_0x42CSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x42C;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x34.
     std::uint8_t unk[0x18];
@@ -12655,6 +13435,8 @@ static_assert(sizeof(Class_0x42CSettings) == 0x34, "Class_0x42CSettings size");
 /// Class 0x42D, skeleton (decls/types.yaml, status unknown): no .fields entry; size 0x370 and parent from the class table, no parent.
 struct Class_0x42DSettings {
     static constexpr std::uint32_t kClassNumber = 0x42D;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x0 to 0x370.
     std::uint8_t unk[0x370];
@@ -12666,6 +13448,8 @@ static_assert(sizeof(Class_0x42DSettings) == 0x370, "Class_0x42DSettings size");
 struct Class_0x42FSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x42F;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -12677,6 +13461,8 @@ static_assert(sizeof(Class_0x42FSettings) == 0x30, "Class_0x42FSettings size");
 struct Class_0x430Settings : Class_0xDCSettings {
     static constexpr std::uint32_t kClassNumber = 0x430;
     using Parent = Class_0xDCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 3;
 
     /// Not understood yet: bytes 0x8 to 0x28.
     std::uint8_t unk[0x20];
@@ -12688,6 +13474,8 @@ static_assert(sizeof(Class_0x430Settings) == 0x28, "Class_0x430Settings size");
 struct Class_0x431Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x431;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -12699,6 +13487,8 @@ static_assert(sizeof(Class_0x431Settings) == 0x70, "Class_0x431Settings size");
 struct Class_0x433Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x433;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -12710,6 +13500,8 @@ static_assert(sizeof(Class_0x433Settings) == 0x20, "Class_0x433Settings size");
 struct Class_0x435Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x435;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x18];
     /// Counts down to zero.
@@ -12723,6 +13515,8 @@ static_assert(sizeof(Class_0x435Settings) == 0x2C, "Class_0x435Settings size");
 struct Class_0x436Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x436;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -12734,6 +13528,8 @@ static_assert(sizeof(Class_0x436Settings) == 0x40, "Class_0x436Settings size");
 struct Class_0x437Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x437;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
@@ -12752,6 +13548,8 @@ static_assert(sizeof(Class_0x437Settings) == 0x8C, "Class_0x437Settings size");
 struct Class_0x438Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x438;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -12763,6 +13561,8 @@ static_assert(sizeof(Class_0x438Settings) == 0x40, "Class_0x438Settings size");
 struct Class_0x439Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x439;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x130.
     std::uint8_t unk[0xD4];
@@ -12774,6 +13574,8 @@ static_assert(sizeof(Class_0x439Settings) == 0x130, "Class_0x439Settings size");
 struct BreakableBoltCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x43B;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(BreakableBoltCrateSettings) == 0x580, "BreakableBoltCrateSettings size");
@@ -12782,6 +13584,8 @@ static_assert(sizeof(BreakableBoltCrateSettings) == 0x580, "BreakableBoltCrateSe
 struct Class_0x43CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x43C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
@@ -12803,6 +13607,8 @@ static_assert(sizeof(Class_0x43DSettings) == 0x8, "Class_0x43DSettings size");
 struct Class_0x43ESettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x43E;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x60.
     std::uint8_t unk[0x50];
@@ -12834,6 +13640,8 @@ static_assert(sizeof(Class_0x440Settings) == 0x18, "Class_0x440Settings size");
 struct Class_0x441Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x441;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -12845,6 +13653,8 @@ static_assert(sizeof(Class_0x441Settings) == 0x60, "Class_0x441Settings size");
 struct Class_0x443Settings : Class_0x2DASettings {
     static constexpr std::uint32_t kClassNumber = 0x443;
     using Parent = Class_0x2DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
 };
 static_assert(sizeof(Class_0x443Settings) == 0xD0, "Class_0x443Settings size");
@@ -12863,6 +13673,8 @@ static_assert(sizeof(Class_0x444Settings) == 0x30, "Class_0x444Settings size");
 struct Class_0x445Settings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x445;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
     /// Not understood yet: bytes 0xD2C to 0xD30.
     std::uint8_t unk[0x4];
@@ -12894,6 +13706,8 @@ static_assert(sizeof(Class_0x447Settings) == 0x1C, "Class_0x447Settings size");
 struct Class_0x448Settings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x448;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x238[0xD8];
     /// Counts down to zero.
@@ -12907,6 +13721,8 @@ static_assert(sizeof(Class_0x448Settings) == 0x314, "Class_0x448Settings size");
 struct Class_0x44ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x44A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -12918,6 +13734,8 @@ static_assert(sizeof(Class_0x44ASettings) == 0x60, "Class_0x44ASettings size");
 struct Class_0x44BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x44B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
@@ -12929,6 +13747,8 @@ static_assert(sizeof(Class_0x44BSettings) == 0x88, "Class_0x44BSettings size");
 struct Class_0x44CSettings : Class_0x44BSettings {
     static constexpr std::uint32_t kClassNumber = 0x44C;
     using Parent = Class_0x44BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     std::uint8_t _pad_0x88[0x8];
     /// A vector it works with.
@@ -12942,6 +13762,8 @@ static_assert(sizeof(Class_0x44CSettings) == 0xA0, "Class_0x44CSettings size");
 struct Class_0x44DSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x44D;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x44DSettings) == 0x1C, "Class_0x44DSettings size");
@@ -12950,6 +13772,8 @@ static_assert(sizeof(Class_0x44DSettings) == 0x1C, "Class_0x44DSettings size");
 struct Class_0x450Settings : Class_0x24ESettings {
     static constexpr std::uint32_t kClassNumber = 0x450;
     using Parent = Class_0x24ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x3C.
     std::uint8_t unk[0x24];
@@ -12961,6 +13785,8 @@ static_assert(sizeof(Class_0x450Settings) == 0x3C, "Class_0x450Settings size");
 struct Class_0x451Settings : Class_0x1Settings {
     static constexpr std::uint32_t kClassNumber = 0x451;
     using Parent = Class_0x1Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0xC0.
     std::uint8_t unk[0xA8];
@@ -12972,6 +13798,8 @@ static_assert(sizeof(Class_0x451Settings) == 0xC0, "Class_0x451Settings size");
 struct Class_0x452Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x452;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x452Settings) == 0x1C, "Class_0x452Settings size");
@@ -12980,6 +13808,8 @@ static_assert(sizeof(Class_0x452Settings) == 0x1C, "Class_0x452Settings size");
 struct Class_0x453Settings : Class_0x24ESettings {
     static constexpr std::uint32_t kClassNumber = 0x453;
     using Parent = Class_0x24ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x34.
     std::uint8_t unk[0x1C];
@@ -12991,6 +13821,8 @@ static_assert(sizeof(Class_0x453Settings) == 0x34, "Class_0x453Settings size");
 struct Class_0x454Settings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x454;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
@@ -13002,6 +13834,8 @@ static_assert(sizeof(Class_0x454Settings) == 0x480, "Class_0x454Settings size");
 struct Class_0x459Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x459;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xC8.
     std::uint8_t unk[0x6C];
@@ -13013,6 +13847,8 @@ static_assert(sizeof(Class_0x459Settings) == 0xC8, "Class_0x459Settings size");
 struct Class_0x45ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x45A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
@@ -13024,6 +13860,8 @@ static_assert(sizeof(Class_0x45ASettings) == 0x88, "Class_0x45ASettings size");
 struct Class_0x45BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x45B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -13035,6 +13873,8 @@ static_assert(sizeof(Class_0x45BSettings) == 0x60, "Class_0x45BSettings size");
 struct Class_0x45CSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x45C;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x20.
     std::uint8_t unk[0x8];
@@ -13046,6 +13886,8 @@ static_assert(sizeof(Class_0x45CSettings) == 0x20, "Class_0x45CSettings size");
 struct Class_0x45DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x45D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -13057,6 +13899,8 @@ static_assert(sizeof(Class_0x45DSettings) == 0x68, "Class_0x45DSettings size");
 struct Class_0x45FSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x45F;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x80.
     std::uint8_t unk[0x64];
@@ -13068,6 +13912,8 @@ static_assert(sizeof(Class_0x45FSettings) == 0x80, "Class_0x45FSettings size");
 struct Class_0x460Settings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x460;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xC8.
     std::uint8_t unk[0x6C];
@@ -13079,6 +13925,8 @@ static_assert(sizeof(Class_0x460Settings) == 0xC8, "Class_0x460Settings size");
 struct Class_0x461Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x461;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -13090,6 +13938,8 @@ static_assert(sizeof(Class_0x461Settings) == 0x30, "Class_0x461Settings size");
 struct Class_0x462Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x462;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x414];
     /// A vector it works with.
@@ -13107,6 +13957,8 @@ static_assert(sizeof(Class_0x462Settings) == 0x490, "Class_0x462Settings size");
 struct Class_0x463Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x463;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x463Settings) == 0x1C, "Class_0x463Settings size");
@@ -13115,6 +13967,8 @@ static_assert(sizeof(Class_0x463Settings) == 0x1C, "Class_0x463Settings size");
 struct Class_0x464Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x464;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x1B0.
     std::uint8_t unk[0x90];
@@ -13126,6 +13980,8 @@ static_assert(sizeof(Class_0x464Settings) == 0x1B0, "Class_0x464Settings size");
 struct Class_0x465Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x465;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -13137,6 +13993,8 @@ static_assert(sizeof(Class_0x465Settings) == 0x60, "Class_0x465Settings size");
 struct Class_0x466Settings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x466;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x470.
     std::uint8_t unk[0x414];
@@ -13148,6 +14006,8 @@ static_assert(sizeof(Class_0x466Settings) == 0x470, "Class_0x466Settings size");
 struct Class_0x46ASettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x46A;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -13159,6 +14019,8 @@ static_assert(sizeof(Class_0x46ASettings) == 0x100, "Class_0x46ASettings size");
 struct BreakableHealthCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x46B;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(BreakableHealthCrateSettings) == 0x580, "BreakableHealthCrateSettings size");
@@ -13177,6 +14039,8 @@ static_assert(sizeof(Class_0x46CSettings) == 0x18, "Class_0x46CSettings size");
 struct Class_0x46DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x46D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -13188,6 +14052,8 @@ static_assert(sizeof(Class_0x46DSettings) == 0x68, "Class_0x46DSettings size");
 struct Class_0x46ESettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x46E;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -13199,6 +14065,8 @@ static_assert(sizeof(Class_0x46ESettings) == 0x60, "Class_0x46ESettings size");
 struct Class_0x46FSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x46F;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x90 to 0xC0.
     std::uint8_t unk[0x30];
@@ -13210,6 +14078,8 @@ static_assert(sizeof(Class_0x46FSettings) == 0xC0, "Class_0x46FSettings size");
 struct PlatformGrappleSpringSettings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x470;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x42C];
     /// Offset 0x488, float "Launch strength".
@@ -13222,6 +14092,8 @@ static_assert(sizeof(PlatformGrappleSpringSettings) == 0x48C, "PlatformGrappleSp
 struct Class_0x471Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x471;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x38.
     std::uint8_t unk[0x28];
@@ -13233,6 +14105,8 @@ static_assert(sizeof(Class_0x471Settings) == 0x38, "Class_0x471Settings size");
 struct VerticalFogControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x472;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// The box the fog fills, thickest at its bottom.
@@ -13266,6 +14140,8 @@ static_assert(sizeof(VerticalFogControllerSettings) == 0x24, "VerticalFogControl
 struct RotaterConstantSettings : RotaterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x474;
     using Parent = RotaterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(RotaterConstantSettings) == 0x5C, "RotaterConstantSettings size");
@@ -13274,6 +14150,8 @@ static_assert(sizeof(RotaterConstantSettings) == 0x5C, "RotaterConstantSettings 
 struct Class_0x475Settings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x475;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x490.
     std::uint8_t unk[0x434];
@@ -13285,6 +14163,8 @@ static_assert(sizeof(Class_0x475Settings) == 0x490, "Class_0x475Settings size");
 struct Class_0x476Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x476;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -13296,6 +14176,8 @@ static_assert(sizeof(Class_0x476Settings) == 0x2C, "Class_0x476Settings size");
 struct Class_0x477Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x477;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x94];
     /// A vector it works with.
@@ -13309,6 +14191,8 @@ static_assert(sizeof(Class_0x477Settings) == 0x100, "Class_0x477Settings size");
 struct Class_0x478Settings : Class_0x30ESettings {
     static constexpr std::uint32_t kClassNumber = 0x478;
     using Parent = Class_0x30ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x40 to 0x50.
     std::uint8_t unk[0x10];
@@ -13320,6 +14204,8 @@ static_assert(sizeof(Class_0x478Settings) == 0x50, "Class_0x478Settings size");
 struct Class_0x479Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x479;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x479Settings) == 0x1C, "Class_0x479Settings size");
@@ -13328,6 +14214,8 @@ static_assert(sizeof(Class_0x479Settings) == 0x1C, "Class_0x479Settings size");
 struct Class_0x47BSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x47B;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -13339,6 +14227,8 @@ static_assert(sizeof(Class_0x47BSettings) == 0x20, "Class_0x47BSettings size");
 struct Class_0x47CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x47C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
@@ -13350,6 +14240,8 @@ static_assert(sizeof(Class_0x47CSettings) == 0xC0, "Class_0x47CSettings size");
 struct Class_0x47DSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x47D;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -13361,6 +14253,8 @@ static_assert(sizeof(Class_0x47DSettings) == 0x30, "Class_0x47DSettings size");
 struct Class_0x47ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x47E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -13372,6 +14266,8 @@ static_assert(sizeof(Class_0x47ESettings) == 0x60, "Class_0x47ESettings size");
 struct Class_0x480Settings : Class_0x464Settings {
     static constexpr std::uint32_t kClassNumber = 0x480;
     using Parent = Class_0x464Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
 };
 static_assert(sizeof(Class_0x480Settings) == 0x1B0, "Class_0x480Settings size");
@@ -13380,6 +14276,8 @@ static_assert(sizeof(Class_0x480Settings) == 0x1B0, "Class_0x480Settings size");
 struct Class_0x481Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x481;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -13391,6 +14289,8 @@ static_assert(sizeof(Class_0x481Settings) == 0x60, "Class_0x481Settings size");
 struct Class_0x483Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x483;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x68.
     std::uint8_t unk[0x18];
@@ -13402,6 +14302,8 @@ static_assert(sizeof(Class_0x483Settings) == 0x68, "Class_0x483Settings size");
 struct Class_0x484Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x484;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -13413,6 +14315,8 @@ static_assert(sizeof(Class_0x484Settings) == 0x70, "Class_0x484Settings size");
 struct Class_0x487Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x487;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x68.
     std::uint8_t unk[0x18];
@@ -13424,6 +14328,8 @@ static_assert(sizeof(Class_0x487Settings) == 0x68, "Class_0x487Settings size");
 struct Class_0x488Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x488;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x488Settings) == 0xB0, "Class_0x488Settings size");
@@ -13442,6 +14348,8 @@ static_assert(sizeof(Class_0x48ASettings) == 0x70, "Class_0x48ASettings size");
 struct Class_0x48CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x48C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
@@ -13464,6 +14372,8 @@ static_assert(sizeof(Class_0x48DSettings) == 0x8, "Class_0x48DSettings size");
 struct Class_0x48ESettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x48E;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x48ESettings) == 0x1C, "Class_0x48ESettings size");
@@ -13472,6 +14382,8 @@ static_assert(sizeof(Class_0x48ESettings) == 0x1C, "Class_0x48ESettings size");
 struct Class_0x48FSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x48F;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -13483,6 +14395,8 @@ static_assert(sizeof(Class_0x48FSettings) == 0x30, "Class_0x48FSettings size");
 struct Class_0x490Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x490;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
@@ -13500,6 +14414,8 @@ static_assert(sizeof(Class_0x490Settings) == 0xBC, "Class_0x490Settings size");
 struct Class_0x491Settings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x491;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x491Settings) == 0x90, "Class_0x491Settings size");
@@ -13508,6 +14424,8 @@ static_assert(sizeof(Class_0x491Settings) == 0x90, "Class_0x491Settings size");
 struct Class_0x492Settings : PlatformGrappleBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x492;
     using Parent = PlatformGrappleBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
@@ -13519,6 +14437,8 @@ static_assert(sizeof(Class_0x492Settings) == 0x480, "Class_0x492Settings size");
 struct Class_0x493Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x493;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x50];
     /// Counts down to zero.
@@ -13536,6 +14456,8 @@ static_assert(sizeof(Class_0x493Settings) == 0x68, "Class_0x493Settings size");
 struct Class_0x494Settings : SpawnerBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x494;
     using Parent = SpawnerBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x8C to 0xA0.
     std::uint8_t unk[0x14];
@@ -13547,6 +14469,8 @@ static_assert(sizeof(Class_0x494Settings) == 0xA0, "Class_0x494Settings size");
 struct Class_0x497Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x497;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x270.
     std::uint8_t unk[0x150];
@@ -13558,6 +14482,8 @@ static_assert(sizeof(Class_0x497Settings) == 0x270, "Class_0x497Settings size");
 struct Class_0x498Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x498;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x74];
     /// A vector it works with.
@@ -13883,6 +14809,8 @@ static_assert(sizeof(Class_0x4BBSettings) == 0xC, "Class_0x4BBSettings size");
 struct SpaceMoonSettings : ClueGravitySettings {
     static constexpr std::uint32_t kClassNumber = 0x4BC;
     using Parent = ClueGravitySettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     struct Component_0x28 {
         std::uint8_t _pad_0x0[0x58];
@@ -14001,6 +14929,8 @@ static_assert(sizeof(Class_0x4BDSettings) == 0x4, "Class_0x4BDSettings size");
 struct SpinnerBotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4BF;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(SpinnerBotSettings) == 0x920, "SpinnerBotSettings size");
@@ -14019,6 +14949,8 @@ static_assert(sizeof(Class_0x4C0Settings) == 0x14, "Class_0x4C0Settings size");
 struct SpacePlanetSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4C2;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     struct Component_0x30 {
         std::uint8_t _pad_0x0[0x58];
@@ -14113,6 +15045,8 @@ static_assert(sizeof(SpacePlanetSettings) == 0xF8, "SpacePlanetSettings size");
 struct SpaceNPCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4C4;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     struct Component_0x70 {
         std::uint8_t _pad_0x0[0x58];
@@ -14195,6 +15129,8 @@ static_assert(sizeof(Class_0x4C6Settings) == 0x30, "Class_0x4C6Settings size");
 struct AzimuthSettings : Class_0x141Settings {
     static constexpr std::uint32_t kClassNumber = 0x4C7;
     using Parent = Class_0x141Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 94;
 
     std::uint8_t _pad_0x114C[0x2E0];
     /// Used by the script function azimuth_set_chase_distance.
@@ -14293,6 +15229,8 @@ static_assert(sizeof(Class_0x4CDSettings) == 0x10, "Class_0x4CDSettings size");
 struct Class_0x4CESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4CE;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -14304,6 +15242,8 @@ static_assert(sizeof(Class_0x4CESettings) == 0x60, "Class_0x4CESettings size");
 struct Class_0x4CFSettings : Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x4CF;
     using Parent = Class_0x1A3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x4 to 0x14.
     std::uint8_t unk[0x10];
@@ -14325,6 +15265,8 @@ static_assert(sizeof(Class_0x4D0Settings) == 0x90, "Class_0x4D0Settings size");
 struct Class_0x4D1Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D1;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
@@ -14346,6 +15288,8 @@ static_assert(sizeof(Class_0x4D2Settings) == 0x8, "Class_0x4D2Settings size");
 struct NavClueNavPointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D3;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(NavClueNavPointSettings) == 0x14, "NavClueNavPointSettings size");
@@ -14354,6 +15298,8 @@ static_assert(sizeof(NavClueNavPointSettings) == 0x14, "NavClueNavPointSettings 
 struct NavClueNavNetworkSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D4;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, Scent.
     Luna::Handle<Luna::Ref::Scent> unk_0x14;
@@ -14378,6 +15324,8 @@ static_assert(sizeof(Class_0x4D5Settings) == 0x14, "Class_0x4D5Settings size");
 struct ClueSuperSoakerFillupSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D6;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x4];
     /// Seems to be used to define specific areas (very specific) as omnisoaker fillers
@@ -14391,6 +15339,8 @@ static_assert(sizeof(ClueSuperSoakerFillupSettings) == 0x1C, "ClueSuperSoakerFil
 struct Class_0x4D7Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D7;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x4D7Settings) == 0x14, "Class_0x4D7Settings size");
@@ -14399,6 +15349,8 @@ static_assert(sizeof(Class_0x4D7Settings) == 0x14, "Class_0x4D7Settings size");
 struct Class_0x4D8Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D8;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x4D8Settings) == 0x14, "Class_0x4D8Settings size");
@@ -14407,6 +15359,8 @@ static_assert(sizeof(Class_0x4D8Settings) == 0x14, "Class_0x4D8Settings size");
 struct ClueFirePointSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4D9;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueFirePointSettings) == 0x14, "ClueFirePointSettings size");
@@ -14425,6 +15379,8 @@ static_assert(sizeof(Class_0x4DASettings) == 0x40, "Class_0x4DASettings size");
 struct Class_0x4DBSettings : Class_0x274Settings {
     static constexpr std::uint32_t kClassNumber = 0x4DB;
     using Parent = Class_0x274Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x170[0x84];
     /// A scale it moves or sizes something by.
@@ -14443,6 +15399,8 @@ static_assert(sizeof(Class_0x4DBSettings) == 0x234, "Class_0x4DBSettings size");
 struct Class_0x4DDSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x4DD;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -14454,6 +15412,8 @@ static_assert(sizeof(Class_0x4DDSettings) == 0x50, "Class_0x4DDSettings size");
 struct Class_0x4DESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x4DE;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x38.
     std::uint8_t unk[0x1C];
@@ -14465,6 +15425,8 @@ static_assert(sizeof(Class_0x4DESettings) == 0x38, "Class_0x4DESettings size");
 struct Class_0x4DFSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x4DF;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -14476,6 +15438,8 @@ static_assert(sizeof(Class_0x4DFSettings) == 0x40, "Class_0x4DFSettings size");
 struct Class_0x521Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x521;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0x9C[0x24];
     /// Counts down to zero.
@@ -14489,6 +15453,8 @@ static_assert(sizeof(Class_0x521Settings) == 0xC4, "Class_0x521Settings size");
 struct Class_0x522Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x522;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0x130.
     std::uint8_t unk[0x6C];
@@ -14500,6 +15466,8 @@ static_assert(sizeof(Class_0x522Settings) == 0x130, "Class_0x522Settings size");
 struct Class_0x4E0Settings : Class_0x522Settings {
     static constexpr std::uint32_t kClassNumber = 0x4E0;
     using Parent = Class_0x522Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0x130[0x70];
     /// Counts down to zero.
@@ -14513,6 +15481,8 @@ static_assert(sizeof(Class_0x4E0Settings) == 0x1A4, "Class_0x4E0Settings size");
 struct AgorianWarriorSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x4E1;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x3D4];
     /// Used by the script function agorian_set_rush_dists.
@@ -14669,6 +15639,8 @@ static_assert(sizeof(Class_0x4EESettings) == 0xE0, "Class_0x4EESettings size");
 struct Class_0x4EFSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x4EF;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
@@ -14697,6 +15669,8 @@ static_assert(sizeof(Class_0x4EFSettings) == 0x16C, "Class_0x4EFSettings size");
 struct Class_0x4F0Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x4F0;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x4F0Settings) == 0x1C, "Class_0x4F0Settings size");
@@ -14735,6 +15709,8 @@ static_assert(sizeof(Class_0x4FFSettings) == 0x90, "Class_0x4FFSettings size");
 struct Class_0x508Settings : Class_0x2E8Settings {
     static constexpr std::uint32_t kClassNumber = 0x508;
     using Parent = Class_0x2E8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
 };
 static_assert(sizeof(Class_0x508Settings) == 0x74, "Class_0x508Settings size");
@@ -14864,6 +15840,8 @@ static_assert(sizeof(Class_0x515Settings) == 0x40, "Class_0x515Settings size");
 struct Class_0x517Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x517;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -14915,6 +15893,8 @@ static_assert(sizeof(Class_0x51BSettings) == 0xF5390, "Class_0x51BSettings size"
 struct Class_0x51CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x51C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x1F4];
     /// A vector it works with.
@@ -14928,6 +15908,8 @@ static_assert(sizeof(Class_0x51CSettings) == 0x260, "Class_0x51CSettings size");
 struct KbGreatClockTimeRecordPadSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x51E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x30];
     /// Used by the script function clone_pad_delete_all.
@@ -14988,6 +15970,8 @@ static_assert(sizeof(KbGreatClockTimeRecordPadSettings) == 0x100, "KbGreatClockT
 struct Class_0x51FSettings : Class_0x274Settings {
     static constexpr std::uint32_t kClassNumber = 0x51F;
     using Parent = Class_0x274Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 77;
 
 };
 static_assert(sizeof(Class_0x51FSettings) == 0x170, "Class_0x51FSettings size");
@@ -14996,6 +15980,8 @@ static_assert(sizeof(Class_0x51FSettings) == 0x170, "Class_0x51FSettings size");
 struct Class_0x520Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x520;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x13D0.
     std::uint8_t unk[0x13B4];
@@ -15007,6 +15993,8 @@ static_assert(sizeof(Class_0x520Settings) == 0x13D0, "Class_0x520Settings size")
 struct Class_0x523Settings : Class_0x522Settings {
     static constexpr std::uint32_t kClassNumber = 0x523;
     using Parent = Class_0x522Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
 };
 static_assert(sizeof(Class_0x523Settings) == 0x130, "Class_0x523Settings size");
@@ -15015,6 +16003,8 @@ static_assert(sizeof(Class_0x523Settings) == 0x130, "Class_0x523Settings size");
 struct Class_0x524Settings : Class_0x522Settings {
     static constexpr std::uint32_t kClassNumber = 0x524;
     using Parent = Class_0x522Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
 };
 static_assert(sizeof(Class_0x524Settings) == 0x130, "Class_0x524Settings size");
@@ -15023,6 +16013,8 @@ static_assert(sizeof(Class_0x524Settings) == 0x130, "Class_0x524Settings size");
 struct Class_0x525Settings : Class_0x522Settings {
     static constexpr std::uint32_t kClassNumber = 0x525;
     using Parent = Class_0x522Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
 };
 static_assert(sizeof(Class_0x525Settings) == 0x130, "Class_0x525Settings size");
@@ -15031,6 +16023,8 @@ static_assert(sizeof(Class_0x525Settings) == 0x130, "Class_0x525Settings size");
 struct Class_0x526Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x526;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -15052,6 +16046,8 @@ static_assert(sizeof(Class_0x527Settings) == 0x110, "Class_0x527Settings size");
 struct Class_0x528Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x528;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
     /// Not understood yet: bytes 0x18 to 0x24.
     std::uint8_t unk[0xC];
@@ -15063,6 +16059,8 @@ static_assert(sizeof(Class_0x528Settings) == 0x24, "Class_0x528Settings size");
 struct Class_0x529Settings : Class_0x528Settings {
     static constexpr std::uint32_t kClassNumber = 0x529;
     using Parent = Class_0x528Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x529Settings) == 0x24, "Class_0x529Settings size");
@@ -15101,6 +16099,8 @@ static_assert(sizeof(Class_0x52DSettings) == 0x20, "Class_0x52DSettings size");
 struct Class_0x52FSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x52F;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -15112,6 +16112,8 @@ static_assert(sizeof(Class_0x52FSettings) == 0x1C, "Class_0x52FSettings size");
 struct Class_0x530Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x530;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -15123,6 +16125,8 @@ static_assert(sizeof(Class_0x530Settings) == 0x1C, "Class_0x530Settings size");
 struct Class_0x531Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x531;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -15134,6 +16138,8 @@ static_assert(sizeof(Class_0x531Settings) == 0x1C, "Class_0x531Settings size");
 struct Class_0x532Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x532;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x110.
     std::uint8_t unk[0xF8];
@@ -15155,6 +16161,8 @@ static_assert(sizeof(Class_0x533Settings) == 0x38, "Class_0x533Settings size");
 struct Class_0x534Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x534;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x98.
     std::uint8_t unk[0x3C];
@@ -15166,6 +16174,8 @@ static_assert(sizeof(Class_0x534Settings) == 0x98, "Class_0x534Settings size");
 struct Class_0x535Settings : Class_0x534Settings {
     static constexpr std::uint32_t kClassNumber = 0x535;
     using Parent = Class_0x534Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(Class_0x535Settings) == 0x98, "Class_0x535Settings size");
@@ -15174,6 +16184,8 @@ static_assert(sizeof(Class_0x535Settings) == 0x98, "Class_0x535Settings size");
 struct Class_0x537Settings : Class_0x534Settings {
     static constexpr std::uint32_t kClassNumber = 0x537;
     using Parent = Class_0x534Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x98 to 0x400.
     std::uint8_t unk[0x368];
@@ -15185,6 +16197,8 @@ static_assert(sizeof(Class_0x537Settings) == 0x400, "Class_0x537Settings size");
 struct Class_0x539Settings : Class_0x534Settings {
     static constexpr std::uint32_t kClassNumber = 0x539;
     using Parent = Class_0x534Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(Class_0x539Settings) == 0x98, "Class_0x539Settings size");
@@ -15204,6 +16218,8 @@ static_assert(sizeof(Class_0x53ASettings) == 0x30, "Class_0x53ASettings size");
 struct Class_0x53BSettings : Class_0x537Settings {
     static constexpr std::uint32_t kClassNumber = 0x53B;
     using Parent = Class_0x537Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x400 to 0x450.
     std::uint8_t unk[0x50];
@@ -15215,6 +16231,8 @@ static_assert(sizeof(Class_0x53BSettings) == 0x450, "Class_0x53BSettings size");
 struct Class_0x53CSettings : Class_0x537Settings {
     static constexpr std::uint32_t kClassNumber = 0x53C;
     using Parent = Class_0x537Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x400 to 0x410.
     std::uint8_t unk[0x10];
@@ -15226,6 +16244,8 @@ static_assert(sizeof(Class_0x53CSettings) == 0x410, "Class_0x53CSettings size");
 struct Class_0x53DSettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x53D;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x28.
     std::uint8_t unk[0x10];
@@ -15237,6 +16257,8 @@ static_assert(sizeof(Class_0x53DSettings) == 0x28, "Class_0x53DSettings size");
 struct Class_0x53ESettings : Class_0x528Settings {
     static constexpr std::uint32_t kClassNumber = 0x53E;
     using Parent = Class_0x528Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
     /// Not understood yet: bytes 0x24 to 0x34.
     std::uint8_t unk[0x10];
@@ -15258,6 +16280,8 @@ static_assert(sizeof(Class_0x53FSettings) == 0x10, "Class_0x53FSettings size");
 struct Class_0x543Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x543;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -15269,6 +16293,8 @@ static_assert(sizeof(Class_0x543Settings) == 0x60, "Class_0x543Settings size");
 struct BurningTorchSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x544;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(BurningTorchSettings) == 0x5C, "BurningTorchSettings size");
@@ -15277,6 +16303,8 @@ static_assert(sizeof(BurningTorchSettings) == 0x5C, "BurningTorchSettings size")
 struct ConveyorBeltSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x545;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(ConveyorBeltSettings) == 0x5C, "ConveyorBeltSettings size");
@@ -15316,6 +16344,8 @@ static_assert(sizeof(Class_0x549Settings) == 0x30, "Class_0x549Settings size");
 struct DoorAnimatedSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x54A;
     using Parent = DoorSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(DoorAnimatedSettings) == 0x10C, "DoorAnimatedSettings size");
@@ -15324,6 +16354,8 @@ static_assert(sizeof(DoorAnimatedSettings) == 0x10C, "DoorAnimatedSettings size"
 struct Class_0x54BSettings : Class_0x4C8Settings {
     static constexpr std::uint32_t kClassNumber = 0x54B;
     using Parent = Class_0x4C8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0xA0 to 0x100.
     std::uint8_t unk[0x60];
@@ -15335,6 +16367,8 @@ static_assert(sizeof(Class_0x54BSettings) == 0x100, "Class_0x54BSettings size");
 struct Class_0x54CSettings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x54C;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xB0.
     std::uint8_t unk[0x40];
@@ -15346,6 +16380,8 @@ static_assert(sizeof(Class_0x54CSettings) == 0xB0, "Class_0x54CSettings size");
 struct PlatformRotatingSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54D;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Offset 0x120, bool32 "Unk".
     std::uint32_t unk;
@@ -15370,6 +16406,8 @@ static_assert(sizeof(PlatformRotatingSettings) == 0x128, "PlatformRotatingSettin
 struct BatteryBotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54E;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x20];
     /// Offset 0x940, ref.
@@ -15390,6 +16428,8 @@ static_assert(sizeof(BatteryBotSettings) == 0xC88, "BatteryBotSettings size");
 struct Class_0x54FSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x54F;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x4];
     /// A vector it works with.
@@ -15408,6 +16448,8 @@ static_assert(sizeof(Class_0x54FSettings) == 0x188, "Class_0x54FSettings size");
 struct Class_0x550Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x550;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -15421,6 +16463,8 @@ static_assert(sizeof(Class_0x550Settings) == 0xD0, "Class_0x550Settings size");
 struct Class_0x551Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x551;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// Not understood yet: bytes 0x920 to 0xC00.
     std::uint8_t unk[0x2E0];
@@ -15432,6 +16476,8 @@ static_assert(sizeof(Class_0x551Settings) == 0xC00, "Class_0x551Settings size");
 struct Class_0x552Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x552;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x120[0x1C];
     /// Counts down to zero.
@@ -15445,6 +16491,8 @@ static_assert(sizeof(Class_0x552Settings) == 0x140, "Class_0x552Settings size");
 struct PlatformProceduralSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x553;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Offset 0x120, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x120;
@@ -15471,6 +16519,8 @@ static_assert(sizeof(Class_0x554Settings) == 0x10, "Class_0x554Settings size");
 struct Class_0x555Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x555;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x555Settings) == 0x1C, "Class_0x555Settings size");
@@ -15479,6 +16529,8 @@ static_assert(sizeof(Class_0x555Settings) == 0x1C, "Class_0x555Settings size");
 struct SpaceDriftingObjectBaseSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x67D;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
     std::uint8_t _pad_0x4B0[0x20];
     /// A vector it works with.
@@ -15507,6 +16559,8 @@ static_assert(sizeof(SpaceDriftingObjectBaseSettings) == 0x510, "SpaceDriftingOb
 struct SpaceAsteroidSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x556;
     using Parent = SpaceDriftingObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
     std::uint8_t _pad_0x510[0x18];
     /// A radioactive asteroid: it damages the ship nearby.
@@ -15531,6 +16585,8 @@ static_assert(sizeof(Class_0x559Settings) == 0xB0, "Class_0x559Settings size");
 struct Class_0x55ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -15542,6 +16598,8 @@ static_assert(sizeof(Class_0x55ASettings) == 0x70, "Class_0x55ASettings size");
 struct AntSwarmSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
@@ -15620,6 +16678,8 @@ static_assert(sizeof(Class_0x55CSettings) == 0xC, "Class_0x55CSettings size");
 struct Class_0x55DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -15631,6 +16691,8 @@ static_assert(sizeof(Class_0x55DSettings) == 0x60, "Class_0x55DSettings size");
 struct Class_0x55ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -15642,6 +16704,8 @@ static_assert(sizeof(Class_0x55ESettings) == 0x60, "Class_0x55ESettings size");
 struct ConveyorJunkSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x55F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x80];
     /// Offset 0xDC, Volume.
@@ -15662,6 +16726,8 @@ static_assert(sizeof(ConveyorJunkSettings) == 0xE8, "ConveyorJunkSettings size")
 struct Class_0x560Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x560;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x560Settings) == 0x1C, "Class_0x560Settings size");
@@ -15670,6 +16736,8 @@ static_assert(sizeof(Class_0x560Settings) == 0x1C, "Class_0x560Settings size");
 struct Class_0x561Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x561;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x561Settings) == 0x1C, "Class_0x561Settings size");
@@ -15688,6 +16756,8 @@ static_assert(sizeof(Class_0x562Settings) == 0x24, "Class_0x562Settings size");
 struct Class_0x563Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x563;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xD0.
     std::uint8_t unk[0x60];
@@ -15699,6 +16769,8 @@ static_assert(sizeof(Class_0x563Settings) == 0xD0, "Class_0x563Settings size");
 struct Class_0x564Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x564;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 69;
 
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
@@ -15726,6 +16798,8 @@ static_assert(sizeof(Class_0x564Settings) == 0xC0, "Class_0x564Settings size");
 struct Class_0x565Settings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x565;
     using Parent = Class_0x564Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 69;
 
     /// Not understood yet: bytes 0xC0 to 0xD0.
     std::uint8_t unk[0x10];
@@ -15737,6 +16811,8 @@ static_assert(sizeof(Class_0x565Settings) == 0xD0, "Class_0x565Settings size");
 struct Class_0x566Settings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x566;
     using Parent = Class_0x564Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 69;
 
     std::uint8_t _pad_0xC0[0x10];
     /// A vector it works with.
@@ -15774,6 +16850,8 @@ static_assert(sizeof(Class_0x568Settings) == 0x20, "Class_0x568Settings size");
 struct Class_0x56BSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56B;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     /// Not understood yet: bytes 0x238 to 0x2B0.
     std::uint8_t unk[0x78];
@@ -15785,6 +16863,8 @@ static_assert(sizeof(Class_0x56BSettings) == 0x2B0, "Class_0x56BSettings size");
 struct Class_0x56CSettings : Class_0x564Settings {
     static constexpr std::uint32_t kClassNumber = 0x56C;
     using Parent = Class_0x564Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 73;
 
     std::uint8_t _pad_0xC0[0x20];
     /// A vector it works with.
@@ -15812,6 +16892,8 @@ static_assert(sizeof(Class_0x56DSettings) == 0x18, "Class_0x56DSettings size");
 struct DestructibleSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x56E;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(DestructibleSettings) == 0x238, "DestructibleSettings size");
@@ -15820,6 +16902,8 @@ static_assert(sizeof(DestructibleSettings) == 0x238, "DestructibleSettings size"
 struct Class_0x56FSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x56F;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x34.
     std::uint8_t unk[0x18];
@@ -15831,6 +16915,8 @@ static_assert(sizeof(Class_0x56FSettings) == 0x34, "Class_0x56FSettings size");
 struct HydroPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x570;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(HydroPlantSettings) == 0x5C, "HydroPlantSettings size");
@@ -15839,6 +16925,8 @@ static_assert(sizeof(HydroPlantSettings) == 0x5C, "HydroPlantSettings size");
 struct Class_0x571Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x571;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     std::uint8_t _pad_0xC4[0x40];
     /// Counts down to zero.
@@ -15852,6 +16940,8 @@ static_assert(sizeof(Class_0x571Settings) == 0x108, "Class_0x571Settings size");
 struct Class_0x572Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x572;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xF0.
     std::uint8_t unk[0x2C];
@@ -15863,6 +16953,8 @@ static_assert(sizeof(Class_0x572Settings) == 0xF0, "Class_0x572Settings size");
 struct AmbrosiaPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x573;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(AmbrosiaPlantSettings) == 0x5C, "AmbrosiaPlantSettings size");
@@ -15871,6 +16963,8 @@ static_assert(sizeof(AmbrosiaPlantSettings) == 0x5C, "AmbrosiaPlantSettings size
 struct HoverbootRampKickPadSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x577;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x6C];
     /// Its ends are moved onto the two pads by the game.
@@ -15999,6 +17093,8 @@ static_assert(sizeof(Class_0x57DSettings) == 0x80, "Class_0x57DSettings size");
 struct Class_0x57ESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x57E;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x57ESettings) == 0x1C, "Class_0x57ESettings size");
@@ -16007,6 +17103,8 @@ static_assert(sizeof(Class_0x57ESettings) == 0x1C, "Class_0x57ESettings size");
 struct Class_0x57FSettings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x57F;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x57FSettings) == 0x80, "Class_0x57FSettings size");
@@ -16015,6 +17113,8 @@ static_assert(sizeof(Class_0x57FSettings) == 0x80, "Class_0x57FSettings size");
 struct Class_0x580Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x580;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x580Settings) == 0x80, "Class_0x580Settings size");
@@ -16023,6 +17123,8 @@ static_assert(sizeof(Class_0x580Settings) == 0x80, "Class_0x580Settings size");
 struct Class_0x581Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x581;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x581Settings) == 0x80, "Class_0x581Settings size");
@@ -16031,6 +17133,8 @@ static_assert(sizeof(Class_0x581Settings) == 0x80, "Class_0x581Settings size");
 struct Class_0x582Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x582;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x582Settings) == 0x80, "Class_0x582Settings size");
@@ -16039,6 +17143,8 @@ static_assert(sizeof(Class_0x582Settings) == 0x80, "Class_0x582Settings size");
 struct Class_0x583Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x583;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x583Settings) == 0x80, "Class_0x583Settings size");
@@ -16047,6 +17153,8 @@ static_assert(sizeof(Class_0x583Settings) == 0x80, "Class_0x583Settings size");
 struct Class_0x584Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x584;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x584Settings) == 0x80, "Class_0x584Settings size");
@@ -16055,6 +17163,8 @@ static_assert(sizeof(Class_0x584Settings) == 0x80, "Class_0x584Settings size");
 struct Class_0x585Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x585;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xC0.
     std::uint8_t unk[0x24];
@@ -16066,6 +17176,8 @@ static_assert(sizeof(Class_0x585Settings) == 0xC0, "Class_0x585Settings size");
 struct Class_0x586Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x586;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     std::uint8_t _pad_0x9C[0x4F4];
     /// Counts down to zero.
@@ -16087,6 +17199,8 @@ static_assert(sizeof(Class_0x586Settings) == 0x59C, "Class_0x586Settings size");
 struct Class_0x587Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x587;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xC0.
     std::uint8_t unk[0x24];
@@ -16098,6 +17212,8 @@ static_assert(sizeof(Class_0x587Settings) == 0xC0, "Class_0x587Settings size");
 struct Class_0x588Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x588;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
@@ -16108,6 +17224,8 @@ static_assert(sizeof(Class_0x588Settings) == 0x170, "Class_0x588Settings size");
 /// Class 0x589 "PlatformGrappleWinding", no parent.
 struct PlatformGrappleWindingSettings {
     static constexpr std::uint32_t kClassNumber = 0x589;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _empty[1];  // no field known yet
 };
@@ -16117,6 +17235,8 @@ static_assert(sizeof(PlatformGrappleWindingSettings) == 0x1, "PlatformGrappleWin
 struct Class_0x58ASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x58A;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -16128,6 +17248,8 @@ static_assert(sizeof(Class_0x58ASettings) == 0x2C, "Class_0x58ASettings size");
 struct Class_0x58BSettings : Class_0x58ASettings {
     static constexpr std::uint32_t kClassNumber = 0x58B;
     using Parent = Class_0x58ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x2C to 0x34.
     std::uint8_t unk[0x8];
@@ -16139,6 +17261,8 @@ static_assert(sizeof(Class_0x58BSettings) == 0x34, "Class_0x58BSettings size");
 struct Class_0x58CSettings : Class_0x58ASettings {
     static constexpr std::uint32_t kClassNumber = 0x58C;
     using Parent = Class_0x58ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x58CSettings) == 0x2C, "Class_0x58CSettings size");
@@ -16147,6 +17271,8 @@ static_assert(sizeof(Class_0x58CSettings) == 0x2C, "Class_0x58CSettings size");
 struct Class_0x58DSettings : Class_0x58ASettings {
     static constexpr std::uint32_t kClassNumber = 0x58D;
     using Parent = Class_0x58ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x58DSettings) == 0x2C, "Class_0x58DSettings size");
@@ -16155,6 +17281,8 @@ static_assert(sizeof(Class_0x58DSettings) == 0x2C, "Class_0x58DSettings size");
 struct Class_0x58ESettings : Class_0x58ASettings {
     static constexpr std::uint32_t kClassNumber = 0x58E;
     using Parent = Class_0x58ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x58ESettings) == 0x2C, "Class_0x58ESettings size");
@@ -16163,6 +17291,8 @@ static_assert(sizeof(Class_0x58ESettings) == 0x2C, "Class_0x58ESettings size");
 struct AgorianBattlebotSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x590;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(AgorianBattlebotSettings) == 0x920, "AgorianBattlebotSettings size");
@@ -16171,6 +17301,8 @@ static_assert(sizeof(AgorianBattlebotSettings) == 0x920, "AgorianBattlebotSettin
 struct GenericPromptSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x591;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     struct Component_0x60 {
         std::uint8_t _pad_0x0[0x58];
@@ -16275,6 +17407,8 @@ static_assert(sizeof(Class_0x595Settings) == 0x20, "Class_0x595Settings size");
 struct Class_0x596Settings : Class_0x2E8Settings {
     static constexpr std::uint32_t kClassNumber = 0x596;
     using Parent = Class_0x2E8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
     /// Not understood yet: bytes 0x74 to 0xA0.
     std::uint8_t unk[0x2C];
@@ -16286,6 +17420,8 @@ static_assert(sizeof(Class_0x596Settings) == 0xA0, "Class_0x596Settings size");
 struct Class_0x597Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x597;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x40.
     std::uint8_t unk[0x28];
@@ -16297,6 +17433,8 @@ static_assert(sizeof(Class_0x597Settings) == 0x40, "Class_0x597Settings size");
 struct LvAntSwarmSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x598;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x18];
     /// Counts down to zero.
@@ -16340,6 +17478,8 @@ static_assert(sizeof(Class_0x59BSettings) == 0x30, "Class_0x59BSettings size");
 struct Class_0x59CSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x59C;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0xB0.
     std::uint8_t unk[0x94];
@@ -16351,6 +17491,8 @@ static_assert(sizeof(Class_0x59CSettings) == 0xB0, "Class_0x59CSettings size");
 struct ClueSwarmBridgeSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x59D;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x14;
@@ -16375,6 +17517,8 @@ static_assert(sizeof(Class_0x59ESettings) == 0xA0, "Class_0x59ESettings size");
 struct Class_0x59FSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x59F;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x34.
     std::uint8_t unk[0x18];
@@ -16385,6 +17529,8 @@ static_assert(sizeof(Class_0x59FSettings) == 0x34, "Class_0x59FSettings size");
 /// Class 0x5A0 "PlatformGrappleAutoSpring", no parent.
 struct PlatformGrappleAutoSpringSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A0;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x0[0x468];
     /// A bolt crank (two instances).
@@ -16402,6 +17548,8 @@ static_assert(sizeof(PlatformGrappleAutoSpringSettings) == 0x48C, "PlatformGrapp
 struct Class_0x5A2Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A2;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x24];
     /// A vector it works with.
@@ -16420,6 +17568,8 @@ static_assert(sizeof(Class_0x5A2Settings) == 0x1B8, "Class_0x5A2Settings size");
 struct CustomPistolSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A3;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 77;
 
     std::uint8_t _pad_0x16C[0x8];
     /// Counts down to zero.
@@ -16433,6 +17583,8 @@ static_assert(sizeof(CustomPistolSettings) == 0x178, "CustomPistolSettings size"
 struct CustomShotgunSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A4;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
 };
 static_assert(sizeof(CustomShotgunSettings) == 0x16C, "CustomShotgunSettings size");
@@ -16441,6 +17593,8 @@ static_assert(sizeof(CustomShotgunSettings) == 0x16C, "CustomShotgunSettings siz
 struct Class_0x5A5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5A5;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x54];
     /// A vector it works with.
@@ -16489,6 +17643,8 @@ static_assert(sizeof(Class_0x5A8Settings) == 0x30, "Class_0x5A8Settings size");
 struct Class_0x5ADSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x5AD;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -16500,6 +17656,8 @@ static_assert(sizeof(Class_0x5ADSettings) == 0x20, "Class_0x5ADSettings size");
 struct Class_0x5A9Settings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5A9;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x70.
     std::uint8_t unk[0x50];
@@ -16511,6 +17669,8 @@ static_assert(sizeof(Class_0x5A9Settings) == 0x70, "Class_0x5A9Settings size");
 struct Class_0x5AASettings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AA;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x90.
     std::uint8_t unk[0x70];
@@ -16522,6 +17682,8 @@ static_assert(sizeof(Class_0x5AASettings) == 0x90, "Class_0x5AASettings size");
 struct Class_0x5ABSettings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AB;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -16533,6 +17695,8 @@ static_assert(sizeof(Class_0x5ABSettings) == 0x50, "Class_0x5ABSettings size");
 struct BatteryBotSocketSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Used by the script function get_attached_battery_bot.
     /// Offset 0x5C, Moby "Attached Socket Bot"; written by the game (runtime).
@@ -16545,6 +17709,8 @@ static_assert(sizeof(BatteryBotSocketSettings) == 0x60, "BatteryBotSocketSetting
 struct Class_0x5AESettings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AE;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -16556,6 +17722,8 @@ static_assert(sizeof(Class_0x5AESettings) == 0x34, "Class_0x5AESettings size");
 struct ConveyorSmasherSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5AF;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, float "Idle Time".
@@ -16590,6 +17758,8 @@ static_assert(sizeof(ConveyorSmasherSettings) == 0x78, "ConveyorSmasherSettings 
 struct JunkTraderSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B0;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 };
 static_assert(sizeof(JunkTraderSettings) == 0xD2C, "JunkTraderSettings size");
@@ -16598,6 +17768,8 @@ static_assert(sizeof(JunkTraderSettings) == 0xD2C, "JunkTraderSettings size");
 struct Class_0x5B1Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B1;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
@@ -16609,6 +17781,8 @@ static_assert(sizeof(Class_0x5B1Settings) == 0x180, "Class_0x5B1Settings size");
 struct Class_0x5B2Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5B2;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
@@ -16620,6 +17794,8 @@ static_assert(sizeof(Class_0x5B2Settings) == 0xE0, "Class_0x5B2Settings size");
 struct Class_0x5B3Settings : CharacterBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B3;
     using Parent = CharacterBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 81;
 
     /// Not understood yet: bytes 0x81C to 0xB10.
     std::uint8_t unk[0x2F4];
@@ -16631,6 +17807,8 @@ static_assert(sizeof(Class_0x5B3Settings) == 0xB10, "Class_0x5B3Settings size");
 struct Class_0x5B4Settings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B4;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 15;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -16662,6 +17840,8 @@ static_assert(sizeof(Class_0x5B6Settings) == 0x20, "Class_0x5B6Settings size");
 struct WebtacleWallSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B7;
     using Parent = DoorAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Offset 0x10C, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x10C;
@@ -16688,6 +17868,8 @@ static_assert(sizeof(Class_0x5B8Settings) == 0xA30, "Class_0x5B8Settings size");
 struct Class_0x5B9Settings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5B9;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -16699,6 +17881,8 @@ static_assert(sizeof(Class_0x5B9Settings) == 0x40, "Class_0x5B9Settings size");
 struct Class_0x5BASettings : Class_0x5ADSettings {
     static constexpr std::uint32_t kClassNumber = 0x5BA;
     using Parent = Class_0x5ADSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x48.
     std::uint8_t unk[0x28];
@@ -16710,6 +17894,8 @@ static_assert(sizeof(Class_0x5BASettings) == 0x48, "Class_0x5BASettings size");
 struct Class_0x5BBSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x5BB;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -16731,6 +17917,8 @@ static_assert(sizeof(Class_0x5BCSettings) == 0x50, "Class_0x5BCSettings size");
 struct Class_0x5BDSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x5BD;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x90.
     std::uint8_t unk[0x74];
@@ -16742,6 +17930,8 @@ static_assert(sizeof(Class_0x5BDSettings) == 0x90, "Class_0x5BDSettings size");
 struct HydraSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5BE;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x320];
     /// Used by the script function hydra_tank_kill.
@@ -16796,6 +17986,8 @@ static_assert(sizeof(HydraSettings) == 0x115C, "HydraSettings size");
 struct Class_0x5BFSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5BF;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 70;
 
     std::uint8_t _pad_0x5C[0x2424];
     /// A vector it works with.
@@ -16809,6 +18001,8 @@ static_assert(sizeof(Class_0x5BFSettings) == 0x2490, "Class_0x5BFSettings size")
 struct Class_0x5C0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C0;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -16837,6 +18031,8 @@ static_assert(sizeof(Class_0x5C1Settings) == 0x170, "Class_0x5C1Settings size");
 struct Class_0x5C2Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C2;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -16848,6 +18044,8 @@ static_assert(sizeof(Class_0x5C2Settings) == 0x20, "Class_0x5C2Settings size");
 struct Class_0x5C3Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C3;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0xD0.
     std::uint8_t unk[0xB0];
@@ -16859,6 +18057,8 @@ static_assert(sizeof(Class_0x5C3Settings) == 0xD0, "Class_0x5C3Settings size");
 struct Class_0x5C4Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C4;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x48.
     std::uint8_t unk[0x28];
@@ -16870,6 +18070,8 @@ static_assert(sizeof(Class_0x5C4Settings) == 0x48, "Class_0x5C4Settings size");
 struct Class_0x5C5Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C5;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x38.
     std::uint8_t unk[0x18];
@@ -16880,6 +18082,8 @@ static_assert(sizeof(Class_0x5C5Settings) == 0x38, "Class_0x5C5Settings size");
 /// Class 0x5C6 "PlatformGrappleJunkDoor", no parent.
 struct PlatformGrappleJunkDoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x5C6;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _empty[1];  // no field known yet
 };
@@ -16889,6 +18093,8 @@ static_assert(sizeof(PlatformGrappleJunkDoorSettings) == 0x1, "PlatformGrappleJu
 struct Class_0x5C7Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C7;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5C7Settings) == 0x20, "Class_0x5C7Settings size");
@@ -16897,6 +18103,8 @@ static_assert(sizeof(Class_0x5C7Settings) == 0x20, "Class_0x5C7Settings size");
 struct Class_0x5C8Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C8;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5C8Settings) == 0x20, "Class_0x5C8Settings size");
@@ -16905,6 +18113,8 @@ static_assert(sizeof(Class_0x5C8Settings) == 0x20, "Class_0x5C8Settings size");
 struct Class_0x5C9Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5C9;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5C9Settings) == 0x20, "Class_0x5C9Settings size");
@@ -16923,6 +18133,8 @@ static_assert(sizeof(Class_0x5CASettings) == 0x20, "Class_0x5CASettings size");
 struct Class_0x5CBSettings : Class_0x4C8Settings {
     static constexpr std::uint32_t kClassNumber = 0x5CB;
     using Parent = Class_0x4C8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0xA0 to 0x130.
     std::uint8_t unk[0x90];
@@ -16934,6 +18146,8 @@ static_assert(sizeof(Class_0x5CBSettings) == 0x130, "Class_0x5CBSettings size");
 struct Class_0x5CCSettings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5CC;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5CCSettings) == 0x20, "Class_0x5CCSettings size");
@@ -16942,6 +18156,8 @@ static_assert(sizeof(Class_0x5CCSettings) == 0x20, "Class_0x5CCSettings size");
 struct Class_0x5CDSettings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5CD;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x44.
     std::uint8_t unk[0x24];
@@ -16953,6 +18169,8 @@ static_assert(sizeof(Class_0x5CDSettings) == 0x44, "Class_0x5CDSettings size");
 struct Class_0x5CESettings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5CE;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5CESettings) == 0x20, "Class_0x5CESettings size");
@@ -16961,6 +18179,8 @@ static_assert(sizeof(Class_0x5CESettings) == 0x20, "Class_0x5CESettings size");
 struct Class_0x5CFSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5CF;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
@@ -16972,6 +18192,8 @@ static_assert(sizeof(Class_0x5CFSettings) == 0x170, "Class_0x5CFSettings size");
 struct Class_0x5D0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5D0;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xF0.
     std::uint8_t unk[0x54];
@@ -16983,6 +18205,8 @@ static_assert(sizeof(Class_0x5D0Settings) == 0xF0, "Class_0x5D0Settings size");
 struct Class_0x5D1Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5D1;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -16994,6 +18218,8 @@ static_assert(sizeof(Class_0x5D1Settings) == 0x40, "Class_0x5D1Settings size");
 struct HoverbootBoltCrankSettings : BoltCrankBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D2;
     using Parent = BoltCrankBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 65;
 
     std::uint8_t _pad_0x3CC[0x4];
     /// Offset 0x3D0, Controller "Crank Camera".
@@ -17022,6 +18248,8 @@ static_assert(sizeof(HoverbootBoltCrankSettings) == 0x414, "HoverbootBoltCrankSe
 struct ZoniSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D3;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// 409 on all zonis. Used by script functions related to zoni.
     /// Offset 0x920, u32 "409".
@@ -17074,6 +18302,8 @@ static_assert(sizeof(ZoniSettings) == 0xCC4, "ZoniSettings size");
 struct Class_0x5D4Settings : Class_0x227Settings {
     static constexpr std::uint32_t kClassNumber = 0x5D4;
     using Parent = Class_0x227Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x54.
     std::uint8_t unk[0x34];
@@ -17085,6 +18315,8 @@ static_assert(sizeof(Class_0x5D4Settings) == 0x54, "Class_0x5D4Settings size");
 struct Class_0x5D5Settings : Class_0x227Settings {
     static constexpr std::uint32_t kClassNumber = 0x5D5;
     using Parent = Class_0x227Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -17096,6 +18328,8 @@ static_assert(sizeof(Class_0x5D5Settings) == 0x34, "Class_0x5D5Settings size");
 struct PanelHydroidSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D6;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x680];
     /// Counts down to zero.
@@ -17113,6 +18347,8 @@ static_assert(sizeof(PanelHydroidSettings) == 0x6E4, "PanelHydroidSettings size"
 struct Class_0x5D7Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5D7;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x2E4];
     /// Counts down to zero.
@@ -17147,6 +18383,8 @@ static_assert(sizeof(Class_0x5D9Settings) == 0x4, "Class_0x5D9Settings size");
 struct GrindVineSeedSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DA;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(GrindVineSeedSettings) == 0x5C, "GrindVineSeedSettings size");
@@ -17155,6 +18393,8 @@ static_assert(sizeof(GrindVineSeedSettings) == 0x5C, "GrindVineSeedSettings size
 struct Class_0x5DBSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DB;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -17166,6 +18406,8 @@ static_assert(sizeof(Class_0x5DBSettings) == 0x68, "Class_0x5DBSettings size");
 struct ClueGrindvinePatchSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5DC;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueGrindvinePatchSettings) == 0x14, "ClueGrindvinePatchSettings size");
@@ -17174,6 +18416,8 @@ static_assert(sizeof(ClueGrindvinePatchSettings) == 0x14, "ClueGrindvinePatchSet
 struct Class_0x5DDSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5DD;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x120.
     std::uint8_t unk[0x84];
@@ -17185,6 +18429,8 @@ static_assert(sizeof(Class_0x5DDSettings) == 0x120, "Class_0x5DDSettings size");
 struct Class_0x5DESettings : Class_0x227Settings {
     static constexpr std::uint32_t kClassNumber = 0x5DE;
     using Parent = Class_0x227Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -17196,6 +18442,8 @@ static_assert(sizeof(Class_0x5DESettings) == 0x40, "Class_0x5DESettings size");
 struct Class_0x5DFSettings : Class_0x227Settings {
     static constexpr std::uint32_t kClassNumber = 0x5DF;
     using Parent = Class_0x227Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -17207,6 +18455,8 @@ static_assert(sizeof(Class_0x5DFSettings) == 0x40, "Class_0x5DFSettings size");
 struct FongoidSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E0;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
     std::uint8_t _pad_0xD2C[0x18];
     /// Offset 0xD44, Pod.
@@ -17219,6 +18469,8 @@ static_assert(sizeof(FongoidSettings) == 0xD48, "FongoidSettings size");
 struct Class_0x5E1Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x5E1;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -17230,6 +18482,8 @@ static_assert(sizeof(Class_0x5E1Settings) == 0x100, "Class_0x5E1Settings size");
 struct Class_0x5E2Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E2;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x24.
     std::uint8_t unk[0x4];
@@ -17241,6 +18495,8 @@ static_assert(sizeof(Class_0x5E2Settings) == 0x24, "Class_0x5E2Settings size");
 struct Class_0x5E3Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E3;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x5E3Settings) == 0x20, "Class_0x5E3Settings size");
@@ -17249,6 +18505,8 @@ static_assert(sizeof(Class_0x5E3Settings) == 0x20, "Class_0x5E3Settings size");
 struct DropshipAAgorianSettings : DropShipBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E4;
     using Parent = DropShipBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     std::uint8_t _pad_0x10C[0x46C];
     /// Offset 0x578, Pod.
@@ -17278,6 +18536,8 @@ static_assert(sizeof(DropshipAAgorianSettings) == 0x59C, "DropshipAAgorianSettin
 struct Class_0x5E5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E5;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x48];
     /// Damage it deals.
@@ -17291,6 +18551,8 @@ static_assert(sizeof(Class_0x5E5Settings) == 0xE8, "Class_0x5E5Settings size");
 struct Class_0x5E6Settings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E6;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -17302,6 +18564,8 @@ static_assert(sizeof(Class_0x5E6Settings) == 0x100, "Class_0x5E6Settings size");
 struct Class_0x5E7Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5E7;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -17313,6 +18577,8 @@ static_assert(sizeof(Class_0x5E7Settings) == 0x30, "Class_0x5E7Settings size");
 struct SpawnerCannonSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5E8;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Path.
@@ -17336,6 +18602,8 @@ static_assert(sizeof(SpawnerCannonSettings) == 0x158, "SpawnerCannonSettings siz
 struct Class_0x5E9Settings : Class_0x21ESettings {
     static constexpr std::uint32_t kClassNumber = 0x5E9;
     using Parent = Class_0x21ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x5E9Settings) == 0x80, "Class_0x5E9Settings size");
@@ -17344,6 +18612,8 @@ static_assert(sizeof(Class_0x5E9Settings) == 0x80, "Class_0x5E9Settings size");
 struct Class_0x5EASettings : Class_0x2E8Settings {
     static constexpr std::uint32_t kClassNumber = 0x5EA;
     using Parent = Class_0x2E8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 16;
 
     /// Not understood yet: bytes 0x74 to 0x78.
     std::uint8_t unk[0x4];
@@ -17355,6 +18625,8 @@ static_assert(sizeof(Class_0x5EASettings) == 0x78, "Class_0x5EASettings size");
 struct Class_0x5ECSettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x5EC;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0xE4[0x20];
     /// Counts down to zero.
@@ -17368,6 +18640,8 @@ static_assert(sizeof(Class_0x5ECSettings) == 0x108, "Class_0x5ECSettings size");
 struct ZoniVesselSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5EE;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(ZoniVesselSettings) == 0xE8, "ZoniVesselSettings size");
@@ -17386,6 +18660,8 @@ static_assert(sizeof(Class_0x5EFSettings) == 0x2C, "Class_0x5EFSettings size");
 struct Class_0x5F0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F0;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
@@ -17397,6 +18673,8 @@ static_assert(sizeof(Class_0x5F0Settings) == 0xE0, "Class_0x5F0Settings size");
 struct Class_0x5F1Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F1;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x84];
     /// Counts down to zero.
@@ -17414,6 +18692,8 @@ static_assert(sizeof(Class_0x5F1Settings) == 0x1F8, "Class_0x5F1Settings size");
 struct Class_0x5F2Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F2;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x580.
     std::uint8_t unk[0x4E4];
@@ -17425,6 +18705,8 @@ static_assert(sizeof(Class_0x5F2Settings) == 0x580, "Class_0x5F2Settings size");
 struct Class_0x5F3Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F3;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x24.
     std::uint8_t unk[0x4];
@@ -17436,6 +18718,8 @@ static_assert(sizeof(Class_0x5F3Settings) == 0x24, "Class_0x5F3Settings size");
 struct Class_0x5F4Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F4;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -17447,6 +18731,8 @@ static_assert(sizeof(Class_0x5F4Settings) == 0x50, "Class_0x5F4Settings size");
 struct GeneralShipSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x570];
     /// Offset 0x5CC, Area.
@@ -17493,6 +18779,8 @@ static_assert(sizeof(GeneralShipSettings) == 0x670, "GeneralShipSettings size");
 struct Class_0x5F6Settings : Class_0xFCSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F6;
     using Parent = Class_0xFCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x128 to 0x140.
     std::uint8_t unk[0x18];
@@ -17504,6 +18792,8 @@ static_assert(sizeof(Class_0x5F6Settings) == 0x140, "Class_0x5F6Settings size");
 struct Class_0x5F7Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x5F7;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -17515,6 +18805,8 @@ static_assert(sizeof(Class_0x5F7Settings) == 0x1C, "Class_0x5F7Settings size");
 struct Class_0x5F8Settings : Class_0x5F7Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F8;
     using Parent = Class_0x5F7Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x5F8Settings) == 0x1C, "Class_0x5F8Settings size");
@@ -17523,6 +18815,8 @@ static_assert(sizeof(Class_0x5F8Settings) == 0x1C, "Class_0x5F8Settings size");
 struct Class_0x5F9Settings : Class_0x5F7Settings {
     static constexpr std::uint32_t kClassNumber = 0x5F9;
     using Parent = Class_0x5F7Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -17534,6 +18828,8 @@ static_assert(sizeof(Class_0x5F9Settings) == 0x20, "Class_0x5F9Settings size");
 struct Class_0x5FASettings : Class_0x5F7Settings {
     static constexpr std::uint32_t kClassNumber = 0x5FA;
     using Parent = Class_0x5F7Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x5FASettings) == 0x1C, "Class_0x5FASettings size");
@@ -17542,6 +18838,8 @@ static_assert(sizeof(Class_0x5FASettings) == 0x1C, "Class_0x5FASettings size");
 struct Class_0x5FBSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x5FB;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x110.
     std::uint8_t unk[0xB4];
@@ -17553,6 +18851,8 @@ static_assert(sizeof(Class_0x5FBSettings) == 0x110, "Class_0x5FBSettings size");
 struct Class_0x5FCSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x5FC;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -17564,6 +18864,8 @@ static_assert(sizeof(Class_0x5FCSettings) == 0x20, "Class_0x5FCSettings size");
 struct Class_0x5FDSettings : Class_0x5FCSettings {
     static constexpr std::uint32_t kClassNumber = 0x5FD;
     using Parent = Class_0x5FCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x80.
     std::uint8_t unk[0x60];
@@ -17575,6 +18877,8 @@ static_assert(sizeof(Class_0x5FDSettings) == 0x80, "Class_0x5FDSettings size");
 struct Class_0x5FESettings : Class_0x5FCSettings {
     static constexpr std::uint32_t kClassNumber = 0x5FE;
     using Parent = Class_0x5FCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -17586,6 +18890,8 @@ static_assert(sizeof(Class_0x5FESettings) == 0x50, "Class_0x5FESettings size");
 struct Class_0x5FFSettings : Class_0xDCSettings {
     static constexpr std::uint32_t kClassNumber = 0x5FF;
     using Parent = Class_0xDCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 3;
 
     /// Not understood yet: bytes 0x8 to 0x34.
     std::uint8_t unk[0x2C];
@@ -17597,6 +18903,8 @@ static_assert(sizeof(Class_0x5FFSettings) == 0x34, "Class_0x5FFSettings size");
 struct Class_0x600Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x600;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -17608,6 +18916,8 @@ static_assert(sizeof(Class_0x600Settings) == 0x50, "Class_0x600Settings size");
 struct Class_0x601Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x601;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// Not understood yet: bytes 0x920 to 0xBE0.
     std::uint8_t unk[0x2C0];
@@ -17619,6 +18929,8 @@ static_assert(sizeof(Class_0x601Settings) == 0xBE0, "Class_0x601Settings size");
 struct Class_0x602Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x602;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
@@ -17630,6 +18942,8 @@ static_assert(sizeof(Class_0x602Settings) == 0x90, "Class_0x602Settings size");
 struct Class_0x603Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x603;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
@@ -17641,6 +18955,8 @@ static_assert(sizeof(Class_0x603Settings) == 0xB0, "Class_0x603Settings size");
 struct Class_0x604Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x604;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x14];
     /// A vector it works with.
@@ -17654,6 +18970,8 @@ static_assert(sizeof(Class_0x604Settings) == 0x80, "Class_0x604Settings size");
 struct Class_0x605Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x605;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
@@ -17665,6 +18983,8 @@ static_assert(sizeof(Class_0x605Settings) == 0xE0, "Class_0x605Settings size");
 struct Class_0x606Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x606;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -17676,6 +18996,8 @@ static_assert(sizeof(Class_0x606Settings) == 0x100, "Class_0x606Settings size");
 struct Class_0x607Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x607;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x8D4];
     /// A vector it works with.
@@ -17699,6 +19021,8 @@ static_assert(sizeof(Class_0x608Settings) == 0x18, "Class_0x608Settings size");
 struct FirstTBridgeSettings : PlatformProceduralSettings {
     static constexpr std::uint32_t kClassNumber = 0x60A;
     using Parent = PlatformProceduralSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x128[0x10];
     /// Counts down to zero.
@@ -17712,6 +19036,8 @@ static_assert(sizeof(FirstTBridgeSettings) == 0x13C, "FirstTBridgeSettings size"
 struct CollisionStickerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x60B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(CollisionStickerSettings) == 0x5C, "CollisionStickerSettings size");
@@ -17731,6 +19057,8 @@ static_assert(sizeof(Class_0x60DSettings) == 0x30, "Class_0x60DSettings size");
 struct HangarTurretSettings : TurretBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x60E;
     using Parent = TurretBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x5C[0x5D4];
     /// Counts down to zero.
@@ -17744,6 +19072,8 @@ static_assert(sizeof(HangarTurretSettings) == 0x634, "HangarTurretSettings size"
 struct Class_0x610Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x610;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -17755,6 +19085,8 @@ static_assert(sizeof(Class_0x610Settings) == 0x100, "Class_0x610Settings size");
 struct Class_0x611Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x611;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x48];
     /// Counts down to zero.
@@ -17768,6 +19100,8 @@ static_assert(sizeof(Class_0x611Settings) == 0xE8, "Class_0x611Settings size");
 struct Class_0x612Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x612;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -17779,6 +19113,8 @@ static_assert(sizeof(Class_0x612Settings) == 0x100, "Class_0x612Settings size");
 struct AgorianStraferSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x613;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x514];
     /// Offset 0x570, Path.
@@ -17794,6 +19130,8 @@ static_assert(sizeof(AgorianStraferSettings) == 0x578, "AgorianStraferSettings s
 struct Class_0x614Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x614;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x4];
     /// Counts down to zero.
@@ -17807,6 +19145,8 @@ static_assert(sizeof(Class_0x614Settings) == 0x174, "Class_0x614Settings size");
 struct Class_0x615Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x615;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x28];
     /// Counts down to zero.
@@ -17820,6 +19160,8 @@ static_assert(sizeof(Class_0x615Settings) == 0xC8, "Class_0x615Settings size");
 struct ParkingArmSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x616;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Moby.
@@ -17844,6 +19186,8 @@ static_assert(sizeof(ParkingArmSettings) == 0x80, "ParkingArmSettings size");
 struct Class_0x617Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x617;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x2C.
     std::uint8_t unk[0x14];
@@ -17855,6 +19199,8 @@ static_assert(sizeof(Class_0x617Settings) == 0x2C, "Class_0x617Settings size");
 struct Class_0x618Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x618;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x34.
     std::uint8_t unk[0x1C];
@@ -17866,6 +19212,8 @@ static_assert(sizeof(Class_0x618Settings) == 0x34, "Class_0x618Settings size");
 struct Class_0x619Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x619;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xF8.
     std::uint8_t unk[0x9C];
@@ -17877,6 +19225,8 @@ static_assert(sizeof(Class_0x619Settings) == 0xF8, "Class_0x619Settings size");
 struct Class_0x61ASettings : Class_0x5FCSettings {
     static constexpr std::uint32_t kClassNumber = 0x61A;
     using Parent = Class_0x5FCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -17888,6 +19238,8 @@ static_assert(sizeof(Class_0x61ASettings) == 0x40, "Class_0x61ASettings size");
 struct Class_0x61BSettings : Class_0x5FCSettings {
     static constexpr std::uint32_t kClassNumber = 0x61B;
     using Parent = Class_0x5FCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -17899,6 +19251,8 @@ static_assert(sizeof(Class_0x61BSettings) == 0x34, "Class_0x61BSettings size");
 struct DestructibleJunkPileSettings : DestructibleSettings {
     static constexpr std::uint32_t kClassNumber = 0x61C;
     using Parent = DestructibleSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(DestructibleJunkPileSettings) == 0x238, "DestructibleJunkPileSettings size");
@@ -17907,6 +19261,8 @@ static_assert(sizeof(DestructibleJunkPileSettings) == 0x238, "DestructibleJunkPi
 struct Class_0x61DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x61D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x39C];
     /// Counts down to zero.
@@ -17924,6 +19280,8 @@ static_assert(sizeof(Class_0x61DSettings) == 0x400, "Class_0x61DSettings size");
 struct Class_0x61ESettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x61E;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     /// Not understood yet: bytes 0xD0 to 0xF0.
     std::uint8_t unk[0x20];
@@ -17935,6 +19293,8 @@ static_assert(sizeof(Class_0x61ESettings) == 0xF0, "Class_0x61ESettings size");
 struct DamageDistributerVolleyInfoSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x622;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x10];
     /// Offset 0x24, Moby.
@@ -17956,6 +19316,8 @@ static_assert(sizeof(DamageDistributerVolleyInfoSettings) == 0x34, "DamageDistri
 struct DamageDistributerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x623;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, bool.
@@ -17977,6 +19339,8 @@ static_assert(sizeof(DamageDistributerSettings) == 0x64, "DamageDistributerSetti
 struct Class_0x624Settings : Class_0x5FCSettings {
     static constexpr std::uint32_t kClassNumber = 0x624;
     using Parent = Class_0x5FCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -17988,6 +19352,8 @@ static_assert(sizeof(Class_0x624Settings) == 0x60, "Class_0x624Settings size");
 struct Class_0x625Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x625;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x70.
     std::uint8_t unk[0x50];
@@ -17999,6 +19365,8 @@ static_assert(sizeof(Class_0x625Settings) == 0x70, "Class_0x625Settings size");
 struct HazardSwampGasJetSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x626;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, float.
@@ -18011,6 +19379,8 @@ static_assert(sizeof(HazardSwampGasJetSettings) == 0x18, "HazardSwampGasJetSetti
 struct Class_0x627Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x627;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -18028,6 +19398,8 @@ static_assert(sizeof(Class_0x627Settings) == 0xD4, "Class_0x627Settings size");
 struct Class_0x629Settings : Class_0xD9Settings {
     static constexpr std::uint32_t kClassNumber = 0x629;
     using Parent = Class_0xD9Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x629Settings) == 0x18, "Class_0x629Settings size");
@@ -18036,6 +19408,8 @@ static_assert(sizeof(Class_0x629Settings) == 0x18, "Class_0x629Settings size");
 struct Class_0x62ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x62A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x170.
     std::uint8_t unk[0x114];
@@ -18068,6 +19442,8 @@ static_assert(sizeof(Class_0x62CSettings) == 0x114, "Class_0x62CSettings size");
 struct CamArgPathTravelerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x62D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(CamArgPathTravelerSettings) == 0x5C, "CamArgPathTravelerSettings size");
@@ -18086,6 +19462,8 @@ static_assert(sizeof(Class_0x62ESettings) == 0xA0, "Class_0x62ESettings size");
 struct Class_0x62FSettings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x62F;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -18097,6 +19475,8 @@ static_assert(sizeof(Class_0x62FSettings) == 0x100, "Class_0x62FSettings size");
 struct TbGcClankSubTilePlatformSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x630;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x120[0x190];
     /// Offset 0x2B0, Pod.
@@ -18109,6 +19489,8 @@ static_assert(sizeof(TbGcClankSubTilePlatformSettings) == 0x2B4, "TbGcClankSubTi
 struct Class_0x631Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x631;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x34];
     /// A vector it works with.
@@ -18132,6 +19514,8 @@ static_assert(sizeof(Class_0x632Settings) == 0x4, "Class_0x632Settings size");
 struct Class_0x633Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x633;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x633Settings) == 0x18, "Class_0x633Settings size");
@@ -18210,6 +19594,8 @@ static_assert(sizeof(Class_0x63ASettings) == 0x30, "Class_0x63ASettings size");
 struct PrizedJunkPickupSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x63D;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(PrizedJunkPickupSettings) == 0xE8, "PrizedJunkPickupSettings size");
@@ -18218,6 +19604,8 @@ static_assert(sizeof(PrizedJunkPickupSettings) == 0xE8, "PrizedJunkPickupSetting
 struct MachineSawbladeHazardSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x63F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x20];
     /// Used by the script functions open_saw, close_saw, restart_saw.
@@ -18235,6 +19623,8 @@ static_assert(sizeof(MachineSawbladeHazardSettings) == 0x80, "MachineSawbladeHaz
 struct FlareSettings : PickupBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x643;
     using Parent = PickupBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0xD0[0x40];
     /// Used by the script function reset_flares.
@@ -18264,6 +19654,8 @@ static_assert(sizeof(Class_0x644Settings) == 0x64, "Class_0x644Settings size");
 struct ConfirmPromptSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x645;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10C];
     /// Offset 0x168, Pod.
@@ -18276,6 +19668,8 @@ static_assert(sizeof(ConfirmPromptSettings) == 0x16C, "ConfirmPromptSettings siz
 struct QwarkSettings : Class_0x141Settings {
     static constexpr std::uint32_t kClassNumber = 0x646;
     using Parent = Class_0x141Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 94;
 
     std::uint8_t _pad_0x114C[0x314];
     /// Counts down to zero.
@@ -18315,6 +19709,8 @@ static_assert(sizeof(QwarkSettings) == 0x14A0, "QwarkSettings size");
 struct DeathBeamAsteroidSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x647;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x238[0x3B8];
     /// Offset 0x5F0, Path.
@@ -18332,6 +19728,8 @@ static_assert(sizeof(DeathBeamAsteroidSettings) == 0x634, "DeathBeamAsteroidSett
 struct PlatformAnimatedSettings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x648;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x120[0xC];
     /// Offset 0x12C, Pod.
@@ -18344,6 +19742,8 @@ static_assert(sizeof(PlatformAnimatedSettings) == 0x130, "PlatformAnimatedSettin
 struct Class_0x649Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x649;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x3E0.
     std::uint8_t unk[0x384];
@@ -18365,6 +19765,8 @@ static_assert(sizeof(Class_0x64ASettings) == 0x40, "Class_0x64ASettings size");
 struct Class_0x64BSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64B;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0xC];
     /// Counts down to zero.
@@ -18378,6 +19780,8 @@ static_assert(sizeof(Class_0x64BSettings) == 0x17C, "Class_0x64BSettings size");
 struct Class_0x64DSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64D;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x54];
     /// Counts down to zero.
@@ -18395,6 +19799,8 @@ static_assert(sizeof(Class_0x64DSettings) == 0x1C8, "Class_0x64DSettings size");
 struct Class_0x64ESettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64E;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
@@ -18406,6 +19812,8 @@ static_assert(sizeof(Class_0x64ESettings) == 0x180, "Class_0x64ESettings size");
 struct Class_0x64FSettings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x64F;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x250.
     std::uint8_t unk[0xE4];
@@ -18417,6 +19825,8 @@ static_assert(sizeof(Class_0x64FSettings) == 0x250, "Class_0x64FSettings size");
 struct Class_0x650Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x650;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
@@ -18428,6 +19838,8 @@ static_assert(sizeof(Class_0x650Settings) == 0x180, "Class_0x650Settings size");
 struct Class_0x651Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x651;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
@@ -18439,6 +19851,8 @@ static_assert(sizeof(Class_0x651Settings) == 0x170, "Class_0x651Settings size");
 struct Class_0x653Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x653;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     std::uint8_t _pad_0x16C[0x10];
     /// Counts down to zero.
@@ -18452,6 +19866,8 @@ static_assert(sizeof(Class_0x653Settings) == 0x180, "Class_0x653Settings size");
 struct Class_0x654Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x654;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
@@ -18463,6 +19879,8 @@ static_assert(sizeof(Class_0x654Settings) == 0x170, "Class_0x654Settings size");
 struct Class_0x655Settings : WeaponBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x655;
     using Parent = WeaponBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x16C to 0x1A0.
     std::uint8_t unk[0x34];
@@ -18474,6 +19892,8 @@ static_assert(sizeof(Class_0x655Settings) == 0x1A0, "Class_0x655Settings size");
 struct Class_0x657Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x657;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x657Settings) == 0x1C, "Class_0x657Settings size");
@@ -18482,6 +19902,8 @@ static_assert(sizeof(Class_0x657Settings) == 0x1C, "Class_0x657Settings size");
 struct Class_0x659Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x659;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x5A0.
     std::uint8_t unk[0x544];
@@ -18493,6 +19915,8 @@ static_assert(sizeof(Class_0x659Settings) == 0x5A0, "Class_0x659Settings size");
 struct Class_0x65ASettings : Class_0x2E8Settings {
     static constexpr std::uint32_t kClassNumber = 0x65A;
     using Parent = Class_0x2E8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 17;
 
     /// Not understood yet: bytes 0x74 to 0x140.
     std::uint8_t unk[0xCC];
@@ -18504,6 +19928,8 @@ static_assert(sizeof(Class_0x65ASettings) == 0x140, "Class_0x65ASettings size");
 struct CrankDrivenPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x65B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x28];
     /// Offset 0x84, Volume "Start volume".
@@ -18526,6 +19952,8 @@ static_assert(sizeof(CrankDrivenPlatformSettings) == 0x94, "CrankDrivenPlatformS
 struct PlanetGameCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x65C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Used by the script function ftg_set_incomplete.
     /// Offset 0x5C, u32 "Incomplete".
@@ -18566,6 +19994,8 @@ static_assert(sizeof(PlanetGameCSettings) == 0x194, "PlanetGameCSettings size");
 struct Class_0x65DSettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x65D;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x88.
     std::uint8_t unk[0x70];
@@ -18587,6 +20017,8 @@ static_assert(sizeof(Class_0x65ESettings) == 0x4, "Class_0x65ESettings size");
 struct Class_0x65FSettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x65F;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -18608,6 +20040,8 @@ static_assert(sizeof(Class_0x660Settings) == 0x4, "Class_0x660Settings size");
 struct Class_0x661Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x661;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -18619,6 +20053,8 @@ static_assert(sizeof(Class_0x661Settings) == 0x40, "Class_0x661Settings size");
 struct Class_0x662Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x662;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -18630,6 +20066,8 @@ static_assert(sizeof(Class_0x662Settings) == 0x50, "Class_0x662Settings size");
 struct Class_0x663Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x663;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -18641,6 +20079,8 @@ static_assert(sizeof(Class_0x663Settings) == 0x50, "Class_0x663Settings size");
 struct Class_0x664Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x664;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x11D0.
     std::uint8_t unk[0x11B4];
@@ -18652,6 +20092,8 @@ static_assert(sizeof(Class_0x664Settings) == 0x11D0, "Class_0x664Settings size")
 struct WinchCrankSettings : BoltCrankBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x665;
     using Parent = BoltCrankBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 65;
 
 };
 static_assert(sizeof(WinchCrankSettings) == 0x3CC, "WinchCrankSettings size");
@@ -18660,6 +20102,8 @@ static_assert(sizeof(WinchCrankSettings) == 0x3CC, "WinchCrankSettings size");
 struct Class_0x666Settings : Class_0x274Settings {
     static constexpr std::uint32_t kClassNumber = 0x666;
     using Parent = Class_0x274Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 76;
 
     /// Not understood yet: bytes 0x170 to 0x180.
     std::uint8_t unk[0x10];
@@ -18671,6 +20115,8 @@ static_assert(sizeof(Class_0x666Settings) == 0x180, "Class_0x666Settings size");
 struct Class_0x667Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x667;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x18];
     /// Counts down to zero.
@@ -18694,6 +20140,8 @@ static_assert(sizeof(Class_0x667Settings) == 0x100, "Class_0x667Settings size");
 struct BlasterGameSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x668;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x7C];
     /// MBRH prompt text !
@@ -18722,6 +20170,8 @@ static_assert(sizeof(BlasterGameSettings) == 0x158, "BlasterGameSettings size");
 struct QwarkDoorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x669;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xC];
     /// Used by the script functions qwark_door_set_broken, qwark_door_manual_break.
@@ -18744,6 +20194,8 @@ static_assert(sizeof(QwarkDoorSettings) == 0x78, "QwarkDoorSettings size");
 struct BlobSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x66A;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// Offset 0x920, u32 "322".
     std::uint32_t f322;
@@ -18856,6 +20308,8 @@ static_assert(sizeof(Class_0x66BSettings) == 0x20, "Class_0x66BSettings size");
 struct Class_0x66CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x66C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
@@ -18867,6 +20321,8 @@ static_assert(sizeof(Class_0x66CSettings) == 0xF0, "Class_0x66CSettings size");
 struct Class_0x66DSettings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x66D;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0xF0 to 0x130.
     std::uint8_t unk[0x40];
@@ -18878,6 +20334,8 @@ static_assert(sizeof(Class_0x66DSettings) == 0x130, "Class_0x66DSettings size");
 struct Class_0x66ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x66E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -18889,6 +20347,8 @@ static_assert(sizeof(Class_0x66ESettings) == 0x60, "Class_0x66ESettings size");
 struct Class_0x66FSettings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x66F;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0xF0 to 0x110.
     std::uint8_t unk[0x20];
@@ -18900,6 +20360,8 @@ static_assert(sizeof(Class_0x66FSettings) == 0x110, "Class_0x66FSettings size");
 struct Class_0x670Settings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x670;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(Class_0x670Settings) == 0xF0, "Class_0x670Settings size");
@@ -18908,6 +20370,8 @@ static_assert(sizeof(Class_0x670Settings) == 0xF0, "Class_0x670Settings size");
 struct Class_0x671Settings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x671;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Radius of the damage it deals.
     /// Offset 0xF0, float "Damage radius"; written by the game (runtime).
@@ -18924,6 +20388,8 @@ static_assert(sizeof(Class_0x671Settings) == 0xF8, "Class_0x671Settings size");
 struct Class_0x672Settings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x672;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     /// Not understood yet: bytes 0xF0 to 0x100.
     std::uint8_t unk[0x10];
@@ -18935,6 +20401,8 @@ static_assert(sizeof(Class_0x672Settings) == 0x100, "Class_0x672Settings size");
 struct Class_0x674Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x674;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x14];
     /// Counts down to zero.
@@ -18948,6 +20416,8 @@ static_assert(sizeof(Class_0x674Settings) == 0xB4, "Class_0x674Settings size");
 struct Class_0x675Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x675;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0xA0.
     std::uint8_t unk[0x88];
@@ -18979,6 +20449,8 @@ static_assert(sizeof(Class_0x677Settings) == 0x180, "Class_0x677Settings size");
 struct KbGreatClockPressurePadSettings : ButtonPressureSettings {
     static constexpr std::uint32_t kClassNumber = 0x678;
     using Parent = ButtonPressureSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(KbGreatClockPressurePadSettings) == 0x178, "KbGreatClockPressurePadSettings size");
@@ -18997,6 +20469,8 @@ static_assert(sizeof(Class_0x679Settings) == 0x244, "Class_0x679Settings size");
 struct Class_0x67ASettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x67A;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x90.
     std::uint8_t unk[0x74];
@@ -19008,6 +20482,8 @@ static_assert(sizeof(Class_0x67ASettings) == 0x90, "Class_0x67ASettings size");
 struct Class_0x67BSettings : Class_0x66CSettings {
     static constexpr std::uint32_t kClassNumber = 0x67B;
     using Parent = Class_0x66CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0xF0[0x4];
     /// Counts down to zero.
@@ -19031,6 +20507,8 @@ static_assert(sizeof(Class_0x67CSettings) == 0x14, "Class_0x67CSettings size");
 struct Class_0x67ESettings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x67E;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -19062,6 +20540,8 @@ static_assert(sizeof(Class_0x680Settings) == 0x200, "Class_0x680Settings size");
 struct Class_0x681Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x681;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x1C8];
     /// Joint of the Moby.
@@ -19075,6 +20555,8 @@ static_assert(sizeof(Class_0x681Settings) == 0x228, "Class_0x681Settings size");
 struct Class_0x682Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x682;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x580.
     std::uint8_t unk[0x524];
@@ -19086,6 +20568,8 @@ static_assert(sizeof(Class_0x682Settings) == 0x580, "Class_0x682Settings size");
 struct NPCStateGotoPointSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x683;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Used by the script functions vx99_open_flaps, vx99_start_top_attack.
     /// Offset 0x5C, u32.
@@ -19155,6 +20639,8 @@ static_assert(sizeof(NPCStateGotoPointSettings) == 0x440, "NPCStateGotoPointSett
 struct Class_0x684Settings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x684;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -19166,6 +20652,8 @@ static_assert(sizeof(Class_0x684Settings) == 0x18, "Class_0x684Settings size");
 struct Class_0x685Settings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x685;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x120.
     std::uint8_t unk[0x108];
@@ -19177,6 +20665,8 @@ static_assert(sizeof(Class_0x685Settings) == 0x120, "Class_0x685Settings size");
 struct Class_0x686Settings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x686;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x50.
     std::uint8_t unk[0x38];
@@ -19188,6 +20678,8 @@ static_assert(sizeof(Class_0x686Settings) == 0x50, "Class_0x686Settings size");
 struct Class_0x687Settings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x687;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -19199,6 +20691,8 @@ static_assert(sizeof(Class_0x687Settings) == 0x18, "Class_0x687Settings size");
 struct Class_0x688Settings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x688;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x50.
     std::uint8_t unk[0x38];
@@ -19210,6 +20704,8 @@ static_assert(sizeof(Class_0x688Settings) == 0x50, "Class_0x688Settings size");
 struct Class_0x689Settings : Class_0x0Settings {
     static constexpr std::uint32_t kClassNumber = 0x689;
     using Parent = Class_0x0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x14 to 0x18.
     std::uint8_t unk[0x4];
@@ -19221,6 +20717,8 @@ static_assert(sizeof(Class_0x689Settings) == 0x18, "Class_0x689Settings size");
 struct Class_0x68ASettings : Class_0x689Settings {
     static constexpr std::uint32_t kClassNumber = 0x68A;
     using Parent = Class_0x689Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x28.
     std::uint8_t unk[0x10];
@@ -19232,6 +20730,8 @@ static_assert(sizeof(Class_0x68ASettings) == 0x28, "Class_0x68ASettings size");
 struct Class_0x68BSettings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x68B;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x68BSettings) == 0x18, "Class_0x68BSettings size");
@@ -19240,6 +20740,8 @@ static_assert(sizeof(Class_0x68BSettings) == 0x18, "Class_0x68BSettings size");
 struct Class_0x68CSettings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x68C;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x60.
     std::uint8_t unk[0x48];
@@ -19251,6 +20753,8 @@ static_assert(sizeof(Class_0x68CSettings) == 0x60, "Class_0x68CSettings size");
 struct Class_0x68DSettings : Class_0x689Settings {
     static constexpr std::uint32_t kClassNumber = 0x68D;
     using Parent = Class_0x689Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x110.
     std::uint8_t unk[0xF8];
@@ -19262,6 +20766,8 @@ static_assert(sizeof(Class_0x68DSettings) == 0x110, "Class_0x68DSettings size");
 struct Class_0x68ESettings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x68E;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x7C.
     std::uint8_t unk[0x64];
@@ -19273,6 +20779,8 @@ static_assert(sizeof(Class_0x68ESettings) == 0x7C, "Class_0x68ESettings size");
 struct Class_0x68FSettings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x68F;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x34.
     std::uint8_t unk[0x1C];
@@ -19284,6 +20792,8 @@ static_assert(sizeof(Class_0x68FSettings) == 0x34, "Class_0x68FSettings size");
 struct Class_0x690Settings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x690;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x40.
     std::uint8_t unk[0x28];
@@ -19295,6 +20805,8 @@ static_assert(sizeof(Class_0x690Settings) == 0x40, "Class_0x690Settings size");
 struct Class_0x691Settings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x691;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x691Settings) == 0x18, "Class_0x691Settings size");
@@ -19303,6 +20815,8 @@ static_assert(sizeof(Class_0x691Settings) == 0x18, "Class_0x691Settings size");
 struct Class_0x692Settings : Class_0x689Settings {
     static constexpr std::uint32_t kClassNumber = 0x692;
     using Parent = Class_0x689Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x692Settings) == 0x18, "Class_0x692Settings size");
@@ -19311,6 +20825,8 @@ static_assert(sizeof(Class_0x692Settings) == 0x18, "Class_0x692Settings size");
 struct Class_0x693Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x693;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -19322,6 +20838,8 @@ static_assert(sizeof(Class_0x693Settings) == 0x24, "Class_0x693Settings size");
 struct Class_0x694Settings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x694;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x50];
     /// Counts down to zero.
@@ -19335,6 +20853,8 @@ static_assert(sizeof(Class_0x694Settings) == 0x504, "Class_0x694Settings size");
 struct Class_0x74BSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x74B;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -19353,6 +20873,8 @@ static_assert(sizeof(Class_0x74BSettings) == 0x114, "Class_0x74BSettings size");
 struct Class_0x696Settings : Class_0x74BSettings {
     static constexpr std::uint32_t kClassNumber = 0x696;
     using Parent = Class_0x74BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     /// Not understood yet: bytes 0x114 to 0x150.
     std::uint8_t unk[0x3C];
@@ -19364,6 +20886,8 @@ static_assert(sizeof(Class_0x696Settings) == 0x150, "Class_0x696Settings size");
 struct Class_0x697Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x697;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -19375,6 +20899,8 @@ static_assert(sizeof(Class_0x697Settings) == 0x70, "Class_0x697Settings size");
 struct Class_0x698Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x698;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x40.
     std::uint8_t unk[0x28];
@@ -19386,6 +20912,8 @@ static_assert(sizeof(Class_0x698Settings) == 0x40, "Class_0x698Settings size");
 struct NefariousSwarmerSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x699;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(NefariousSwarmerSettings) == 0x920, "NefariousSwarmerSettings size");
@@ -19394,6 +20922,8 @@ static_assert(sizeof(NefariousSwarmerSettings) == 0x920, "NefariousSwarmerSettin
 struct NefariousTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x69A;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// 409 on all enemies it seems
     /// Offset 0x920, u32 "409".
@@ -19474,6 +21004,8 @@ static_assert(sizeof(NefariousTrooperSettings) == 0xEE0, "NefariousTrooperSettin
 struct Class_0x69BSettings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x69B;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x69BSettings) == 0x18, "Class_0x69BSettings size");
@@ -19492,6 +21024,8 @@ static_assert(sizeof(Class_0x69CSettings) == 0x20, "Class_0x69CSettings size");
 struct EnemyStateFollowTargetDebugDataSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x69D;
     using Parent = PlatformMovingSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x1A0[0x20];
     /// Offset 0x1C0, Moby.
@@ -19513,6 +21047,8 @@ static_assert(sizeof(EnemyStateFollowTargetDebugDataSettings) == 0x1D0, "EnemySt
 struct Class_0x69ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x69E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
@@ -19524,6 +21060,8 @@ static_assert(sizeof(Class_0x69ESettings) == 0xA0, "Class_0x69ESettings size");
 struct ClueAzimuthShipSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x69F;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     std::uint8_t _pad_0x14[0x10];
     /// Offset 0x24, Moby.
@@ -19539,6 +21077,8 @@ static_assert(sizeof(ClueAzimuthShipSettings) == 0x2C, "ClueAzimuthShipSettings 
 struct AzimuthTankBStrafeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A0;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xB4];
     /// Offset 0x110, Path.
@@ -19551,6 +21091,8 @@ static_assert(sizeof(AzimuthTankBStrafeSettings) == 0x114, "AzimuthTankBStrafeSe
 struct Class_0x6A1Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6A1;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -19562,6 +21104,8 @@ static_assert(sizeof(Class_0x6A1Settings) == 0x100, "Class_0x6A1Settings size");
 struct Class_0x6A2Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A2;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x3C.
     std::uint8_t unk[0x2C];
@@ -19573,6 +21117,8 @@ static_assert(sizeof(Class_0x6A2Settings) == 0x3C, "Class_0x6A2Settings size");
 struct DiceCrateSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A3;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(DiceCrateSettings) == 0x5C, "DiceCrateSettings size");
@@ -19581,6 +21127,8 @@ static_assert(sizeof(DiceCrateSettings) == 0x5C, "DiceCrateSettings size");
 struct CamoCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A4;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(CamoCrateSettings) == 0x580, "CamoCrateSettings size");
@@ -19619,6 +21167,8 @@ static_assert(sizeof(Class_0x6A7Settings) == 0x5C, "Class_0x6A7Settings size");
 struct Class_0x6A8Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A8;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x140.
     std::uint8_t unk[0x20];
@@ -19630,6 +21180,8 @@ static_assert(sizeof(Class_0x6A8Settings) == 0x140, "Class_0x6A8Settings size");
 struct OrvusSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6A9;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 };
 static_assert(sizeof(OrvusSettings) == 0xD2C, "OrvusSettings size");
@@ -19648,6 +21200,8 @@ static_assert(sizeof(Class_0x6ABSettings) == 0x30, "Class_0x6ABSettings size");
 struct Class_0x6ACSettings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x6AC;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0x90.
     std::uint8_t unk[0x20];
@@ -19669,6 +21223,8 @@ static_assert(sizeof(Class_0x6ADSettings) == 0xC, "Class_0x6ADSettings size");
 struct Class_0x6AESettings : Class_0x227Settings {
     static constexpr std::uint32_t kClassNumber = 0x6AE;
     using Parent = Class_0x227Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x3C.
     std::uint8_t unk[0x1C];
@@ -19680,6 +21236,8 @@ static_assert(sizeof(Class_0x6AESettings) == 0x3C, "Class_0x6AESettings size");
 struct GasRoomPadSettings : PadBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6AF;
     using Parent = PadBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xBC];
     /// Used by the script function multipad_set.
@@ -19698,6 +21256,8 @@ static_assert(sizeof(GasRoomPadSettings) == 0x128, "GasRoomPadSettings size");
 struct Class_0x6B0Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6B0;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -19709,6 +21269,8 @@ static_assert(sizeof(Class_0x6B0Settings) == 0x20, "Class_0x6B0Settings size");
 struct Class_0x6B1Settings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x6B1;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -19720,6 +21282,8 @@ static_assert(sizeof(Class_0x6B1Settings) == 0x60, "Class_0x6B1Settings size");
 struct TerachnoidSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6B2;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 
     // Omitted [0xD24, Area]: in the parent's bytes (inherited fields belong to the parent) (.fields line 2351).
@@ -19730,6 +21294,8 @@ static_assert(sizeof(TerachnoidSettings) == 0xD2C, "TerachnoidSettings size");
 struct Class_0x6B3Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6B3;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
@@ -19741,6 +21307,8 @@ static_assert(sizeof(Class_0x6B3Settings) == 0x100, "Class_0x6B3Settings size");
 struct Class_0x6B5Settings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x6B5;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -19752,6 +21320,8 @@ static_assert(sizeof(Class_0x6B5Settings) == 0x1C, "Class_0x6B5Settings size");
 struct Class_0x6B6Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6B6;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -19763,6 +21333,8 @@ static_assert(sizeof(Class_0x6B6Settings) == 0x100, "Class_0x6B6Settings size");
 struct Class_0x6B7Settings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x6B7;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x28.
     std::uint8_t unk[0x8];
@@ -19774,6 +21346,8 @@ static_assert(sizeof(Class_0x6B7Settings) == 0x28, "Class_0x6B7Settings size");
 struct Class_0x6B8Settings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x6B8;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x150.
     std::uint8_t unk[0x130];
@@ -19785,6 +21359,8 @@ static_assert(sizeof(Class_0x6B8Settings) == 0x150, "Class_0x6B8Settings size");
 struct Class_0x6B9Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x6B9;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x2C.
     std::uint8_t unk[0x10];
@@ -19806,6 +21382,8 @@ static_assert(sizeof(Class_0x6BASettings) == 0x30, "Class_0x6BASettings size");
 struct Class_0x6BBSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6BB;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6BBSettings) == 0x1C, "Class_0x6BBSettings size");
@@ -19824,6 +21402,8 @@ static_assert(sizeof(Class_0x6BCSettings) == 0x28, "Class_0x6BCSettings size");
 struct BlobSpawnerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6BD;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4B0];
     /// Offset 0x50C, Pod.
@@ -19839,6 +21419,8 @@ static_assert(sizeof(BlobSpawnerSettings) == 0x514, "BlobSpawnerSettings size");
 struct Class_0x6BESettings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x6BE;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -19850,6 +21432,8 @@ static_assert(sizeof(Class_0x6BESettings) == 0x30, "Class_0x6BESettings size");
 struct Class_0x6BFSettings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x6BF;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6BFSettings) == 0x20, "Class_0x6BFSettings size");
@@ -19858,6 +21442,8 @@ static_assert(sizeof(Class_0x6BFSettings) == 0x20, "Class_0x6BFSettings size");
 struct Class_0x6C0Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6C0;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
@@ -19876,6 +21462,8 @@ static_assert(sizeof(Class_0x6C0Settings) == 0x98, "Class_0x6C0Settings size");
 struct Class_0x6C1Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C1;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -19887,6 +21475,8 @@ static_assert(sizeof(Class_0x6C1Settings) == 0x20, "Class_0x6C1Settings size");
 struct Class_0x6C2Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C2;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -19898,6 +21488,8 @@ static_assert(sizeof(Class_0x6C2Settings) == 0x50, "Class_0x6C2Settings size");
 struct Class_0x6C3Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C3;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -19909,6 +21501,8 @@ static_assert(sizeof(Class_0x6C3Settings) == 0x40, "Class_0x6C3Settings size");
 struct Class_0x6C4Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C4;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -19920,6 +21514,8 @@ static_assert(sizeof(Class_0x6C4Settings) == 0x20, "Class_0x6C4Settings size");
 struct Class_0x6C5Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C5;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6C5Settings) == 0x1C, "Class_0x6C5Settings size");
@@ -19928,6 +21524,8 @@ static_assert(sizeof(Class_0x6C5Settings) == 0x1C, "Class_0x6C5Settings size");
 struct Class_0x6C6Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C6;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -19939,6 +21537,8 @@ static_assert(sizeof(Class_0x6C6Settings) == 0x30, "Class_0x6C6Settings size");
 struct SubconMiniQwarkSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6C7;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(SubconMiniQwarkSettings) == 0x920, "SubconMiniQwarkSettings size");
@@ -19947,6 +21547,8 @@ static_assert(sizeof(SubconMiniQwarkSettings) == 0x920, "SubconMiniQwarkSettings
 struct Class_0x6C8Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6C8;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -19958,6 +21560,8 @@ static_assert(sizeof(Class_0x6C8Settings) == 0x30, "Class_0x6C8Settings size");
 struct Class_0x6C9Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6C9;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -19969,6 +21573,8 @@ static_assert(sizeof(Class_0x6C9Settings) == 0x100, "Class_0x6C9Settings size");
 struct ClueAllyJumpspotSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CA;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Offset 0x14, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x14;
@@ -19980,6 +21586,8 @@ static_assert(sizeof(ClueAllyJumpspotSettings) == 0x18, "ClueAllyJumpspotSetting
 struct Class_0x6CBSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x6CB;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -19991,6 +21599,8 @@ static_assert(sizeof(Class_0x6CBSettings) == 0x24, "Class_0x6CBSettings size");
 struct Class_0x6CCSettings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x6CC;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0x90.
     std::uint8_t unk[0x20];
@@ -20002,6 +21612,8 @@ static_assert(sizeof(Class_0x6CCSettings) == 0x90, "Class_0x6CCSettings size");
 struct NefariousLargeTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CD;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x2D4];
     /// Offset 0xBF4, Volume.
@@ -20052,6 +21664,8 @@ static_assert(sizeof(NefariousLargeTrooperSettings) == 0xC44, "NefariousLargeTro
 struct FongoidStaffPanelSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CE;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
 };
 static_assert(sizeof(FongoidStaffPanelSettings) == 0x5C, "FongoidStaffPanelSettings size");
@@ -20060,6 +21674,8 @@ static_assert(sizeof(FongoidStaffPanelSettings) == 0x5C, "FongoidStaffPanelSetti
 struct Class_0x6CFSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x6CF;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x80.
     std::uint8_t unk[0x68];
@@ -20071,6 +21687,8 @@ static_assert(sizeof(Class_0x6CFSettings) == 0x80, "Class_0x6CFSettings size");
 struct StellarLeviathanSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D0;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x160];
     /// A vector it works with.
@@ -20087,6 +21705,8 @@ static_assert(sizeof(StellarLeviathanSettings) == 0xA94, "StellarLeviathanSettin
 struct Class_0x6D1Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6D1;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6D1Settings) == 0x1C, "Class_0x6D1Settings size");
@@ -20095,6 +21715,8 @@ static_assert(sizeof(Class_0x6D1Settings) == 0x1C, "Class_0x6D1Settings size");
 struct Class_0x6D2Settings : Class_0x40ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6D2;
     using Parent = Class_0x40ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x6D2Settings) == 0x40, "Class_0x6D2Settings size");
@@ -20114,6 +21736,8 @@ static_assert(sizeof(Class_0x6D3Settings) == 0x1C, "Class_0x6D3Settings size");
 struct TimedFloatingPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D4;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, float "Per-instance time".
@@ -20126,6 +21750,8 @@ static_assert(sizeof(TimedFloatingPlatformSettings) == 0x70, "TimedFloatingPlatf
 struct SoakerRefillTankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(SoakerRefillTankSettings) == 0x5C, "SoakerRefillTankSettings size");
@@ -20144,6 +21770,8 @@ static_assert(sizeof(Class_0x6D6Settings) == 0x4, "Class_0x6D6Settings size");
 struct VacuumPadTransportTubeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     struct Component_0x68 {
         std::uint8_t _pad_0x0[0x58];
@@ -20204,6 +21832,8 @@ static_assert(sizeof(VacuumPadTransportTubeSettings) == 0x100, "VacuumPadTranspo
 struct Class_0x6D8Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6D8;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -20215,6 +21845,8 @@ static_assert(sizeof(Class_0x6D8Settings) == 0x100, "Class_0x6D8Settings size");
 struct Class_0x6D9Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x6D9;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x70.
     std::uint8_t unk[0x58];
@@ -20226,6 +21858,8 @@ static_assert(sizeof(Class_0x6D9Settings) == 0x70, "Class_0x6D9Settings size");
 struct Class_0x6DASettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x6DA;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -20237,6 +21871,8 @@ static_assert(sizeof(Class_0x6DASettings) == 0x60, "Class_0x6DASettings size");
 struct ZolarBridgeChunksSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6DC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(ZolarBridgeChunksSettings) == 0x5C, "ZolarBridgeChunksSettings size");
@@ -20245,6 +21881,8 @@ static_assert(sizeof(ZolarBridgeChunksSettings) == 0x5C, "ZolarBridgeChunksSetti
 struct Class_0x6DDSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6DD;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x14.
     std::uint8_t unk[0x4];
@@ -20256,6 +21894,8 @@ static_assert(sizeof(Class_0x6DDSettings) == 0x14, "Class_0x6DDSettings size");
 struct Class_0x6DFSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x6DF;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xE0.
     std::uint8_t unk[0x1C];
@@ -20267,6 +21907,8 @@ static_assert(sizeof(Class_0x6DFSettings) == 0xE0, "Class_0x6DFSettings size");
 struct NefariousDropshipSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E0;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x8F8];
     /// Its flight and drop steps.
@@ -20296,6 +21938,8 @@ static_assert(sizeof(Class_0x6E1Settings) == 0x1C, "Class_0x6E1Settings size");
 struct SpaceAsteroidFieldSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E3;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x20];
     /// Pod of the field's asteroids.
@@ -20309,6 +21953,8 @@ static_assert(sizeof(SpaceAsteroidFieldSettings) == 0x34, "SpaceAsteroidFieldSet
 struct SigmundSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E7;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
     std::uint8_t _pad_0xD2C[0x4];
     /// Offset 0xD30, u32.
@@ -20355,6 +22001,8 @@ static_assert(sizeof(SigmundSettings) == 0x1020, "SigmundSettings size");
 struct HbsBossSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6E8;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x2D0];
     /// Offset 0xBF0, Volume.
@@ -20373,6 +22021,8 @@ static_assert(sizeof(HbsBossSettings) == 0xBFC, "HbsBossSettings size");
 struct Class_0x6E9Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6E9;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x38.
     std::uint8_t unk[0x1C];
@@ -20384,6 +22034,8 @@ static_assert(sizeof(Class_0x6E9Settings) == 0x38, "Class_0x6E9Settings size");
 struct Class_0x6EASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6EA;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -20395,6 +22047,8 @@ static_assert(sizeof(Class_0x6EASettings) == 0x20, "Class_0x6EASettings size");
 struct Class_0x6EBSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6EB;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6EBSettings) == 0x1C, "Class_0x6EBSettings size");
@@ -20413,6 +22067,8 @@ static_assert(sizeof(Class_0x6ECSettings) == 0x8, "Class_0x6ECSettings size");
 struct GalactonFirstSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x6ED;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// A vector it works with.
     /// Offset 0x920, component(0x10) "Vector".
@@ -20439,6 +22095,8 @@ static_assert(sizeof(GalactonFirstSettings) == 0xD68, "GalactonFirstSettings siz
 struct Class_0x6EESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6EE;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -20450,6 +22108,8 @@ static_assert(sizeof(Class_0x6EESettings) == 0x50, "Class_0x6EESettings size");
 struct Class_0x6EFSettings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6EF;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -20461,6 +22121,8 @@ static_assert(sizeof(Class_0x6EFSettings) == 0x60, "Class_0x6EFSettings size");
 struct Class_0x6F0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x6F0;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x110.
     std::uint8_t unk[0x74];
@@ -20472,6 +22134,8 @@ static_assert(sizeof(Class_0x6F0Settings) == 0x110, "Class_0x6F0Settings size");
 struct Class_0x6F1Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F1;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -20483,6 +22147,8 @@ static_assert(sizeof(Class_0x6F1Settings) == 0x100, "Class_0x6F1Settings size");
 struct Class_0x6F2Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F2;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -20494,6 +22160,8 @@ static_assert(sizeof(Class_0x6F2Settings) == 0x60, "Class_0x6F2Settings size");
 struct Class_0x6F3Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F3;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x80.
     std::uint8_t unk[0x30];
@@ -20505,6 +22173,8 @@ static_assert(sizeof(Class_0x6F3Settings) == 0x80, "Class_0x6F3Settings size");
 struct Class_0x6F4Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F4;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0xC0.
     std::uint8_t unk[0x70];
@@ -20516,6 +22186,8 @@ static_assert(sizeof(Class_0x6F4Settings) == 0xC0, "Class_0x6F4Settings size");
 struct Class_0x6F5Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F5;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x80.
     std::uint8_t unk[0x30];
@@ -20527,6 +22199,8 @@ static_assert(sizeof(Class_0x6F5Settings) == 0x80, "Class_0x6F5Settings size");
 struct Class_0x6F6Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x6F6;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x24];
     /// A vector it works with.
@@ -20540,6 +22214,8 @@ static_assert(sizeof(Class_0x6F6Settings) == 0xD0, "Class_0x6F6Settings size");
 struct Class_0x6F7Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x6F7;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x120.
     std::uint8_t unk[0x84];
@@ -20551,6 +22227,8 @@ static_assert(sizeof(Class_0x6F7Settings) == 0x120, "Class_0x6F7Settings size");
 struct Class_0x6F8Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x6F8;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x1F0.
     std::uint8_t unk[0x1A0];
@@ -20572,6 +22250,8 @@ static_assert(sizeof(Class_0x6F9Settings) == 0x14, "Class_0x6F9Settings size");
 struct VersaBoltSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x6FC;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(VersaBoltSettings) == 0x5C, "VersaBoltSettings size");
@@ -20590,6 +22270,8 @@ static_assert(sizeof(Class_0x6FDSettings) == 0xC, "Class_0x6FDSettings size");
 struct Class_0x6FESettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x6FE;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -20601,6 +22283,8 @@ static_assert(sizeof(Class_0x6FESettings) == 0x100, "Class_0x6FESettings size");
 struct Class_0x6FFSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x6FF;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x6FFSettings) == 0x1C, "Class_0x6FFSettings size");
@@ -20609,6 +22293,8 @@ static_assert(sizeof(Class_0x6FFSettings) == 0x1C, "Class_0x6FFSettings size");
 struct Class_0x700Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x700;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xB0.
     std::uint8_t unk[0x40];
@@ -20620,6 +22306,8 @@ static_assert(sizeof(Class_0x700Settings) == 0xB0, "Class_0x700Settings size");
 struct Class_0x701Settings : Class_0x689Settings {
     static constexpr std::uint32_t kClassNumber = 0x701;
     using Parent = Class_0x689Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x701Settings) == 0x18, "Class_0x701Settings size");
@@ -20628,6 +22316,8 @@ static_assert(sizeof(Class_0x701Settings) == 0x18, "Class_0x701Settings size");
 struct Class_0x702Settings : Class_0x684Settings {
     static constexpr std::uint32_t kClassNumber = 0x702;
     using Parent = Class_0x684Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x702Settings) == 0x18, "Class_0x702Settings size");
@@ -20636,6 +22326,8 @@ static_assert(sizeof(Class_0x702Settings) == 0x18, "Class_0x702Settings size");
 struct Class_0x703Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x703;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x34.
     std::uint8_t unk[0x20];
@@ -20647,6 +22339,8 @@ static_assert(sizeof(Class_0x703Settings) == 0x34, "Class_0x703Settings size");
 struct Class_0x704Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x704;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x704Settings) == 0x14, "Class_0x704Settings size");
@@ -20655,6 +22349,8 @@ static_assert(sizeof(Class_0x704Settings) == 0x14, "Class_0x704Settings size");
 struct Class_0x705Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x705;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
 };
 static_assert(sizeof(Class_0x705Settings) == 0x920, "Class_0x705Settings size");
@@ -20663,6 +22359,8 @@ static_assert(sizeof(Class_0x705Settings) == 0x920, "Class_0x705Settings size");
 struct ArmorPadSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x706;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(ArmorPadSettings) == 0x5C, "ArmorPadSettings size");
@@ -20671,6 +22369,8 @@ static_assert(sizeof(ArmorPadSettings) == 0x5C, "ArmorPadSettings size");
 struct Class_0x707Settings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x707;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -20682,6 +22382,8 @@ static_assert(sizeof(Class_0x707Settings) == 0x100, "Class_0x707Settings size");
 struct TbGCRingASettings : PlatformRotatingSettings {
     static constexpr std::uint32_t kClassNumber = 0x708;
     using Parent = PlatformRotatingSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
 };
 static_assert(sizeof(TbGCRingASettings) == 0x128, "TbGCRingASettings size");
@@ -20690,6 +22392,8 @@ static_assert(sizeof(TbGCRingASettings) == 0x128, "TbGCRingASettings size");
 struct Class_0x709Settings : PlatformBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x709;
     using Parent = PlatformBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x120 to 0x160.
     std::uint8_t unk[0x40];
@@ -20701,6 +22405,8 @@ static_assert(sizeof(Class_0x709Settings) == 0x160, "Class_0x709Settings size");
 struct Class_0x70BSettings : Class_0x263Settings {
     static constexpr std::uint32_t kClassNumber = 0x70B;
     using Parent = Class_0x263Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
@@ -20712,6 +22418,8 @@ static_assert(sizeof(Class_0x70BSettings) == 0x5C0, "Class_0x70BSettings size");
 struct AxiomCargoSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, Moby.
@@ -20727,6 +22435,8 @@ static_assert(sizeof(AxiomCargoSettings) == 0x68, "AxiomCargoSettings size");
 struct Class_0x70ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -20738,6 +22448,8 @@ static_assert(sizeof(Class_0x70ESettings) == 0x60, "Class_0x70ESettings size");
 struct Class_0x70FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x70F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xC4];
     /// Counts down to zero.
@@ -20761,6 +22473,8 @@ static_assert(sizeof(Class_0x710Settings) == 0x44, "Class_0x710Settings size");
 struct Class_0x711Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x711;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0xC0.
     std::uint8_t unk[0xA8];
@@ -20782,6 +22496,8 @@ static_assert(sizeof(Class_0x712Settings) == 0x28, "Class_0x712Settings size");
 struct ZapperSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x713;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, Pod.
@@ -20794,6 +22510,8 @@ static_assert(sizeof(ZapperSettings) == 0x18, "ZapperSettings size");
 struct SpaceAttackControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x714;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     std::uint8_t _pad_0x10[0x28];
     /// Offset 0x38, u32 "Ships alive, minimum".
@@ -20834,6 +22552,8 @@ static_assert(sizeof(SpaceAttackControllerSettings) == 0x5C, "SpaceAttackControl
 struct Class_0x715Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x715;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0xD0.
     std::uint8_t unk[0xB4];
@@ -20845,6 +22565,8 @@ static_assert(sizeof(Class_0x715Settings) == 0xD0, "Class_0x715Settings size");
 struct CustomWeaponPartPickupSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x719;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0xE8[0x4];
     /// Different on each of the 17 instances.
@@ -20858,6 +22580,8 @@ static_assert(sizeof(CustomWeaponPartPickupSettings) == 0xF0, "CustomWeaponPartP
 struct RotatingMagbootLaserEmittersSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x71A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, Moby.
@@ -20870,6 +22594,8 @@ static_assert(sizeof(RotatingMagbootLaserEmittersSettings) == 0x64, "RotatingMag
 struct Class_0x71ESettings : Class_0x70BSettings {
     static constexpr std::uint32_t kClassNumber = 0x71E;
     using Parent = Class_0x70BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x71ESettings) == 0x5C0, "Class_0x71ESettings size");
@@ -20878,6 +22604,8 @@ static_assert(sizeof(Class_0x71ESettings) == 0x5C0, "Class_0x71ESettings size");
 struct Class_0x71FSettings : WinchCrankSettings {
     static constexpr std::uint32_t kClassNumber = 0x71F;
     using Parent = WinchCrankSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 65;
 
     /// Not understood yet: bytes 0x3CC to 0x410.
     std::uint8_t unk[0x44];
@@ -20889,6 +22617,8 @@ static_assert(sizeof(Class_0x71FSettings) == 0x410, "Class_0x71FSettings size");
 struct SrGreatClockElevatorStandardSettings : SimpleElevatorSettings {
     static constexpr std::uint32_t kClassNumber = 0x720;
     using Parent = SimpleElevatorSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x180[0x4];
     /// Offset 0x184, Moby.
@@ -20901,6 +22631,8 @@ static_assert(sizeof(SrGreatClockElevatorStandardSettings) == 0x188, "SrGreatClo
 struct Class_0x721Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x721;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0xBC.
     std::uint8_t unk[0xA0];
@@ -20912,6 +22644,8 @@ static_assert(sizeof(Class_0x721Settings) == 0xBC, "Class_0x721Settings size");
 struct Class_0x722Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x722;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0xA3C];
     /// Counts down to zero.
@@ -20925,6 +22659,8 @@ static_assert(sizeof(Class_0x722Settings) == 0xA50, "Class_0x722Settings size");
 struct Class_0x723Settings : Class_0x70BSettings {
     static constexpr std::uint32_t kClassNumber = 0x723;
     using Parent = Class_0x70BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x723Settings) == 0x5C0, "Class_0x723Settings size");
@@ -20944,6 +22680,8 @@ static_assert(sizeof(Class_0x724Settings) == 0xC, "Class_0x724Settings size");
 struct Class_0x725Settings : Class_0x257Settings {
     static constexpr std::uint32_t kClassNumber = 0x725;
     using Parent = Class_0x257Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
     /// Not understood yet: bytes 0x8 to 0x80.
     std::uint8_t unk[0x78];
@@ -20975,6 +22713,8 @@ static_assert(sizeof(Class_0x727Settings) == 0x10, "Class_0x727Settings size");
 struct Class_0x728Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x728;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -20996,6 +22736,8 @@ static_assert(sizeof(Class_0x72ASettings) == 0x24, "Class_0x72ASettings size");
 struct PoisonFogSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x72B;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(PoisonFogSettings) == 0x10, "PoisonFogSettings size");
@@ -21004,6 +22746,8 @@ static_assert(sizeof(PoisonFogSettings) == 0x10, "PoisonFogSettings size");
 struct LandingPadBeamSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x72C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// No reward: cleared by the game.
     /// Offset 0x5C, component(0x24) "Reward".
@@ -21024,6 +22768,8 @@ static_assert(sizeof(LandingPadBeamSettings) == 0x88, "LandingPadBeamSettings si
 struct Class_0x72DSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x72D;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x28.
     std::uint8_t unk[0x18];
@@ -21045,6 +22791,8 @@ static_assert(sizeof(Class_0x72FSettings) == 0x20, "Class_0x72FSettings size");
 struct ATargetSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x730;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ATargetSettings) == 0x14, "ATargetSettings size");
@@ -21053,6 +22801,8 @@ static_assert(sizeof(ATargetSettings) == 0x14, "ATargetSettings size");
 struct Class_0x731Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x731;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -21064,6 +22814,8 @@ static_assert(sizeof(Class_0x731Settings) == 0x70, "Class_0x731Settings size");
 struct Class_0x732Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x732;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -21075,6 +22827,8 @@ static_assert(sizeof(Class_0x732Settings) == 0x70, "Class_0x732Settings size");
 struct Class_0x733Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x733;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x733Settings) == 0x14, "Class_0x733Settings size");
@@ -21083,6 +22837,8 @@ static_assert(sizeof(Class_0x733Settings) == 0x14, "Class_0x733Settings size");
 struct Class_0x734Settings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x734;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -21094,6 +22850,8 @@ static_assert(sizeof(Class_0x734Settings) == 0x34, "Class_0x734Settings size");
 struct Class_0x735Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x735;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x735Settings) == 0xB0, "Class_0x735Settings size");
@@ -21102,6 +22860,8 @@ static_assert(sizeof(Class_0x735Settings) == 0xB0, "Class_0x735Settings size");
 struct Class_0x736Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x736;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x736Settings) == 0xB0, "Class_0x736Settings size");
@@ -21110,6 +22870,8 @@ static_assert(sizeof(Class_0x736Settings) == 0xB0, "Class_0x736Settings size");
 struct Class_0x737Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x737;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x737Settings) == 0xB0, "Class_0x737Settings size");
@@ -21128,6 +22890,8 @@ static_assert(sizeof(Class_0x738Settings) == 0x40, "Class_0x738Settings size");
 struct OccularScannerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x739;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(OccularScannerSettings) == 0x5C, "OccularScannerSettings size");
@@ -21136,6 +22900,8 @@ static_assert(sizeof(OccularScannerSettings) == 0x5C, "OccularScannerSettings si
 struct Class_0x73ASettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x73A;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x14.
     std::uint8_t unk[0x4];
@@ -21147,6 +22913,8 @@ static_assert(sizeof(Class_0x73ASettings) == 0x14, "Class_0x73ASettings size");
 struct ElectricArcMasterSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x73B;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Offset 0x14, float.
@@ -21188,6 +22956,8 @@ static_assert(sizeof(Class_0x73CSettings) == 0x28, "Class_0x73CSettings size");
 struct WaterTowerASettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x73D;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(WaterTowerASettings) == 0x238, "WaterTowerASettings size");
@@ -21196,6 +22966,8 @@ static_assert(sizeof(WaterTowerASettings) == 0x238, "WaterTowerASettings size");
 struct Class_0x73ESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x73E;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -21207,6 +22979,8 @@ static_assert(sizeof(Class_0x73ESettings) == 0x60, "Class_0x73ESettings size");
 struct Class_0x73FSettings : Class_0x74BSettings {
     static constexpr std::uint32_t kClassNumber = 0x73F;
     using Parent = Class_0x74BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 67;
 
     std::uint8_t _pad_0x114[0xA0];
     /// Counts down to zero.
@@ -21219,6 +22993,8 @@ static_assert(sizeof(Class_0x73FSettings) == 0x1B8, "Class_0x73FSettings size");
 /// Class 0x740 "ping_pong_gears_machine", no parent.
 struct PingPongGearsMachineSettings {
     static constexpr std::uint32_t kClassNumber = 0x740;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _empty[1];  // no field known yet
 };
@@ -21228,6 +23004,8 @@ static_assert(sizeof(PingPongGearsMachineSettings) == 0x1, "PingPongGearsMachine
 struct KbGcPowerCordStraightMSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x741;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Offset 0x5C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x5C;
@@ -21259,6 +23037,8 @@ static_assert(sizeof(Class_0x743Settings) == 0x1, "Class_0x743Settings size");
 struct PuzzleFancyDoorSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x744;
     using Parent = DoorAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(PuzzleFancyDoorSettings) == 0x10C, "PuzzleFancyDoorSettings size");
@@ -21267,6 +23047,8 @@ static_assert(sizeof(PuzzleFancyDoorSettings) == 0x10C, "PuzzleFancyDoorSettings
 struct LawrenceHoloSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x745;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 };
 static_assert(sizeof(LawrenceHoloSettings) == 0xD2C, "LawrenceHoloSettings size");
@@ -21275,6 +23057,8 @@ static_assert(sizeof(LawrenceHoloSettings) == 0xD2C, "LawrenceHoloSettings size"
 struct Class_0x746Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x746;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xB4];
     /// A vector it works with.
@@ -21296,6 +23080,8 @@ static_assert(sizeof(Class_0x746Settings) == 0x140, "Class_0x746Settings size");
 struct Class_0x747Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x747;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x914];
     /// A vector it works with.
@@ -21309,6 +23095,8 @@ static_assert(sizeof(Class_0x747Settings) == 0x980, "Class_0x747Settings size");
 struct Class_0x748Settings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x748;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x748Settings) == 0x20, "Class_0x748Settings size");
@@ -21317,6 +23105,8 @@ static_assert(sizeof(Class_0x748Settings) == 0x20, "Class_0x748Settings size");
 struct BossTrooperSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x749;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x2C8];
     /// Offset 0xBE8, Clue.
@@ -21333,6 +23123,8 @@ static_assert(sizeof(BossTrooperSettings) == 0xBF4, "BossTrooperSettings size");
 struct Class_0x74ASettings : Class_0x698Settings {
     static constexpr std::uint32_t kClassNumber = 0x74A;
     using Parent = Class_0x698Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x74ASettings) == 0x40, "Class_0x74ASettings size");
@@ -21341,6 +23133,8 @@ static_assert(sizeof(Class_0x74ASettings) == 0x40, "Class_0x74ASettings size");
 struct TumblerPuzzleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x74C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x384];
     /// Counts down to zero.
@@ -21358,6 +23152,8 @@ static_assert(sizeof(TumblerPuzzleSettings) == 0x434, "TumblerPuzzleSettings siz
 struct SwarmBlockSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x74D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xC];
     /// A scale it moves or sizes something by.
@@ -21381,6 +23177,8 @@ static_assert(sizeof(Class_0x74ESettings) == 0x14, "Class_0x74ESettings size");
 struct Class_0x74FSettings : MonitorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x74F;
     using Parent = MonitorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -21392,6 +23190,8 @@ static_assert(sizeof(Class_0x74FSettings) == 0x60, "Class_0x74FSettings size");
 struct Class_0x750Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x750;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x750Settings) == 0x1C, "Class_0x750Settings size");
@@ -21400,6 +23200,8 @@ static_assert(sizeof(Class_0x750Settings) == 0x1C, "Class_0x750Settings size");
 struct Class_0x751Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x751;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// A vector it works with.
@@ -21433,6 +23235,8 @@ static_assert(sizeof(Class_0x752Settings) == 0x40, "Class_0x752Settings size");
 struct Class_0x753Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x753;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x28];
     /// Counts down to zero.
@@ -21446,6 +23250,8 @@ static_assert(sizeof(Class_0x753Settings) == 0x88, "Class_0x753Settings size");
 struct Class_0x754Settings : Class_0x263Settings {
     static constexpr std::uint32_t kClassNumber = 0x754;
     using Parent = Class_0x263Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
@@ -21457,6 +23263,8 @@ static_assert(sizeof(Class_0x754Settings) == 0x5C0, "Class_0x754Settings size");
 struct Class_0x755Settings : Class_0x754Settings {
     static constexpr std::uint32_t kClassNumber = 0x755;
     using Parent = Class_0x754Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x755Settings) == 0x5C0, "Class_0x755Settings size");
@@ -21465,6 +23273,8 @@ static_assert(sizeof(Class_0x755Settings) == 0x5C0, "Class_0x755Settings size");
 struct Class_0x756Settings : Class_0x754Settings {
     static constexpr std::uint32_t kClassNumber = 0x756;
     using Parent = Class_0x754Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x756Settings) == 0x5C0, "Class_0x756Settings size");
@@ -21473,6 +23283,8 @@ static_assert(sizeof(Class_0x756Settings) == 0x5C0, "Class_0x756Settings size");
 struct DerelictShipSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x757;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(DerelictShipSettings) == 0x4B0, "DerelictShipSettings size");
@@ -21491,6 +23303,8 @@ static_assert(sizeof(Class_0x758Settings) == 0x30, "Class_0x758Settings size");
 struct Class_0x759Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x759;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -21502,6 +23316,8 @@ static_assert(sizeof(Class_0x759Settings) == 0x68, "Class_0x759Settings size");
 struct Class_0x75ASettings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x75A;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x80.
     std::uint8_t unk[0x68];
@@ -21524,6 +23340,8 @@ static_assert(sizeof(Class_0x75BSettings) == 0x4, "Class_0x75BSettings size");
 struct Class_0x75CSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x75C;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -21535,6 +23353,8 @@ static_assert(sizeof(Class_0x75CSettings) == 0x50, "Class_0x75CSettings size");
 struct SpaceAttackControllerAgorianSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x75D;
     using Parent = SpaceAttackControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     /// Offset 0x5C, bool "Advanced fighters".
     std::uint8_t advancedFighters;
@@ -21550,6 +23370,8 @@ static_assert(sizeof(SpaceAttackControllerAgorianSettings) == 0x60, "SpaceAttack
 struct SpaceAttackControllerNefariousSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x75E;
     using Parent = SpaceAttackControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     /// Offset 0x5C, bool "Advanced fighters".
     std::uint8_t advancedFighters;
@@ -21565,6 +23387,8 @@ static_assert(sizeof(SpaceAttackControllerNefariousSettings) == 0x60, "SpaceAtta
 struct SpaceDefenseSatelliteSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x75F;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x20];
     /// Controller for waves, enemies types, health...
@@ -21597,6 +23421,8 @@ static_assert(sizeof(SpaceDefenseSatelliteSettings) == 0x4E8, "SpaceDefenseSatel
 struct Class_0x760Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x760;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x7C];
     /// Counts down to zero.
@@ -21620,6 +23446,8 @@ static_assert(sizeof(Class_0x761Settings) == 0x8, "Class_0x761Settings size");
 struct JnAxmPlanterBreakableSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x762;
     using Parent = DamageableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
 };
 static_assert(sizeof(JnAxmPlanterBreakableSettings) == 0x200, "JnAxmPlanterBreakableSettings size");
@@ -21638,6 +23466,8 @@ static_assert(sizeof(Class_0x763Settings) == 0x2040, "Class_0x763Settings size")
 struct Class_0x764Settings : Class_0x42DSettings {
     static constexpr std::uint32_t kClassNumber = 0x764;
     using Parent = Class_0x42DSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     /// Not understood yet: bytes 0x370 to 0x390.
     std::uint8_t unk[0x20];
@@ -21649,6 +23479,8 @@ static_assert(sizeof(Class_0x764Settings) == 0x390, "Class_0x764Settings size");
 struct VorselonsShipSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x765;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x24];
     /// Offset 0x80, float.
@@ -21668,6 +23500,8 @@ static_assert(sizeof(VorselonsShipSettings) == 0xDC, "VorselonsShipSettings size
 struct Class_0x766Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x766;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x766Settings) == 0x14, "Class_0x766Settings size");
@@ -21676,6 +23510,8 @@ static_assert(sizeof(Class_0x766Settings) == 0x14, "Class_0x766Settings size");
 struct Class_0x767Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x767;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x767Settings) == 0x1C, "Class_0x767Settings size");
@@ -21684,6 +23520,8 @@ static_assert(sizeof(Class_0x767Settings) == 0x1C, "Class_0x767Settings size");
 struct Class_0x768Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x768;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -21695,6 +23533,8 @@ static_assert(sizeof(Class_0x768Settings) == 0x100, "Class_0x768Settings size");
 struct Class_0x769Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x769;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -21737,6 +23577,8 @@ static_assert(sizeof(Class_0x76CSettings) == 0x1C, "Class_0x76CSettings size");
 struct SpaceShockwaveMineSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x76D;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x10];
     /// A vector it works with.
@@ -21763,6 +23605,8 @@ static_assert(sizeof(SpaceShockwaveMineSettings) == 0x4F0, "SpaceShockwaveMineSe
 struct Class_0x76ESettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x76E;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x10];
     /// A vector it works with.
@@ -21781,6 +23625,8 @@ static_assert(sizeof(Class_0x76ESettings) == 0x4E8, "Class_0x76ESettings size");
 struct Class_0x772Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x772;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -21792,6 +23638,8 @@ static_assert(sizeof(Class_0x772Settings) == 0xD0, "Class_0x772Settings size");
 struct ClueHBSAmbientMovementSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x773;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueHBSAmbientMovementSettings) == 0x14, "ClueHBSAmbientMovementSettings size");
@@ -21800,6 +23648,8 @@ static_assert(sizeof(ClueHBSAmbientMovementSettings) == 0x14, "ClueHBSAmbientMov
 struct ClueHBSBounceSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x774;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueHBSBounceSettings) == 0x14, "ClueHBSBounceSettings size");
@@ -21808,6 +23658,8 @@ static_assert(sizeof(ClueHBSBounceSettings) == 0x14, "ClueHBSBounceSettings size
 struct HsbAmbientSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x775;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 100;
 
     std::uint8_t _pad_0x920[0x2C0];
     /// Offset 0xBE0, Scent.
@@ -21823,6 +23675,8 @@ static_assert(sizeof(HsbAmbientSettings) == 0xBE8, "HsbAmbientSettings size");
 struct Class_0x776Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x776;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x776Settings) == 0x1C, "Class_0x776Settings size");
@@ -21831,6 +23685,8 @@ static_assert(sizeof(Class_0x776Settings) == 0x1C, "Class_0x776Settings size");
 struct Class_0x777Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x777;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -21842,6 +23698,8 @@ static_assert(sizeof(Class_0x777Settings) == 0x40, "Class_0x777Settings size");
 struct Class_0x778Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x778;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x44.
     std::uint8_t unk[0x28];
@@ -21853,6 +23711,8 @@ static_assert(sizeof(Class_0x778Settings) == 0x44, "Class_0x778Settings size");
 struct Class_0x779Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x779;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -21864,6 +23724,8 @@ static_assert(sizeof(Class_0x779Settings) == 0x20, "Class_0x779Settings size");
 struct Class_0x77ASettings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x77A;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -21875,6 +23737,8 @@ static_assert(sizeof(Class_0x77ASettings) == 0x50, "Class_0x77ASettings size");
 struct BossAzimuthSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x77B;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x80];
     /// Offset 0x9A0, Volume.
@@ -21887,6 +23751,8 @@ static_assert(sizeof(BossAzimuthSettings) == 0x9A4, "BossAzimuthSettings size");
 struct Class_0x77CSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x77C;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -21898,6 +23764,8 @@ static_assert(sizeof(Class_0x77CSettings) == 0x20, "Class_0x77CSettings size");
 struct Class_0x7CESettings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7CE;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -21909,6 +23777,8 @@ static_assert(sizeof(Class_0x7CESettings) == 0x50, "Class_0x7CESettings size");
 struct Class_0x77DSettings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x77D;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -21920,6 +23790,8 @@ static_assert(sizeof(Class_0x77DSettings) == 0x60, "Class_0x77DSettings size");
 struct Class_0x77FSettings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x77F;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x3C.
     std::uint8_t unk[0x1C];
@@ -21931,6 +23803,8 @@ static_assert(sizeof(Class_0x77FSettings) == 0x3C, "Class_0x77FSettings size");
 struct Class_0x780Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x780;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xB0.
     std::uint8_t unk[0x40];
@@ -21942,6 +23816,8 @@ static_assert(sizeof(Class_0x780Settings) == 0xB0, "Class_0x780Settings size");
 struct Class_0x7CDSettings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7CD;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -21953,6 +23829,8 @@ static_assert(sizeof(Class_0x7CDSettings) == 0x60, "Class_0x7CDSettings size");
 struct Class_0x786Settings : Class_0x7CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x786;
     using Parent = Class_0x7CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x786Settings) == 0x60, "Class_0x786Settings size");
@@ -21961,6 +23839,8 @@ static_assert(sizeof(Class_0x786Settings) == 0x60, "Class_0x786Settings size");
 struct Class_0x787Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x787;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0xB0.
     std::uint8_t unk[0x40];
@@ -21972,6 +23852,8 @@ static_assert(sizeof(Class_0x787Settings) == 0xB0, "Class_0x787Settings size");
 struct BossCassySettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x788;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     std::uint8_t _pad_0x920[0x1C];
     /// Offset 0x93C, Volume.
@@ -22014,6 +23896,8 @@ static_assert(sizeof(BossCassySettings) == 0xA40, "BossCassySettings size");
 struct CamGcbSubconPuzzleChamButtonSettings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x789;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(CamGcbSubconPuzzleChamButtonSettings) == 0x50, "CamGcbSubconPuzzleChamButtonSettings size");
@@ -22022,6 +23906,8 @@ static_assert(sizeof(CamGcbSubconPuzzleChamButtonSettings) == 0x50, "CamGcbSubco
 struct Class_0x78BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x78B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x1A0.
     std::uint8_t unk[0x144];
@@ -22033,6 +23919,8 @@ static_assert(sizeof(Class_0x78BSettings) == 0x1A0, "Class_0x78BSettings size");
 struct Class_0x78CSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x78C;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x78CSettings) == 0x90, "Class_0x78CSettings size");
@@ -22041,6 +23929,8 @@ static_assert(sizeof(Class_0x78CSettings) == 0x90, "Class_0x78CSettings size");
 struct Class_0x78DSettings : Class_0x157Settings {
     static constexpr std::uint32_t kClassNumber = 0x78D;
     using Parent = Class_0x157Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x78DSettings) == 0x90, "Class_0x78DSettings size");
@@ -22059,6 +23949,8 @@ static_assert(sizeof(Class_0x78ESettings) == 0x4, "Class_0x78ESettings size");
 struct TbGcClankSubZoniScreenSettings : MonitorBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x78F;
     using Parent = MonitorBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Moby that will be rendered in that render target
@@ -22091,6 +23983,8 @@ static_assert(sizeof(TbGcClankSubZoniScreenSettings) == 0x7C, "TbGcClankSubZoniS
 struct GcbSubconTubeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x790;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0xAC];
     /// Offset 0x108, Moby.
@@ -22121,6 +24015,8 @@ static_assert(sizeof(GcbSubconTubeSettings) == 0x124, "GcbSubconTubeSettings siz
 struct Class_0x791Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x791;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x791Settings) == 0xB0, "Class_0x791Settings size");
@@ -22129,6 +24025,8 @@ static_assert(sizeof(Class_0x791Settings) == 0xB0, "Class_0x791Settings size");
 struct Class_0x792Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x792;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x792Settings) == 0x1C, "Class_0x792Settings size");
@@ -22137,6 +24035,8 @@ static_assert(sizeof(Class_0x792Settings) == 0x1C, "Class_0x792Settings size");
 struct Class_0x793Settings : Class_0x15ASettings {
     static constexpr std::uint32_t kClassNumber = 0x793;
     using Parent = Class_0x15ASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 10;
 
 };
 static_assert(sizeof(Class_0x793Settings) == 0xB0, "Class_0x793Settings size");
@@ -22145,6 +24045,8 @@ static_assert(sizeof(Class_0x793Settings) == 0xB0, "Class_0x793Settings size");
 struct Class_0x794Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x794;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -22156,6 +24058,8 @@ static_assert(sizeof(Class_0x794Settings) == 0x24, "Class_0x794Settings size");
 struct Class_0x795Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x795;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x100.
     std::uint8_t unk[0x64];
@@ -22167,6 +24071,8 @@ static_assert(sizeof(Class_0x795Settings) == 0x100, "Class_0x795Settings size");
 struct SpaceMissionShipSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x796;
     using Parent = SpaceDriftingObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
     /// Used by the script function space_make_attacker.
     /// Offset 0x510, u32.
@@ -22192,6 +24098,8 @@ static_assert(sizeof(SpaceMissionShipSettings) == 0x520, "SpaceMissionShipSettin
 struct Class_0x797Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x797;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -22203,6 +24111,8 @@ static_assert(sizeof(Class_0x797Settings) == 0x30, "Class_0x797Settings size");
 struct Class_0x798Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x798;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -22214,6 +24124,8 @@ static_assert(sizeof(Class_0x798Settings) == 0x30, "Class_0x798Settings size");
 struct Class_0x799Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x799;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
@@ -22225,6 +24137,8 @@ static_assert(sizeof(Class_0x799Settings) == 0xE0, "Class_0x799Settings size");
 struct Class_0x79ASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x79A;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -22236,6 +24150,8 @@ static_assert(sizeof(Class_0x79ASettings) == 0x30, "Class_0x79ASettings size");
 struct KbGcFixableSconceBSettings : DamageableSettings {
     static constexpr std::uint32_t kClassNumber = 0x79B;
     using Parent = DamageableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     std::uint8_t _pad_0x200[0x18];
     /// Used by the script functions fixable_fix, fixable_break.
@@ -22249,6 +24165,8 @@ static_assert(sizeof(KbGcFixableSconceBSettings) == 0x21C, "KbGcFixableSconceBSe
 struct SigmundSquawkBoxSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x79C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Counts down to zero.
@@ -22262,6 +24180,8 @@ static_assert(sizeof(SigmundSquawkBoxSettings) == 0x70, "SigmundSquawkBoxSetting
 struct Class_0x79DSettings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x79D;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 62;
 
     std::uint8_t _pad_0x9C[0x34];
     /// A vector it works with.
@@ -22280,6 +24200,8 @@ static_assert(sizeof(Class_0x79DSettings) == 0x514, "Class_0x79DSettings size");
 struct DialogueFongoidPastSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x79E;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(DialogueFongoidPastSettings) == 0x10, "DialogueFongoidPastSettings size");
@@ -22318,6 +24240,8 @@ static_assert(sizeof(Class_0x7A2Settings) == 0xC, "Class_0x7A2Settings size");
 struct HangarChunkSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A3;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x4];
     /// Counts down to zero.
@@ -22336,6 +24260,8 @@ static_assert(sizeof(HangarChunkSettings) == 0xC4, "HangarChunkSettings size");
 struct Class_0x7A4Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A4;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x24.
     std::uint8_t unk[0x14];
@@ -22347,6 +24273,8 @@ static_assert(sizeof(Class_0x7A4Settings) == 0x24, "Class_0x7A4Settings size");
 struct SpaceJumpingFireballSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x28];
     /// Roles open).
@@ -22387,6 +24315,8 @@ static_assert(sizeof(Class_0x7A6Settings) == 0x2C, "Class_0x7A6Settings size");
 struct Class_0x7A7Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7A7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xE0.
     std::uint8_t unk[0x84];
@@ -22398,6 +24328,8 @@ static_assert(sizeof(Class_0x7A7Settings) == 0xE0, "Class_0x7A7Settings size");
 struct Class_0x7A8Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7A8;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -22409,6 +24341,8 @@ static_assert(sizeof(Class_0x7A8Settings) == 0x20, "Class_0x7A8Settings size");
 struct Class_0x7A9Settings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x7A9;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x70.
     std::uint8_t unk[0x50];
@@ -22420,6 +24354,8 @@ static_assert(sizeof(Class_0x7A9Settings) == 0x70, "Class_0x7A9Settings size");
 struct Class_0x7AASettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7AA;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -22431,6 +24367,8 @@ static_assert(sizeof(Class_0x7AASettings) == 0x100, "Class_0x7AASettings size");
 struct Class_0x7ABSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7AB;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0xC4[0x1C];
     /// A vector it works with.
@@ -22449,6 +24387,8 @@ static_assert(sizeof(Class_0x7ABSettings) == 0x10C, "Class_0x7ABSettings size");
 struct Class_0x7ACSettings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x7AC;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x38.
     std::uint8_t unk[0x18];
@@ -22460,6 +24400,8 @@ static_assert(sizeof(Class_0x7ACSettings) == 0x38, "Class_0x7ACSettings size");
 struct Class_0x7ADSettings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x7AD;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -22471,6 +24413,8 @@ static_assert(sizeof(Class_0x7ADSettings) == 0x50, "Class_0x7ADSettings size");
 struct Class_0x7AESettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x7AE;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -22482,6 +24426,8 @@ static_assert(sizeof(Class_0x7AESettings) == 0x24, "Class_0x7AESettings size");
 struct Class_0x7AFSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7AF;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0xA0.
     std::uint8_t unk[0x88];
@@ -22493,6 +24439,8 @@ static_assert(sizeof(Class_0x7AFSettings) == 0xA0, "Class_0x7AFSettings size");
 struct KbGcPlatformGunHazardSettings : PlatformMovingSettings {
     static constexpr std::uint32_t kClassNumber = 0x7B0;
     using Parent = PlatformMovingSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 60;
 
     std::uint8_t _pad_0x1A0[0x20];
     /// Offset 0x1C0, Volume.
@@ -22505,6 +24453,8 @@ static_assert(sizeof(KbGcPlatformGunHazardSettings) == 0x1C4, "KbGcPlatformGunHa
 struct Class_0x7B1Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7B1;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -22536,6 +24486,8 @@ static_assert(sizeof(Class_0x7B3Settings) == 0x8, "Class_0x7B3Settings size");
 struct Class_0x7B4Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7B4;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x38.
     std::uint8_t unk[0x1C];
@@ -22547,6 +24499,8 @@ static_assert(sizeof(Class_0x7B4Settings) == 0x38, "Class_0x7B4Settings size");
 struct Class_0x7B5Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7B5;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -22558,6 +24512,8 @@ static_assert(sizeof(Class_0x7B5Settings) == 0x30, "Class_0x7B5Settings size");
 struct Class_0x7B6Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7B6;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -22569,6 +24525,8 @@ static_assert(sizeof(Class_0x7B6Settings) == 0x30, "Class_0x7B6Settings size");
 struct Class_0x7B7Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x7B7;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
 };
 static_assert(sizeof(Class_0x7B7Settings) == 0x1C, "Class_0x7B7Settings size");
@@ -22577,6 +24535,8 @@ static_assert(sizeof(Class_0x7B7Settings) == 0x1C, "Class_0x7B7Settings size");
 struct Class_0x7B8Settings : Class_0x2D6Settings {
     static constexpr std::uint32_t kClassNumber = 0x7B8;
     using Parent = Class_0x2D6Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x90 to 0x280.
     std::uint8_t unk[0x1F0];
@@ -22588,6 +24548,8 @@ static_assert(sizeof(Class_0x7B8Settings) == 0x280, "Class_0x7B8Settings size");
 struct Class_0x7B9Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7B9;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x10 to 0x2A0.
     std::uint8_t unk[0x290];
@@ -22599,6 +24561,8 @@ static_assert(sizeof(Class_0x7B9Settings) == 0x2A0, "Class_0x7B9Settings size");
 struct SpaceCometSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BB;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// The path the comet flies.
     /// Offset 0x5C, Path "Path".
@@ -22611,6 +24575,8 @@ static_assert(sizeof(SpaceCometSettings) == 0x60, "SpaceCometSettings size");
 struct Class_0x7BCSettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BC;
     using Parent = SpaceDriftingObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
     /// Counts down to zero.
     /// Offset 0x510, float "Timer"; written by the game (runtime).
@@ -22623,6 +24589,8 @@ static_assert(sizeof(Class_0x7BCSettings) == 0x514, "Class_0x7BCSettings size");
 struct Class_0x7BDSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BD;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4C];
     /// Joint of the Moby.
@@ -22646,6 +24614,8 @@ static_assert(sizeof(Class_0x7BDSettings) == 0xE0, "Class_0x7BDSettings size");
 struct BossRingSegCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BE;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x60];
     /// Offset 0xBC, ref.
@@ -22665,6 +24635,8 @@ static_assert(sizeof(BossRingSegCSettings) == 0xD0, "BossRingSegCSettings size")
 struct BossNefariousSettings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x7BF;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 100;
 
     std::uint8_t _pad_0x920[0x38];
     /// Used by the script function nefarious_laser_create.
@@ -22737,6 +24709,8 @@ static_assert(sizeof(BossNefariousSettings) == 0xA48, "BossNefariousSettings siz
 struct BossShipInSpaceSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C0;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x144];
     /// A scale it moves or sizes something by.
@@ -22767,6 +24741,8 @@ static_assert(sizeof(BossShipInSpaceSettings) == 0x1B8, "BossShipInSpaceSettings
 struct Class_0x7C1Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C1;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x24];
     /// A vector it works with.
@@ -22819,6 +24795,8 @@ static_assert(sizeof(Class_0x7C2Settings) == 0x20, "Class_0x7C2Settings size");
 struct Class_0x7C3Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7C3;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xF0.
     std::uint8_t unk[0x2C];
@@ -22830,6 +24808,8 @@ static_assert(sizeof(Class_0x7C3Settings) == 0xF0, "Class_0x7C3Settings size");
 struct Class_0x7C4Settings : Class_0x208Settings {
     static constexpr std::uint32_t kClassNumber = 0x7C4;
     using Parent = Class_0x208Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 11;
 
     /// Not understood yet: bytes 0x70 to 0x170.
     std::uint8_t unk[0x100];
@@ -22841,6 +24821,8 @@ static_assert(sizeof(Class_0x7C4Settings) == 0x170, "Class_0x7C4Settings size");
 struct Class_0x7C5Settings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x7C5;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x44.
     std::uint8_t unk[0x24];
@@ -22872,6 +24854,8 @@ static_assert(sizeof(Class_0x7C7Settings) == 0x104, "Class_0x7C7Settings size");
 struct Class_0x7C8Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C8;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x7C8Settings) == 0x20, "Class_0x7C8Settings size");
@@ -22880,6 +24864,8 @@ static_assert(sizeof(Class_0x7C8Settings) == 0x20, "Class_0x7C8Settings size");
 struct Class_0x7C9Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7C9;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x7C9Settings) == 0x20, "Class_0x7C9Settings size");
@@ -22888,6 +24874,8 @@ static_assert(sizeof(Class_0x7C9Settings) == 0x20, "Class_0x7C9Settings size");
 struct Class_0x7CASettings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7CA;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -22899,6 +24887,8 @@ static_assert(sizeof(Class_0x7CASettings) == 0x34, "Class_0x7CASettings size");
 struct Class_0x7CBSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7CB;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -22910,6 +24900,8 @@ static_assert(sizeof(Class_0x7CBSettings) == 0x20, "Class_0x7CBSettings size");
 struct Class_0x7CCSettings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7CC;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x2C.
     std::uint8_t unk[0xC];
@@ -22921,6 +24913,8 @@ static_assert(sizeof(Class_0x7CCSettings) == 0x2C, "Class_0x7CCSettings size");
 struct Class_0x7D0Settings : Class_0x7CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D0;
     using Parent = Class_0x7CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x7D0Settings) == 0x60, "Class_0x7D0Settings size");
@@ -22929,6 +24923,8 @@ static_assert(sizeof(Class_0x7D0Settings) == 0x60, "Class_0x7D0Settings size");
 struct Class_0x7D1Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D1;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x24.
     std::uint8_t unk[0x4];
@@ -22940,6 +24936,8 @@ static_assert(sizeof(Class_0x7D1Settings) == 0x24, "Class_0x7D1Settings size");
 struct Class_0x7D2Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D2;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -22951,6 +24949,8 @@ static_assert(sizeof(Class_0x7D2Settings) == 0x30, "Class_0x7D2Settings size");
 struct Class_0x7D3Settings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x7D3;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x50 to 0x70.
     std::uint8_t unk[0x20];
@@ -22962,6 +24962,8 @@ static_assert(sizeof(Class_0x7D3Settings) == 0x70, "Class_0x7D3Settings size");
 struct Class_0x7D4Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D4;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x7D4Settings) == 0x20, "Class_0x7D4Settings size");
@@ -22970,6 +24972,8 @@ static_assert(sizeof(Class_0x7D4Settings) == 0x20, "Class_0x7D4Settings size");
 struct Class_0x7D5Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D5;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -22981,6 +24985,8 @@ static_assert(sizeof(Class_0x7D5Settings) == 0x34, "Class_0x7D5Settings size");
 struct Class_0x7D6Settings : Class_0x7CDSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D6;
     using Parent = Class_0x7CDSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x7D6Settings) == 0x60, "Class_0x7D6Settings size");
@@ -22989,6 +24995,8 @@ static_assert(sizeof(Class_0x7D6Settings) == 0x60, "Class_0x7D6Settings size");
 struct Class_0x7D7Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D7;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x28.
     std::uint8_t unk[0x8];
@@ -23000,6 +25008,8 @@ static_assert(sizeof(Class_0x7D7Settings) == 0x28, "Class_0x7D7Settings size");
 struct Class_0x7D8Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x7D8;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x24.
     std::uint8_t unk[0x4];
@@ -23011,6 +25021,8 @@ static_assert(sizeof(Class_0x7D8Settings) == 0x24, "Class_0x7D8Settings size");
 struct Class_0x7D9Settings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x7D9;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x7D9Settings) == 0x50, "Class_0x7D9Settings size");
@@ -23019,6 +25031,8 @@ static_assert(sizeof(Class_0x7D9Settings) == 0x50, "Class_0x7D9Settings size");
 struct Class_0x7DASettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7DA;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -23030,6 +25044,8 @@ static_assert(sizeof(Class_0x7DASettings) == 0x20, "Class_0x7DASettings size");
 struct Class_0x7DBSettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7DB;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0xB0.
     std::uint8_t unk[0x90];
@@ -23041,6 +25057,8 @@ static_assert(sizeof(Class_0x7DBSettings) == 0xB0, "Class_0x7DBSettings size");
 struct Class_0x7DCSettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7DC;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -23052,6 +25070,8 @@ static_assert(sizeof(Class_0x7DCSettings) == 0x30, "Class_0x7DCSettings size");
 struct Class_0x7DDSettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7DD;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x4C.
     std::uint8_t unk[0x2C];
@@ -23063,6 +25083,8 @@ static_assert(sizeof(Class_0x7DDSettings) == 0x4C, "Class_0x7DDSettings size");
 struct Class_0x7DESettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7DE;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -23074,6 +25096,8 @@ static_assert(sizeof(Class_0x7DESettings) == 0x60, "Class_0x7DESettings size");
 struct Class_0x7DFSettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7DF;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x34.
     std::uint8_t unk[0x14];
@@ -23085,6 +25109,8 @@ static_assert(sizeof(Class_0x7DFSettings) == 0x34, "Class_0x7DFSettings size");
 struct Class_0x7E0Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E0;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x100.
     std::uint8_t unk[0x64];
@@ -23096,6 +25122,8 @@ static_assert(sizeof(Class_0x7E0Settings) == 0x100, "Class_0x7E0Settings size");
 struct Class_0x7E1Settings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7E1;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x550.
     std::uint8_t unk[0x530];
@@ -23107,6 +25135,8 @@ static_assert(sizeof(Class_0x7E1Settings) == 0x550, "Class_0x7E1Settings size");
 struct Class_0x7E2Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7E2;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0xE4[0x2C];
     /// A vector it works with.
@@ -23120,6 +25150,8 @@ static_assert(sizeof(Class_0x7E2Settings) == 0x120, "Class_0x7E2Settings size");
 struct TimePortalSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7E3;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x28];
     /// Used by the script function time_portal_set_id.
@@ -23144,6 +25176,8 @@ static_assert(sizeof(TimePortalSettings) == 0x94, "TimePortalSettings size");
 struct Class_0x7E4Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E4;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0x110.
     std::uint8_t unk[0x74];
@@ -23155,6 +25189,8 @@ static_assert(sizeof(Class_0x7E4Settings) == 0x110, "Class_0x7E4Settings size");
 struct Class_0x7E5Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E5;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x64];
     /// A vector it works with.
@@ -23168,6 +25204,8 @@ static_assert(sizeof(Class_0x7E5Settings) == 0x110, "Class_0x7E5Settings size");
 struct Class_0x7E6Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E6;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0x9C to 0xB0.
     std::uint8_t unk[0x14];
@@ -23179,6 +25217,8 @@ static_assert(sizeof(Class_0x7E6Settings) == 0xB0, "Class_0x7E6Settings size");
 struct Class_0x7E7Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7E7;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -23190,6 +25230,8 @@ static_assert(sizeof(Class_0x7E7Settings) == 0x60, "Class_0x7E7Settings size");
 struct Class_0x7E8Settings : Class_0x571Settings {
     static constexpr std::uint32_t kClassNumber = 0x7E8;
     using Parent = Class_0x571Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     /// Not understood yet: bytes 0x108 to 0x540.
     std::uint8_t unk[0x438];
@@ -23201,6 +25243,8 @@ static_assert(sizeof(Class_0x7E8Settings) == 0x540, "Class_0x7E8Settings size");
 struct BombEmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7E9;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// Counts down to zero.
@@ -23219,6 +25263,8 @@ static_assert(sizeof(BombEmitterSettings) == 0x74, "BombEmitterSettings size");
 struct Class_0x7EASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7EA;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -23230,6 +25276,8 @@ static_assert(sizeof(Class_0x7EASettings) == 0x60, "Class_0x7EASettings size");
 struct TjValBombPlateCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7EB;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(TjValBombPlateCSettings) == 0x5C, "TjValBombPlateCSettings size");
@@ -23238,6 +25286,8 @@ static_assert(sizeof(TjValBombPlateCSettings) == 0x5C, "TjValBombPlateCSettings 
 struct MlTombliForceFieldEmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7ED;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(MlTombliForceFieldEmitterSettings) == 0x5C, "MlTombliForceFieldEmitterSettings size");
@@ -23257,6 +25307,8 @@ static_assert(sizeof(Class_0x7EESettings) == 0x38, "Class_0x7EESettings size");
 struct Class_0x7EFSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7EF;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -23268,6 +25320,8 @@ static_assert(sizeof(Class_0x7EFSettings) == 0x40, "Class_0x7EFSettings size");
 struct Class_0x7F0Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x7F0;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x7F0Settings) == 0x1C, "Class_0x7F0Settings size");
@@ -23276,6 +25330,8 @@ static_assert(sizeof(Class_0x7F0Settings) == 0x1C, "Class_0x7F0Settings size");
 struct Class_0x7F1Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x7F1;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x28.
     std::uint8_t unk[0xC];
@@ -23287,6 +25343,8 @@ static_assert(sizeof(Class_0x7F1Settings) == 0x28, "Class_0x7F1Settings size");
 struct Class_0x7F2Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x7F2;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x90.
     std::uint8_t unk[0x74];
@@ -23298,6 +25356,8 @@ static_assert(sizeof(Class_0x7F2Settings) == 0x90, "Class_0x7F2Settings size");
 struct TjValFloorRingCSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F3;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Used by the script function vap_set_gas_speed.
     /// Offset 0x5C, float "Gas speed".
@@ -23317,6 +25377,8 @@ static_assert(sizeof(TjValFloorRingCSettings) == 0x7C, "TjValFloorRingCSettings 
 struct BreakingFloorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F4;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x14];
     /// Counts down to zero.
@@ -23334,6 +25396,8 @@ static_assert(sizeof(BreakingFloorSettings) == 0x78, "BreakingFloorSettings size
 struct Class_0x7F5Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
@@ -23355,6 +25419,8 @@ static_assert(sizeof(Class_0x7F6Settings) == 0x30, "Class_0x7F6Settings size");
 struct Class_0x7F7Settings : EnemyBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F7;
     using Parent = EnemyBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 99;
 
     /// Not understood yet: bytes 0x920 to 0xC10.
     std::uint8_t unk[0x2F0];
@@ -23366,6 +25432,8 @@ static_assert(sizeof(Class_0x7F7Settings) == 0xC10, "Class_0x7F7Settings size");
 struct TimeSlowControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x7F8;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x8];
     /// Time slows inside.
@@ -23409,6 +25477,8 @@ static_assert(sizeof(TimeSlowControllerSettings) == 0x40, "TimeSlowControllerSet
 struct Class_0x7F9Settings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x7F9;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
@@ -23420,6 +25490,8 @@ static_assert(sizeof(Class_0x7F9Settings) == 0x100, "Class_0x7F9Settings size");
 struct Class_0x7FASettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x7FA;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x3C.
     std::uint8_t unk[0x1C];
@@ -23431,6 +25503,8 @@ static_assert(sizeof(Class_0x7FASettings) == 0x3C, "Class_0x7FASettings size");
 struct Class_0x7FBSettings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FB;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -23442,6 +25516,8 @@ static_assert(sizeof(Class_0x7FBSettings) == 0x100, "Class_0x7FBSettings size");
 struct Class_0x7FCSettings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FC;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     std::uint8_t _pad_0xC4[0x18];
     /// Counts down to zero.
@@ -23455,6 +25531,8 @@ static_assert(sizeof(Class_0x7FCSettings) == 0xE0, "Class_0x7FCSettings size");
 struct Class_0x7FDSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FD;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -23466,6 +25544,8 @@ static_assert(sizeof(Class_0x7FDSettings) == 0x40, "Class_0x7FDSettings size");
 struct Class_0x7FESettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FE;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -23477,6 +25557,8 @@ static_assert(sizeof(Class_0x7FESettings) == 0x20, "Class_0x7FESettings size");
 struct Class_0x7FFSettings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x7FF;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -23488,6 +25570,8 @@ static_assert(sizeof(Class_0x7FFSettings) == 0x40, "Class_0x7FFSettings size");
 struct SecurityModuleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x800;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4E4];
     /// Counts down to zero.
@@ -23556,6 +25640,8 @@ static_assert(sizeof(Class_0x801Settings) == 0x20, "Class_0x801Settings size");
 struct Class_0x802Settings : Class_0x148Settings {
     static constexpr std::uint32_t kClassNumber = 0x802;
     using Parent = Class_0x148Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x9C[0x74];
     /// A vector it works with.
@@ -23574,6 +25660,8 @@ static_assert(sizeof(Class_0x802Settings) == 0x134, "Class_0x802Settings size");
 struct Class_0x803Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x803;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
@@ -23585,6 +25673,8 @@ static_assert(sizeof(Class_0x803Settings) == 0xA0, "Class_0x803Settings size");
 struct OrvusStaffChamberSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x804;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(OrvusStaffChamberSettings) == 0x5C, "OrvusStaffChamberSettings size");
@@ -23593,6 +25683,8 @@ static_assert(sizeof(OrvusStaffChamberSettings) == 0x5C, "OrvusStaffChamberSetti
 struct Class_0x805Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x805;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x38.
     std::uint8_t unk[0x20];
@@ -23604,6 +25696,8 @@ static_assert(sizeof(Class_0x805Settings) == 0x38, "Class_0x805Settings size");
 struct OrvusStaffPickupSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x806;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x64];
     /// Offset 0xC0, Controller.
@@ -23619,6 +25713,8 @@ static_assert(sizeof(OrvusStaffPickupSettings) == 0xC8, "OrvusStaffPickupSetting
 struct Class_0x807Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x807;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -23630,6 +25726,8 @@ static_assert(sizeof(Class_0x807Settings) == 0x30, "Class_0x807Settings size");
 struct Class_0x808Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x808;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -23641,6 +25739,8 @@ static_assert(sizeof(Class_0x808Settings) == 0x20, "Class_0x808Settings size");
 struct Class_0x809Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x809;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -23652,6 +25752,8 @@ static_assert(sizeof(Class_0x809Settings) == 0x60, "Class_0x809Settings size");
 struct Class_0x80ASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80A;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 59;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -23663,6 +25765,8 @@ static_assert(sizeof(Class_0x80ASettings) == 0x68, "Class_0x80ASettings size");
 struct TbGimlickGrindvineSpikeMobySettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(TbGimlickGrindvineSpikeMobySettings) == 0x5C, "TbGimlickGrindvineSpikeMobySettings size");
@@ -23671,6 +25775,8 @@ static_assert(sizeof(TbGimlickGrindvineSpikeMobySettings) == 0x5C, "TbGimlickGri
 struct Class_0x80CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
@@ -23682,6 +25788,8 @@ static_assert(sizeof(Class_0x80CSettings) == 0xB0, "Class_0x80CSettings size");
 struct Class_0x80DSettings : Class_0x7DASettings {
     static constexpr std::uint32_t kClassNumber = 0x80D;
     using Parent = Class_0x7DASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x60.
     std::uint8_t unk[0x40];
@@ -23693,6 +25801,8 @@ static_assert(sizeof(Class_0x80DSettings) == 0x60, "Class_0x80DSettings size");
 struct Class_0x80ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x80E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
@@ -23704,6 +25814,8 @@ static_assert(sizeof(Class_0x80ESettings) == 0xA0, "Class_0x80ESettings size");
 struct Class_0x80FSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x80F;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x80.
     std::uint8_t unk[0x68];
@@ -23715,6 +25827,8 @@ static_assert(sizeof(Class_0x80FSettings) == 0x80, "Class_0x80FSettings size");
 struct LargeBreakableCrateSettings : BreakableCrateBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x810;
     using Parent = BreakableCrateBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(LargeBreakableCrateSettings) == 0x580, "LargeBreakableCrateSettings size");
@@ -23723,6 +25837,8 @@ static_assert(sizeof(LargeBreakableCrateSettings) == 0x580, "LargeBreakableCrate
 struct PollenPlantSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x811;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x338];
     /// Counts down to zero.
@@ -23736,6 +25852,8 @@ static_assert(sizeof(PollenPlantSettings) == 0x398, "PollenPlantSettings size");
 struct Class_0x812Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x812;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -23747,6 +25865,8 @@ static_assert(sizeof(Class_0x812Settings) == 0xD0, "Class_0x812Settings size");
 struct CombatModifierExplodingBarrelSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x813;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
 };
 static_assert(sizeof(CombatModifierExplodingBarrelSettings) == 0x238, "CombatModifierExplodingBarrelSettings size");
@@ -23755,6 +25875,8 @@ static_assert(sizeof(CombatModifierExplodingBarrelSettings) == 0x238, "CombatMod
 struct RedMistTankSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x814;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(RedMistTankSettings) == 0x5C, "RedMistTankSettings size");
@@ -23763,6 +25885,8 @@ static_assert(sizeof(RedMistTankSettings) == 0x5C, "RedMistTankSettings size");
 struct DeathBeamTurretSettings : TurretBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x815;
     using Parent = TurretBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x5C[0x504];
     /// A vector it works with.
@@ -23785,6 +25909,8 @@ static_assert(sizeof(DeathBeamTurretSettings) == 0x5A0, "DeathBeamTurretSettings
 struct BlueprintSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x816;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(BlueprintSettings) == 0xE8, "BlueprintSettings size");
@@ -23793,6 +25919,8 @@ static_assert(sizeof(BlueprintSettings) == 0xE8, "BlueprintSettings size");
 struct Class_0x817Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x817;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x40.
     std::uint8_t unk[0x24];
@@ -23804,6 +25932,8 @@ static_assert(sizeof(Class_0x817Settings) == 0x40, "Class_0x817Settings size");
 struct LagoonBirdSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x818;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x20];
     /// Offset 0x7C, Path.
@@ -23819,6 +25949,8 @@ static_assert(sizeof(LagoonBirdSettings) == 0x84, "LagoonBirdSettings size");
 struct Class_0x81ASettings : SpaceDriftingObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x81A;
     using Parent = SpaceDriftingObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
 };
 static_assert(sizeof(Class_0x81ASettings) == 0x510, "Class_0x81ASettings size");
@@ -23827,6 +25959,8 @@ static_assert(sizeof(Class_0x81ASettings) == 0x510, "Class_0x81ASettings size");
 struct Class_0x81BSettings : Class_0x2F6Settings {
     static constexpr std::uint32_t kClassNumber = 0x81B;
     using Parent = Class_0x2F6Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x40 to 0x68.
     std::uint8_t unk[0x28];
@@ -23838,6 +25972,8 @@ static_assert(sizeof(Class_0x81BSettings) == 0x68, "Class_0x81BSettings size");
 struct Class_0x81CSettings : Class_0x263Settings {
     static constexpr std::uint32_t kClassNumber = 0x81C;
     using Parent = Class_0x263Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
@@ -23849,6 +25985,8 @@ static_assert(sizeof(Class_0x81CSettings) == 0x5C0, "Class_0x81CSettings size");
 struct SpaceAttackControllerValkyrieSettings : SpaceAttackControllerSettings {
     static constexpr std::uint32_t kClassNumber = 0x81D;
     using Parent = SpaceAttackControllerSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 24;
 
     /// Offset 0x5C, bool "Advanced ships".
     std::uint8_t advancedShips;
@@ -23892,6 +26030,8 @@ static_assert(sizeof(Class_0x820Settings) == 0x4, "Class_0x820Settings size");
 struct Class_0x821Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x821;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x821Settings) == 0x1C, "Class_0x821Settings size");
@@ -23900,6 +26040,8 @@ static_assert(sizeof(Class_0x821Settings) == 0x1C, "Class_0x821Settings size");
 struct Class_0x822Settings : Class_0x821Settings {
     static constexpr std::uint32_t kClassNumber = 0x822;
     using Parent = Class_0x821Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -23911,6 +26053,8 @@ static_assert(sizeof(Class_0x822Settings) == 0x20, "Class_0x822Settings size");
 struct Class_0x823Settings : Class_0x821Settings {
     static constexpr std::uint32_t kClassNumber = 0x823;
     using Parent = Class_0x821Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x823Settings) == 0x1C, "Class_0x823Settings size");
@@ -23919,6 +26063,8 @@ static_assert(sizeof(Class_0x823Settings) == 0x1C, "Class_0x823Settings size");
 struct OrvusDoorSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x824;
     using Parent = DoorAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     std::uint8_t _pad_0x10C[0x188];
     /// Offset 0x294, Pod.
@@ -23931,6 +26077,8 @@ static_assert(sizeof(OrvusDoorSettings) == 0x298, "OrvusDoorSettings size");
 struct Class_0x825Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x825;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -23942,6 +26090,8 @@ static_assert(sizeof(Class_0x825Settings) == 0xD0, "Class_0x825Settings size");
 struct Class_0x826Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x826;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -23953,6 +26103,8 @@ static_assert(sizeof(Class_0x826Settings) == 0xD0, "Class_0x826Settings size");
 struct Class_0x827Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x827;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -23964,6 +26116,8 @@ static_assert(sizeof(Class_0x827Settings) == 0xD0, "Class_0x827Settings size");
 struct Class_0x828Settings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x828;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x14 to 0x1C.
     std::uint8_t unk[0x8];
@@ -23975,6 +26129,8 @@ static_assert(sizeof(Class_0x828Settings) == 0x1C, "Class_0x828Settings size");
 struct ZfGearHazardSettings : PlatformRotatingSettings {
     static constexpr std::uint32_t kClassNumber = 0x829;
     using Parent = PlatformRotatingSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     std::uint8_t _pad_0x128[0x38];
     /// Used by the script function gear_hazard_set_speed.
@@ -23998,6 +26154,8 @@ static_assert(sizeof(Class_0x82ASettings) == 0xC0, "Class_0x82ASettings size");
 struct Class_0x82BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x82B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
@@ -24009,6 +26167,8 @@ static_assert(sizeof(Class_0x82BSettings) == 0xA0, "Class_0x82BSettings size");
 struct Class_0x82CSettings : Class_0x754Settings {
     static constexpr std::uint32_t kClassNumber = 0x82C;
     using Parent = Class_0x754Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x82CSettings) == 0x5C0, "Class_0x82CSettings size");
@@ -24017,6 +26177,8 @@ static_assert(sizeof(Class_0x82CSettings) == 0x5C0, "Class_0x82CSettings size");
 struct Class_0x82FSettings : Class_0x71ESettings {
     static constexpr std::uint32_t kClassNumber = 0x82F;
     using Parent = Class_0x71ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x5C0 to 0x5D0.
     std::uint8_t unk[0x10];
@@ -24028,6 +26190,8 @@ static_assert(sizeof(Class_0x82FSettings) == 0x5D0, "Class_0x82FSettings size");
 struct Class_0x830Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x830;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x318];
     /// Counts down to zero.
@@ -24041,6 +26205,8 @@ static_assert(sizeof(Class_0x830Settings) == 0x378, "Class_0x830Settings size");
 struct Class_0x831Settings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x831;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24052,6 +26218,8 @@ static_assert(sizeof(Class_0x831Settings) == 0x30, "Class_0x831Settings size");
 struct Class_0x832Settings : Class_0x687Settings {
     static constexpr std::uint32_t kClassNumber = 0x832;
     using Parent = Class_0x687Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x2C.
     std::uint8_t unk[0x14];
@@ -24063,6 +26231,8 @@ static_assert(sizeof(Class_0x832Settings) == 0x2C, "Class_0x832Settings size");
 struct Class_0x833Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x833;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -24074,6 +26244,8 @@ static_assert(sizeof(Class_0x833Settings) == 0x60, "Class_0x833Settings size");
 struct LawrenceSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x834;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x8];
     /// Counts down to zero.
@@ -24098,6 +26270,8 @@ static_assert(sizeof(Class_0x835Settings) == 0xC, "Class_0x835Settings size");
 struct GccClankBoothSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x836;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x5C];
     /// Offset 0xB8, text "Prompt Text".
@@ -24110,6 +26284,8 @@ static_assert(sizeof(GccClankBoothSettings) == 0xBC, "GccClankBoothSettings size
 struct EmitterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x837;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Moby.
@@ -24122,6 +26298,8 @@ static_assert(sizeof(EmitterSettings) == 0x70, "EmitterSettings size");
 struct Class_0x838Settings : Class_0x723Settings {
     static constexpr std::uint32_t kClassNumber = 0x838;
     using Parent = Class_0x723Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
     /// Not understood yet: bytes 0x5C0 to 0x5D0.
     std::uint8_t unk[0x10];
@@ -24133,6 +26311,8 @@ static_assert(sizeof(Class_0x838Settings) == 0x5D0, "Class_0x838Settings size");
 struct Class_0x839Settings : Class_0x755Settings {
     static constexpr std::uint32_t kClassNumber = 0x839;
     using Parent = Class_0x755Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x839Settings) == 0x5C0, "Class_0x839Settings size");
@@ -24141,6 +26321,8 @@ static_assert(sizeof(Class_0x839Settings) == 0x5C0, "Class_0x839Settings size");
 struct Class_0x83ASettings : Class_0x81CSettings {
     static constexpr std::uint32_t kClassNumber = 0x83A;
     using Parent = Class_0x81CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(Class_0x83ASettings) == 0x5C0, "Class_0x83ASettings size");
@@ -24149,6 +26331,8 @@ static_assert(sizeof(Class_0x83ASettings) == 0x5C0, "Class_0x83ASettings size");
 struct Class_0x83BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
@@ -24160,6 +26344,8 @@ static_assert(sizeof(Class_0x83BSettings) == 0x90, "Class_0x83BSettings size");
 struct Class_0x83CSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x83C;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x83CSettings) == 0x18, "Class_0x83CSettings size");
@@ -24168,6 +26354,8 @@ static_assert(sizeof(Class_0x83CSettings) == 0x18, "Class_0x83CSettings size");
 struct Class_0x83DSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
@@ -24179,6 +26367,8 @@ static_assert(sizeof(Class_0x83DSettings) == 0x70, "Class_0x83DSettings size");
 struct Class_0x83ESettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
@@ -24190,6 +26380,8 @@ static_assert(sizeof(Class_0x83ESettings) == 0x90, "Class_0x83ESettings size");
 struct GrindvineTreeSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x83F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(GrindvineTreeSettings) == 0x5C, "GrindvineTreeSettings size");
@@ -24198,6 +26390,8 @@ static_assert(sizeof(GrindvineTreeSettings) == 0x5C, "GrindvineTreeSettings size
 struct Class_0x840Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x840;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -24209,6 +26403,8 @@ static_assert(sizeof(Class_0x840Settings) == 0x1C, "Class_0x840Settings size");
 struct Class_0x841Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x841;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -24220,6 +26416,8 @@ static_assert(sizeof(Class_0x841Settings) == 0x70, "Class_0x841Settings size");
 struct SpaceFlotsamSettings : SpaceAsteroidSettings {
     static constexpr std::uint32_t kClassNumber = 0x842;
     using Parent = SpaceAsteroidSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 71;
 
 };
 static_assert(sizeof(SpaceFlotsamSettings) == 0x52C, "SpaceFlotsamSettings size");
@@ -24228,6 +26426,8 @@ static_assert(sizeof(SpaceFlotsamSettings) == 0x52C, "SpaceFlotsamSettings size"
 struct Class_0x843Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x843;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x48.
     std::uint8_t unk[0x28];
@@ -24239,6 +26439,8 @@ static_assert(sizeof(Class_0x843Settings) == 0x48, "Class_0x843Settings size");
 struct Class_0x844Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x844;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24250,6 +26452,8 @@ static_assert(sizeof(Class_0x844Settings) == 0x30, "Class_0x844Settings size");
 struct SrGcBossGlassOuterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x845;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(SrGcBossGlassOuterSettings) == 0x5C, "SrGcBossGlassOuterSettings size");
@@ -24258,6 +26462,8 @@ static_assert(sizeof(SrGcBossGlassOuterSettings) == 0x5C, "SrGcBossGlassOuterSet
 struct Class_0x846Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x846;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24269,6 +26475,8 @@ static_assert(sizeof(Class_0x846Settings) == 0x30, "Class_0x846Settings size");
 struct Class_0x847Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x847;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -24280,6 +26488,8 @@ static_assert(sizeof(Class_0x847Settings) == 0x50, "Class_0x847Settings size");
 struct Class_0x848Settings : Class_0x77CSettings {
     static constexpr std::uint32_t kClassNumber = 0x848;
     using Parent = Class_0x77CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x848Settings) == 0x20, "Class_0x848Settings size");
@@ -24288,6 +26498,8 @@ static_assert(sizeof(Class_0x848Settings) == 0x20, "Class_0x848Settings size");
 struct Class_0x849Settings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x849;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x849Settings) == 0x50, "Class_0x849Settings size");
@@ -24296,6 +26508,8 @@ static_assert(sizeof(Class_0x849Settings) == 0x50, "Class_0x849Settings size");
 struct Class_0x84ASettings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x84A;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x84ASettings) == 0x50, "Class_0x84ASettings size");
@@ -24304,6 +26518,8 @@ static_assert(sizeof(Class_0x84ASettings) == 0x50, "Class_0x84ASettings size");
 struct TestAzMonitorSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x84B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x20];
     /// Counts down to zero.
@@ -24317,6 +26533,8 @@ static_assert(sizeof(TestAzMonitorSettings) == 0x80, "TestAzMonitorSettings size
 struct Class_0x84CSettings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x84C;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -24328,6 +26546,8 @@ static_assert(sizeof(Class_0x84CSettings) == 0x100, "Class_0x84CSettings size");
 struct Class_0x84DSettings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x84D;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24339,6 +26559,8 @@ static_assert(sizeof(Class_0x84DSettings) == 0x30, "Class_0x84DSettings size");
 struct Class_0x84ESettings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x84E;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24350,6 +26572,8 @@ static_assert(sizeof(Class_0x84ESettings) == 0x30, "Class_0x84ESettings size");
 struct Class_0x84FSettings : Class_0x7CESettings {
     static constexpr std::uint32_t kClassNumber = 0x84F;
     using Parent = Class_0x7CESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 14;
 
 };
 static_assert(sizeof(Class_0x84FSettings) == 0x50, "Class_0x84FSettings size");
@@ -24358,6 +26582,8 @@ static_assert(sizeof(Class_0x84FSettings) == 0x50, "Class_0x84FSettings size");
 struct Class_0x850Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x850;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x30.
     std::uint8_t unk[0x10];
@@ -24369,6 +26595,8 @@ static_assert(sizeof(Class_0x850Settings) == 0x30, "Class_0x850Settings size");
 struct Class_0x851Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x851;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -24380,6 +26608,8 @@ static_assert(sizeof(Class_0x851Settings) == 0x60, "Class_0x851Settings size");
 struct Class_0x852Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x852;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x852Settings) == 0x1C, "Class_0x852Settings size");
@@ -24388,6 +26618,8 @@ static_assert(sizeof(Class_0x852Settings) == 0x1C, "Class_0x852Settings size");
 struct Class_0x853Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x853;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x853Settings) == 0x1C, "Class_0x853Settings size");
@@ -24396,6 +26628,8 @@ static_assert(sizeof(Class_0x853Settings) == 0x1C, "Class_0x853Settings size");
 struct Class_0x854Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x854;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x90.
     std::uint8_t unk[0x40];
@@ -24407,6 +26641,8 @@ static_assert(sizeof(Class_0x854Settings) == 0x90, "Class_0x854Settings size");
 struct Class_0x855Settings : Class_0x532Settings {
     static constexpr std::uint32_t kClassNumber = 0x855;
     using Parent = Class_0x532Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x855Settings) == 0x110, "Class_0x855Settings size");
@@ -24425,6 +26661,8 @@ static_assert(sizeof(Class_0x856Settings) == 0x20, "Class_0x856Settings size");
 struct Class_0x857Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x857;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x45C];
     /// Counts down to zero.
@@ -24438,6 +26676,8 @@ static_assert(sizeof(Class_0x857Settings) == 0x4BC, "Class_0x857Settings size");
 struct CrashFireSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x858;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(CrashFireSettings) == 0x10, "CrashFireSettings size");
@@ -24446,6 +26686,8 @@ static_assert(sizeof(CrashFireSettings) == 0x10, "CrashFireSettings size");
 struct Class_0x859Settings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x859;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     std::uint8_t _pad_0x10[0x110];
     /// Counts down to zero.
@@ -24459,6 +26701,8 @@ static_assert(sizeof(Class_0x859Settings) == 0x124, "Class_0x859Settings size");
 struct Class_0x85ASettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x85A;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 68;
 
     std::uint8_t _pad_0x4B0[0x30];
     /// A vector it works with.
@@ -24481,6 +26725,8 @@ static_assert(sizeof(Class_0x85ASettings) == 0x514, "Class_0x85ASettings size");
 struct ClueNoLedgeGrabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x85B;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueNoLedgeGrabSettings) == 0x14, "ClueNoLedgeGrabSettings size");
@@ -24489,6 +26735,8 @@ static_assert(sizeof(ClueNoLedgeGrabSettings) == 0x14, "ClueNoLedgeGrabSettings 
 struct Class_0x85CSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x85C;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -24500,6 +26748,8 @@ static_assert(sizeof(Class_0x85CSettings) == 0x68, "Class_0x85CSettings size");
 struct KbGcCPedestalASettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x85D;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(KbGcCPedestalASettings) == 0x5C, "KbGcCPedestalASettings size");
@@ -24508,6 +26758,8 @@ static_assert(sizeof(KbGcCPedestalASettings) == 0x5C, "KbGcCPedestalASettings si
 struct LowerTowerSettings : BreakableSettings {
     static constexpr std::uint32_t kClassNumber = 0x85E;
     using Parent = BreakableSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 75;
 
     std::uint8_t _pad_0x238[0x10];
     /// Offset 0x248, Pod.
@@ -24520,6 +26772,8 @@ static_assert(sizeof(LowerTowerSettings) == 0x24C, "LowerTowerSettings size");
 struct Class_0x85FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x85F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -24531,6 +26785,8 @@ static_assert(sizeof(Class_0x85FSettings) == 0x60, "Class_0x85FSettings size");
 struct ClueDuncanHoverbootHackSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x860;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueDuncanHoverbootHackSettings) == 0x14, "ClueDuncanHoverbootHackSettings size");
@@ -24549,6 +26805,8 @@ static_assert(sizeof(Class_0x862Settings) == 0xC, "Class_0x862Settings size");
 struct BurnerPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x863;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x14];
     /// Offset 0x70, float "Timing".
@@ -24566,6 +26824,8 @@ static_assert(sizeof(BurnerPlatformSettings) == 0x80, "BurnerPlatformSettings si
 struct Class_0x864Settings : Class_0x521Settings {
     static constexpr std::uint32_t kClassNumber = 0x864;
     using Parent = Class_0x521Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 63;
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
@@ -24577,6 +26837,8 @@ static_assert(sizeof(Class_0x864Settings) == 0xD0, "Class_0x864Settings size");
 struct Class_0x865Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x865;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x58.
     std::uint8_t unk[0x40];
@@ -24588,6 +26850,8 @@ static_assert(sizeof(Class_0x865Settings) == 0x58, "Class_0x865Settings size");
 struct Class_0x866Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x866;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -24599,6 +26863,8 @@ static_assert(sizeof(Class_0x866Settings) == 0x30, "Class_0x866Settings size");
 struct Class_0x867Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x867;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x2C.
     std::uint8_t unk[0x14];
@@ -24610,6 +26876,8 @@ static_assert(sizeof(Class_0x867Settings) == 0x2C, "Class_0x867Settings size");
 struct Class_0x868Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x868;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -24621,6 +26889,8 @@ static_assert(sizeof(Class_0x868Settings) == 0x30, "Class_0x868Settings size");
 struct RatchetRcfSimpleSettings : HEROHeroCharacterSettings {
     static constexpr std::uint32_t kClassNumber = 0x869;
     using Parent = HEROHeroCharacterSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 80;
 
 };
 static_assert(sizeof(RatchetRcfSimpleSettings) == 0x190C, "RatchetRcfSimpleSettings size");
@@ -24629,6 +26899,8 @@ static_assert(sizeof(RatchetRcfSimpleSettings) == 0x190C, "RatchetRcfSimpleSetti
 struct Class_0x86ASettings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x86A;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x38.
     std::uint8_t unk[0x18];
@@ -24640,6 +26912,8 @@ static_assert(sizeof(Class_0x86ASettings) == 0x38, "Class_0x86ASettings size");
 struct DcsGalactonTeaseGalactonSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x86B;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 };
 static_assert(sizeof(DcsGalactonTeaseGalactonSettings) == 0xD2C, "DcsGalactonTeaseGalactonSettings size");
@@ -24648,6 +26922,8 @@ static_assert(sizeof(DcsGalactonTeaseGalactonSettings) == 0xD2C, "DcsGalactonTea
 struct Class_0x86CSettings : Class_0x5C2Settings {
     static constexpr std::uint32_t kClassNumber = 0x86C;
     using Parent = Class_0x5C2Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x2C.
     std::uint8_t unk[0xC];
@@ -24659,6 +26935,8 @@ static_assert(sizeof(Class_0x86CSettings) == 0x2C, "Class_0x86CSettings size");
 struct Class_0x86DSettings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x86D;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x50.
     std::uint8_t unk[0x30];
@@ -24670,6 +26948,8 @@ static_assert(sizeof(Class_0x86DSettings) == 0x50, "Class_0x86DSettings size");
 struct SrGcMnemonicChamberLowerArmBrokenSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x86E;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(SrGcMnemonicChamberLowerArmBrokenSettings) == 0x5C, "SrGcMnemonicChamberLowerArmBrokenSettings size");
@@ -24678,6 +26958,8 @@ static_assert(sizeof(SrGcMnemonicChamberLowerArmBrokenSettings) == 0x5C, "SrGcMn
 struct NefariousSecurityCardSettings : PickupSpecialBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x86F;
     using Parent = PickupSpecialBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(NefariousSecurityCardSettings) == 0xE8, "NefariousSecurityCardSettings size");
@@ -24696,6 +26978,8 @@ static_assert(sizeof(Class_0x870Settings) == 0x1, "Class_0x870Settings size");
 struct Class_0x872Settings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x872;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
     /// Not understood yet: bytes 0xD2C to 0xD30.
     std::uint8_t unk[0x4];
@@ -24707,6 +26991,8 @@ static_assert(sizeof(Class_0x872Settings) == 0xD30, "Class_0x872Settings size");
 struct Class_0x873Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x873;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x38.
     std::uint8_t unk[0x1C];
@@ -24718,6 +27004,8 @@ static_assert(sizeof(Class_0x873Settings) == 0x38, "Class_0x873Settings size");
 struct CassyNpcTrapSettings : NPCBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x874;
     using Parent = NPCBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 82;
 
 };
 static_assert(sizeof(CassyNpcTrapSettings) == 0xD2C, "CassyNpcTrapSettings size");
@@ -24726,6 +27014,8 @@ static_assert(sizeof(CassyNpcTrapSettings) == 0xD2C, "CassyNpcTrapSettings size"
 struct Class_0x875Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x875;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -24737,6 +27027,8 @@ static_assert(sizeof(Class_0x875Settings) == 0x50, "Class_0x875Settings size");
 struct Class_0x876Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x876;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -24748,6 +27040,8 @@ static_assert(sizeof(Class_0x876Settings) == 0x50, "Class_0x876Settings size");
 struct Class_0x877Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x877;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x70.
     std::uint8_t unk[0x54];
@@ -24759,6 +27053,8 @@ static_assert(sizeof(Class_0x877Settings) == 0x70, "Class_0x877Settings size");
 struct Class_0x878Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x878;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x80.
     std::uint8_t unk[0x30];
@@ -24770,6 +27066,8 @@ static_assert(sizeof(Class_0x878Settings) == 0x80, "Class_0x878Settings size");
 struct Class_0x879Settings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x879;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x879Settings) == 0x20, "Class_0x879Settings size");
@@ -24778,6 +27076,8 @@ static_assert(sizeof(Class_0x879Settings) == 0x20, "Class_0x879Settings size");
 struct Class_0x87ASettings : Class_0x18ESettings {
     static constexpr std::uint32_t kClassNumber = 0x87A;
     using Parent = Class_0x18ESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 64;
 
     /// Not understood yet: bytes 0xE4 to 0x120.
     std::uint8_t unk[0x3C];
@@ -24789,6 +27089,8 @@ static_assert(sizeof(Class_0x87ASettings) == 0x120, "Class_0x87ASettings size");
 struct NefTrooperPingpongSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x87B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x4];
     /// A vector it works with.
@@ -24812,6 +27114,8 @@ static_assert(sizeof(NefTrooperPingpongSettings) == 0x80, "NefTrooperPingpongSet
 struct Class_0x87CSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x87C;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x87CSettings) == 0x18, "Class_0x87CSettings size");
@@ -24820,6 +27124,8 @@ static_assert(sizeof(Class_0x87CSettings) == 0x18, "Class_0x87CSettings size");
 struct Class_0x87DSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x87D;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x30.
     std::uint8_t unk[0x14];
@@ -24841,6 +27147,8 @@ static_assert(sizeof(Class_0x87ESettings) == 0x38, "Class_0x87ESettings size");
 struct Class_0x87FSettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x87F;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -24852,6 +27160,8 @@ static_assert(sizeof(Class_0x87FSettings) == 0x30, "Class_0x87FSettings size");
 struct Class_0x880Settings : Class_0x207Settings {
     static constexpr std::uint32_t kClassNumber = 0x880;
     using Parent = Class_0x207Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -24863,6 +27173,8 @@ static_assert(sizeof(Class_0x880Settings) == 0x24, "Class_0x880Settings size");
 struct MoonHillCraterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x882;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Up to 2: four hoverboot ramps around the hill. 3 and more: eight.
     /// Offset 0x5C, u32 "Ramp layout".
@@ -24878,6 +27190,8 @@ static_assert(sizeof(MoonHillCraterSettings) == 0x64, "MoonHillCraterSettings si
 struct PlanterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x883;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(PlanterSettings) == 0x5C, "PlanterSettings size");
@@ -24886,6 +27200,8 @@ static_assert(sizeof(PlanterSettings) == 0x5C, "PlanterSettings size");
 struct Class_0x884Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x884;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x34.
     std::uint8_t unk[0x18];
@@ -24897,6 +27213,8 @@ static_assert(sizeof(Class_0x884Settings) == 0x34, "Class_0x884Settings size");
 struct FishnetSettings : DoorAnimatedSettings {
     static constexpr std::uint32_t kClassNumber = 0x885;
     using Parent = DoorAnimatedSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(FishnetSettings) == 0x10C, "FishnetSettings size");
@@ -24905,6 +27223,8 @@ static_assert(sizeof(FishnetSettings) == 0x10C, "FishnetSettings size");
 struct Class_0x886Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x886;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x60.
     std::uint8_t unk[0x10];
@@ -24916,6 +27236,8 @@ static_assert(sizeof(Class_0x886Settings) == 0x60, "Class_0x886Settings size");
 struct Class_0x887Settings : Class_0x698Settings {
     static constexpr std::uint32_t kClassNumber = 0x887;
     using Parent = Class_0x698Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x887Settings) == 0x40, "Class_0x887Settings size");
@@ -24924,6 +27246,8 @@ static_assert(sizeof(Class_0x887Settings) == 0x40, "Class_0x887Settings size");
 struct Class_0x888Settings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x888;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
 };
 static_assert(sizeof(Class_0x888Settings) == 0x20, "Class_0x888Settings size");
@@ -24932,6 +27256,8 @@ static_assert(sizeof(Class_0x888Settings) == 0x20, "Class_0x888Settings size");
 struct Class_0x889Settings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x889;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x1C.
     std::uint8_t unk[0x4];
@@ -24943,6 +27269,8 @@ static_assert(sizeof(Class_0x889Settings) == 0x1C, "Class_0x889Settings size");
 struct ForcefieldDoorsSettings : DoorSettings {
     static constexpr std::uint32_t kClassNumber = 0x88A;
     using Parent = DoorSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 72;
 
 };
 static_assert(sizeof(ForcefieldDoorsSettings) == 0x10C, "ForcefieldDoorsSettings size");
@@ -24951,6 +27279,8 @@ static_assert(sizeof(ForcefieldDoorsSettings) == 0x10C, "ForcefieldDoorsSettings
 struct Class_0x88BSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x88B;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -24972,6 +27302,8 @@ static_assert(sizeof(Class_0x88CSettings) == 0x48, "Class_0x88CSettings size");
 struct Class_0x88DSettings : Class_0x7A8Settings {
     static constexpr std::uint32_t kClassNumber = 0x88D;
     using Parent = Class_0x7A8Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x20 to 0x28.
     std::uint8_t unk[0x8];
@@ -25033,6 +27365,8 @@ static_assert(sizeof(Class_0x892Settings) == 0x4D0, "Class_0x892Settings size");
 struct SecurityPlatformSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x893;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(SecurityPlatformSettings) == 0x5C, "SecurityPlatformSettings size");
@@ -25061,6 +27395,8 @@ static_assert(sizeof(Class_0x895Settings) == 0x70, "Class_0x895Settings size");
 struct Class_0x896Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x896;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
@@ -25072,6 +27408,8 @@ static_assert(sizeof(Class_0x896Settings) == 0x60, "Class_0x896Settings size");
 struct SimpleIdleCharacterSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x897;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x10];
     /// Counts down to zero.
@@ -25085,6 +27423,8 @@ static_assert(sizeof(SimpleIdleCharacterSettings) == 0x70, "SimpleIdleCharacterS
 struct Class_0x898Settings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x898;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
@@ -25096,6 +27436,8 @@ static_assert(sizeof(Class_0x898Settings) == 0x68, "Class_0x898Settings size");
 struct AgorianSatelliteChampionShipSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x899;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x30];
     /// Sends enemy ships when the satellite spots the player.
@@ -25125,6 +27467,8 @@ static_assert(sizeof(AgorianSatelliteChampionShipSettings) == 0x4FC, "AgorianSat
 struct SpaceValkyrieBossLibraSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x89A;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x1C];
     /// Offset 0x4CC, Controller "Attack controller".
@@ -25137,6 +27481,8 @@ static_assert(sizeof(SpaceValkyrieBossLibraSettings) == 0x4D0, "SpaceValkyrieBos
 struct SpaceValkyrieBossCarinaSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x89B;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
     std::uint8_t _pad_0x4B0[0x1C];
     /// Offset 0x4CC, Controller "Attack controller".
@@ -25160,6 +27506,8 @@ static_assert(sizeof(SpaceValkyrieBossCarinaSettings) == 0x534, "SpaceValkyrieBo
 struct Class_0x89CSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x89C;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x89CSettings) == 0x1C, "Class_0x89CSettings size");
@@ -25168,6 +27516,8 @@ static_assert(sizeof(Class_0x89CSettings) == 0x1C, "Class_0x89CSettings size");
 struct Class_0x89DSettings : Class_0x7CBSettings {
     static constexpr std::uint32_t kClassNumber = 0x89D;
     using Parent = Class_0x7CBSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x20 to 0x40.
     std::uint8_t unk[0x20];
@@ -25179,6 +27529,8 @@ static_assert(sizeof(Class_0x89DSettings) == 0x40, "Class_0x89DSettings size");
 struct Class_0x89ESettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x89E;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x50.
     std::uint8_t unk[0x38];
@@ -25190,6 +27542,8 @@ static_assert(sizeof(Class_0x89ESettings) == 0x50, "Class_0x89ESettings size");
 struct Class_0x89FSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x89F;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x28];
     /// Counts down to zero.
@@ -25203,6 +27557,8 @@ static_assert(sizeof(Class_0x89FSettings) == 0x88, "Class_0x89FSettings size");
 struct Class_0x8A0Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x8A0;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0xD0.
     std::uint8_t unk[0xB4];
@@ -25214,6 +27570,8 @@ static_assert(sizeof(Class_0x8A0Settings) == 0xD0, "Class_0x8A0Settings size");
 struct Class_0x8A1Settings : Class_0x6EESettings {
     static constexpr std::uint32_t kClassNumber = 0x8A1;
     using Parent = Class_0x6EESettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 13;
 
     /// Not understood yet: bytes 0x50 to 0x80.
     std::uint8_t unk[0x30];
@@ -25225,6 +27583,8 @@ static_assert(sizeof(Class_0x8A1Settings) == 0x80, "Class_0x8A1Settings size");
 struct PaSpeakerSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A2;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(PaSpeakerSettings) == 0x5C, "PaSpeakerSettings size");
@@ -25233,6 +27593,8 @@ static_assert(sizeof(PaSpeakerSettings) == 0x5C, "PaSpeakerSettings size");
 struct NavClueAzimuthBackstabSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A3;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(NavClueAzimuthBackstabSettings) == 0x14, "NavClueAzimuthBackstabSettings size");
@@ -25241,6 +27603,8 @@ static_assert(sizeof(NavClueAzimuthBackstabSettings) == 0x14, "NavClueAzimuthBac
 struct Class_0x8A4Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x8A4;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x44.
     std::uint8_t unk[0x28];
@@ -25252,6 +27616,8 @@ static_assert(sizeof(Class_0x8A4Settings) == 0x44, "Class_0x8A4Settings size");
 struct BucketOfWinTimePuzzleSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A5;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x5C[0x24];
     /// Counts down to zero.
@@ -25265,6 +27631,8 @@ static_assert(sizeof(BucketOfWinTimePuzzleSettings) == 0x84, "BucketOfWinTimePuz
 struct Class_0x8A6Settings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x8A6;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x24.
     std::uint8_t unk[0x8];
@@ -25276,6 +27644,8 @@ static_assert(sizeof(Class_0x8A6Settings) == 0x24, "Class_0x8A6Settings size");
 struct Class_0x8A7Settings : Class_0x18BSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A7;
     using Parent = Class_0x18BSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x18 to 0x30.
     std::uint8_t unk[0x18];
@@ -25287,6 +27657,8 @@ static_assert(sizeof(Class_0x8A7Settings) == 0x30, "Class_0x8A7Settings size");
 struct SpaceBillboardSettings : SpaceObjectBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A8;
     using Parent = SpaceObjectBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 66;
 
 };
 static_assert(sizeof(SpaceBillboardSettings) == 0x4B0, "SpaceBillboardSettings size");
@@ -25295,6 +27667,8 @@ static_assert(sizeof(SpaceBillboardSettings) == 0x4B0, "SpaceBillboardSettings s
 struct InfoControllerSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8A9;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     struct Component_0x18 {
         std::uint8_t _pad_0x0[0x58];
@@ -25355,6 +27729,8 @@ static_assert(sizeof(InfoControllerSettings) == 0xB8, "InfoControllerSettings si
 struct Class_0x8AASettings : Class_0x1A3Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AA;
     using Parent = Class_0x1A3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 6;
 
     /// Not understood yet: bytes 0x4 to 0xC.
     std::uint8_t unk[0x8];
@@ -25366,6 +27742,8 @@ static_assert(sizeof(Class_0x8AASettings) == 0xC, "Class_0x8AASettings size");
 struct Class_0x8ABSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AB;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x8ABSettings) == 0x1C, "Class_0x8ABSettings size");
@@ -25374,6 +27752,8 @@ static_assert(sizeof(Class_0x8ABSettings) == 0x1C, "Class_0x8ABSettings size");
 struct Class_0x8ACSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AC;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x20.
     std::uint8_t unk[0x4];
@@ -25385,6 +27765,8 @@ static_assert(sizeof(Class_0x8ACSettings) == 0x20, "Class_0x8ACSettings size");
 struct Class_0x8ADSettings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AD;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x1C to 0x50.
     std::uint8_t unk[0x34];
@@ -25396,6 +27778,8 @@ static_assert(sizeof(Class_0x8ADSettings) == 0x50, "Class_0x8ADSettings size");
 struct Class_0x8AESettings : Class_0x5E5Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AE;
     using Parent = Class_0x5E5Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 61;
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
@@ -25407,6 +27791,8 @@ static_assert(sizeof(Class_0x8AESettings) == 0x100, "Class_0x8AESettings size");
 struct Class_0x8AFSettings : Class_0x6B0Settings {
     static constexpr std::uint32_t kClassNumber = 0x8AF;
     using Parent = Class_0x6B0Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x8AFSettings) == 0x20, "Class_0x8AFSettings size");
@@ -25415,6 +27801,8 @@ static_assert(sizeof(Class_0x8AFSettings) == 0x20, "Class_0x8AFSettings size");
 struct Class_0x8B0Settings : Class_0x205Settings {
     static constexpr std::uint32_t kClassNumber = 0x8B0;
     using Parent = Class_0x205Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
 };
 static_assert(sizeof(Class_0x8B0Settings) == 0x1C, "Class_0x8B0Settings size");
@@ -25423,6 +27811,8 @@ static_assert(sizeof(Class_0x8B0Settings) == 0x1C, "Class_0x8B0Settings size");
 struct Class_0x8B1Settings : CamArgSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B1;
     using Parent = CamArgSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
     /// Not understood yet: bytes 0x50 to 0x74.
     std::uint8_t unk[0x24];
@@ -25454,6 +27844,8 @@ static_assert(sizeof(Class_0x8B3Settings) == 0x16C, "Class_0x8B3Settings size");
 struct Class_0x8B4Settings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B4;
     using Parent = IGGGameObjectUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x8B4Settings) == 0x8, "Class_0x8B4Settings size");
@@ -25462,6 +27854,8 @@ static_assert(sizeof(Class_0x8B4Settings) == 0x8, "Class_0x8B4Settings size");
 struct Class_0x8B5Settings : IGGGameObjectUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B5;
     using Parent = IGGGameObjectUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
     /// Not understood yet: bytes 0x8 to 0xC.
     std::uint8_t unk[0x4];
@@ -25473,6 +27867,8 @@ static_assert(sizeof(Class_0x8B5Settings) == 0xC, "Class_0x8B5Settings size");
 struct ClueNoWaterSettings : ClueBaseSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B6;
     using Parent = ClueBaseSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(ClueNoWaterSettings) == 0x14, "ClueNoWaterSettings size");
@@ -25491,6 +27887,8 @@ static_assert(sizeof(Class_0x8B7Settings) == 0x70, "Class_0x8B7Settings size");
 struct ControllerNefariousDisguiseSettings : ControllerBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B8;
     using Parent = ControllerBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 23;
 
 };
 static_assert(sizeof(ControllerNefariousDisguiseSettings) == 0x10, "ControllerNefariousDisguiseSettings size");
@@ -25499,6 +27897,8 @@ static_assert(sizeof(ControllerNefariousDisguiseSettings) == 0x10, "ControllerNe
 struct LightningPillarSettings : MobyBaseUpdateSettings {
     static constexpr std::uint32_t kClassNumber = 0x8B9;
     using Parent = MobyBaseUpdateSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
 };
 static_assert(sizeof(LightningPillarSettings) == 0x5C, "LightningPillarSettings size");
@@ -25507,6 +27907,8 @@ static_assert(sizeof(LightningPillarSettings) == 0x5C, "LightningPillarSettings 
 struct Class_0x8BASettings : Class_0x35CSettings {
     static constexpr std::uint32_t kClassNumber = 0x8BA;
     using Parent = Class_0x35CSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 12;
 
     /// Not understood yet: bytes 0x18 to 0x90.
     std::uint8_t unk[0x78];
@@ -25518,6 +27920,8 @@ static_assert(sizeof(Class_0x8BASettings) == 0x90, "Class_0x8BASettings size");
 struct Class_0x8BBSettings : Class_0xDASettings {
     static constexpr std::uint32_t kClassNumber = 0x8BB;
     using Parent = Class_0xDASettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 9;
 
     /// Not understood yet: bytes 0x1C to 0x60.
     std::uint8_t unk[0x44];
@@ -25529,6 +27933,8 @@ static_assert(sizeof(Class_0x8BBSettings) == 0x60, "Class_0x8BBSettings size");
 struct Class_0x8BCSettings : Class_0x257Settings {
     static constexpr std::uint32_t kClassNumber = 0x8BC;
     using Parent = Class_0x257Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 4;
 
     /// Not understood yet: bytes 0x8 to 0x20.
     std::uint8_t unk[0x18];
@@ -25540,6 +27946,8 @@ static_assert(sizeof(Class_0x8BCSettings) == 0x20, "Class_0x8BCSettings size");
 struct Class_0x8BDSettings : Class_0x3B3Settings {
     static constexpr std::uint32_t kClassNumber = 0x8BD;
     using Parent = Class_0x3B3Settings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 5;
 
 };
 static_assert(sizeof(Class_0x8BDSettings) == 0x20, "Class_0x8BDSettings size");
@@ -25548,6 +27956,8 @@ static_assert(sizeof(Class_0x8BDSettings) == 0x20, "Class_0x8BDSettings size");
 struct SpaceMissionNPCSettings : SpaceNPCSettings {
     static constexpr std::uint32_t kClassNumber = 0x8BE;
     using Parent = SpaceNPCSettings;
+    /// Entries in this class's game vtable (decls/types.yaml, status named).
+    static constexpr std::uint32_t kVtableSlots = 58;
 
     std::uint8_t _pad_0x128[0xB8];
     /// Used by the script function space_grab_junk.

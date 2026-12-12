@@ -167,21 +167,31 @@ from it.
 ### Vtables
 
 ```yaml
-vtable_rule: &vtable_rule >-
-  Static analysis of the EBOOT: ...
 vtables:
-  - { class: 0x6, status: named, slots: 9, names: { 6: Update }, evidence: *vtable_rule }
-  - { class: 0x337, status: named, slots: 58, evidence: *vtable_rule }
+  - { class: 0x337, status: named, slots: 58, evidence: "Slot count measured in the EBOOT ..." }
+  - class: 0x47
+    status: named
+    slots: 58
+    names: { 6: Update }
+    doc: "Vtable of MobyBaseUpdate (class 0x47). Slot 6 is Update, ..."
+    evidence: "... RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 4) ..."
 ```
 
 One entry per class with a vtable (`.fields` classes and skeletons). `slots`
-is its number of entries. `names` names slots, on the class that introduces
+is its number of entries; `doc` is optional (default "Vtable of class
+0x…"). In `classes.h` each class gets `kVtableSlots`, and a class that names
+a slot gets `kSlot<Name>` (inherited by its children). `names` names slots, on the class that introduces
 them (the first class in the chain whose vtable is that long); a slot without
 a name is `slot_N`. A child's vtable starts with all of its parent's slots,
 so `slots` never decreases down the hierarchy (lint).
 
 Which function fills a slot is in `functions.yaml` (`slot`, `classes`); a
-class that lists no function for a slot inherits its parent's.
+class that lists no function for a slot inherits its parent's. All three
+(vtables, slot functions, their symbol entries with signatures) are appended
+by `tools/symbols/skeletons.py vtables --game <game> --symbols <file> --elf
+<EBOOT.elf>`, which never modifies existing entries and reports any that
+disagree with the EBOOT (`--check` for a dry run). Their symbol entries have
+status `named`: the address comes from static analysis.
 
 **How the slot count is measured** (A Crack in Time, 2026-12-12). A vtable
 is the class table's vtable address; each entry is the 4-byte address of an

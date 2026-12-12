@@ -264,6 +264,26 @@ class Skeletons(unittest.TestCase):
                                ("class 0x15", "size")])
 
 
+class SlotFunctions(unittest.TestCase):
+    def test_lint(self):
+        known = D.Known(enums={}, classes={}, class_names=set(), class_numbers={0x10, 0x11})
+        types = TYPES + textwrap.dedent("""\
+            vtables:
+              - { class: 0x10, status: named, slots: 7, names: { 6: Update }, evidence: "test" }
+              - { class: 0x99, status: unknown, slots: 2 }
+              - { class: 0x11, status: unknown, slots: 2, names: { 5: Bad } }
+            """)
+        functions = FUNCTIONS + "".join(f"  - {{ name: {n}, status: unknown, signature: raw, {rest} }}\n" for n, rest in (
+            ("sub_10", "slot: 6, classes: [0x10]"), ("sub_20", "slot: 7, classes: [0x10]"),
+            ("sub_30", "slot: 1, classes: [0x12]"), ("sub_40", "slot: 1")))
+        d, issues = load(functions=functions, types=types, known=known)
+        self.assertEqual(d.vtables[0].names, {6: "Update"})
+        self.assertEqual((d.functions[-4].slot, d.functions[-4].classes), (6, [0x10]))
+        got = sorted((i.where.split(": ")[-1], i.rule) for i in issues if i.rule == "slot")
+        self.assertEqual(got, [("sub_20", "slot"), ("sub_30", "slot"), ("sub_40", "slot"),
+                               ("vtable 0x11", "slot"), ("vtable 0x99", "slot")])
+
+
 class Symbols(unittest.TestCase):
     def check(self, symbols: str):
         with tempfile.TemporaryDirectory() as tmp:

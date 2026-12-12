@@ -191,10 +191,12 @@ class Layout:
 
 class Generator:
     def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str,
-                 names: dict[int, str] | None = None, skeletons: list[D.Skeleton] | None = None):
+                 names: dict[int, str] | None = None, skeletons: list[D.Skeleton] | None = None,
+                 vtables: list[D.Vtable] | None = None):
         self.ff = ff
         self.names = names or {}
         self.fields_numbers = set(ff.classes)
+        self.vtables = {v.cls: v for v in vtables or []}
         # Skeletons (decls/<game>/types.yaml) join the .fields classes, so that
         # .fields classes can inherit from them; their body is opaque.
         self.skeletons = {k.number: k for k in skeletons or [] if k.number not in ff.classes}
@@ -439,6 +441,13 @@ class Generator:
         out.append(f"    static constexpr std::uint32_t kClassNumber = {hx(cls.number)};")
         if lay.parent:
             out.append(f"    using Parent = {lay.parent};")
+        vt = self.vtables.get(cls.number)
+        if vt:
+            out.append(f"    /// Entries in this class's game vtable (decls/types.yaml, status {vt.status}).")
+            out.append(f"    static constexpr std::uint32_t kVtableSlots = {vt.slots};")
+            for slot, name in sorted(vt.names.items()):
+                out.append(f"    /// Vtable slot introduced by this class (+{hx(4 * slot)}).")
+                out.append(f"    static constexpr std::uint32_t kSlot{name} = {slot};")
         for cpp, size, ms, _ in lay.components:
             out.append("")
             out.append(f"    struct {cpp} {{")
@@ -592,7 +601,8 @@ def class_generator(game: str, classes_dir: str = CLASSES_DIR, source: str | Non
     ff = F.load(path)
     names = load_names(os.path.join(NAMES_DIR, f"{game}.csv"), ff)
     d, _ = D.load(decls_dir or os.path.join(ROOT, "decls", game))   # errors: reported by generate_game
-    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names, d.classes)
+    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names, d.classes,
+                     d.vtables)
 
 
 def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None,

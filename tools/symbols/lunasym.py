@@ -159,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     with open(args.symbols, encoding="utf-8") as fh:
         text = fh.read()
-    db = yaml.safe_load(text)
+    db = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     if args.cmd == "check":
         problems = check(elf, sha1, db)
         for p in problems:

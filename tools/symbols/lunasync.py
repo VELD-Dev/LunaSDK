@@ -291,16 +291,45 @@ def read_class_table(path: str) -> dict[int, tuple[int, int, int]]:
     return table
 
 
-def class_plan(table: dict[int, tuple[int, int, int]], names: dict[int, str]) -> list[dict]:
+def class_plan(table: dict[int, tuple[int, int, int]], names: dict[int, str],
+               slots: dict[int, int] | None = None) -> list[dict]:
     """The classes with a name and a vtable, with their parent's vtable (0 if
-    none) so the import can tell a class's own functions from inherited ones."""
+    none) and their slot count (0 if not declared)."""
     out = []
     for number, (parent, size, vtable) in sorted(table.items()):
         if number not in names or not vtable:
             continue
         pv = table.get(parent, (0, 0, 0))[2] if parent >= 0 else 0
         out.append({"number": number, "name": names[number], "size": size, "vtable": vtable,
-                    "parent": parent, "parent_name": names.get(parent, ""), "parent_vtable": pv})
+                    "parent": parent, "parent_name": names.get(parent, ""), "parent_vtable": pv,
+                    "slots": (slots or {}).get(number, 0)})
+    return out
+
+
+def slot_plan(d: D.Decls, symbols: dict, table: dict[int, tuple[int, int, int]],
+              names: dict[int, str]) -> list[dict]:
+    """Every vtable slot function of decls/ with its code address, slot, the
+    classes that have it, and the slot's name when one of their ancestors
+    names it (types.yaml `vtables`, `names`) and they all agree."""
+    vt = {v.cls: v for v in d.vtables}
+    syms = {e.get("name"): e for e in symbols.get("symbols") or []}
+
+    def slot_name(c: int, slot: int) -> str:
+        while c >= 0:
+            if c in vt and slot in vt[c].names:
+                return vt[c].names[slot]
+            c = table.get(c, (-1,))[0]
+        return ""
+
+    out = []
+    for f in d.functions:
+        s = syms.get(f.symbol)
+        if f.slot is None or not s or "code" not in s:
+            continue
+        found = {slot_name(c, f.slot) for c in f.classes}
+        out.append({"code": s["code"], "decl": f.symbol, "status": f.status, "slot": f.slot,
+                    "classes": [names.get(c, f"Class_0x{c:X}") for c in f.classes],
+                    "name": found.pop() if len(found) == 1 else ""})
     return out
 
 
@@ -341,13 +370,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     with open(args.symbols, encoding="utf-8") as fh:
         sym_text = fh.read()
-    symbols = yaml.safe_load(sym_text) or {}
+    symbols = yaml.load(sym_text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
 
     if args.cmd == "plan":
         out = plan(d, symbols)
         table_path = args.symbols[:-len(".yaml")] + "-classes.csv"
         if os.path.exists(table_path):
-            out["classes"] = class_plan(read_class_table(table_path), class_names_for(args.game))
+            table, names = read_class_table(table_path), class_names_for(args.game)
+            out["classes"] = class_plan(table, names, {v.cls: v.slots for v in d.vtables})
+            out["slots"] = slot_plan(d, symbols, table, names)
         with open(args.output, "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=1)
             fh.write("\n")
