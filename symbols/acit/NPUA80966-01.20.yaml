@@ -76366,8 +76366,8 @@ symbols:
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CE802A6 FBC10080 83C20000/FFFF0000 FB810070 787C0020 386100C8 F8E100A0 90A100D0 908100C8 FBA10078 7CDD3378 48000001/FC000003 60000000 386100D0 7BBD0020 48000001/FC000003 60000000 807E0000/FFFF0000 7FA4EB78 81230000/FFFF0000 80690000/FFFF0000 48000001/FC000003 60000000 7F83E378 809E0000/FFFF0000 7FA5EB78 80C100C8 80E100D0 39000001 48000001/FC000003 60000000 E80100A0 EBA10078 7F83E378 EBC10080 EB810070 7C0803A6 38210090 4E800020 F821FF71 7CE802A6 FBC10080 83C20000/FFFF0000 FB810070 787C0020 386100C8 F8E100A0 908100C8 90A100D0 FBA10078 7CDD3378"
-    status: named
-    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x291eb4"
+    status: verified
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x291eb4; RPCS3 step 7a passed 2026-12-12"
 
   - name: Lua_on_enter_2
     kind: function
@@ -87547,8 +87547,8 @@ symbols:
     code: 0x00291EB4
     toc: 0x00D34770
     first_insn: 0xF821FF51
-    status: named
-    evidence: "Static analysis: .opd descriptor; passed to tolua_function as a glue"
+    status: verified
+    evidence: "Static analysis: .opd descriptor; passed to tolua_function as a glue; RPCS3 step 7a passed 2026-12-12"
 
   - name: Lua_glue_on_enter_2
     kind: function

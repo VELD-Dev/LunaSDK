@@ -1569,14 +1569,17 @@ struct LUNA_NAMED Lua_get_lockstrafe_invert_x {
 /// Native of the Lua function `on_enter` (overload 1 of 2): runs the Lua function given as the
 /// third argument when the moby arg1 enters the volume arg2. arg3 points to the callback's Lua
 /// stack index (a tolua++ lua_Object), which is 3.
-/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
+/// Status: verified. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x291eb4, registered as the Lua function 'on_enter'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. 2026-12-12, RPCS3 (docs/procedures/acit-phase3-symbols.md,
+/// step 7a): at entry LR = 0x291F70 (Lua_glue_on_enter_1), r3 = B = 0xD000F704, r4 = 0x02D102D0
+/// (Ratchet's handle, step 6), r5 = 0x00940093, r6 = B - 4 holding 3 (the callback's stack
+/// index); after the return B holds 0x4B377680 0x00000000.
 /// Lua name: `on_enter` (overload 1 of 2).
 /// Callable, not hookable.
-struct LUNA_NAMED Lua_on_enter_1 {
+struct Lua_on_enter_1 {
     static constexpr const char* kName = "Lua_on_enter_1";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "on_enter";
     static constexpr bool kLuaGlue = false;
@@ -17625,13 +17628,17 @@ struct LUNA_NAMED Lua_glue_get_lockstrafe_invert_x {
 
 /// tolua++ glue of the Lua function `on_enter` (overload 1 of 2): reads the arguments from the
 /// Lua stack of L, calls the native, pushes the results; returns how many.
-/// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): passed as a
-/// lua_CFunction to tolua_function by 0x25ba24, registering the Lua function 'on_enter'.
+/// Status: verified. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): passed as
+/// a lua_CFunction to tolua_function by 0x25ba24, registering the Lua function 'on_enter'.
+/// 2026-12-12, RPCS3 (docs/procedures/acit-phase3-symbols.md, step 7a): at entry LR = 0x291F70
+/// (Lua_glue_on_enter_1), r3 = B = 0xD000F704, r4 = 0x02D102D0 (Ratchet's handle, step 6), r5 =
+/// 0x00940093, r6 = B - 4 holding 3 (the callback's stack index); after the return B holds
+/// 0x4B377680 0x00000000.
 /// Lua name: `on_enter` (overload 1 of 2), glue (lua_CFunction).
 /// Callable, not hookable.
-struct LUNA_NAMED Lua_glue_on_enter_1 {
+struct Lua_glue_on_enter_1 {
     static constexpr const char* kName = "Lua_glue_on_enter_1";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "on_enter";
     static constexpr bool kLuaGlue = true;
