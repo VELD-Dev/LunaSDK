@@ -134,13 +134,16 @@ bool load(const char* mods_dir, Mod& m) {
     }
     std::int32_t result = 0;
     std::int32_t r = lv2::prx_start(id, result);
-    if (r != 0) {
-        reason.fmt("cannot start %s (error %x)", m.manifest.module, static_cast<unsigned>(r));
-        return false;
-    }
     // module_start: 0 = stays resident, 1 = done (and may be unloaded).
+    // Anything else is a failure: lv2 unloads the module and returns the
+    // result as the error of the second _sys_prx_start_module (RPCS3,
+    // 2026-12-12), so check it before r.
     if (result != 0 && result != 1) {
         reason.fmt("its module_start failed (returned %d)", result);
+        return false;
+    }
+    if (r != 0) {
+        reason.fmt("cannot start %s (error %x)", m.manifest.module, static_cast<unsigned>(r));
         return false;
     }
     return true;

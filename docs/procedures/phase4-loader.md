@@ -83,13 +83,16 @@ may appear between them.
 
 If the game does not boot, or the log stops early, report the last
 `[Luna]` line and, from `RPCS3.log`, the `_sys_prx_load_module` and
-`_sys_prx_start_module` lines and any error after them. Also note what
-RPCS3 does with broken-start's second `_sys_prx_start_module` (result -1).
-Telling the module that its start failed is what liblv2 does, but no other
-test has exercised it yet.
+`_sys_prx_start_module` lines and any error after them.
+
+What RPCS3 does with broken-start (seen 2026-12-12): the second
+`_sys_prx_start_module` logs "Start entry function returned
+SYS_PRX_NO_RESIDENT (res=0xffffffff)", unloads the module
+(`_sys_prx_unload_module`) and fails with 0xffffffff. That `SYS: ... failed`
+error line in `RPCS3.log` is expected.
 
 ## Results
 
 | Date | RPCS3 | Result | Notes |
 |---|---|---|---|
-| | | | |
+| 2026-12-12 | Flatpak (user's) | Pass | 1–6 hold: same order, broken-manifest at line 5 column 3, broken-start and broken-dependent skipped, `luna.log` identical, game boots. First run crashed (access violation at 0x1224e90): prxgen re-pointed internal calls at `.opd`, fixed in 8c432c4. broken-start's line read "cannot start broken-start.sprx (error 0xFFFFFFFF)": the loader checked the syscall error before module_start's result. The message is fixed to the expected one since (not re-run; wording only) |
