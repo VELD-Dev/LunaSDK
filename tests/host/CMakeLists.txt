@@ -39,6 +39,10 @@ add_test(NAME host.named_warns
                  -I "${PROJECT_SOURCE_DIR}/sdk/include"
                  "${CMAKE_CURRENT_SOURCE_DIR}/headers/named_warns.cpp")
 set_tests_properties(host.named_warns PROPERTIES PASS_REGULAR_EXPRESSION "named: not verified in game")
+# The call and hook examples in the generated function docs compile.
+add_test(NAME host.usage_snippets
+         COMMAND ${LUNA_PYTHON} "${CMAKE_CURRENT_SOURCE_DIR}/headers/usage_snippets.py" ${CMAKE_CXX_COMPILER}
+                 "${PROJECT_SOURCE_DIR}/sdk/include" acit "${CMAKE_CURRENT_BINARY_DIR}/usage")
 add_test(NAME host.headers_compile
          COMMAND ${CMAKE_CXX_COMPILER} -std=c++17 -fsyntax-only -Wall -Wextra -Werror
                  -I "${PROJECT_SOURCE_DIR}/sdk/include"

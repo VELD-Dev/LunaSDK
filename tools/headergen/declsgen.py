@@ -107,6 +107,7 @@ class DeclsGenerator:
             out += doc_lines([f"Lua name: `{f.lua}`{what}{', glue (lua_CFunction)' if f.glue else ''}."], indent)
         if not f.hookable:
             out += doc_lines(["Callable, not hookable."], indent)
+        out += self.usage(f, checker, indent)
         attr = "LUNA_NAMED " if f.status == "named" else ""
         out.append(f"{indent}struct {attr}{f.name} {{")
         out.append(f"{indent}    static constexpr const char* kName = \"{f.symbol}\";")
@@ -124,6 +125,24 @@ class DeclsGenerator:
         out.append(f"{indent}    using Signature = {self.signature(f, checker)};")
         out.append(f"{indent}}};")
         return out
+
+    def usage(self, f: D.Function, checker: D.Checker, indent: str) -> list[str]:
+        """Ready-to-copy call and hook lines for the doc comment (docs/sdk.md)."""
+        if f.signature is None:
+            return []
+        ret = self.cpp(f.signature.ret, "return", checker)
+        names = ", ".join(p.name for p in f.signature.params)
+        params = "(" + ", ".join(f"{self.cpp(p.type, 'param', checker)} {p.name}"
+                                 for p in f.signature.params) + ")"
+        void = ret == "void"
+        call = f"Luna::Call<{f.name}>({names});"
+        lines = ["Use:", "```cpp", call if void else f"{ret} r = {call}"]
+        if f.hookable:
+            lines += [f"LUNA_HOOK({f.name}, {ret}, {params}) {{ {'' if void else 'return '}original({names}); }}",
+                      f"LUNA_PREFIX({f.name}, {params}) {{ return Luna::Continue; }}",
+                      f"LUNA_POSTFIX({f.name}, {params}" + ("" if void else f", {ret}& result") + ") { }"]
+        lines.append("```")
+        return [f"{indent}/// {l}" for l in lines]
 
     def global_(self, g: D.Global, checker: D.Checker, indent: str) -> list[str]:
         out = doc_lines(([g.doc] if g.doc.strip() else []) + status_doc(g), indent)

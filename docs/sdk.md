@@ -42,44 +42,122 @@ weak: a mod written against the C API (`loader_api.h`) defines its own
 Static constructors do not run in a mod. Globals with constant
 initializers are fine; anything else goes in `OnLoad`.
 
-## Calling a game function
+## Reading a function's declaration
+
+Every game function is a struct in `<luna/games/acit/functions.h>`
+(namespace `Luna::Games::ACIT::Functions`). Hover over its name in the IDE:
+the comment says what it does, how sure we are (`Status`), and ends with
+**Use:** lines to copy. For `Hero_Get`:
 
 ```cpp
-auto hero = Luna::Call<Hero_Get>(0u);   // Ptr32<IGGGameObjectUpdateSettings>
+/// Use:
+/// Luna::Ptr32<IGGGameObjectUpdateSettings> r = Luna::Call<Hero_Get>(player);
+/// LUNA_HOOK(Hero_Get, Luna::Ptr32<IGGGameObjectUpdateSettings>, (std::uint32_t player)) { return original(player); }
+/// LUNA_PREFIX(Hero_Get, (std::uint32_t player)) { return Luna::Continue; }
+/// LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdateSettings>& result) { }
+struct Hero_Get {
+    static constexpr bool kHookable = true;
+    using Signature = Luna::Ptr32<IGGGameObjectUpdateSettings>(std::uint32_t player);
+};
 ```
 
-The arguments have the descriptor's `Signature` types. A hookable function
-runs through its hooks, the calling mod's included. The address is resolved
-on the first call and cached. If the name cannot be resolved (the loader
-logs why), the call returns a zero value.
+`Signature` is the C++ function type: **result type `(` parameters `)`**.
+Here: takes one `std::uint32_t` named `player`, returns a
+`Ptr32<IGGGameObjectUpdateSettings>` (a 32-bit game pointer, see
+[Game memory](#game-memory)). `void()` means no parameters and no result:
+`Level_StartGameplay` is `void()`. The Use lines are generated from the
+signature and compiled by a test (`host.usage_snippets`), so they are always
+right; the hook lines are only there when `kHookable` is true.
+
+## Calling a game function
+
+`Luna::Call<Function>(arguments...)`: the arguments are the signature's
+parameters, in order; the result is what the call expression returns.
+
+```cpp
+using namespace Luna::Games::ACIT;
+using namespace Luna::Games::ACIT::Functions;
+
+auto hero = Luna::Call<Hero_Get>(0);          // player 0; hero is a Ptr32<IGGGameObjectUpdateSettings>
+if (hero) Luna::Log("hero at %x", hero.address());
+
+Luna::Call<Level_StartGameplay>();            // void(): no arguments, nothing returned
+```
+
+- Arguments are converted to the parameter types like a normal C++ call
+  (`0` becomes `std::uint32_t`); a wrong count or an impossible conversion
+  is a compile error.
+- A pointer result (`Ptr32<T>`) can be null: test it before `->`.
+- A hookable function runs through every mod's hooks, the caller's
+  included.
+- The address is resolved on the first call. If it cannot be (the loader
+  logs why), the call does nothing and returns zero / null.
+
+Every declared function can be called; class functions also have member
+syntax ([Member functions](#member-functions)), Lua functions a `Lua::`
+wrapper ([Lua functions](#lua-functions-acit)).
 
 ## Hooks
 
-Three kinds, after Harmony. Each declares the hooked function's parameters,
-with the types of its `Signature` (a mismatch is a compile error). Only
-functions with `kHookable = true` can be hooked.
+A hook runs your code when the **game** calls a function. Only functions
+with `kHookable = true` can be hooked (each needs a stub in the RPCS3 patch);
+in ACIT today: `Hero_Get`, `Level_StartGameplay`, `GameStates_Update`,
+`Class_SizeOf`, `Class_VtableOf`, `Class_IsA`, `Class_RegisterAll`. For the
+per-frame and level-load ones, prefer `LUNA_ON_FRAME()` and
+`LUNA_ON_LEVEL_LOAD()` ([Game helpers](#game-helpers-and-events-acit)).
+
+Three kinds, as in Harmony. All of them repeat the function's parameters
+**in parentheses**, with the signature's types (a mismatch is a compile
+error); the names are yours to choose. A function without parameters uses
+`()`.
+
+| Macro | Arguments | Body | Use it to |
+| --- | --- | --- | --- |
+| `LUNA_PREFIX(Fn, (params))` | function, its parameters | returns `Luna::Continue` (run the function) or `Luna::Skip(value)` (don't; `value` becomes the result; `Luna::Skip()` for a `void` function) | look at or change the arguments, or cancel the call |
+| `LUNA_POSTFIX(Fn, (params), Ret& result)` | function, its parameters, then the result as a reference (omit it for a `void` function) | returns nothing; may change `result` | look at or change the result |
+| `LUNA_HOOK(Fn, Ret, (params))` | function, its result type (`void` if none), its parameters | calls `original(args...)` to run the function, returns the result | wrap the call: before and after, conditionally, with other arguments |
 
 ```cpp
-// Wraps every call. original(...) runs the rest of the chain (the next
-// mods' hooks, then the game function) with the given arguments.
-LUNA_HOOK(Class_SizeOf, std::uint32_t, (std::uint32_t c)) {
-    return original(c);
-}
-
-// Before the call. Parameters taken by non-const reference are passed on
-// changed. Luna::Skip(value) (Luna::Skip() for void) does not run the game
-// function; the next mods' prefixes still run.
-LUNA_PREFIX(Hero_Get, (std::uint32_t player)) {
-    if (player != 0) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdateSettings>{});
+// Prefix: change an argument (take it by non-const reference), or cancel.
+LUNA_PREFIX(Hero_Get, (std::uint32_t& player)) {
+    if (player > 3) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdateSettings>{});   // result: null
+    player = 0;                                                                     // passed on changed
     return Luna::Continue;
 }
 
-// After the call. The optional last macro argument names the result, which
-// the body may change.
-LUNA_POSTFIX(Class_SizeOf, (std::uint32_t c), std::uint32_t& result) {
-    if (c == 0x7FFF0001) result += 1;
+// Postfix on a function with a result: the last argument names it.
+LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdateSettings>& result) {
+    if (!result) Luna::Log("no hero for player %u", player);
+}
+
+// Postfix on a void() function: empty parentheses, no result.
+LUNA_POSTFIX(Level_StartGameplay, ()) {
+    Luna::Log("level started");
+}
+
+// Hook: original(...) runs the rest (other mods' hooks, then the game).
+LUNA_HOOK(Class_SizeOf, std::uint32_t, (std::uint32_t c)) {
+    std::uint32_t size = original(c);
+    return size;
+}
+
+// Hook on a void() function.
+LUNA_HOOK(Level_StartGameplay, void, ()) {
+    Luna::Log("before");
+    original();
+    Luna::Log("after");
 }
 ```
+
+Order when several mods hook the same function: the prefixes and
+`LUNA_HOOK`s form one list, by priority (lower first, then load order),
+then the game function, then the postfixes in the same order. A `LUNA_HOOK`
+is a prefix whose `original(...)` runs the rest of that list and the game
+function at once (docs/hooks.md). A prefix's `Skip` stops the game
+function, not the next prefixes. A `LUNA_HOOK` body that does not call `original` replaces the
+call: the next mods' hooks and the game function do not run (postfixes
+still do). Calling `original` more than once runs the rest only the first
+time; the later calls return the first result.
 
 `LUNA_HOOK_PRIO`, `LUNA_PREFIX_PRIO` and `LUNA_POSTFIX_PRIO` take a priority
 after the function (default 0; lower runs first, docs/hooks.md).
