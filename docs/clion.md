@@ -87,7 +87,11 @@ Every task also runs from a terminal: `cmake --build --preset host -t headergen`
 CLion also creates a "CMake Application" configuration for every target it
 finds: about 40 here, most of them not runnable. They live in your
 `.idea/workspace.xml`, so they are yours to keep or delete (**Run → Edit
-Configurations**, select, **−**). Each target and whether it deserves one:
+Configurations**, select, **−**), but a CMake reload creates them again
+unless you untick **Settings → Advanced Settings → Run/Debug → Generate
+configurations for new targets automatically** (all or nothing: CLion cannot
+skip only some targets). The shared ones in `.run/` are not affected. Each
+target and whether it deserves one:
 
 | Target(s) | Profile | What it is | Run configuration? |
 | --- | --- | --- | --- |
