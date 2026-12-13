@@ -78,6 +78,7 @@ and shows them grouped by folder in the run configuration selector.
 | Generate & lint | Lint .fields (fieldslint) | host | lints the pinned ReLunacy `.fields`, warnings included | when bumping the submodule or preparing a ReLunacy PR |
 | Generate & lint | Refresh hello fixtures (update-fixtures) | ppu-local | copies the built `hello.elf`/`hello.sprx` into `tests/host/fixtures/` | only when `ppu.*_fixture_up_to_date` fails after a deliberate change to the PRX tooling |
 | Toolchain | Build PS3 toolchain (ps3dev-toolchain) | host | builds the toolchain container image, then the pinned toolchain into `~/ps3dev` (30-90 min) | once per machine, if you have no `PS3DEV` (podman or docker needed) |
+| RPCS3 | Install loader into RPCS3 | ppu-local | builds the loader and the bootstrap, copies `LunaModLoader.sprx` next to the EBOOT in RPCS3 and regenerates the Luna patch (`luna.py install-loader`) | once per machine, then after every loader change |
 | RPCS3 | Install lua-check into RPCS3 | ppu-local | builds the `lua-check` test mod and installs it with `luna install` | for `docs/procedures/acit-lua-second-pass.md` |
 
 Every task also runs from a terminal: `cmake --build --preset host -t headergen`.
@@ -101,6 +102,7 @@ target and whether it deserves one:
 | `luna_sdk_headers` | both | compiles every SDK header, so CLion indexes them | no (built by default) |
 | `luna_bootstrap` | ppu-local | the bootstrap blobs and RPCS3 patches, one per supported title | no (built by default) |
 | `luna_loader` | ppu-local | `LunaModLoader.sprx`, the mod loader | no (built by default) |
+| `luna_loader_install` | ppu-local | installs the loader into RPCS3 | shared one in `.run/` |
 | `luna_hello` | ppu-local | phase 0's hello-world PRX; source of the host test fixtures | no |
 | `luna_test_first`, `_plugin`, `_second`, `_broken_start`, `_broken_dependent`, `luna_test_broken_manifest` | ppu-local | phase 4 loader test mods (`docs/procedures/phase4-loader.md`) | no; installed by hand with `luna.py` |
 | `luna_test_hook_a`, `luna_test_hook_b` | ppu-local | phase 5 hook test mods (`docs/procedures/phase5-hooks.md`) | no |

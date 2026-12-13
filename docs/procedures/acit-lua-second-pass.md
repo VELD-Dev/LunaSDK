@@ -12,8 +12,9 @@ The test mod `lua-check` (`tests/ingame/sdk/lua_check.cpp`, a test fixture)
 calls them once, 120 frames (about 2 s) after a level starts, and logs to the
 TTY. None of them changes the game.
 
-Setup: NPUA80966 01.20, the loader installed as in `phase5-hooks.md`, PPU
-decoder LLVM or Interpreter.
+Setup: NPUA80966 01.20, the current loader installed (CLion: *Install loader
+into RPCS3*; terminal: `cmake --build build/ppu-local -t luna_loader_install`)
+and the "LunaModLoader bootstrap" patch ticked, PPU decoder LLVM or Interpreter.
 
 ## 1. Install
 

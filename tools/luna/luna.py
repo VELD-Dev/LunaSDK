@@ -4,12 +4,15 @@
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] list
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] install <mod folder>
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] remove <guid>
+  luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] install-loader
   luna.py -t TITLE_ID [--rpcs3 DIR] [--build DIR] [--elf EBOOT.elf] sync
   luna.py hooks-from-elf --elf <mod.elf> --manifest <mod.json>      (build step)
 
 install copies a mod folder (mod.json, module, files) into
 <rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/mods/<folder name>/, remove deletes
-the folder of the mod with that guid; both then sync.
+the folder of the mod with that guid; both then sync. install-loader copies
+the built loader (<build>/USRDIR/LunaModLoader.sprx) next to the EBOOT, in
+<rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/, then syncs (the bootstrap patch).
 
 sync regenerates <rpcs3>/patches/<TITLE_ID>_patch.yml: the bootstrap, plus a
 hook stub for every function the installed mods declare in their mod.json
@@ -48,6 +51,7 @@ sys.path.insert(0, str(ROOT / "tools" / "rpcs3patch"))
 import rpcs3patch  # noqa: E402
 
 HOOKS_SECTION = ".luna.hooks"
+LOADER = "LunaModLoader.sprx"                # the bootstrap loads USRDIR/<this>
 PATCH_ENTRY = "LunaModLoader bootstrap"   # tools/rpcs3patch
 NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ADDRESS_RE = re.compile(r"0x[0-9A-F]{8}")   # Luna::Unsafe *_AT targets
@@ -170,6 +174,7 @@ class Game:
         self.mods = self.usrdir / "mods"
         self.patch = rpcs3 / "patches" / f"{title_id}_patch.yml"
         self.bootstrap = build / "loader" / "bootstrap" / f"bootstrap-{title_id}.bin"
+        self.loader = build / "USRDIR" / LOADER
         found = sorted(ROOT.glob(f"symbols/*/{title_id}-*.yaml"))
         if len(found) != 1:
             raise LunaError(f"{title_id}: expected one symbol file in symbols/, found {len(found)}")
@@ -319,6 +324,15 @@ def install(game: Game, src: pathlib.Path, out=sys.stdout) -> None:
     sync(game, out)
 
 
+def install_loader(game: Game, out=sys.stdout) -> None:
+    if not game.loader.is_file():
+        raise LunaError(f"{game.loader} not found: build the SDK (cmake --build) or pass --build")
+    game.usrdir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(game.loader, game.usrdir / LOADER)
+    print(f"installed {LOADER} in {game.usrdir}", file=out)
+    sync(game, out)
+
+
 def remove(game: Game, guid: str, out=sys.stdout) -> None:
     hits = [f for f, data, _ in game.installed() if data and data.get("guid") == guid]
     if not hits:
@@ -341,6 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("sync")
     i = sub.add_parser("install")
     i.add_argument("folder", type=pathlib.Path)
+    sub.add_parser("install-loader")
     r = sub.add_parser("remove")
     r.add_argument("guid")
     h = sub.add_parser("hooks-from-elf")
@@ -367,6 +382,8 @@ def main(argv: list[str] | None = None) -> int:
             sync(game)
         elif args.cmd == "install":
             install(game, args.folder.resolve())
+        elif args.cmd == "install-loader":
+            install_loader(game)
         else:
             remove(game, args.guid)
     except LunaError as exc:

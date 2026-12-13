@@ -32,3 +32,20 @@ target_compile_definitions(luna_loader_objects PRIVATE "LUNA_USRDIR_FORMAT=\"${L
 target_compile_options(luna_loader_objects PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Werror -fno-threadsafe-statics>)
 luna_stage(luna_loader "")
+
+# luna_loader_install (not built by default): copies the loader into RPCS3
+# next to each supported title's EBOOT and regenerates its patch (luna.py
+# install-loader). LUNA_RPCS3 (LunaMod.cmake) overrides RPCS3's folder.
+set(_install)
+foreach(symbols IN LISTS LUNA_LOADER_SYMBOLS)
+    get_filename_component(_stem "${symbols}" NAME_WLE)
+    string(REGEX MATCH "^[A-Z0-9]+" _title "${_stem}")
+    set(_rpcs3)
+    if(LUNA_RPCS3)
+        set(_rpcs3 --rpcs3 "${LUNA_RPCS3}")
+    endif()
+    list(APPEND _install COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/luna/luna.py" -t ${_title}
+         ${_rpcs3} --build "${CMAKE_BINARY_DIR}" install-loader)
+endforeach()
+add_custom_target(luna_loader_install ${_install} DEPENDS luna_loader luna_bootstrap VERBATIM
+                  COMMENT "Installing LunaModLoader.sprx into RPCS3")

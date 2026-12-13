@@ -131,6 +131,15 @@ class InstallSync(unittest.TestCase):
         self.assertEqual(self.stubs(), 0)
         self.assertIn('"LunaModLoader bootstrap"', self.game.patch.read_text())
 
+    def test_install_loader(self):
+        with self.assertRaisesRegex(L.LunaError, "LunaModLoader.sprx not found"):
+            L.install_loader(self.game, self.out)
+        self.game.loader.parent.mkdir(parents=True)
+        self.game.loader.write_bytes(b"SCE")
+        L.install_loader(self.game, self.out)
+        self.assertEqual((self.game.usrdir / "LunaModLoader.sprx").read_bytes(), b"SCE")
+        self.assertIn('"LunaModLoader bootstrap"', self.game.patch.read_text())
+
     def test_unknown_and_unnamed_targets_get_no_stub(self):
         L.install(self.game, self.mod("a", "a", ["No_Such_Function"]), self.out)
         self.assertEqual(self.stubs(), 0)
