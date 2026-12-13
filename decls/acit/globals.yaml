@@ -49,6 +49,19 @@ globals:
       Static analysis: returned by Level_GetCurrent, read 86 times, written by the level loader.
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
 
+  - name: Players_Instance
+    status: named
+    type: "void*"
+    doc: >-
+      The players singleton (one 0x50-byte entry per player, read by Hero_Get), or null before
+      the game creates it: Hero_Get reads through it without a check, so test this first.
+    evidence: >-
+      Static analysis 2026-12-13: Hero_Get (0x16ACA8) calls 0x49E83C, which calls 0x49EBF8:
+      lwz r30,-0x55E8(r2) gives the TOC slot 0xCA4FF4, lwz r9,-0x8000(r30) the address 0xEE7600,
+      and lwz r3,0(r9) its value. Hero_Get adds 8 + 0x50 * player and reads +0x4C.
+      2026-12-13, RPCS3: a mod calling Hero_Get(0) every frame from boot crashed in 0x1E1968
+      reading 0x54, so this pointer was null then.
+
   - name: Game_Clocks
     status: named
     type: "GameClocks"

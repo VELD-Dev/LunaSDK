@@ -146,6 +146,11 @@ symbols:
     status: verified
     evidence: "Static analysis: returned by Level_GetCurrent"
     verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
+  - name: Players_Instance
+    kind: global
+    address: 0x00EE7600
+    status: named
+    evidence: "Static analysis: loaded by 0x49EBF8 (via 0x49E83C, called by Hero_Get) through TOC slot 0xCA4FF4"
   - name: Game_Clocks
     kind: global
     address: 0x00F70E00

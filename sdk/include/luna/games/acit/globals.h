@@ -81,6 +81,19 @@ struct Level_Current {
     using Type = Level;
 };
 
+/// The players singleton (one 0x50-byte entry per player, read by Hero_Get), or null before the
+/// game creates it: Hero_Get reads through it without a check, so test this first.
+/// Status: named. Evidence: Static analysis 2026-12-13: Hero_Get (0x16ACA8) calls 0x49E83C,
+/// which calls 0x49EBF8: lwz r30,-0x55E8(r2) gives the TOC slot 0xCA4FF4, lwz r9,-0x8000(r30)
+/// the address 0xEE7600, and lwz r3,0(r9) its value. Hero_Get adds 8 + 0x50 * player and reads
+/// +0x4C. 2026-12-13, RPCS3: a mod calling Hero_Get(0) every frame from boot crashed in
+/// 0x1E1968 reading 0x54, so this pointer was null then.
+struct LUNA_NAMED Players_Instance {
+    static constexpr const char* kName = "Players_Instance";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = Luna::Ptr32<void>;
+};
+
 /// The frame clocks: Game_Clocks.game.dt is the scaled game step, Game_Clocks.frame.dt the
 /// unscaled frame step.
 /// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the

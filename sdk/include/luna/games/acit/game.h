@@ -33,7 +33,17 @@ namespace Luna::Games::ACIT::Game {
 /// Update run every frame). Its type here is the root class; use As<T> to
 /// get a particular class:
 ///   if (auto r = Game::As<RatchetSettings>(Game::GetHero())) { ... }
-inline Luna::Ptr32<IGGGameObjectUpdateSettings> GetHero() { return Luna::Call<Functions::Hero_Get>(0u); }
+/// Safe in every state: null before the game creates its players (boot,
+/// first menus), where calling Hero_Get directly crashes.
+/// Players_Instance is *named*: docs/procedures/acit-players.md checks it.
+inline Luna::Ptr32<IGGGameObjectUpdateSettings> GetHero() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<Luna::Ptr32<void>> players = Luna::GlobalPtr<Globals::Players_Instance>();
+#pragma GCC diagnostic pop
+    if (!players || !*players) return {};
+    return Luna::Call<Functions::Hero_Get>(0u);
+}
 
 /// Value of ClassOf for null.
 inline constexpr std::uint32_t kNoClass = 0xFFFFFFFFu;

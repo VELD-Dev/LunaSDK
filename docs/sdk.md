@@ -194,7 +194,7 @@ functions that take one. `Luna::GameInfo()` describes the running game
 
 ```cpp
 using namespace Luna::Games::ACIT;
-auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null
+auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null; safe in every state
 auto chr = Game::As<HEROHeroCharacterSettings>(hero);   // checked cast; null if not one
 Level level = Game::CurrentLevel();   // Level_GetCurrent
 auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
@@ -234,7 +234,9 @@ IGGGameObjectUpdateSettings (0x6)        root: vtable, classNumber
           RatchetSettings (0xF7)         the hero in most levels
 ```
 
-`Game::GetHero()` returns the hero's update object typed as the root class,
+`Game::GetHero()` is null until the game has created its players (boot, first
+menus: it tests `Players_Instance` first, because `Hero_Get` itself crashes
+then). It returns the hero's update object typed as the root class,
 since the hero can be several classes. To use its fields, cast it with
 `Game::As<T>`, which checks the object's real class against the game's
 class table (like C#'s `as`; null if it is not a `T`):
