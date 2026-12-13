@@ -118,3 +118,10 @@ void Luna::OnLoad() {
     auto hero = Luna::Call<Hero_Get>(0u);
     Luna::Log("hero %x", hero.address());
 }
+
+// Game::As: checked downcast of an update object (and the implicit upcast).
+Luna::Ptr32<HEROHeroCharacterSettings> smoke_as() {
+    Luna::Ptr32<RatchetSettings> r = Game::As<RatchetSettings>(Game::GetHero());
+    Luna::Ptr32<HEROHeroCharacterSettings> up = r;
+    return up ? up : Game::As<HEROHeroCharacterSettings>(Game::GetHero());
+}

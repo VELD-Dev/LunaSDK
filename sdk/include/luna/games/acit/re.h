@@ -19,6 +19,7 @@
 #include <luna/reflect.h>
 #include <luna/games/acit/classes.h>
 #include <luna/games/acit/classinfo.h>
+#include <luna/games/acit/game.h>
 #include <luna/games/acit/globals.h>
 #include <luna/games/acit/types.h>
 
@@ -43,9 +44,7 @@ std::uint32_t address(Ptr32<T> p) {
 
 /// The class number of a class object (its classNumber field at +4), or
 /// kNoClass for null.
-inline std::uint32_t ClassOf(Ptr32<IGGGameObjectUpdateSettings> object) {
-    return object ? static_cast<std::uint32_t>(object->classNumber) : kNoClass;
-}
+inline std::uint32_t ClassOf(Ptr32<IGGGameObjectUpdateSettings> object) { return Game::ClassOf(object); }
 
 /// The class's name in ClassNumber (classes.h), or null if it is not there.
 inline const char* NameOf(std::uint32_t number) {
@@ -75,13 +74,7 @@ inline std::uint32_t VtableOf(std::uint32_t number) {
 }
 
 /// True if the class is `ancestor` or inherits from it (walks ParentOf).
-inline bool IsA(std::uint32_t number, std::uint32_t ancestor) {
-    for (std::uint32_t i = 0; number < kClassCount && i < kClassCount; ++i) {
-        if (number == ancestor) return true;
-        number = ParentOf(number);
-    }
-    return false;
-}
+inline bool IsA(std::uint32_t number, std::uint32_t ancestor) { return Game::IsA(number, ancestor); }
 
 /// The parent chain, the class first: writes up to `max` numbers, returns
 /// how many.

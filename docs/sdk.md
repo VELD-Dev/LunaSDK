@@ -195,6 +195,7 @@ functions that take one. `Luna::GameInfo()` describes the running game
 ```cpp
 using namespace Luna::Games::ACIT;
 auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null
+auto chr = Game::As<HEROHeroCharacterSettings>(hero);   // checked cast; null if not one
 Level level = Game::CurrentLevel();   // Level_GetCurrent
 auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
 float dt = Game::DeltaTime();         // game seconds this frame (scaled; 0 in pause)
@@ -213,6 +214,45 @@ A mod may define several of each; they are separate hooks.
 Resolve takes the handle a moby stores (`MobyInstance::handle`). Whether
 the `Handle<Ref::Moby>` fields of class settings hold the same kind of
 value is not established yet, so Resolve does not take them.
+
+### Mobies, update objects and classes
+
+Every object in a level is a **moby** (`MobyInstance`, types.h): the world
+instance, with a handle. Its behaviour is a C++ object of the game, its
+**update object** (`MobyInstance::settings`, at +0x40; it points back to
+its moby at +0x14). The update object's **class** (a number at +4, e.g.
+0xF7 Ratchet) decides its fields and its code (its vtable; `Update` runs
+every frame). classes.h has one struct per class, `<Class>Settings`, with
+the game's inheritance:
+
+```
+IGGGameObjectUpdateSettings (0x6)        root: vtable, classNumber
+  MobyBaseUpdateSettings (0x47)          mobyInstance, playingSounds...
+    PlayerBaseSettings (0x52E)
+      HEROHeroBaseSettings (0xE5)
+        HEROHeroCharacterSettings (0xF6)
+          RatchetSettings (0xF7)         the hero in most levels
+```
+
+`Game::GetHero()` returns the hero's update object typed as the root class,
+since the hero can be several classes. To use its fields, cast it with
+`Game::As<T>`, which checks the object's real class against the game's
+class table (like C#'s `as`; null if it is not a `T`):
+
+```cpp
+if (auto hero = Game::As<HEROHeroCharacterSettings>(Game::GetHero())) {
+    // hero is a Ptr32<HEROHeroCharacterSettings>: Ratchet, or any other
+    // HERO_HeroCharacter class
+}
+if (auto ratchet = Game::As<RatchetSettings>(Game::GetHero())) {
+    Luna::Ptr32<HEROHeroCharacterSettings> chr = ratchet;   // to a parent: no As needed
+}
+```
+
+`Game::ClassOf(object)` gives the class number and
+`Game::IsA(number, ancestor)` tests inheritance; `ClassNumber::Ratchet`
+(classes.h) names the numbers. Many fields are still `unk_0x...` or padding:
+what is known comes from the ReLunacy `.fields`.
 
 ### Frame time
 
