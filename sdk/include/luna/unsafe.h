@@ -108,7 +108,6 @@ namespace detail {
 template <class Sig> struct CallAt;
 template <class R, class... A>
 struct CallAt<R(A...)> {
-    static_assert(::Luna::detail::Layout<A...>::fits(), "too many register arguments for a game function call");
     static R call(std::uint32_t code, A... args) {
         using namespace ::Luna::detail;
         // The game's functions all run with the game's TOC (one r2 per EBOOT).

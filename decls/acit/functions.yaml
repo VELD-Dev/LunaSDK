@@ -7991,10 +7991,10 @@ functions:
   - name: Lua_GetScaleformStatId
     status: named
     lua: GetScaleformStatId
-    signature: "s32 (char* arg1)"
+    signature: "u32 (char* arg1)"
     doc: "Native of the Lua function `GetScaleformStatId`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x8be0c, registered as the Lua function 'GetScaleformStatId'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x8be0c, registered as the Lua function 'GetScaleformStatId'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_screen_out_1
     status: named
@@ -8023,26 +8023,26 @@ functions:
   - name: Lua_store_table
     status: named
     lua: store_table
-    signature: "s32 (char* arg1, s32 arg2, float arg3)"
+    signature: "u32 (char* arg1, u8 arg2, u32 arg3)"
     doc: "Native of the Lua function `store_table`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x77cd4, registered as the Lua function 'store_table'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x77cd4, registered as the Lua function 'store_table'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_testupg
     status: named
     lua: testupg
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (s32 arg1, u32 arg2)"
     doc: "Native of the Lua function `testupg`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294f0c, registered as the Lua function 'testupg'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294f0c, registered as the Lua function 'testupg'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_get_core_rand
     status: named
     lua: get_core_rand
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `get_core_rand`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294eb8, registered as the Lua function 'get_core_rand'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294eb8, registered as the Lua function 'get_core_rand'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_close_dialog
     status: named
@@ -8071,66 +8071,66 @@ functions:
   - name: Lua_patch_get_index
     status: named
     lua: patch_get_index
-    signature: "s32 (char* arg1)"
+    signature: "u32 (char* arg1)"
     doc: "Native of the Lua function `patch_get_index`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294db0, registered as the Lua function 'patch_get_index'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294db0, registered as the Lua function 'patch_get_index'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_key_hash
     status: named
     lua: patch_get_key_hash
-    signature: "s32 (char* arg1)"
+    signature: "u32 (char* arg1)"
     doc: "Native of the Lua function `patch_get_key_hash`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294d48, registered as the Lua function 'patch_get_key_hash'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294d48, registered as the Lua function 'patch_get_key_hash'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u8_1
     status: named
     lua: patch_get_u8
-    signature: "s32 (char* arg1)"
+    signature: "u8 (char* arg1)"
     doc: "Native of the Lua function `patch_get_u8` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294c04, registered as the Lua function 'patch_get_u8'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294c04, registered as the Lua function 'patch_get_u8'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u8_2
     status: named
     lua: patch_get_u8
-    signature: "s32 (float arg1)"
+    signature: "u8 (u32 arg1)"
     doc: "Native of the Lua function `patch_get_u8` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294c6c, registered as the Lua function 'patch_get_u8'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294c6c, registered as the Lua function 'patch_get_u8'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u16_1
     status: named
     lua: patch_get_u16
-    signature: "s32 (char* arg1)"
+    signature: "u16 (char* arg1)"
     doc: "Native of the Lua function `patch_get_u16` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294ac0, registered as the Lua function 'patch_get_u16'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294ac0, registered as the Lua function 'patch_get_u16'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u16_2
     status: named
     lua: patch_get_u16
-    signature: "s32 (float arg1)"
+    signature: "u16 (u32 arg1)"
     doc: "Native of the Lua function `patch_get_u16` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294b28, registered as the Lua function 'patch_get_u16'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294b28, registered as the Lua function 'patch_get_u16'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u32_1
     status: named
     lua: patch_get_u32
-    signature: "s32 (char* arg1)"
+    signature: "u32 (char* arg1)"
     doc: "Native of the Lua function `patch_get_u32` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29497c, registered as the Lua function 'patch_get_u32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29497c, registered as the Lua function 'patch_get_u32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u32_2
     status: named
     lua: patch_get_u32
-    signature: "s32 (float arg1)"
+    signature: "u32 (u32 arg1)"
     doc: "Native of the Lua function `patch_get_u32` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2949e4, registered as the Lua function 'patch_get_u32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2949e4, registered as the Lua function 'patch_get_u32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_f32_1
     status: named
@@ -8143,26 +8143,26 @@ functions:
   - name: Lua_patch_get_f32_2
     status: named
     lua: patch_get_f32
-    signature: "float (s32 arg1)"
+    signature: "float (u32 arg1)"
     doc: "Native of the Lua function `patch_get_f32` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2948b4, registered as the Lua function 'patch_get_f32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2948b4, registered as the Lua function 'patch_get_f32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u64_1
     status: named
     lua: patch_get_u64
-    signature: "s32 (char* arg1)"
+    signature: "u32 (char* arg1)"
     doc: "Native of the Lua function `patch_get_u64` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29471c, registered as the Lua function 'patch_get_u64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29471c, registered as the Lua function 'patch_get_u64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_u64_2
     status: named
     lua: patch_get_u64
-    signature: "s32 (float arg1)"
+    signature: "u32 (u32 arg1)"
     doc: "Native of the Lua function `patch_get_u64` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294784, registered as the Lua function 'patch_get_u64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294784, registered as the Lua function 'patch_get_u64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_get_f64_1
     status: named
@@ -8175,58 +8175,58 @@ functions:
   - name: Lua_patch_get_f64_2
     status: named
     lua: patch_get_f64
-    signature: "float (s32 arg1)"
+    signature: "float (u32 arg1)"
     doc: "Native of the Lua function `patch_get_f64` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294650, registered as the Lua function 'patch_get_f64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294650, registered as the Lua function 'patch_get_f64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u8_1
     status: named
     lua: patch_set_u8
-    signature: "void (char* arg1, s32 arg2)"
+    signature: "void (char* arg1, u8 arg2)"
     doc: "Native of the Lua function `patch_set_u8` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294458, registered as the Lua function 'patch_set_u8'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294458, registered as the Lua function 'patch_set_u8'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u8_2
     status: named
     lua: patch_set_u8
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (u32 arg1, u8 arg2)"
     doc: "Native of the Lua function `patch_set_u8` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2944dc, registered as the Lua function 'patch_set_u8'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2944dc, registered as the Lua function 'patch_set_u8'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u16_1
     status: named
     lua: patch_set_u16
-    signature: "void (char* arg1, s32 arg2)"
+    signature: "void (char* arg1, u16 arg2)"
     doc: "Native of the Lua function `patch_set_u16` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2942b8, registered as the Lua function 'patch_set_u16'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2942b8, registered as the Lua function 'patch_set_u16'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u16_2
     status: named
     lua: patch_set_u16
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (u32 arg1, u16 arg2)"
     doc: "Native of the Lua function `patch_set_u16` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29433c, registered as the Lua function 'patch_set_u16'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29433c, registered as the Lua function 'patch_set_u16'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u32_1
     status: named
     lua: patch_set_u32
-    signature: "void (char* arg1, s32 arg2)"
+    signature: "void (char* arg1, u32 arg2)"
     doc: "Native of the Lua function `patch_set_u32` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294118, registered as the Lua function 'patch_set_u32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x294118, registered as the Lua function 'patch_set_u32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u32_2
     status: named
     lua: patch_set_u32
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `patch_set_u32` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29419c, registered as the Lua function 'patch_set_u32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29419c, registered as the Lua function 'patch_set_u32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_f32_1
     status: named
@@ -8239,26 +8239,26 @@ functions:
   - name: Lua_patch_set_f32_2
     status: named
     lua: patch_set_f32
-    signature: "void (s32 arg1, float arg2)"
+    signature: "void (u32 arg1, float arg2)"
     doc: "Native of the Lua function `patch_set_f32` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29400c, registered as the Lua function 'patch_set_f32'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29400c, registered as the Lua function 'patch_set_f32'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u64_1
     status: named
     lua: patch_set_u64
-    signature: "void (char* arg1, s32 arg2)"
+    signature: "void (char* arg1, u32 arg2)"
     doc: "Native of the Lua function `patch_set_u64` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293df8, registered as the Lua function 'patch_set_u64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293df8, registered as the Lua function 'patch_set_u64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_u64_2
     status: named
     lua: patch_set_u64
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `patch_set_u64` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293e7c, registered as the Lua function 'patch_set_u64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293e7c, registered as the Lua function 'patch_set_u64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_f64_1
     status: named
@@ -8271,10 +8271,10 @@ functions:
   - name: Lua_patch_set_f64_2
     status: named
     lua: patch_set_f64
-    signature: "void (s32 arg1, float arg2)"
+    signature: "void (u32 arg1, float arg2)"
     doc: "Native of the Lua function `patch_set_f64` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293cec, registered as the Lua function 'patch_set_f64'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293cec, registered as the Lua function 'patch_set_f64'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_f32_array
     status: named
@@ -8292,19 +8292,29 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293b04, registered as the Lua function 'patch_set_f32v4'; signature read from the glue's argument registers.
 
-  - { name: sub_21D45C, status: unknown, signature: raw, lua: patch_set_f32v12,
-      doc: "Native of the Lua function `patch_set_f32v12`; signature not read: more than 8 parameter registers." }
-  - { name: sub_21D304, status: unknown, signature: raw, lua: patch_set_f32v16,
-      doc: "Native of the Lua function `patch_set_f32v16`; signature not read: more than 8 parameter registers." }
+  - name: Lua_patch_set_f32v12
+    status: named
+    lua: patch_set_f32v12
+    signature: "void (char* arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13)"
+    doc: "Native of the Lua function `patch_set_f32v12`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2938f4, registered as the Lua function 'patch_set_f32v12'; signature read from the glue's argument registers.
+  - name: Lua_patch_set_f32v16
+    status: named
+    lua: patch_set_f32v16
+    signature: "void (char* arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16, float arg17)"
+    doc: "Native of the Lua function `patch_set_f32v16`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x293654, registered as the Lua function 'patch_set_f32v16'; signature read from the glue's argument registers.
   - { name: sub_21D5DC, status: unknown, signature: raw, lua: patch_get_lua_vector,
       doc: "Native of the Lua function `patch_get_lua_vector`; signature not read: Lua argument 2: usertype of unknown name." }
   - name: Lua_patch_get_lua_vector_2
     status: named
     lua: patch_get_lua_vector
-    signature: "void (s32 arg1, lua_vector* arg2)"
+    signature: "void (u32 arg1, lua_vector* arg2)"
     doc: "Native of the Lua function `patch_get_lua_vector` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293540, registered as the Lua function 'patch_get_lua_vector'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293540, registered as the Lua function 'patch_get_lua_vector'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_patch_set_lua_vector_1
     status: named
@@ -8317,18 +8327,18 @@ functions:
   - name: Lua_patch_set_lua_vector_2
     status: named
     lua: patch_set_lua_vector
-    signature: "void (s32 arg1, lua_vector arg2)"
+    signature: "void (u32 arg1, lua_vector arg2)"
     doc: "Native of the Lua function `patch_set_lua_vector` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293368, registered as the Lua function 'patch_set_lua_vector'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293368, registered as the Lua function 'patch_set_lua_vector'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_get_level
     status: named
     lua: get_level
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `get_level`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293250, registered as the Lua function 'get_level'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293250, registered as the Lua function 'get_level'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_set_level
     status: named
@@ -8365,10 +8375,10 @@ functions:
   - name: Lua_get_difficulty
     status: named
     lua: get_difficulty
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `get_difficulty`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293050, registered as the Lua function 'get_difficulty'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x293050, registered as the Lua function 'get_difficulty'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_checkpoint
     status: named
@@ -8437,42 +8447,42 @@ functions:
   - name: Lua_add_mission
     status: named
     lua: add_mission
-    signature: "void (s32 arg1, s32 arg2, s32 arg3, bool arg4, bool arg5, bool arg6)"
+    signature: "void (u32 arg1, u32 arg2, u32 arg3, bool arg4, bool arg5, bool arg6)"
     doc: "Native of the Lua function `add_mission`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292b60, registered as the Lua function 'add_mission'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292b60, registered as the Lua function 'add_mission'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_complete_mission
     status: named
     lua: complete_mission
-    signature: "void (s32 arg1, s32 arg2, float arg3)"
+    signature: "void (u32 arg1, u32 arg2, float arg3)"
     doc: "Native of the Lua function `complete_mission`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292aac, registered as the Lua function 'complete_mission'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292aac, registered as the Lua function 'complete_mission'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_uncomplete_mission
     status: named
     lua: uncomplete_mission
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `uncomplete_mission`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292a10, registered as the Lua function 'uncomplete_mission'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292a10, registered as the Lua function 'uncomplete_mission'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_has_mission
     status: named
     lua: has_mission
-    signature: "bool (s32 arg1, s32 arg2)"
+    signature: "bool (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `has_mission`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292964, registered as the Lua function 'has_mission'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x292964, registered as the Lua function 'has_mission'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_did_mission
     status: named
     lua: did_mission
-    signature: "bool (s32 arg1, s32 arg2)"
+    signature: "bool (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `did_mission`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2928b8, registered as the Lua function 'did_mission'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2928b8, registered as the Lua function 'did_mission'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_mission_hud_enable
     status: named
@@ -8493,10 +8503,10 @@ functions:
   - name: Lua_set_story_tag
     status: named
     lua: set_story_tag
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `set_story_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2927f4, registered as the Lua function 'set_story_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2927f4, registered as the Lua function 'set_story_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_roll_credits
     status: named
@@ -8670,10 +8680,10 @@ functions:
   - name: Lua_on_num_alive
     status: named
     lua: on_num_alive
-    signature: "event_handle (pod_handle arg1, s32 arg2, s32* arg3)"
+    signature: "event_handle (pod_handle arg1, u32 arg2, s32* arg3)"
     doc: "Native of the Lua function `on_num_alive`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x291998, registered as the Lua function 'on_num_alive'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x291998, registered as the Lua function 'on_num_alive'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_on_elapsed
     status: named
@@ -8739,10 +8749,20 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x291178, registered as the Lua function 'on_deactivate'; signature read from the glue's argument registers.
 
-  - { name: sub_22762C, status: unknown, signature: raw, lua: on_interact,
-      doc: "Native of the Lua function `on_interact`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_2275AC, status: unknown, signature: raw, lua: on_disengage,
-      doc: "Native of the Lua function `on_disengage`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_on_interact
+    status: named
+    lua: on_interact
+    signature: "event_handle (moby_handle arg1, moby_handle arg2, s32* arg3)"
+    doc: "Native of the Lua function `on_interact`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x291058, registered as the Lua function 'on_interact'; signature read from the glue's argument registers.
+  - name: Lua_on_disengage
+    status: named
+    lua: on_disengage
+    signature: "event_handle (moby_handle arg1, moby_handle arg2, s32* arg3)"
+    doc: "Native of the Lua function `on_disengage`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x290f38, registered as the Lua function 'on_disengage'; signature read from the glue's argument registers.
   - name: Lua_on_next_cine_end
     status: named
     lua: on_next_cine_end
@@ -8818,10 +8838,10 @@ functions:
   - name: Lua_queue_cinematic_capture
     status: named
     lua: queue_cinematic_capture
-    signature: "bool (char* arg1, s32 arg2, bool arg3, s32* arg4)"
+    signature: "bool (char* arg1, u32 arg2, bool arg3, s32* arg4)"
     doc: "Native of the Lua function `queue_cinematic_capture`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29089c, registered as the Lua function 'queue_cinematic_capture'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x29089c, registered as the Lua function 'queue_cinematic_capture'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_queue_scene
     status: named
@@ -8882,26 +8902,26 @@ functions:
   - name: Lua_play_texture_movie
     status: named
     lua: play_texture_movie
-    signature: "void (char* arg1, s32 arg2)"
+    signature: "void (char* arg1, u32 arg2)"
     doc: "Native of the Lua function `play_texture_movie`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2905c8, registered as the Lua function 'play_texture_movie'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2905c8, registered as the Lua function 'play_texture_movie'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_stop_texture_movie
     status: named
     lua: stop_texture_movie
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `stop_texture_movie`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x290574, registered as the Lua function 'stop_texture_movie'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x290574, registered as the Lua function 'stop_texture_movie'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_set_monitor_shader
     status: named
     lua: set_monitor_shader
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `set_monitor_shader`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2904d0, registered as the Lua function 'set_monitor_shader'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2904d0, registered as the Lua function 'set_monitor_shader'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_show_armor_vendor
     status: named
@@ -8986,23 +9006,33 @@ functions:
   - name: Lua_cannon_set_rate_1
     status: named
     lua: cannon_set_rate
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `cannon_set_rate` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ff50, registered as the Lua function 'cannon_set_rate'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ff50, registered as the Lua function 'cannon_set_rate'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_cannon_set_rate_2
     status: named
     lua: cannon_set_rate
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `cannon_set_rate` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ffa4, registered as the Lua function 'cannon_set_rate'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ffa4, registered as the Lua function 'cannon_set_rate'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
-  - { name: sub_2270D0, status: unknown, signature: raw, lua: queue_cannon_spawn,
-      doc: "Native of the Lua function `queue_cannon_spawn`; signature not read: Lua argument 5: usertype of unknown name." }
-  - { name: sub_226F24, status: unknown, signature: raw, lua: queue_cannon_spawn,
-      doc: "Native of the Lua function `queue_cannon_spawn`; signature not read: more than 8 parameter registers." }
+  - name: Lua_queue_cannon_spawn_1
+    status: named
+    lua: queue_cannon_spawn
+    signature: "bool (volume_handle arg1, u32 arg2, pod_handle arg3, area_handle arg4, pod_handle arg5, u32 arg6, float arg7, float arg8)"
+    doc: "Native of the Lua function `queue_cannon_spawn` (overload 1 of 4)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x28f1ac, registered as the Lua function 'queue_cannon_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
+  - name: Lua_queue_cannon_spawn_2
+    status: named
+    lua: queue_cannon_spawn
+    signature: "bool (volume_handle arg1, controller_handle arg2, u32 arg3, pod_handle arg4, area_handle arg5, pod_handle arg6, u32 arg7, float arg8, float arg9)"
+    doc: "Native of the Lua function `queue_cannon_spawn` (overload 2 of 4)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x28f3c0, registered as the Lua function 'queue_cannon_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - { name: sub_226F94, status: unknown, signature: raw, lua: queue_cannon_spawn,
       doc: "Native of the Lua function `queue_cannon_spawn`; signature not read: r3 points to the glue's frame but no copy of it is pushed." }
   - { name: sub_226DD4, status: unknown, signature: raw, lua: queue_cannon_spawn,
@@ -9044,10 +9074,10 @@ functions:
   - name: Lua_arena_create_spawnpod
     status: named
     lua: arena_create_spawnpod
-    signature: "pod_handle (s32 arg1)"
+    signature: "pod_handle (u32 arg1)"
     doc: "Native of the Lua function `arena_create_spawnpod`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ed20, registered as the Lua function 'arena_create_spawnpod'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ed20, registered as the Lua function 'arena_create_spawnpod'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_warp_vol
     status: named
@@ -9116,10 +9146,10 @@ functions:
   - name: Lua_arena_get_agorian_sniper_ball_count
     status: named
     lua: arena_get_agorian_sniper_ball_count
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `arena_get_agorian_sniper_ball_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ea84, registered as the Lua function 'arena_get_agorian_sniper_ball_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ea84, registered as the Lua function 'arena_get_agorian_sniper_ball_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_set_agorian_sniper_ball_speed
     status: named
@@ -9188,26 +9218,26 @@ functions:
   - name: Lua_get_challenge_successes
     status: named
     lua: get_challenge_successes
-    signature: "s32 (float arg1)"
+    signature: "s32 (s32 arg1)"
     doc: "Native of the Lua function `get_challenge_successes`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e7e8, registered as the Lua function 'get_challenge_successes'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e7e8, registered as the Lua function 'get_challenge_successes'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_spawn
     status: named
     lua: arena_spawn
-    signature: "moby_handle (s32 arg1, s32 arg2)"
+    signature: "moby_handle (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `arena_spawn`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e718, registered as the Lua function 'arena_spawn'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e718, registered as the Lua function 'arena_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_count
     status: named
     lua: arena_count
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `arena_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e678, registered as the Lua function 'arena_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e678, registered as the Lua function 'arena_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_delete
     status: named
@@ -9220,10 +9250,10 @@ functions:
   - name: Lua_arena_set_advanced
     status: named
     lua: arena_set_advanced
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `arena_set_advanced`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e5ac, registered as the Lua function 'arena_set_advanced'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e5ac, registered as the Lua function 'arena_set_advanced'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_arena_set_edge
     status: named
@@ -9356,10 +9386,10 @@ functions:
   - name: Lua_get_skillpoint_bool
     status: named
     lua: get_skillpoint_bool
-    signature: "s32 ()"
+    signature: "u8 ()"
     doc: "Native of the Lua function `get_skillpoint_bool`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e040, registered as the Lua function 'get_skillpoint_bool'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28e040, registered as the Lua function 'get_skillpoint_bool'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_set_npc_talked_to
     status: named
@@ -9377,15 +9407,20 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28dfc4, registered as the Lua function 'unlock_all_skillpoints'; signature read from the glue's argument registers.
 
-  - { name: sub_21F04C, status: unknown, signature: raw, lua: help,
-      doc: "Native of the Lua function `help`; signature not read: more than 8 parameter registers." }
+  - name: Lua_help
+    status: named
+    lua: help
+    signature: "bool (u32 arg1, char* arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8, bool arg9)"
+    doc: "Native of the Lua function `help`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x28dddc, registered as the Lua function 'help'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_helptext
     status: named
     lua: helptext
-    signature: "bool (s32 arg1, char* arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8)"
+    signature: "bool (u32 arg1, char* arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8)"
     doc: "Native of the Lua function `helptext`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28dc28, registered as the Lua function 'helptext'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28dc28, registered as the Lua function 'helptext'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_close_help
     status: named
@@ -9406,18 +9441,18 @@ functions:
   - name: Lua_popup_message
     status: named
     lua: popup_message
-    signature: "void (s32 arg1, float arg2, bool arg3)"
+    signature: "void (u32 arg1, float arg2, bool arg3)"
     doc: "Native of the Lua function `popup_message`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28daa0, registered as the Lua function 'popup_message'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28daa0, registered as the Lua function 'popup_message'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_show_location
     status: named
     lua: show_location
-    signature: "void (s32 arg1, float arg2)"
+    signature: "void (u32 arg1, float arg2)"
     doc: "Native of the Lua function `show_location`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28da20, registered as the Lua function 'show_location'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28da20, registered as the Lua function 'show_location'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_clear_location
     status: named
@@ -9734,34 +9769,34 @@ functions:
   - name: Lua_bangle_on_1
     status: named
     lua: bangle_on
-    signature: "void (moby_handle arg1, s32 arg2, bool arg3)"
+    signature: "void (moby_handle arg1, u32 arg2, bool arg3)"
     doc: "Native of the Lua function `bangle_on` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28bba0, registered as the Lua function 'bangle_on'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28bba0, registered as the Lua function 'bangle_on'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_bangle_on_2
     status: named
     lua: bangle_on
-    signature: "void (pod_handle arg1, s32 arg2, bool arg3)"
+    signature: "void (pod_handle arg1, u32 arg2, bool arg3)"
     doc: "Native of the Lua function `bangle_on` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28bc74, registered as the Lua function 'bangle_on'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28bc74, registered as the Lua function 'bangle_on'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_bangle_off_1
     status: named
     lua: bangle_off
-    signature: "void (moby_handle arg1, s32 arg2, bool arg3)"
+    signature: "void (moby_handle arg1, u32 arg2, bool arg3)"
     doc: "Native of the Lua function `bangle_off` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28b930, registered as the Lua function 'bangle_off'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28b930, registered as the Lua function 'bangle_off'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_bangle_off_2
     status: named
     lua: bangle_off
-    signature: "void (pod_handle arg1, s32 arg2, bool arg3)"
+    signature: "void (pod_handle arg1, u32 arg2, bool arg3)"
     doc: "Native of the Lua function `bangle_off` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ba04, registered as the Lua function 'bangle_off'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28ba04, registered as the Lua function 'bangle_off'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_bangle_all_on
     status: named
@@ -9963,8 +9998,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x289e50, registered as the Lua function 'play_anim_by_index'; signature read from the glue's argument registers.
 
-  - { name: sub_21C528, status: unknown, signature: raw, lua: camera_shake,
-      doc: "Native of the Lua function `camera_shake`; signature not read: more than 8 parameter registers." }
+  - name: Lua_camera_shake_1
+    status: named
+    lua: camera_shake
+    signature: "void (lua_vector arg1, float arg2, float arg3, float arg4, float arg5, float arg6, bool arg7)"
+    doc: "Native of the Lua function `camera_shake` (overload 1 of 3)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2897a0, registered as the Lua function 'camera_shake'; signature read from the glue's argument registers.
   - name: Lua_camera_shake_2
     status: named
     lua: camera_shake
@@ -10069,8 +10109,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2892d4, registered as the Lua function 'lightning'; signature read from the glue's argument registers.
 
-  - { name: sub_2244C0, status: unknown, signature: raw, lua: register_fx_slave,
-      doc: "Native of the Lua function `register_fx_slave`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_register_fx_slave
+    status: named
+    lua: register_fx_slave
+    signature: "void (controller_handle arg1, controller_handle arg2)"
+    doc: "Native of the Lua function `register_fx_slave`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x28922c, registered as the Lua function 'register_fx_slave'; signature read from the glue's argument registers.
   - name: Lua_post_effect_enable
     status: named
     lua: post_effect_enable
@@ -10090,10 +10135,10 @@ functions:
   - name: Lua_set_custom_pistol_color
     status: named
     lua: set_custom_pistol_color
-    signature: "void (s32 arg1, s32 arg2)"
+    signature: "void (s32 arg1, u32 arg2)"
     doc: "Native of the Lua function `set_custom_pistol_color`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x289090, registered as the Lua function 'set_custom_pistol_color'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x289090, registered as the Lua function 'set_custom_pistol_color'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_spawn_car_1
     status: named
@@ -10442,10 +10487,10 @@ functions:
   - name: Lua_multipad_set
     status: named
     lua: multipad_set
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `multipad_set`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x286f74, registered as the Lua function 'multipad_set'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x286f74, registered as the Lua function 'multipad_set'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_door_open_1
     status: named
@@ -10786,50 +10831,50 @@ functions:
   - name: Lua_radar_add_element_1
     status: named
     lua: radar_add_element
-    signature: "void (moby_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (moby_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 1 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284648, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284648, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_2
     status: named
     lua: radar_add_element
-    signature: "void (pod_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (pod_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 2 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284744, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284744, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_3
     status: named
     lua: radar_add_element
-    signature: "void (clue_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (clue_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 3 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284928, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284928, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_4
     status: named
     lua: radar_add_element
-    signature: "void (scent_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (scent_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 4 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284b00, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284b00, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_5
     status: named
     lua: radar_add_element
-    signature: "void (volume_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (volume_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 5 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284cd8, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284cd8, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_6
     status: named
     lua: radar_add_element
-    signature: "void (area_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (area_handle arg1, float arg2, s32 arg3, s32 arg4)"
     doc: "Native of the Lua function `radar_add_element` (overload 6 of 12)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284eb0, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x284eb0, registered as the Lua function 'radar_add_element'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_radar_add_element_7
     status: named
@@ -11159,8 +11204,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x28281c, registered as the Lua function 'hero_give_all_ammo'; signature read from the glue's argument registers.
 
-  - { name: sub_2330BC, status: unknown, signature: raw, lua: hero_give_gold_bolt,
-      doc: "Native of the Lua function `hero_give_gold_bolt`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_hero_give_gold_bolt
+    status: named
+    lua: hero_give_gold_bolt
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `hero_give_gold_bolt`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x282774, registered as the Lua function 'hero_give_gold_bolt'; signature read from the glue's argument registers.
   - name: Lua_hero_set_xp
     status: named
     lua: hero_set_xp
@@ -11308,10 +11358,10 @@ functions:
   - name: Lua_hero_get_num_objects
     status: named
     lua: hero_get_num_objects
-    signature: "s32 (moby_handle arg1, float arg2)"
+    signature: "s32 (moby_handle arg1, s32 arg2)"
     doc: "Native of the Lua function `hero_get_num_objects`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x281acc, registered as the Lua function 'hero_get_num_objects'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x281acc, registered as the Lua function 'hero_get_num_objects'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hero_set_num_objects
     status: named
@@ -11380,10 +11430,10 @@ functions:
   - name: Lua_hero_get_soaker_liquid
     status: named
     lua: hero_get_soaker_liquid
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `hero_get_soaker_liquid`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x281488, registered as the Lua function 'hero_get_soaker_liquid'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x281488, registered as the Lua function 'hero_get_soaker_liquid'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hero_is_targeted_1
     status: named
@@ -11465,8 +11515,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x280dcc, registered as the Lua function 'hero_look_at_targets'; signature read from the glue's argument registers.
 
-  - { name: sub_241208, status: unknown, signature: raw, lua: hero_look_at_moby,
-      doc: "Native of the Lua function `hero_look_at_moby`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_hero_look_at_moby
+    status: named
+    lua: hero_look_at_moby
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `hero_look_at_moby`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x280d24, registered as the Lua function 'hero_look_at_moby'; signature read from the glue's argument registers.
   - name: Lua_hero_look_at_weapon_target
     status: named
     lua: hero_look_at_weapon_target
@@ -11510,18 +11565,18 @@ functions:
   - name: Lua_set_global_zoni_collected
     status: named
     lua: set_global_zoni_collected
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `set_global_zoni_collected`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x280b08, registered as the Lua function 'set_global_zoni_collected'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x280b08, registered as the Lua function 'set_global_zoni_collected'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_add_global_zoni_collected
     status: named
     lua: add_global_zoni_collected
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `add_global_zoni_collected`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x280ab4, registered as the Lua function 'add_global_zoni_collected'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x280ab4, registered as the Lua function 'add_global_zoni_collected'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_zoni_set_forced_idle
     status: named
@@ -11555,8 +11610,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2808d0, registered as the Lua function 'num_collected_ryno'; signature read from the glue's argument registers.
 
-  - { name: sub_240D84, status: unknown, signature: raw, lua: is_cranking,
-      doc: "Native of the Lua function `is_cranking`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_is_cranking
+    status: named
+    lua: is_cranking
+    signature: "bool (moby_handle arg1, moby_handle arg2, bool arg3)"
+    doc: "Native of the Lua function `is_cranking`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2807e8, registered as the Lua function 'is_cranking'; signature read from the glue's argument registers.
   - name: Lua_is_on_grav_surface
     status: named
     lua: is_on_grav_surface
@@ -11573,8 +11633,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2806c8, registered as the Lua function 'is_on_gel_cube'; signature read from the glue's argument registers.
 
-  - { name: sub_2409F0, status: unknown, signature: raw, lua: is_using_jump_pad,
-      doc: "Native of the Lua function `is_using_jump_pad`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_is_using_jump_pad
+    status: named
+    lua: is_using_jump_pad
+    signature: "bool (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `is_using_jump_pad`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x280608, registered as the Lua function 'is_using_jump_pad'; signature read from the glue's argument registers.
   - name: Lua_is_grinding
     status: named
     lua: is_grinding
@@ -11695,8 +11760,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27fd2c, registered as the Lua function 'set_hoverboots'; signature read from the glue's argument registers.
 
-  - { name: sub_22A4D4, status: unknown, signature: raw, lua: hoverboot_band,
-      doc: "Native of the Lua function `hoverboot_band`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_hoverboot_band
+    status: named
+    lua: hoverboot_band
+    signature: "float (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `hoverboot_band`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27fc70, registered as the Lua function 'hoverboot_band'; signature read from the glue's argument registers.
   - name: Lua_set_glide_pitch
     status: named
     lua: set_glide_pitch
@@ -11828,10 +11898,10 @@ functions:
   - name: Lua_get_nearby_target_count
     status: named
     lua: get_nearby_target_count
-    signature: "s32 (moby_handle arg1, float arg2, s32 arg3)"
+    signature: "u32 (moby_handle arg1, float arg2, s32 arg3)"
     doc: "Native of the Lua function `get_nearby_target_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27f2fc, registered as the Lua function 'get_nearby_target_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27f2fc, registered as the Lua function 'get_nearby_target_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ratchet_activate_nefarious_disguise
     status: named
@@ -11945,8 +12015,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27eaa0, registered as the Lua function 'hero_ship_add_exit_movie'; signature read from the glue's argument registers.
 
-  - { name: sub_22A300, status: unknown, signature: raw, lua: head_lookat,
-      doc: "Native of the Lua function `head_lookat`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_head_lookat_1
+    status: named
+    lua: head_lookat
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `head_lookat` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e8a4, registered as the Lua function 'head_lookat'; signature read from the glue's argument registers.
   - name: Lua_head_lookat_2
     status: named
     lua: head_lookat
@@ -11982,10 +12057,10 @@ functions:
   - name: Lua_spawn_bolts
     status: named
     lua: spawn_bolts
-    signature: "void (float arg1, volume_handle arg2, float arg3)"
+    signature: "void (float arg1, volume_handle arg2, s32 arg3)"
     doc: "Native of the Lua function `spawn_bolts`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e608, registered as the Lua function 'spawn_bolts'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e608, registered as the Lua function 'spawn_bolts'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_spawn_powerup
     status: named
@@ -12038,10 +12113,10 @@ functions:
   - name: Lua_mobyspawner_spawn
     status: named
     lua: mobyspawner_spawn
-    signature: "void (controller_handle arg1, s32 arg2)"
+    signature: "void (controller_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `mobyspawner_spawn`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e264, registered as the Lua function 'mobyspawner_spawn'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e264, registered as the Lua function 'mobyspawner_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_mobyspawner_clear
     status: named
@@ -12059,14 +12134,34 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27e174, registered as the Lua function 'spawn_lattice_hazard'; signature read from the glue's argument registers.
 
-  - { name: sub_2258C8, status: unknown, signature: raw, lua: spawn_hydra_tank,
-      doc: "Native of the Lua function `spawn_hydra_tank`; signature not read: Lua argument 4: usertype of unknown name." }
-  - { name: sub_225648, status: unknown, signature: raw, lua: spawn_toreshi_war_grok,
-      doc: "Native of the Lua function `spawn_toreshi_war_grok`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_23EC3C, status: unknown, signature: raw, lua: boss_register_cam,
-      doc: "Native of the Lua function `boss_register_cam`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_23EAD0, status: unknown, signature: raw, lua: boss_unregister_cam,
-      doc: "Native of the Lua function `boss_unregister_cam`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_spawn_hydra_tank
+    status: named
+    lua: spawn_hydra_tank
+    signature: "moby_handle (volume_handle arg1, pod_handle arg2, bool arg3, area_handle arg4, area_handle arg5, area_handle arg6, bool arg7)"
+    doc: "Native of the Lua function `spawn_hydra_tank`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27df64, registered as the Lua function 'spawn_hydra_tank'; signature read from the glue's argument registers.
+  - name: Lua_spawn_toreshi_war_grok
+    status: named
+    lua: spawn_toreshi_war_grok
+    signature: "moby_handle (volume_handle arg1, pod_handle arg2, area_handle arg3, area_handle arg4, volume_handle arg5, bool arg6, u32 arg7)"
+    doc: "Native of the Lua function `spawn_toreshi_war_grok`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27dd54, registered as the Lua function 'spawn_toreshi_war_grok'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
+  - name: Lua_boss_register_cam
+    status: named
+    lua: boss_register_cam
+    signature: "void (moby_handle arg1, moby_handle arg2, float arg3)"
+    doc: "Native of the Lua function `boss_register_cam`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27dc90, registered as the Lua function 'boss_register_cam'; signature read from the glue's argument registers.
+  - name: Lua_boss_unregister_cam
+    status: named
+    lua: boss_unregister_cam
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `boss_unregister_cam`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27dbe8, registered as the Lua function 'boss_unregister_cam'; signature read from the glue's argument registers.
   - name: Lua_vx99_follow_path
     status: named
     lua: vx99_follow_path
@@ -12099,8 +12194,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d960, registered as the Lua function 'vx99_open_flaps'; signature read from the glue's argument registers.
 
-  - { name: sub_23E690, status: unknown, signature: raw, lua: vx99_attack_path,
-      doc: "Native of the Lua function `vx99_attack_path`; signature not read: Lua argument 3: usertype of unknown name." }
+  - name: Lua_vx99_attack_path
+    status: named
+    lua: vx99_attack_path
+    signature: "void (moby_handle arg1, path_handle arg2, path_handle arg3, float arg4, s32 arg5)"
+    doc: "Native of the Lua function `vx99_attack_path`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d828, registered as the Lua function 'vx99_attack_path'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_vx99_set_fling_data
     status: named
     lua: vx99_set_fling_data
@@ -12112,18 +12212,18 @@ functions:
   - name: Lua_vx99_get_bolt_status
     status: named
     lua: vx99_get_bolt_status
-    signature: "float (moby_handle arg1, s32 arg2)"
+    signature: "float (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `vx99_get_bolt_status`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d688, registered as the Lua function 'vx99_get_bolt_status'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d688, registered as the Lua function 'vx99_get_bolt_status'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_vx99_set_bolt_status
     status: named
     lua: vx99_set_bolt_status
-    signature: "void (moby_handle arg1, s32 arg2, float arg3)"
+    signature: "void (moby_handle arg1, u32 arg2, float arg3)"
     doc: "Native of the Lua function `vx99_set_bolt_status`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d5c4, registered as the Lua function 'vx99_set_bolt_status'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d5c4, registered as the Lua function 'vx99_set_bolt_status'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_vx99_lower_turret
     status: named
@@ -12160,10 +12260,10 @@ functions:
   - name: Lua_vx99_arm_ambient_attack
     status: named
     lua: vx99_arm_ambient_attack
-    signature: "void (moby_handle arg1, s32 arg2, bool arg3)"
+    signature: "void (moby_handle arg1, u32 arg2, bool arg3)"
     doc: "Native of the Lua function `vx99_arm_ambient_attack`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d310, registered as the Lua function 'vx99_arm_ambient_attack'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27d310, registered as the Lua function 'vx99_arm_ambient_attack'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_vx99_set_bob_active
     status: named
@@ -12277,8 +12377,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c9e8, registered as the Lua function 'nefarious_monologue'; signature read from the glue's argument registers.
 
-  - { name: sub_23D770, status: unknown, signature: raw, lua: nefarious_follow_lawrence,
-      doc: "Native of the Lua function `nefarious_follow_lawrence`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_nefarious_follow_lawrence
+    status: named
+    lua: nefarious_follow_lawrence
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `nefarious_follow_lawrence`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c940, registered as the Lua function 'nefarious_follow_lawrence'; signature read from the glue's argument registers.
   - name: Lua_nefarious_set_speed
     status: named
     lua: nefarious_set_speed
@@ -12295,8 +12400,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c834, registered as the Lua function 'nefarious_start_taunting'; signature read from the glue's argument registers.
 
-  - { name: sub_229ECC, status: unknown, signature: raw, lua: nefarious_spawn_swarmers,
-      doc: "Native of the Lua function `nefarious_spawn_swarmers`; signature not read: Lua argument 4: usertype of unknown name." }
+  - name: Lua_nefarious_spawn_swarmers
+    status: named
+    lua: nefarious_spawn_swarmers
+    signature: "void (moby_handle arg1, u32 arg2, area_handle arg3, pod_handle arg4, pod_handle arg5)"
+    doc: "Native of the Lua function `nefarious_spawn_swarmers`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c6c0, registered as the Lua function 'nefarious_spawn_swarmers'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_lawrence_go_to_volume
     status: named
     lua: lawrence_go_to_volume
@@ -12337,12 +12447,27 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c3b4, registered as the Lua function 'lawrence_set_speed'; signature read from the glue's argument registers.
 
-  - { name: sub_225558, status: unknown, signature: raw, lua: skydive_init,
-      doc: "Native of the Lua function `skydive_init`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_229DD4, status: unknown, signature: raw, lua: skydive_spawn_missile,
-      doc: "Native of the Lua function `skydive_spawn_missile`; signature not read: more than 8 parameter registers." }
-  - { name: sub_229CD4, status: unknown, signature: raw, lua: skydive_spawn_radial_mine,
-      doc: "Native of the Lua function `skydive_spawn_radial_mine`; signature not read: more than 8 parameter registers." }
+  - name: Lua_skydive_init
+    status: named
+    lua: skydive_init
+    signature: "void (volume_handle arg1, volume_handle arg2, float arg3, bool arg4, bool arg5)"
+    doc: "Native of the Lua function `skydive_init`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c28c, registered as the Lua function 'skydive_init'; signature read from the glue's argument registers.
+  - name: Lua_skydive_spawn_missile
+    status: named
+    lua: skydive_spawn_missile
+    signature: "moby_handle (moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, bool arg9)"
+    doc: "Native of the Lua function `skydive_spawn_missile`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27c0ac, registered as the Lua function 'skydive_spawn_missile'; signature read from the glue's argument registers.
+  - name: Lua_skydive_spawn_radial_mine
+    status: named
+    lua: skydive_spawn_radial_mine
+    signature: "moby_handle (moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, u32 arg9, u32 arg10)"
+    doc: "Native of the Lua function `skydive_spawn_radial_mine`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27be94, registered as the Lua function 'skydive_spawn_radial_mine'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_npc_set_speed
     status: named
     lua: npc_set_speed
@@ -12391,10 +12516,20 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27ba7c, registered as the Lua function 'npc_icon_off'; signature read from the glue's argument registers.
 
-  - { name: sub_23D0E0, status: unknown, signature: raw, lua: npc_interact,
-      doc: "Native of the Lua function `npc_interact`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_23CC60, status: unknown, signature: raw, lua: npc_set_target,
-      doc: "Native of the Lua function `npc_set_target`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_npc_interact
+    status: named
+    lua: npc_interact
+    signature: "event_handle (moby_handle arg1, moby_handle arg2, s32* arg3)"
+    doc: "Native of the Lua function `npc_interact`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27b95c, registered as the Lua function 'npc_interact'; signature read from the glue's argument registers.
+  - name: Lua_npc_set_target_1
+    status: named
+    lua: npc_set_target
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `npc_set_target` (overload 1 of 3)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27b600, registered as the Lua function 'npc_set_target'; signature read from the glue's argument registers.
   - name: Lua_npc_set_target_2
     status: named
     lua: npc_set_target
@@ -12459,8 +12594,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27b314, registered as the Lua function 'npc_scale_damage'; signature read from the glue's argument registers.
 
-  - { name: sub_23C6C8, status: unknown, signature: raw, lua: sigmund_set_clone_pad,
-      doc: "Native of the Lua function `sigmund_set_clone_pad`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_sigmund_set_clone_pad
+    status: named
+    lua: sigmund_set_clone_pad
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `sigmund_set_clone_pad`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27b26c, registered as the Lua function 'sigmund_set_clone_pad'; signature read from the glue's argument registers.
   - name: Lua_sigmund_set_grounded
     status: named
     lua: sigmund_set_grounded
@@ -12525,8 +12665,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27adfc, registered as the Lua function 'npc_set_face_hero'; signature read from the glue's argument registers.
 
-  - { name: sub_23C0E8, status: unknown, signature: raw, lua: npc_set_face_moby,
-      doc: "Native of the Lua function `npc_set_face_moby`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_npc_set_face_moby
+    status: named
+    lua: npc_set_face_moby
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `npc_set_face_moby`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27ad54, registered as the Lua function 'npc_set_face_moby'; signature read from the glue's argument registers.
   - name: Lua_npc_clear_face_moby
     status: named
     lua: npc_clear_face_moby
@@ -12626,10 +12771,10 @@ functions:
   - name: Lua_prompt_set_tag
     status: named
     lua: prompt_set_tag
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `prompt_set_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27a690, registered as the Lua function 'prompt_set_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27a690, registered as the Lua function 'prompt_set_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_prompt_set_debug_text_1
     status: named
@@ -12682,10 +12827,10 @@ functions:
   - name: Lua_confirm_set_tag
     status: named
     lua: confirm_set_tag
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `confirm_set_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27a178, registered as the Lua function 'confirm_set_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27a178, registered as the Lua function 'confirm_set_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_confirm_set_debug_text
     status: named
@@ -12834,10 +12979,10 @@ functions:
   - name: Lua_scene_set_title
     status: named
     lua: scene_set_title
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `scene_set_title`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x279424, registered as the Lua function 'scene_set_title'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x279424, registered as the Lua function 'scene_set_title'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_scene_clear_title
     status: named
@@ -12850,10 +12995,10 @@ functions:
   - name: Lua_scene_show_subtitle
     status: named
     lua: scene_show_subtitle
-    signature: "void (s32 arg1, vo_handle arg2)"
+    signature: "void (u32 arg1, vo_handle arg2)"
     doc: "Native of the Lua function `scene_show_subtitle`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x279354, registered as the Lua function 'scene_show_subtitle'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x279354, registered as the Lua function 'scene_show_subtitle'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_scene_debug_subtitle
     status: named
@@ -12922,18 +13067,18 @@ functions:
   - name: Lua_enemy_spawn_1
     status: named
     lua: enemy_spawn
-    signature: "moby_handle (volume_handle arg1, s32 arg2, s32 arg3, pod_handle arg4, controller_handle arg5, float arg6, float arg7)"
+    signature: "moby_handle (volume_handle arg1, u32 arg2, u32 arg3, pod_handle arg4, controller_handle arg5, float arg6, float arg7)"
     doc: "Native of the Lua function `enemy_spawn` (overload 1 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2789d4, registered as the Lua function 'enemy_spawn'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2789d4, registered as the Lua function 'enemy_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_enemy_spawn_2
     status: named
     lua: enemy_spawn
-    signature: "moby_handle (volume_handle arg1, s32 arg2, s32 arg3, pod_handle arg4, float arg5, float arg6)"
+    signature: "moby_handle (volume_handle arg1, u32 arg2, u32 arg3, pod_handle arg4, float arg5, float arg6)"
     doc: "Native of the Lua function `enemy_spawn` (overload 2 of 2)."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x278bc4, registered as the Lua function 'enemy_spawn'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x278bc4, registered as the Lua function 'enemy_spawn'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_trooper_teleport_1
     status: named
@@ -13271,8 +13416,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x276714, registered as the Lua function 'swarm_cam_reset'; signature read from the glue's argument registers.
 
-  - { name: sub_23906C, status: unknown, signature: raw, lua: swarm_set_override_target,
-      doc: "Native of the Lua function `swarm_set_override_target`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_swarm_set_override_target_1
+    status: named
+    lua: swarm_set_override_target
+    signature: "void (moby_handle arg1, moby_handle arg2, float arg3, float arg4)"
+    doc: "Native of the Lua function `swarm_set_override_target` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x276454, registered as the Lua function 'swarm_set_override_target'; signature read from the glue's argument registers.
   - name: Lua_swarm_set_override_target_2
     status: named
     lua: swarm_set_override_target
@@ -13337,15 +13487,20 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x276060, registered as the Lua function 'swarm_is_hiding'; signature read from the glue's argument registers.
 
-  - { name: sub_21DE6C, status: unknown, signature: raw, lua: nef_swarmer_fill_template,
-      doc: "Native of the Lua function `nef_swarmer_fill_template`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_nef_swarmer_fill_template
+    status: named
+    lua: nef_swarmer_fill_template
+    signature: "void (pod_handle arg1, pod_handle arg2, pod_handle arg3, s32 arg4, pod_handle arg5)"
+    doc: "Native of the Lua function `nef_swarmer_fill_template`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x275e9c, registered as the Lua function 'nef_swarmer_fill_template'; signature read from the glue's argument registers.
   - name: Lua_nef_trooper_spawn_swarmers
     status: named
     lua: nef_trooper_spawn_swarmers
-    signature: "void (moby_handle arg1, pod_handle arg2, s32 arg3)"
+    signature: "void (moby_handle arg1, pod_handle arg2, u32 arg3)"
     doc: "Native of the Lua function `nef_trooper_spawn_swarmers`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275db4, registered as the Lua function 'nef_trooper_spawn_swarmers'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275db4, registered as the Lua function 'nef_trooper_spawn_swarmers'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_zoni_path_follow
     status: named
@@ -13382,26 +13537,26 @@ functions:
   - name: Lua_agorian_set_shots_per_volley
     status: named
     lua: agorian_set_shots_per_volley
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `agorian_set_shots_per_volley`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275a1c, registered as the Lua function 'agorian_set_shots_per_volley'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275a1c, registered as the Lua function 'agorian_set_shots_per_volley'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_battlefieldcontroller_addtarget
     status: named
     lua: battlefieldcontroller_addtarget
-    signature: "void (controller_handle arg1, moby_handle arg2, s32 arg3, s32 arg4)"
+    signature: "void (controller_handle arg1, moby_handle arg2, u32 arg3, u32 arg4)"
     doc: "Native of the Lua function `battlefieldcontroller_addtarget`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275910, registered as the Lua function 'battlefieldcontroller_addtarget'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275910, registered as the Lua function 'battlefieldcontroller_addtarget'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_battlefieldcontroller_updatetarget
     status: named
     lua: battlefieldcontroller_updatetarget
-    signature: "void (controller_handle arg1, moby_handle arg2, s32 arg3, s32 arg4)"
+    signature: "void (controller_handle arg1, moby_handle arg2, u32 arg3, u32 arg4)"
     doc: "Native of the Lua function `battlefieldcontroller_updatetarget`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275804, registered as the Lua function 'battlefieldcontroller_updatetarget'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275804, registered as the Lua function 'battlefieldcontroller_updatetarget'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_battlefieldcontroller_removetarget
     status: named
@@ -13438,10 +13593,10 @@ functions:
   - name: Lua_ally_getcurrentstate
     status: named
     lua: ally_getcurrentstate
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `ally_getcurrentstate`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275514, registered as the Lua function 'ally_getcurrentstate'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x275514, registered as the Lua function 'ally_getcurrentstate'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ally_setattitude
     status: named
@@ -13451,10 +13606,20 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27546c, registered as the Lua function 'ally_setattitude'; signature read from the glue's argument registers.
 
-  - { name: sub_27B68, status: unknown, signature: raw, lua: ally_settarget,
-      doc: "Native of the Lua function `ally_settarget`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_27A88, status: unknown, signature: raw, lua: ally_addtarget,
-      doc: "Native of the Lua function `ally_addtarget`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_settarget
+    status: named
+    lua: ally_settarget
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `ally_settarget`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2753c4, registered as the Lua function 'ally_settarget'; signature read from the glue's argument registers.
+  - name: Lua_ally_addtarget_1
+    status: named
+    lua: ally_addtarget
+    signature: "void (moby_handle arg1, moby_handle arg2, bool arg3)"
+    doc: "Native of the Lua function `ally_addtarget` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27514c, registered as the Lua function 'ally_addtarget'; signature read from the glue's argument registers.
   - name: Lua_ally_addtarget_2
     status: named
     lua: ally_addtarget
@@ -13479,8 +13644,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x274fc4, registered as the Lua function 'ally_settargetvolume'; signature read from the glue's argument registers.
 
-  - { name: sub_276C4, status: unknown, signature: raw, lua: ally_removetarget,
-      doc: "Native of the Lua function `ally_removetarget`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_removetarget_1
+    status: named
+    lua: ally_removetarget
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `ally_removetarget` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x274dbc, registered as the Lua function 'ally_removetarget'; signature read from the glue's argument registers.
   - name: Lua_ally_removetarget_2
     status: named
     lua: ally_removetarget
@@ -13508,10 +13678,10 @@ functions:
   - name: Lua_ally_settargetpreference
     status: named
     lua: ally_settargetpreference
-    signature: "void (moby_handle arg1, pod_handle arg2, float arg3, s32 arg4, float arg5)"
+    signature: "void (moby_handle arg1, pod_handle arg2, float arg3, u32 arg4, float arg5)"
     doc: "Native of the Lua function `ally_settargetpreference`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x274b94, registered as the Lua function 'ally_settargetpreference'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x274b94, registered as the Lua function 'ally_settargetpreference'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ally_setawareness_1
     status: named
@@ -13577,8 +13747,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2743c8, registered as the Lua function 'ally_gotopointhover'; signature read from the glue's argument registers.
 
-  - { name: sub_25D98, status: unknown, signature: raw, lua: ally_skydive,
-      doc: "Native of the Lua function `ally_skydive`; signature not read: Lua argument 3: usertype of unknown name." }
+  - name: Lua_ally_skydive_1
+    status: named
+    lua: ally_skydive
+    signature: "void (moby_handle arg1, volume_handle arg2, volume_handle arg3, float arg4)"
+    doc: "Native of the Lua function `ally_skydive` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x274080, registered as the Lua function 'ally_skydive'; signature read from the glue's argument registers.
   - name: Lua_ally_skydive_2
     status: named
     lua: ally_skydive
@@ -13611,8 +13786,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273ef0, registered as the Lua function 'ally_hackconsole'; signature read from the glue's argument registers.
 
-  - { name: sub_27004, status: unknown, signature: raw, lua: ally_bombingrun,
-      doc: "Native of the Lua function `ally_bombingrun`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_bombingrun
+    status: named
+    lua: ally_bombingrun
+    signature: "void (moby_handle arg1, moby_handle arg2, bool arg3)"
+    doc: "Native of the Lua function `ally_bombingrun`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x273e20, registered as the Lua function 'ally_bombingrun'; signature read from the glue's argument registers.
   - name: Lua_ally_specialidle
     status: named
     lua: ally_specialidle
@@ -13645,23 +13825,28 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273be0, registered as the Lua function 'ally_setaccuracy'; signature read from the glue's argument registers.
 
-  - { name: sub_26CA4, status: unknown, signature: raw, lua: ally_setcollisionignore,
-      doc: "Native of the Lua function `ally_setcollisionignore`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_setcollisionignore
+    status: named
+    lua: ally_setcollisionignore
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `ally_setcollisionignore`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x273b38, registered as the Lua function 'ally_setcollisionignore'; signature read from the glue's argument registers.
   - name: Lua_ally_equipitem
     status: named
     lua: ally_equipitem
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `ally_equipitem`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273a94, registered as the Lua function 'ally_equipitem'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273a94, registered as the Lua function 'ally_equipitem'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ally_unequipitem
     status: named
     lua: ally_unequipitem
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `ally_unequipitem`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2739f0, registered as the Lua function 'ally_unequipitem'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2739f0, registered as the Lua function 'ally_unequipitem'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ally_debug
     status: named
@@ -13703,8 +13888,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273728, registered as the Lua function 'ally_set_speed'; signature read from the glue's argument registers.
 
-  - { name: sub_2677C, status: unknown, signature: raw, lua: ally_interact,
-      doc: "Native of the Lua function `ally_interact`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_interact
+    status: named
+    lua: ally_interact
+    signature: "event_handle (moby_handle arg1, moby_handle arg2, s32* arg3)"
+    doc: "Native of the Lua function `ally_interact`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x273608, registered as the Lua function 'ally_interact'; signature read from the glue's argument registers.
   - name: Lua_ally_set_home_area
     status: named
     lua: ally_set_home_area
@@ -13737,23 +13927,28 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x273380, registered as the Lua function 'azimuth_throw_flare'; signature read from the glue's argument registers.
 
-  - { name: sub_2755C, status: unknown, signature: raw, lua: azimuth_backstab,
-      doc: "Native of the Lua function `azimuth_backstab`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_azimuth_backstab
+    status: named
+    lua: azimuth_backstab
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `azimuth_backstab`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2732d8, registered as the Lua function 'azimuth_backstab'; signature read from the glue's argument registers.
   - name: Lua_azimuth_setup_deathblows
     status: named
     lua: azimuth_setup_deathblows
-    signature: "void (moby_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (moby_handle arg1, float arg2, u32 arg3, float arg4)"
     doc: "Native of the Lua function `azimuth_setup_deathblows`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2731ec, registered as the Lua function 'azimuth_setup_deathblows'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2731ec, registered as the Lua function 'azimuth_setup_deathblows'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_azimuth_get_deathblows_left
     status: named
     lua: azimuth_get_deathblows_left
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `azimuth_get_deathblows_left`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27314c, registered as the Lua function 'azimuth_get_deathblows_left'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27314c, registered as the Lua function 'azimuth_get_deathblows_left'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_azimuth_start_grind
     status: named
@@ -13771,8 +13966,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27305c, registered as the Lua function 'azimuth_end_grind'; signature read from the glue's argument registers.
 
-  - { name: sub_271E8, status: unknown, signature: raw, lua: azimuth_set_chase_distance,
-      doc: "Native of the Lua function `azimuth_set_chase_distance`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_azimuth_set_chase_distance
+    status: named
+    lua: azimuth_set_chase_distance
+    signature: "void (moby_handle arg1, moby_handle arg2, float arg3)"
+    doc: "Native of the Lua function `azimuth_set_chase_distance`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x272f98, registered as the Lua function 'azimuth_set_chase_distance'; signature read from the glue's argument registers.
   - name: Lua_queue_ally_set_cancel_queue_conditions
     status: named
     lua: queue_ally_set_cancel_queue_conditions
@@ -13784,15 +13984,25 @@ functions:
   - name: Lua_queue_ally_set_attitude
     status: named
     lua: queue_ally_set_attitude
-    signature: "void (moby_handle arg1, s32 arg2)"
+    signature: "void (moby_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `queue_ally_set_attitude`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272e24, registered as the Lua function 'queue_ally_set_attitude'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272e24, registered as the Lua function 'queue_ally_set_attitude'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
-  - { name: sub_25D50, status: unknown, signature: raw, lua: queue_ally_settarget,
-      doc: "Native of the Lua function `queue_ally_settarget`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_25D54, status: unknown, signature: raw, lua: queue_ally_addtarget,
-      doc: "Native of the Lua function `queue_ally_addtarget`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_queue_ally_settarget
+    status: named
+    lua: queue_ally_settarget
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `queue_ally_settarget`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x272d7c, registered as the Lua function 'queue_ally_settarget'; signature read from the glue's argument registers.
+  - name: Lua_queue_ally_addtarget_1
+    status: named
+    lua: queue_ally_addtarget
+    signature: "void (moby_handle arg1, moby_handle arg2, bool arg3)"
+    doc: "Native of the Lua function `queue_ally_addtarget` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x272b04, registered as the Lua function 'queue_ally_addtarget'; signature read from the glue's argument registers.
   - name: Lua_queue_ally_addtarget_2
     status: named
     lua: queue_ally_addtarget
@@ -13809,8 +14019,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272a54, registered as the Lua function 'queue_ally_addautotargetvolume'; signature read from the glue's argument registers.
 
-  - { name: sub_25D64, status: unknown, signature: raw, lua: queue_ally_removetarget,
-      doc: "Native of the Lua function `queue_ally_removetarget`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_queue_ally_removetarget_1
+    status: named
+    lua: queue_ally_removetarget
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `queue_ally_removetarget` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x27284c, registered as the Lua function 'queue_ally_removetarget'; signature read from the glue's argument registers.
   - name: Lua_queue_ally_removetarget_2
     status: named
     lua: queue_ally_removetarget
@@ -13838,10 +14053,10 @@ functions:
   - name: Lua_queue_ally_settargetpreference
     status: named
     lua: queue_ally_settargetpreference
-    signature: "void (moby_handle arg1, pod_handle arg2, float arg3, s32 arg4, float arg5)"
+    signature: "void (moby_handle arg1, pod_handle arg2, float arg3, u32 arg4, float arg5)"
     doc: "Native of the Lua function `queue_ally_settargetpreference`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272624, registered as the Lua function 'queue_ally_settargetpreference'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272624, registered as the Lua function 'queue_ally_settargetpreference'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_queue_ally_followpath
     status: named
@@ -13907,8 +14122,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x272130, registered as the Lua function 'queue_azimuth_throw_bomb'; signature read from the glue's argument registers.
 
-  - { name: sub_26130, status: unknown, signature: raw, lua: ally_set_face_moby,
-      doc: "Native of the Lua function `ally_set_face_moby`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_ally_set_face_moby
+    status: named
+    lua: ally_set_face_moby
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `ally_set_face_moby`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x272088, registered as the Lua function 'ally_set_face_moby'; signature read from the glue's argument registers.
   - name: Lua_ally_clear_face_moby
     status: named
     lua: ally_clear_face_moby
@@ -13944,10 +14164,10 @@ functions:
   - name: Lua_ftg_spawn_anomaly
     status: named
     lua: ftg_spawn_anomaly
-    signature: "void (float arg1, float arg2, float arg3, s32 arg4, bool arg5, bool arg6)"
+    signature: "void (float arg1, float arg2, float arg3, u32 arg4, bool arg5, bool arg6)"
     doc: "Native of the Lua function `ftg_spawn_anomaly`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271d60, registered as the Lua function 'ftg_spawn_anomaly'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271d60, registered as the Lua function 'ftg_spawn_anomaly'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_spawn_seeker
     status: named
@@ -13984,18 +14204,18 @@ functions:
   - name: Lua_ftg_goto_anomaly
     status: named
     lua: ftg_goto_anomaly
-    signature: "void (float arg1, float arg2)"
+    signature: "void (float arg1, u32 arg2)"
     doc: "Native of the Lua function `ftg_goto_anomaly`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2719d4, registered as the Lua function 'ftg_goto_anomaly'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2719d4, registered as the Lua function 'ftg_goto_anomaly'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_goto_seeker
     status: named
     lua: ftg_goto_seeker
-    signature: "void (float arg1, float arg2)"
+    signature: "void (float arg1, u32 arg2)"
     doc: "Native of the Lua function `ftg_goto_seeker`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271940, registered as the Lua function 'ftg_goto_seeker'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271940, registered as the Lua function 'ftg_goto_seeker'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_goto_position
     status: named
@@ -14016,42 +14236,42 @@ functions:
   - name: Lua_ftg_upgrade_anomaly
     status: named
     lua: ftg_upgrade_anomaly
-    signature: "void (float arg1, float arg2)"
+    signature: "void (float arg1, u32 arg2)"
     doc: "Native of the Lua function `ftg_upgrade_anomaly`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27174c, registered as the Lua function 'ftg_upgrade_anomaly'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x27174c, registered as the Lua function 'ftg_upgrade_anomaly'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_set_seeker_target
     status: named
     lua: ftg_set_seeker_target
-    signature: "void (float arg1, s32 arg2, float arg3)"
+    signature: "void (float arg1, u32 arg2, u32 arg3)"
     doc: "Native of the Lua function `ftg_set_seeker_target`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271688, registered as the Lua function 'ftg_set_seeker_target'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271688, registered as the Lua function 'ftg_set_seeker_target'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_move_anomaly
     status: named
     lua: ftg_move_anomaly
-    signature: "void (float arg1, s32 arg2, float arg3, float arg4)"
+    signature: "void (float arg1, u32 arg2, float arg3, float arg4)"
     doc: "Native of the Lua function `ftg_move_anomaly`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2715b0, registered as the Lua function 'ftg_move_anomaly'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2715b0, registered as the Lua function 'ftg_move_anomaly'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_move_seeker
     status: named
     lua: ftg_move_seeker
-    signature: "void (float arg1, s32 arg2, float arg3, float arg4)"
+    signature: "void (float arg1, u32 arg2, float arg3, float arg4)"
     doc: "Native of the Lua function `ftg_move_seeker`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2714d8, registered as the Lua function 'ftg_move_seeker'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2714d8, registered as the Lua function 'ftg_move_seeker'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_move_powerup
     status: named
     lua: ftg_move_powerup
-    signature: "void (float arg1, s32 arg2, float arg3, float arg4)"
+    signature: "void (float arg1, u32 arg2, float arg3, float arg4)"
     doc: "Native of the Lua function `ftg_move_powerup`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271400, registered as the Lua function 'ftg_move_powerup'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x271400, registered as the Lua function 'ftg_move_powerup'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ftg_start_firing
     status: named
@@ -14152,10 +14372,10 @@ functions:
   - name: Lua_get_player_deaths_on_level
     status: named
     lua: get_player_deaths_on_level
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `get_player_deaths_on_level`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x270dd4, registered as the Lua function 'get_player_deaths_on_level'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x270dd4, registered as the Lua function 'get_player_deaths_on_level'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_delete_enemies_except
     status: named
@@ -14317,8 +14537,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26ff4c, registered as the Lua function 'spawn_pickup_bomb'; signature read from the glue's argument registers.
 
-  - { name: sub_236F10, status: unknown, signature: raw, lua: attach_battery_bot,
-      doc: "Native of the Lua function `attach_battery_bot`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_attach_battery_bot
+    status: named
+    lua: attach_battery_bot
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `attach_battery_bot`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26fea4, registered as the Lua function 'attach_battery_bot'; signature read from the glue's argument registers.
   - name: Lua_detach_battery_bot
     status: named
     lua: detach_battery_bot
@@ -14450,18 +14675,18 @@ functions:
   - name: Lua_setup_security_module
     status: named
     lua: setup_security_module
-    signature: "void (moby_handle arg1, volume_handle arg2, s32 arg3, s32 arg4, float arg5, float arg6, float arg7)"
+    signature: "void (moby_handle arg1, volume_handle arg2, u32 arg3, u32 arg4, float arg5, float arg6, float arg7)"
     doc: "Native of the Lua function `setup_security_module`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f4e0, registered as the Lua function 'setup_security_module'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f4e0, registered as the Lua function 'setup_security_module'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_add_security_module_pattern
     status: named
     lua: add_security_module_pattern
-    signature: "void (moby_handle arg1, s32 arg2, s32* arg3)"
+    signature: "void (moby_handle arg1, u32 arg2, s32* arg3)"
     doc: "Native of the Lua function `add_security_module_pattern`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f3f8, registered as the Lua function 'add_security_module_pattern'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f3f8, registered as the Lua function 'add_security_module_pattern'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_security_module_bypass
     status: named
@@ -14471,8 +14696,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f358, registered as the Lua function 'security_module_bypass'; signature read from the glue's argument registers.
 
-  - { name: sub_230C70, status: unknown, signature: raw, lua: restore_orvus_chamber,
-      doc: "Native of the Lua function `restore_orvus_chamber`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_restore_orvus_chamber
+    status: named
+    lua: restore_orvus_chamber
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `restore_orvus_chamber`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26f2b0, registered as the Lua function 'restore_orvus_chamber'; signature read from the glue's argument registers.
   - name: Lua_hydroplant_restore
     status: named
     lua: hydroplant_restore
@@ -14644,20 +14874,25 @@ functions:
   - name: Lua_clone_pad_get_count
     status: named
     lua: clone_pad_get_count
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `clone_pad_get_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e85c, registered as the Lua function 'clone_pad_get_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e85c, registered as the Lua function 'clone_pad_get_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
-  - { name: sub_230160, status: unknown, signature: raw, lua: clone_pad_set_reset_pod,
-      doc: "Native of the Lua function `clone_pad_set_reset_pod`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_clone_pad_set_reset_pod
+    status: named
+    lua: clone_pad_set_reset_pod
+    signature: "void (pod_handle arg1, pod_handle arg2)"
+    doc: "Native of the Lua function `clone_pad_set_reset_pod`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e790, registered as the Lua function 'clone_pad_set_reset_pod'; signature read from the glue's argument registers.
   - name: Lua_get_total_clone_count
     status: named
     lua: get_total_clone_count
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `get_total_clone_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e73c, registered as the Lua function 'get_total_clone_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e73c, registered as the Lua function 'get_total_clone_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_clone_pad_delete_one
     status: named
@@ -14747,8 +14982,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26e150, registered as the Lua function 'is_clone_in_volume'; signature read from the glue's argument registers.
 
-  - { name: sub_22FD18, status: unknown, signature: raw, lua: clank_station_warp,
-      doc: "Native of the Lua function `clank_station_warp`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_clank_station_warp
+    status: named
+    lua: clank_station_warp
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `clank_station_warp`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26dff0, registered as the Lua function 'clank_station_warp'; signature read from the glue's argument registers.
   - name: Lua_clank_enable_puzzle_help
     status: named
     lua: clank_enable_puzzle_help
@@ -14837,8 +15077,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26da88, registered as the Lua function 'qwark_deactivate_nurse_disguise'; signature read from the glue's argument registers.
 
-  - { name: sub_236A1C, status: unknown, signature: raw, lua: qwark_start_smashers,
-      doc: "Native of the Lua function `qwark_start_smashers`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_qwark_start_smashers
+    status: named
+    lua: qwark_start_smashers
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `qwark_start_smashers`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d9e0, registered as the Lua function 'qwark_start_smashers'; signature read from the glue's argument registers.
   - name: Lua_qwark_push_smashers
     status: named
     lua: qwark_push_smashers
@@ -14874,26 +15119,26 @@ functions:
   - name: Lua_qwark_setup_deathblows
     status: named
     lua: qwark_setup_deathblows
-    signature: "void (moby_handle arg1, float arg2, s32 arg3, float arg4)"
+    signature: "void (moby_handle arg1, float arg2, u32 arg3, float arg4)"
     doc: "Native of the Lua function `qwark_setup_deathblows`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d6c0, registered as the Lua function 'qwark_setup_deathblows'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d6c0, registered as the Lua function 'qwark_setup_deathblows'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_qwark_get_deathblows_left
     status: named
     lua: qwark_get_deathblows_left
-    signature: "s32 (moby_handle arg1)"
+    signature: "u32 (moby_handle arg1)"
     doc: "Native of the Lua function `qwark_get_deathblows_left`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d620, registered as the Lua function 'qwark_get_deathblows_left'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d620, registered as the Lua function 'qwark_get_deathblows_left'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_start_count_timer
     status: named
     lua: hud_start_count_timer
-    signature: "void (s32 arg1, float arg2)"
+    signature: "void (u32 arg1, float arg2)"
     doc: "Native of the Lua function `hud_start_count_timer`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d594, registered as the Lua function 'hud_start_count_timer'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d594, registered as the Lua function 'hud_start_count_timer'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_start_timer
     status: named
@@ -14906,18 +15151,18 @@ functions:
   - name: Lua_hud_start_counter
     status: named
     lua: hud_start_counter
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `hud_start_counter`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d4fc, registered as the Lua function 'hud_start_counter'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d4fc, registered as the Lua function 'hud_start_counter'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_set_count
     status: named
     lua: hud_set_count
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `hud_set_count`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d4a8, registered as the Lua function 'hud_set_count'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d4a8, registered as the Lua function 'hud_set_count'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_set_time
     status: named
@@ -14930,18 +15175,18 @@ functions:
   - name: Lua_hud_set_max
     status: named
     lua: hud_set_max
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `hud_set_max`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d410, registered as the Lua function 'hud_set_max'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d410, registered as the Lua function 'hud_set_max'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_set_tag
     status: named
     lua: hud_set_tag
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `hud_set_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d3bc, registered as the Lua function 'hud_set_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d3bc, registered as the Lua function 'hud_set_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hud_stop_timer_count
     status: named
@@ -14954,10 +15199,10 @@ functions:
   - name: Lua_start_item_bar
     status: named
     lua: start_item_bar
-    signature: "void (s32 arg1, s32 arg2, s32 arg3)"
+    signature: "void (s32 arg1, u32 arg2, s32 arg3)"
     doc: "Native of the Lua function `start_item_bar`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d2d0, registered as the Lua function 'start_item_bar'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d2d0, registered as the Lua function 'start_item_bar'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_stop_item_bar
     status: named
@@ -14970,10 +15215,10 @@ functions:
   - name: Lua_set_item_bar_amount
     status: named
     lua: set_item_bar_amount
-    signature: "void (s32 arg1, bool arg2, float arg3)"
+    signature: "void (u32 arg1, bool arg2, float arg3)"
     doc: "Native of the Lua function `set_item_bar_amount`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d1f8, registered as the Lua function 'set_item_bar_amount'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26d1f8, registered as the Lua function 'set_item_bar_amount'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_force_item_bar_1
     status: named
@@ -15010,10 +15255,10 @@ functions:
   - name: Lua_set_item_bar_total
     status: named
     lua: set_item_bar_total
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `set_item_bar_total`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26cfcc, registered as the Lua function 'set_item_bar_total'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26cfcc, registered as the Lua function 'set_item_bar_total'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_time_since_map_activated
     status: named
@@ -15026,18 +15271,18 @@ functions:
   - name: Lua_number_times_map_activated
     status: named
     lua: number_times_map_activated
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `number_times_map_activated`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26cf38, registered as the Lua function 'number_times_map_activated'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26cf38, registered as the Lua function 'number_times_map_activated'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_change_hud_colour
     status: named
     lua: change_hud_colour
-    signature: "void (s32 arg1, float arg2, float arg3, float arg4)"
+    signature: "void (u32 arg1, float arg2, float arg3, float arg4)"
     doc: "Native of the Lua function `change_hud_colour`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26ce60, registered as the Lua function 'change_hud_colour'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26ce60, registered as the Lua function 'change_hud_colour'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_scripted_qs
     status: named
@@ -15178,18 +15423,18 @@ functions:
   - name: Lua_space_set_moon_tag
     status: named
     lua: space_set_moon_tag
-    signature: "void (clue_handle arg1, s32 arg2)"
+    signature: "void (clue_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `space_set_moon_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c67c, registered as the Lua function 'space_set_moon_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c67c, registered as the Lua function 'space_set_moon_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_set_planet_tag
     status: named
     lua: space_set_planet_tag
-    signature: "void (clue_handle arg1, s32 arg2)"
+    signature: "void (clue_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `space_set_planet_tag`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c5d8, registered as the Lua function 'space_set_planet_tag'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c5d8, registered as the Lua function 'space_set_planet_tag'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_enable_takeoff
     status: named
@@ -15202,18 +15447,18 @@ functions:
   - name: Lua_space_set_shield_level
     status: named
     lua: space_set_shield_level
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `space_set_shield_level`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c53c, registered as the Lua function 'space_set_shield_level'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c53c, registered as the Lua function 'space_set_shield_level'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_set_afterburner_level
     status: named
     lua: space_set_afterburner_level
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `space_set_afterburner_level`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c4e8, registered as the Lua function 'space_set_afterburner_level'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c4e8, registered as the Lua function 'space_set_afterburner_level'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_give_weapon
     status: named
@@ -15258,10 +15503,10 @@ functions:
   - name: Lua_space_set_shield_type
     status: named
     lua: space_set_shield_type
-    signature: "void (s32 arg1)"
+    signature: "void (u32 arg1)"
     doc: "Native of the Lua function `space_set_shield_type`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c218, registered as the Lua function 'space_set_shield_type'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c218, registered as the Lua function 'space_set_shield_type'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_enable_barrier
     status: named
@@ -15274,10 +15519,10 @@ functions:
   - name: Lua_space_get_zoni_for_upgrade
     status: named
     lua: space_get_zoni_for_upgrade
-    signature: "s32 (float arg1)"
+    signature: "u32 (s32 arg1)"
     doc: "Native of the Lua function `space_get_zoni_for_upgrade`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c0f8, registered as the Lua function 'space_get_zoni_for_upgrade'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26c0f8, registered as the Lua function 'space_get_zoni_for_upgrade'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_unlock_level
     status: named
@@ -15303,17 +15548,27 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26bf74, registered as the Lua function 'space_set_indestructible'; signature read from the glue's argument registers.
 
-  - { name: sub_22BB1C, status: unknown, signature: raw, lua: space_grab_junk,
-      doc: "Native of the Lua function `space_grab_junk`; signature not read: Lua argument 1: usertype of unknown name." }
-  - { name: sub_228B44, status: unknown, signature: raw, lua: space_match_aphelions,
-      doc: "Native of the Lua function `space_match_aphelions`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_space_grab_junk
+    status: named
+    lua: space_grab_junk
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `space_grab_junk`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26becc, registered as the Lua function 'space_grab_junk'; signature read from the glue's argument registers.
+  - name: Lua_space_match_aphelions
+    status: named
+    lua: space_match_aphelions
+    signature: "void (moby_handle arg1, moby_handle arg2)"
+    doc: "Native of the Lua function `space_match_aphelions`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26be24, registered as the Lua function 'space_match_aphelions'; signature read from the glue's argument registers.
   - name: Lua_space_num_ships_destroyed
     status: named
     lua: space_num_ships_destroyed
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `space_num_ships_destroyed`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26bdd0, registered as the Lua function 'space_num_ships_destroyed'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26bdd0, registered as the Lua function 'space_num_ships_destroyed'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_space_reset_destroyed_ships
     status: named
@@ -15483,8 +15738,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x26b1a0, registered as the Lua function 'time_portal_set_id'; signature read from the glue's argument registers.
 
-  - { name: sub_22B28C, status: unknown, signature: raw, lua: blob_scripted_combine,
-      doc: "Native of the Lua function `blob_scripted_combine`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_blob_scripted_combine
+    status: named
+    lua: blob_scripted_combine
+    signature: "void (moby_handle arg1, moby_handle arg2, moby_handle arg3)"
+    doc: "Native of the Lua function `blob_scripted_combine`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x26ab98, registered as the Lua function 'blob_scripted_combine'; signature read from the glue's argument registers.
   - name: Lua_ProcGen_procgen_init
     status: named
     lua: ProcGen.procgen_init
@@ -15528,34 +15788,34 @@ functions:
   - name: Lua_ProcGen_procPrint
     status: named
     lua: ProcGen.procPrint
-    signature: "void (char* arg1, s32 arg2, s32 arg3, s32 arg4)"
+    signature: "void (char* arg1, u8 arg2, u8 arg3, u8 arg4)"
     doc: "Native of the Lua function `ProcGen.procPrint`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297bf8, registered as the Lua function 'ProcGen.procPrint'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297bf8, registered as the Lua function 'ProcGen.procPrint'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_getProcSeed
     status: named
     lua: ProcGen.getProcSeed
-    signature: "s32 ()"
+    signature: "u32 ()"
     doc: "Native of the Lua function `ProcGen.getProcSeed`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297ba4, registered as the Lua function 'ProcGen.getProcSeed'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297ba4, registered as the Lua function 'ProcGen.getProcSeed'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_create_path
     status: named
     lua: ProcGen.create_path
-    signature: "path_handle (s32 arg1, bool arg2)"
+    signature: "path_handle (u32 arg1, bool arg2)"
     doc: "Native of the Lua function `ProcGen.create_path`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297ae0, registered as the Lua function 'ProcGen.create_path'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297ae0, registered as the Lua function 'ProcGen.create_path'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_set_path_point
     status: named
     lua: ProcGen.set_path_point
-    signature: "void (path_handle arg1, s32 arg2, float arg3, float arg4, float arg5)"
+    signature: "void (path_handle arg1, u32 arg2, float arg3, float arg4, float arg5)"
     doc: "Native of the Lua function `ProcGen.set_path_point`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2979d0, registered as the Lua function 'ProcGen.set_path_point'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2979d0, registered as the Lua function 'ProcGen.set_path_point'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_finish_path
     status: named
@@ -15568,18 +15828,18 @@ functions:
   - name: Lua_ProcGen_create_railpath
     status: named
     lua: ProcGen.create_railpath
-    signature: "path_handle (s32 arg1, bool arg2)"
+    signature: "path_handle (u32 arg1, bool arg2)"
     doc: "Native of the Lua function `ProcGen.create_railpath`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297894, registered as the Lua function 'ProcGen.create_railpath'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297894, registered as the Lua function 'ProcGen.create_railpath'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_set_railpoint
     status: named
     lua: ProcGen.set_railpoint
-    signature: "void (path_handle arg1, s32 arg2, float arg3, float arg4, float arg5)"
+    signature: "void (path_handle arg1, u32 arg2, float arg3, float arg4, float arg5)"
     doc: "Native of the Lua function `ProcGen.set_railpoint`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297784, registered as the Lua function 'ProcGen.set_railpoint'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x297784, registered as the Lua function 'ProcGen.set_railpoint'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_finish_grindrail
     status: named
@@ -15597,21 +15857,41 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x2975cc, registered as the Lua function 'ProcGen.spawn_moby'; signature read from the glue's argument registers.
 
-  - { name: sub_243A50, status: unknown, signature: raw, lua: ProcGen.spawn_floor,
-      doc: "Native of the Lua function `ProcGen.spawn_floor`; signature not read: more than 8 parameter registers." }
-  - { name: sub_244A70, status: unknown, signature: raw, lua: ProcGen.spawn_blink,
-      doc: "Native of the Lua function `ProcGen.spawn_blink`; signature not read: more than 8 parameter registers." }
-  - { name: sub_2448F4, status: unknown, signature: raw, lua: ProcGen.spawn_wall,
-      doc: "Native of the Lua function `ProcGen.spawn_wall`; signature not read: more than 8 parameter registers." }
-  - { name: sub_244770, status: unknown, signature: raw, lua: ProcGen.spawn_wlat,
-      doc: "Native of the Lua function `ProcGen.spawn_wlat`; signature not read: more than 8 parameter registers." }
+  - name: Lua_ProcGen_spawn_floor
+    status: named
+    lua: ProcGen.spawn_floor
+    signature: "moby_handle (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, u8 arg7, u8 arg8, u8 arg9, s32 arg10)"
+    doc: "Native of the Lua function `ProcGen.spawn_floor`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x2973c4, registered as the Lua function 'ProcGen.spawn_floor'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
+  - name: Lua_ProcGen_spawn_blink
+    status: named
+    lua: ProcGen.spawn_blink
+    signature: "moby_handle (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11)"
+    doc: "Native of the Lua function `ProcGen.spawn_blink`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x297190, registered as the Lua function 'ProcGen.spawn_blink'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
+  - name: Lua_ProcGen_spawn_wall
+    status: named
+    lua: ProcGen.spawn_wall
+    signature: "moby_handle (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, u8 arg7, u8 arg8, u8 arg9, s32 arg10)"
+    doc: "Native of the Lua function `ProcGen.spawn_wall`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x296f88, registered as the Lua function 'ProcGen.spawn_wall'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
+  - name: Lua_ProcGen_spawn_wlat
+    status: named
+    lua: ProcGen.spawn_wlat
+    signature: "moby_handle (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, u8 arg7, u8 arg8, u8 arg9, s32 arg10)"
+    doc: "Native of the Lua function `ProcGen.spawn_wlat`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x296d80, registered as the Lua function 'ProcGen.spawn_wlat'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_ProcGen_spawn_flame
     status: named
     lua: ProcGen.spawn_flame
-    signature: "moby_handle (float arg1, float arg2, float arg3, bool arg4, s32 arg5, float arg6)"
+    signature: "moby_handle (float arg1, float arg2, float arg3, bool arg4, u32 arg5, float arg6)"
     doc: "Native of the Lua function `ProcGen.spawn_flame`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x296c20, registered as the Lua function 'ProcGen.spawn_flame'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x296c20, registered as the Lua function 'ProcGen.spawn_flame'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_ProcGen_spawn_simple_flame
     status: named
@@ -15621,8 +15901,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x296ab4, registered as the Lua function 'ProcGen.spawn_simple_flame'; signature read from the glue's argument registers.
 
-  - { name: sub_244F98, status: unknown, signature: raw, lua: ProcGen.spawn_moving,
-      doc: "Native of the Lua function `ProcGen.spawn_moving`; signature not read: more than 8 parameter registers." }
+  - name: Lua_ProcGen_spawn_moving
+    status: named
+    lua: ProcGen.spawn_moving
+    signature: "moby_handle (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, u8 arg11, u8 arg12, u8 arg13, s32 arg14)"
+    doc: "Native of the Lua function `ProcGen.spawn_moving`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x296814, registered as the Lua function 'ProcGen.spawn_moving'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_ProcGen_spawn_grindrail
     status: named
     lua: ProcGen.spawn_grindrail
@@ -15714,10 +15999,10 @@ functions:
   - name: Lua_ProcGen_getConfig
     status: named
     lua: ProcGen.getConfig
-    signature: "void (s32 arg1, char* arg2)"
+    signature: "void (u8 arg1, char* arg2)"
     doc: "Native of the Lua function `ProcGen.getConfig`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x295b60, registered as the Lua function 'ProcGen.getConfig'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x295b60, registered as the Lua function 'ProcGen.getConfig'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_pod_handle_get_first
     status: named
@@ -16058,18 +16343,18 @@ functions:
   - name: Lua_get_volume
     status: named
     lua: get_volume
-    signature: "volume_handle (area_handle arg1, s32 arg2)"
+    signature: "volume_handle (area_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `get_volume`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f884, registered as the Lua function 'get_volume'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f884, registered as the Lua function 'get_volume'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_get_area_size
     status: named
     lua: get_area_size
-    signature: "s32 (area_handle arg1)"
+    signature: "u32 (area_handle arg1)"
     doc: "Native of the Lua function `get_area_size`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f7e4, registered as the Lua function 'get_area_size'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f7e4, registered as the Lua function 'get_area_size'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_is_in_view
     status: named
@@ -16106,10 +16391,10 @@ functions:
   - name: Lua_create_new_area
     status: named
     lua: create_new_area
-    signature: "area_handle (s32 arg1, s32 arg2)"
+    signature: "area_handle (u32 arg1, u32 arg2)"
     doc: "Native of the Lua function `create_new_area`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f408, registered as the Lua function 'create_new_area'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51f408, registered as the Lua function 'create_new_area'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_delete_1
     status: named
@@ -16183,8 +16468,13 @@ functions:
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51ed4c, registered as the Lua function 'get_length'; signature read from the glue's argument registers.
 
-  - { name: sub_4FB458, status: unknown, signature: raw, lua: get_dist,
-      doc: "Native of the Lua function `get_dist`; signature not read: Lua argument 1: usertype of unknown name." }
+  - name: Lua_get_dist
+    status: named
+    lua: get_dist
+    signature: "float (lua_vector arg1, lua_vector arg2)"
+    doc: "Native of the Lua function `get_dist`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x51eba4, registered as the Lua function 'get_dist'; signature read from the glue's argument registers.
   - name: Lua_rand
     status: named
     lua: rand
@@ -16276,10 +16566,10 @@ functions:
   - name: Lua_get_moby
     status: named
     lua: get_moby
-    signature: "moby_handle (pod_handle arg1, s32 arg2)"
+    signature: "moby_handle (pod_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `get_moby`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51dfac, registered as the Lua function 'get_moby'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51dfac, registered as the Lua function 'get_moby'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_hide_1
     status: named
@@ -16324,18 +16614,18 @@ functions:
   - name: Lua_get_clue
     status: named
     lua: get_clue
-    signature: "clue_handle (scent_handle arg1, s32 arg2)"
+    signature: "clue_handle (scent_handle arg1, u32 arg2)"
     doc: "Native of the Lua function `get_clue`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51da58, registered as the Lua function 'get_clue'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51da58, registered as the Lua function 'get_clue'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_get_scent_size
     status: named
     lua: get_scent_size
-    signature: "s32 (scent_handle arg1)"
+    signature: "u32 (scent_handle arg1)"
     doc: "Native of the Lua function `get_scent_size`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51d8d4, registered as the Lua function 'get_scent_size'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51d8d4, registered as the Lua function 'get_scent_size'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 
   - name: Lua_is_drawn
     status: named
@@ -16460,10 +16750,10 @@ functions:
   - name: Lua_sound_group_fade_internal
     status: named
     lua: sound_group_fade_internal
-    signature: "void (s32 arg1, float arg2, float arg3)"
+    signature: "void (u32 arg1, float arg2, float arg3)"
     doc: "Native of the Lua function `sound_group_fade_internal`."
     evidence: >-
-      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51c094, registered as the Lua function 'sound_group_fade_internal'; signature read from the glue's argument registers.
+      Static analysis 2026-12-12 (tools/symbols/luabind.py): called by the tolua++ glue 0x51c094, registered as the Lua function 'sound_group_fade_internal'; signature read from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
   - name: Lua_glue_CharConfig_new
     status: named
     lua: CharConfig.new
@@ -26931,4 +27221,219 @@ functions:
     doc: "tolua++ glue of the Lua function `tolua.getpeer`: reads the arguments from the Lua stack of L, calls the native, pushes the results; returns how many."
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): passed as a lua_CFunction to tolua_function by 0x53efbc, registering the Lua function 'tolua.getpeer'.
+  - name: Lua_CharConfig_new
+    status: named
+    lua: CharConfig.new
+    signature: "void (CharConfig* self)"
+    doc: "Native of the Lua function `CharConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c408, registered as the Lua function 'CharConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_EnemyConfig_new
+    status: named
+    lua: EnemyConfig.new
+    signature: "void (EnemyConfig* self)"
+    doc: "Native of the Lua function `EnemyConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c390, registered as the Lua function 'EnemyConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceDestructibleConfig_new
+    status: named
+    lua: SpaceDestructibleConfig.new
+    signature: "void (SpaceDestructibleConfig* self)"
+    doc: "Native of the Lua function `SpaceDestructibleConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8ca98, registered as the Lua function 'SpaceDestructibleConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceMagneticMineConfig_new
+    status: named
+    lua: SpaceMagneticMineConfig.new
+    signature: "void (SpaceMagneticMineConfig* self)"
+    doc: "Native of the Lua function `SpaceMagneticMineConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8ca20, registered as the Lua function 'SpaceMagneticMineConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceShockwaveMineConfig_new
+    status: named
+    lua: SpaceShockwaveMineConfig.new
+    signature: "void (SpaceShockwaveMineConfig* self)"
+    doc: "Native of the Lua function `SpaceShockwaveMineConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c9a8, registered as the Lua function 'SpaceShockwaveMineConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceCometConfig_new
+    status: named
+    lua: SpaceCometConfig.new
+    signature: "void (SpaceCometConfig* self)"
+    doc: "Native of the Lua function `SpaceCometConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c930, registered as the Lua function 'SpaceCometConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_AphelionConfig_new
+    status: named
+    lua: AphelionConfig.new
+    signature: "void (AphelionConfig* self)"
+    doc: "Native of the Lua function `AphelionConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c8b8, registered as the Lua function 'AphelionConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceValkyrieBossCarinaConfig_new
+    status: named
+    lua: SpaceValkyrieBossCarinaConfig.new
+    signature: "void (SpaceValkyrieBossCarinaConfig* self)"
+    doc: "Native of the Lua function `SpaceValkyrieBossCarinaConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c840, registered as the Lua function 'SpaceValkyrieBossCarinaConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceValkyrieBossLibraConfig_new
+    status: named
+    lua: SpaceValkyrieBossLibraConfig.new
+    signature: "void (SpaceValkyrieBossLibraConfig* self)"
+    doc: "Native of the Lua function `SpaceValkyrieBossLibraConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c7c8, registered as the Lua function 'SpaceValkyrieBossLibraConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_AgorianCapitalShipConfig_new
+    status: named
+    lua: AgorianCapitalShipConfig.new
+    signature: "void (AgorianCapitalShipConfig* self)"
+    doc: "Native of the Lua function `AgorianCapitalShipConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c750, registered as the Lua function 'AgorianCapitalShipConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_NefariousCapitalShipConfig_new
+    status: named
+    lua: NefariousCapitalShipConfig.new
+    signature: "void (NefariousCapitalShipConfig* self)"
+    doc: "Native of the Lua function `NefariousCapitalShipConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c6d8, registered as the Lua function 'NefariousCapitalShipConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SpaceVorselonShipConfig_new
+    status: named
+    lua: SpaceVorselonShipConfig.new
+    signature: "void (SpaceVorselonShipConfig* self)"
+    doc: "Native of the Lua function `SpaceVorselonShipConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c660, registered as the Lua function 'SpaceVorselonShipConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_NefariousTutorialAttackConfig_new
+    status: named
+    lua: NefariousTutorialAttackConfig.new
+    signature: "void (NefariousTutorialAttackConfig* self)"
+    doc: "Native of the Lua function `NefariousTutorialAttackConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c5e8, registered as the Lua function 'NefariousTutorialAttackConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_RadarConfig_new_1
+    status: named
+    lua: RadarConfig.new
+    signature: "void (RadarConfig* self)"
+    doc: "Native of the Lua function `RadarConfig.new` (overload 1 of 2)."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c570, registered as the Lua function 'RadarConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_FixTimeGameConfig_new
+    status: named
+    lua: FixTimeGameConfig.new
+    signature: "void (FixTimeGameConfig* self)"
+    doc: "Native of the Lua function `FixTimeGameConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c4f8, registered as the Lua function 'FixTimeGameConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_SkillPointConfig_new
+    status: named
+    lua: SkillPointConfig.new
+    signature: "void (SkillPointConfig* self)"
+    doc: "Native of the Lua function `SkillPointConfig.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x8c480, registered as the Lua function 'SkillPointConfig.new'; signature read from the glue's argument registers.
+
+  - name: Lua_moby_handle_new
+    status: named
+    lua: moby_handle.new
+    signature: "void (moby_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `moby_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522298, registered as the Lua function 'moby_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_clue_handle_new
+    status: named
+    lua: clue_handle.new
+    signature: "void (clue_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `clue_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x5221c0, registered as the Lua function 'clue_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_volume_handle_new
+    status: named
+    lua: volume_handle.new
+    signature: "void (volume_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `volume_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522bb8, registered as the Lua function 'volume_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_area_handle_new
+    status: named
+    lua: area_handle.new
+    signature: "void (area_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `area_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522ae0, registered as the Lua function 'area_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_path_handle_new
+    status: named
+    lua: path_handle.new
+    signature: "void (path_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `path_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522a08, registered as the Lua function 'path_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_pod_handle_new
+    status: named
+    lua: pod_handle.new
+    signature: "void (pod_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `pod_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522930, registered as the Lua function 'pod_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_scent_handle_new
+    status: named
+    lua: scent_handle.new
+    signature: "void (scent_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `scent_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522858, registered as the Lua function 'scent_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_controller_handle_new
+    status: named
+    lua: controller_handle.new
+    signature: "void (controller_handle* self, s32 arg2, s32 arg3)"
+    doc: "Native of the Lua function `controller_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522780, registered as the Lua function 'controller_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_vo_handle_new
+    status: named
+    lua: vo_handle.new
+    signature: "void (vo_handle* self, s32 arg2)"
+    doc: "Native of the Lua function `vo_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x5226d8, registered as the Lua function 'vo_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_snd_handle_new
+    status: named
+    lua: snd_handle.new
+    signature: "void (snd_handle* self, s32 arg2)"
+    doc: "Native of the Lua function `snd_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522630, registered as the Lua function 'snd_handle.new'; signature read from the glue's argument registers.
+
+  - name: Lua_music_handle_new
+    status: named
+    lua: music_handle.new
+    signature: "void (music_handle* self, s32 arg2)"
+    doc: "Native of the Lua function `music_handle.new`."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): called by the tolua++ glue 0x522588, registered as the Lua function 'music_handle.new'; signature read from the glue's argument registers.
 

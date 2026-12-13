@@ -42,6 +42,7 @@ class Insn:
     target: int | None = None   # branch target
     link: bool = False
     update: bool = False        # load/store with update: rA = effective address
+    ext: str | None = None      # an integer conversion: zext8/16/32, sext8/16/32, toint64; or a signed load
 
 
 # Primary opcode 31, X/XO forms whose destination is rA (logical and shifts).
@@ -76,6 +77,13 @@ def decode(address: int, w: int) -> Insn:
     elif po in (20, 21, 23, 30):            # rlwimi rlwinm rlwnm rld*: rA = f(rS)
         i.op, i.d, i.a = "rot", ra, rd
         i.c = 1 if po == 20 or (po == 30 and ((w >> 2) & 7) == 3) else 0   # inserts keep rA
+        # A pure zero extension: clrldi rA,rS,64-n (rldicl sh=0) or clrlwi rA,rS,32-n (rlwinm sh=0, me=31).
+        if po == 30 and (w >> 2) & 7 == 0 and ((w >> 11) & 31) | (((w >> 1) & 1) << 5) == 0:
+            width = 64 - (((w >> 6) & 31) | (((w >> 5) & 1) << 5))
+            i.ext = f"zext{width}" if width in (8, 16, 32) else None
+        elif po == 21 and (w >> 11) & 31 == 0 and (w >> 1) & 31 == 31:
+            width = 32 - ((w >> 6) & 31)
+            i.ext = f"zext{width}" if width in (8, 16) else None
     elif po in (32, 33, 34, 35, 40, 41, 42, 43, 58):
         size = {32: 4, 33: 4, 34: 1, 35: 1, 40: 2, 41: 2, 42: 2, 43: 2}.get(po, 8)
         if po == 58:
@@ -84,6 +92,7 @@ def decode(address: int, w: int) -> Insn:
                 size = 4
         i.op, i.imm, i.c = "load", simm, size
         i.update = po in (33, 35, 41, 43) or (po == 58 and w & 3 == 1)
+        i.ext = "signed" if po in (42, 43) or (po == 58 and w & 3 == 2) else None    # lha lhau lwa
     elif po in (36, 37, 38, 39, 44, 45, 62):
         size = {36: 4, 37: 4, 38: 1, 39: 1, 44: 2, 45: 2}.get(po, 8)
         if po == 62:
@@ -116,6 +125,7 @@ def decode(address: int, w: int) -> Insn:
             i.op, i.d, i.a = "mr", ra, rd
         elif xo in _LOGICAL31 or (w >> 2) & 0x1FF == 413:     # sradi is XS-form
             i.op, i.d, i.a = "logical", ra, rd
+            i.ext = {954: "sext8", 922: "sext16", 986: "sext32"}.get(xo)
         elif xo & 0x1FF in _ARITH31:
             i.op = "arith"
         elif xo in _LOAD31:
@@ -139,6 +149,7 @@ def decode(address: int, w: int) -> Insn:
             i.op = "frsp"
         elif po == 63 and xo10 in (14, 15, 814, 815, 142, 143, 942, 943):
             i.op = "fctiw"
+            i.ext = "toint64" if xo10 in (814, 815) else None
         elif po == 63 and xo10 in (846, 974):
             i.op = "fcfid"
         elif po == 63 and xo10 in (0, 32):
@@ -204,6 +215,8 @@ class Tracker:
         self.on_const = on_const
         self.calls: list[Call] = []
         self.stores: list[tuple[int, object, int, object]] = []   # (address, base, off, value)
+        self.branches: list[tuple[int, int]] = []   # conditional branches: (address, target)
+        self.pc = start                             # the instruction being stepped (for on_const)
 
     def run(self) -> list[Call]:
         """Depth first from the entry: a conditional branch continues with the
@@ -227,6 +240,7 @@ class Tracker:
                     if i.c & 0x14 == 0x14:      # branch always
                         addr = i.target
                     else:
+                        self.branches.append((i.address, i.target))
                         todo.append((i.target, st.copy()))
                     continue
                 if i.op in ("bclr", "bcctr") and not i.link:
@@ -239,6 +253,7 @@ class Tracker:
                 if i.op == "bcctr" and i.link:
                     self.call(st, i.address, -1)
                     continue
+                self.pc = i.address
                 self.step(st, i)
         return self.calls
 
@@ -262,14 +277,15 @@ class Tracker:
             return ("stack", base[1] + off)
         return None
 
-    def load(self, st: State, base, off: int, size: int):
+    def load(self, st: State, base, off: int, size: int, signed: bool = False):
         a = self.address_of(base, off)
         if a is not None and a[0] == "stack":
             for (o, (v, n)) in st.stack.items():
                 if o == a[1] and n == size:
                     return v
                 if o <= a[1] and a[1] + size <= o + n and v is not None:
-                    return ("op", "part", v)        # a word of a wider slot
+                    # Part of a wider slot (lbz of a stfiwx word): its width and signedness.
+                    return ("op", f"part{8 * size}{'s' if signed else ''}", v)
             # Narrower slots that tile the range exactly (stfs, stfs, then ld).
             parts, cur = [], a[1]
             while cur < a[1] + size and cur in st.stack:
@@ -330,13 +346,13 @@ class Tracker:
         elif op == "mr":
             g[i.d] = g[i.a]
         elif op == "logical":
-            g[i.d] = ("op", "logic", g[i.a], g[i.b])
+            g[i.d] = ("op", i.ext, g[i.a]) if i.ext else ("op", "logic", g[i.a], g[i.b])
         elif op == "rot":
-            g[i.d] = ("op", "insert", g[i.d], g[i.a]) if i.c else ("op", "rot", g[i.a])
+            g[i.d] = ("op", "insert", g[i.d], g[i.a]) if i.c else ("op", i.ext or "rot", g[i.a])
         elif op in ("arith", "arithimm"):
             g[i.d] = ("op", "arith", g[i.a]) if op == "arithimm" else ("op", "arith", g[i.a], g[i.b])
         elif op == "load":
-            g[i.d] = self.load(st, g[i.a] if i.a else ("const", 0), i.imm, i.c)
+            g[i.d] = self.load(st, g[i.a] if i.a else ("const", 0), i.imm, i.c, i.ext == "signed")
         elif op == "loadx":
             g[i.d] = None
         elif op in ("storex", "storexf"):
@@ -364,7 +380,7 @@ class Tracker:
         elif op == "frsp":
             f[i.d] = f[i.b]
         elif op == "fctiw":
-            f[i.d] = ("op", "toint", f[i.b])
+            f[i.d] = ("op", i.ext or "toint", f[i.b])
         elif op == "fcfid":
             f[i.d] = ("op", "tofloat", f[i.b])
         elif op == "fpu":

@@ -178,6 +178,117 @@ structs:
     doc: "The Lua usertype volume_handle, by value: 4 bytes, contents not declared."
     evidence: >-
       Static analysis 2026-12-12 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value.
+  - name: AgorianCapitalShipConfig
+    status: named
+    size: 0x48
+    doc: "The Lua usertype AgorianCapitalShipConfig: 72 bytes, allocated by its Lua constructor `AgorianCapitalShipConfig.new` (Lua_AgorianCapitalShipConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: AphelionConfig
+    status: named
+    size: 0xc0
+    doc: "The Lua usertype AphelionConfig: 192 bytes, allocated by its Lua constructor `AphelionConfig.new` (Lua_AphelionConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: CharConfig
+    status: named
+    size: 0x24
+    doc: "The Lua usertype CharConfig: 36 bytes, allocated by its Lua constructor `CharConfig.new` (Lua_CharConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: EnemyConfig
+    status: named
+    size: 0x64
+    doc: "The Lua usertype EnemyConfig: 100 bytes, allocated by its Lua constructor `EnemyConfig.new` (Lua_EnemyConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: FixTimeGameConfig
+    status: named
+    size: 0x244
+    doc: "The Lua usertype FixTimeGameConfig: 580 bytes, allocated by its Lua constructor `FixTimeGameConfig.new` (Lua_FixTimeGameConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: NefariousCapitalShipConfig
+    status: named
+    size: 0x50
+    doc: "The Lua usertype NefariousCapitalShipConfig: 80 bytes, allocated by its Lua constructor `NefariousCapitalShipConfig.new` (Lua_NefariousCapitalShipConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: NefariousTutorialAttackConfig
+    status: named
+    size: 0x14
+    doc: "The Lua usertype NefariousTutorialAttackConfig: 20 bytes, allocated by its Lua constructor `NefariousTutorialAttackConfig.new` (Lua_NefariousTutorialAttackConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: RadarConfig
+    status: named
+    size: 0x18
+    doc: "The Lua usertype RadarConfig: 24 bytes, allocated by its Lua constructor `RadarConfig.new` (Lua_RadarConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SkillPointConfig
+    status: named
+    size: 0x18
+    doc: "The Lua usertype SkillPointConfig: 24 bytes, allocated by its Lua constructor `SkillPointConfig.new` (Lua_SkillPointConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceCometConfig
+    status: named
+    size: 0x14
+    doc: "The Lua usertype SpaceCometConfig: 20 bytes, allocated by its Lua constructor `SpaceCometConfig.new` (Lua_SpaceCometConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceDestructibleConfig
+    status: named
+    size: 0x50
+    doc: "The Lua usertype SpaceDestructibleConfig: 80 bytes, allocated by its Lua constructor `SpaceDestructibleConfig.new` (Lua_SpaceDestructibleConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceMagneticMineConfig
+    status: named
+    size: 0x64
+    doc: "The Lua usertype SpaceMagneticMineConfig: 100 bytes, allocated by its Lua constructor `SpaceMagneticMineConfig.new` (Lua_SpaceMagneticMineConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceShockwaveMineConfig
+    status: named
+    size: 0x68
+    doc: "The Lua usertype SpaceShockwaveMineConfig: 104 bytes, allocated by its Lua constructor `SpaceShockwaveMineConfig.new` (Lua_SpaceShockwaveMineConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceValkyrieBossCarinaConfig
+    status: named
+    size: 0x64
+    doc: "The Lua usertype SpaceValkyrieBossCarinaConfig: 100 bytes, allocated by its Lua constructor `SpaceValkyrieBossCarinaConfig.new` (Lua_SpaceValkyrieBossCarinaConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceValkyrieBossLibraConfig
+    status: named
+    size: 0x6c
+    doc: "The Lua usertype SpaceValkyrieBossLibraConfig: 108 bytes, allocated by its Lua constructor `SpaceValkyrieBossLibraConfig.new` (Lua_SpaceValkyrieBossLibraConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
+
+  - name: SpaceVorselonShipConfig
+    status: named
+    size: 0x34
+    doc: "The Lua usertype SpaceVorselonShipConfig: 52 bytes, allocated by its Lua constructor `SpaceVorselonShipConfig.new` (Lua_SpaceVorselonShipConfig_new); contents not declared."
+    evidence: >-
+      Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++ usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the glues copy or pass by value, or allocate in its `new` constructor.
 
 
 # Skeletons of the classes of the class table that the .fields miss

@@ -37,7 +37,7 @@ LUNA_NAMED inline void AddScaleformStatHash(Luna::Ptr32<char> arg1, std::int32_t
 
 /// Native of the Lua function `GetScaleformStatId`.
 /// Calls Functions::Lua_GetScaleformStatId.
-LUNA_NAMED inline std::int32_t GetScaleformStatId(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint32_t GetScaleformStatId(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_GetScaleformStatId>(arg1);
 }
 
@@ -49,19 +49,19 @@ LUNA_NAMED inline void execute(Luna::Ptr32<char> arg1) {
 
 /// Native of the Lua function `store_table`.
 /// Calls Functions::Lua_store_table.
-LUNA_NAMED inline std::int32_t store_table(Luna::Ptr32<char> arg1, std::int32_t arg2, float arg3) {
+LUNA_NAMED inline std::uint32_t store_table(Luna::Ptr32<char> arg1, std::uint8_t arg2, std::uint32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_store_table>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `testupg`.
 /// Calls Functions::Lua_testupg.
-LUNA_NAMED inline void testupg(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void testupg(std::int32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_testupg>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_core_rand`.
 /// Calls Functions::Lua_get_core_rand.
-LUNA_NAMED inline std::int32_t get_core_rand() {
+LUNA_NAMED inline std::uint32_t get_core_rand() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_core_rand>();
 }
 
@@ -85,49 +85,49 @@ LUNA_NAMED inline void patch_set_screen_name(Luna::Ptr32<char> arg1) {
 
 /// Native of the Lua function `patch_get_index`.
 /// Calls Functions::Lua_patch_get_index.
-LUNA_NAMED inline std::int32_t patch_get_index(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_index(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_index>(arg1);
 }
 
 /// Native of the Lua function `patch_get_key_hash`.
 /// Calls Functions::Lua_patch_get_key_hash.
-LUNA_NAMED inline std::int32_t patch_get_key_hash(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_key_hash(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_key_hash>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u8` (overload 1 of 2).
 /// Calls Functions::Lua_patch_get_u8_1.
-LUNA_NAMED inline std::int32_t patch_get_u8(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint8_t patch_get_u8(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u8_1>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u8` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_u8_2.
-LUNA_NAMED inline std::int32_t patch_get_u8(float arg1) {
+LUNA_NAMED inline std::uint8_t patch_get_u8(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u8_2>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u16` (overload 1 of 2).
 /// Calls Functions::Lua_patch_get_u16_1.
-LUNA_NAMED inline std::int32_t patch_get_u16(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint16_t patch_get_u16(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u16_1>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u16` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_u16_2.
-LUNA_NAMED inline std::int32_t patch_get_u16(float arg1) {
+LUNA_NAMED inline std::uint16_t patch_get_u16(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u16_2>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u32` (overload 1 of 2).
 /// Calls Functions::Lua_patch_get_u32_1.
-LUNA_NAMED inline std::int32_t patch_get_u32(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_u32(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u32_1>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u32` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_u32_2.
-LUNA_NAMED inline std::int32_t patch_get_u32(float arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_u32(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u32_2>(arg1);
 }
 
@@ -139,19 +139,19 @@ LUNA_NAMED inline float patch_get_f32(Luna::Ptr32<char> arg1) {
 
 /// Native of the Lua function `patch_get_f32` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_f32_2.
-LUNA_NAMED inline float patch_get_f32(std::int32_t arg1) {
+LUNA_NAMED inline float patch_get_f32(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_f32_2>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u64` (overload 1 of 2).
 /// Calls Functions::Lua_patch_get_u64_1.
-LUNA_NAMED inline std::int32_t patch_get_u64(Luna::Ptr32<char> arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_u64(Luna::Ptr32<char> arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u64_1>(arg1);
 }
 
 /// Native of the Lua function `patch_get_u64` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_u64_2.
-LUNA_NAMED inline std::int32_t patch_get_u64(float arg1) {
+LUNA_NAMED inline std::uint32_t patch_get_u64(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_u64_2>(arg1);
 }
 
@@ -163,43 +163,43 @@ LUNA_NAMED inline float patch_get_f64(Luna::Ptr32<char> arg1) {
 
 /// Native of the Lua function `patch_get_f64` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_f64_2.
-LUNA_NAMED inline float patch_get_f64(std::int32_t arg1) {
+LUNA_NAMED inline float patch_get_f64(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_f64_2>(arg1);
 }
 
 /// Native of the Lua function `patch_set_u8` (overload 1 of 2).
 /// Calls Functions::Lua_patch_set_u8_1.
-LUNA_NAMED inline void patch_set_u8(Luna::Ptr32<char> arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u8(Luna::Ptr32<char> arg1, std::uint8_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u8_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u8` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_u8_2.
-LUNA_NAMED inline void patch_set_u8(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u8(std::uint32_t arg1, std::uint8_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u8_2>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u16` (overload 1 of 2).
 /// Calls Functions::Lua_patch_set_u16_1.
-LUNA_NAMED inline void patch_set_u16(Luna::Ptr32<char> arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u16(Luna::Ptr32<char> arg1, std::uint16_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u16_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u16` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_u16_2.
-LUNA_NAMED inline void patch_set_u16(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u16(std::uint32_t arg1, std::uint16_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u16_2>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u32` (overload 1 of 2).
 /// Calls Functions::Lua_patch_set_u32_1.
-LUNA_NAMED inline void patch_set_u32(Luna::Ptr32<char> arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u32(Luna::Ptr32<char> arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u32_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u32` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_u32_2.
-LUNA_NAMED inline void patch_set_u32(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u32(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u32_2>(arg1, arg2);
 }
 
@@ -211,19 +211,19 @@ LUNA_NAMED inline void patch_set_f32(Luna::Ptr32<char> arg1, float arg2) {
 
 /// Native of the Lua function `patch_set_f32` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_f32_2.
-LUNA_NAMED inline void patch_set_f32(std::int32_t arg1, float arg2) {
+LUNA_NAMED inline void patch_set_f32(std::uint32_t arg1, float arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_f32_2>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u64` (overload 1 of 2).
 /// Calls Functions::Lua_patch_set_u64_1.
-LUNA_NAMED inline void patch_set_u64(Luna::Ptr32<char> arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u64(Luna::Ptr32<char> arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u64_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `patch_set_u64` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_u64_2.
-LUNA_NAMED inline void patch_set_u64(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void patch_set_u64(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_u64_2>(arg1, arg2);
 }
 
@@ -235,7 +235,7 @@ LUNA_NAMED inline void patch_set_f64(Luna::Ptr32<char> arg1, float arg2) {
 
 /// Native of the Lua function `patch_set_f64` (overload 2 of 2).
 /// Calls Functions::Lua_patch_set_f64_2.
-LUNA_NAMED inline void patch_set_f64(std::int32_t arg1, float arg2) {
+LUNA_NAMED inline void patch_set_f64(std::uint32_t arg1, float arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_f64_2>(arg1, arg2);
 }
 
@@ -251,15 +251,39 @@ LUNA_NAMED inline void patch_set_f32v4(Luna::Ptr32<char> arg1, float arg2, float
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_f32v4>(arg1, arg2, arg3, arg4, arg5);
 }
 
+/// Native of the Lua function `patch_set_f32v12`.
+/// Calls Functions::Lua_patch_set_f32v12.
+LUNA_NAMED inline void patch_set_f32v12(Luna::Ptr32<char> arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_f32v12>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13);
+}
+
+/// Native of the Lua function `patch_set_f32v16`.
+/// Calls Functions::Lua_patch_set_f32v16.
+LUNA_NAMED inline void patch_set_f32v16(Luna::Ptr32<char> arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16, float arg17) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_f32v16>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17);
+}
+
 /// Native of the Lua function `patch_get_lua_vector` (overload 2 of 2).
 /// Calls Functions::Lua_patch_get_lua_vector_2.
-LUNA_NAMED inline void patch_get_lua_vector(std::int32_t arg1, Luna::Ptr32<::Luna::Games::ACIT::lua_vector> arg2) {
+LUNA_NAMED inline void patch_get_lua_vector(std::uint32_t arg1, Luna::Ptr32<::Luna::Games::ACIT::lua_vector> arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_get_lua_vector_2>(arg1, arg2);
+}
+
+/// Native of the Lua function `patch_set_lua_vector` (overload 1 of 2).
+/// Calls Functions::Lua_patch_set_lua_vector_1.
+LUNA_NAMED inline void patch_set_lua_vector(Luna::Ptr32<char> arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_lua_vector_1>(arg1, arg2);
+}
+
+/// Native of the Lua function `patch_set_lua_vector` (overload 2 of 2).
+/// Calls Functions::Lua_patch_set_lua_vector_2.
+LUNA_NAMED inline void patch_set_lua_vector(std::uint32_t arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_patch_set_lua_vector_2>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_level`.
 /// Calls Functions::Lua_get_level.
-LUNA_NAMED inline std::int32_t get_level() {
+LUNA_NAMED inline std::uint32_t get_level() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_level>();
 }
 
@@ -289,7 +313,7 @@ LUNA_NAMED inline bool is_in_replay() {
 
 /// Native of the Lua function `get_difficulty`.
 /// Calls Functions::Lua_get_difficulty.
-LUNA_NAMED inline std::int32_t get_difficulty() {
+LUNA_NAMED inline std::uint32_t get_difficulty() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_difficulty>();
 }
 
@@ -343,31 +367,31 @@ LUNA_NAMED inline bool is_new_load() {
 
 /// Native of the Lua function `add_mission`.
 /// Calls Functions::Lua_add_mission.
-LUNA_NAMED inline void add_mission(std::int32_t arg1, std::int32_t arg2, std::int32_t arg3, bool arg4, bool arg5, bool arg6) {
+LUNA_NAMED inline void add_mission(std::uint32_t arg1, std::uint32_t arg2, std::uint32_t arg3, bool arg4, bool arg5, bool arg6) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_add_mission>(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
 /// Native of the Lua function `complete_mission`.
 /// Calls Functions::Lua_complete_mission.
-LUNA_NAMED inline void complete_mission(std::int32_t arg1, std::int32_t arg2, float arg3) {
+LUNA_NAMED inline void complete_mission(std::uint32_t arg1, std::uint32_t arg2, float arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_complete_mission>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `uncomplete_mission`.
 /// Calls Functions::Lua_uncomplete_mission.
-LUNA_NAMED inline void uncomplete_mission(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void uncomplete_mission(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_uncomplete_mission>(arg1, arg2);
 }
 
 /// Native of the Lua function `has_mission`.
 /// Calls Functions::Lua_has_mission.
-LUNA_NAMED inline bool has_mission(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline bool has_mission(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_has_mission>(arg1, arg2);
 }
 
 /// Native of the Lua function `did_mission`.
 /// Calls Functions::Lua_did_mission.
-LUNA_NAMED inline bool did_mission(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline bool did_mission(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_did_mission>(arg1, arg2);
 }
 
@@ -385,7 +409,7 @@ LUNA_NAMED inline void mission_hud_flush_queue() {
 
 /// Native of the Lua function `set_story_tag`.
 /// Calls Functions::Lua_set_story_tag.
-LUNA_NAMED inline void set_story_tag(std::int32_t arg1) {
+LUNA_NAMED inline void set_story_tag(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_story_tag>(arg1);
 }
 
@@ -521,7 +545,7 @@ LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_death(::Luna::Games::ACIT
 
 /// Native of the Lua function `on_num_alive`.
 /// Calls Functions::Lua_on_num_alive.
-LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_num_alive(::Luna::Games::ACIT::pod_handle arg1, std::int32_t arg2, Luna::Ptr32<std::int32_t> arg3) {
+LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_num_alive(::Luna::Games::ACIT::pod_handle arg1, std::uint32_t arg2, Luna::Ptr32<std::int32_t> arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_on_num_alive>(arg1, arg2, arg3);
 }
 
@@ -571,6 +595,18 @@ LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_activate(::Luna::Games::A
 /// Calls Functions::Lua_on_deactivate.
 LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_deactivate(::Luna::Games::ACIT::moby_handle arg1, Luna::Ptr32<std::int32_t> arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_on_deactivate>(arg1, arg2);
+}
+
+/// Native of the Lua function `on_interact`.
+/// Calls Functions::Lua_on_interact.
+LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_interact(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, Luna::Ptr32<std::int32_t> arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_on_interact>(arg1, arg2, arg3);
+}
+
+/// Native of the Lua function `on_disengage`.
+/// Calls Functions::Lua_on_disengage.
+LUNA_NAMED inline ::Luna::Games::ACIT::event_handle on_disengage(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, Luna::Ptr32<std::int32_t> arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_on_disengage>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `on_next_cine_end`.
@@ -629,7 +665,7 @@ LUNA_NAMED inline bool queue_cinematic(Luna::Ptr32<char> arg1, Luna::Ptr32<std::
 
 /// Native of the Lua function `queue_cinematic_capture`.
 /// Calls Functions::Lua_queue_cinematic_capture.
-LUNA_NAMED inline bool queue_cinematic_capture(Luna::Ptr32<char> arg1, std::int32_t arg2, bool arg3, Luna::Ptr32<std::int32_t> arg4) {
+LUNA_NAMED inline bool queue_cinematic_capture(Luna::Ptr32<char> arg1, std::uint32_t arg2, bool arg3, Luna::Ptr32<std::int32_t> arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_cinematic_capture>(arg1, arg2, arg3, arg4);
 }
 
@@ -677,19 +713,19 @@ LUNA_NAMED inline void reset_scene_played(Luna::Ptr32<char> arg1) {
 
 /// Native of the Lua function `play_texture_movie`.
 /// Calls Functions::Lua_play_texture_movie.
-LUNA_NAMED inline void play_texture_movie(Luna::Ptr32<char> arg1, std::int32_t arg2) {
+LUNA_NAMED inline void play_texture_movie(Luna::Ptr32<char> arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_play_texture_movie>(arg1, arg2);
 }
 
 /// Native of the Lua function `stop_texture_movie`.
 /// Calls Functions::Lua_stop_texture_movie.
-LUNA_NAMED inline void stop_texture_movie(std::int32_t arg1) {
+LUNA_NAMED inline void stop_texture_movie(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_stop_texture_movie>(arg1);
 }
 
 /// Native of the Lua function `set_monitor_shader`.
 /// Calls Functions::Lua_set_monitor_shader.
-LUNA_NAMED inline void set_monitor_shader(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void set_monitor_shader(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_monitor_shader>(arg1, arg2);
 }
 
@@ -755,14 +791,26 @@ LUNA_NAMED inline void show_arena_menu() {
 
 /// Native of the Lua function `cannon_set_rate` (overload 1 of 2).
 /// Calls Functions::Lua_cannon_set_rate_1.
-LUNA_NAMED inline void cannon_set_rate(std::int32_t arg1) {
+LUNA_NAMED inline void cannon_set_rate(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_cannon_set_rate_1>(arg1);
 }
 
 /// Native of the Lua function `cannon_set_rate` (overload 2 of 2).
 /// Calls Functions::Lua_cannon_set_rate_2.
-LUNA_NAMED inline void cannon_set_rate(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void cannon_set_rate(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_cannon_set_rate_2>(arg1, arg2);
+}
+
+/// Native of the Lua function `queue_cannon_spawn` (overload 1 of 4).
+/// Calls Functions::Lua_queue_cannon_spawn_1.
+LUNA_NAMED inline bool queue_cannon_spawn(::Luna::Games::ACIT::volume_handle arg1, std::uint32_t arg2, ::Luna::Games::ACIT::pod_handle arg3, ::Luna::Games::ACIT::area_handle arg4, ::Luna::Games::ACIT::pod_handle arg5, std::uint32_t arg6, float arg7, float arg8) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_cannon_spawn_1>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+}
+
+/// Native of the Lua function `queue_cannon_spawn` (overload 2 of 4).
+/// Calls Functions::Lua_queue_cannon_spawn_2.
+LUNA_NAMED inline bool queue_cannon_spawn(::Luna::Games::ACIT::volume_handle arg1, ::Luna::Games::ACIT::controller_handle arg2, std::uint32_t arg3, ::Luna::Games::ACIT::pod_handle arg4, ::Luna::Games::ACIT::area_handle arg5, ::Luna::Games::ACIT::pod_handle arg6, std::uint32_t arg7, float arg8, float arg9) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_cannon_spawn_2>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
 }
 
 /// Native of the Lua function `spawn_sawchucker`.
@@ -791,7 +839,7 @@ LUNA_NAMED inline void arena_bring_aphelion(::Luna::Games::ACIT::moby_handle arg
 
 /// Native of the Lua function `arena_create_spawnpod`.
 /// Calls Functions::Lua_arena_create_spawnpod.
-LUNA_NAMED inline ::Luna::Games::ACIT::pod_handle arena_create_spawnpod(std::int32_t arg1) {
+LUNA_NAMED inline ::Luna::Games::ACIT::pod_handle arena_create_spawnpod(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_arena_create_spawnpod>(arg1);
 }
 
@@ -845,7 +893,7 @@ LUNA_NAMED inline void arena_reset_sniper_ball_count() {
 
 /// Native of the Lua function `arena_get_agorian_sniper_ball_count`.
 /// Calls Functions::Lua_arena_get_agorian_sniper_ball_count.
-LUNA_NAMED inline std::int32_t arena_get_agorian_sniper_ball_count() {
+LUNA_NAMED inline std::uint32_t arena_get_agorian_sniper_ball_count() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_arena_get_agorian_sniper_ball_count>();
 }
 
@@ -899,19 +947,19 @@ LUNA_NAMED inline void set_challenge_failure() {
 
 /// Native of the Lua function `get_challenge_successes`.
 /// Calls Functions::Lua_get_challenge_successes.
-LUNA_NAMED inline std::int32_t get_challenge_successes(float arg1) {
+LUNA_NAMED inline std::int32_t get_challenge_successes(std::int32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_challenge_successes>(arg1);
 }
 
 /// Native of the Lua function `arena_spawn`.
 /// Calls Functions::Lua_arena_spawn.
-LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle arena_spawn(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle arena_spawn(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_arena_spawn>(arg1, arg2);
 }
 
 /// Native of the Lua function `arena_count`.
 /// Calls Functions::Lua_arena_count.
-LUNA_NAMED inline std::int32_t arena_count(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t arena_count(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_arena_count>(arg1);
 }
 
@@ -923,7 +971,7 @@ LUNA_NAMED inline void arena_delete(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `arena_set_advanced`.
 /// Calls Functions::Lua_arena_set_advanced.
-LUNA_NAMED inline void arena_set_advanced(std::int32_t arg1) {
+LUNA_NAMED inline void arena_set_advanced(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_arena_set_advanced>(arg1);
 }
 
@@ -1025,7 +1073,7 @@ LUNA_NAMED inline float get_tumbler_skillpoint_time() {
 
 /// Native of the Lua function `get_skillpoint_bool`.
 /// Calls Functions::Lua_get_skillpoint_bool.
-LUNA_NAMED inline std::int32_t get_skillpoint_bool() {
+LUNA_NAMED inline std::uint8_t get_skillpoint_bool() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_skillpoint_bool>();
 }
 
@@ -1041,9 +1089,15 @@ LUNA_NAMED inline void unlock_all_skillpoints() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_unlock_all_skillpoints>();
 }
 
+/// Native of the Lua function `help`.
+/// Calls Functions::Lua_help.
+LUNA_NAMED inline bool help(std::uint32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8, bool arg9) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_help>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+}
+
 /// Native of the Lua function `helptext`.
 /// Calls Functions::Lua_helptext.
-LUNA_NAMED inline bool helptext(std::int32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8) {
+LUNA_NAMED inline bool helptext(std::uint32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_helptext>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
 }
 
@@ -1061,13 +1115,13 @@ LUNA_NAMED inline void debug_message(Luna::Ptr32<char> arg1, float arg2, bool ar
 
 /// Native of the Lua function `popup_message`.
 /// Calls Functions::Lua_popup_message.
-LUNA_NAMED inline void popup_message(std::int32_t arg1, float arg2, bool arg3) {
+LUNA_NAMED inline void popup_message(std::uint32_t arg1, float arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_popup_message>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `show_location`.
 /// Calls Functions::Lua_show_location.
-LUNA_NAMED inline void show_location(std::int32_t arg1, float arg2) {
+LUNA_NAMED inline void show_location(std::uint32_t arg1, float arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_show_location>(arg1, arg2);
 }
 
@@ -1307,25 +1361,25 @@ LUNA_NAMED inline void maingeom_off(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `bangle_on` (overload 1 of 2).
 /// Calls Functions::Lua_bangle_on_1.
-LUNA_NAMED inline void bangle_on(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, bool arg3) {
+LUNA_NAMED inline void bangle_on(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_bangle_on_1>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `bangle_on` (overload 2 of 2).
 /// Calls Functions::Lua_bangle_on_2.
-LUNA_NAMED inline void bangle_on(::Luna::Games::ACIT::pod_handle arg1, std::int32_t arg2, bool arg3) {
+LUNA_NAMED inline void bangle_on(::Luna::Games::ACIT::pod_handle arg1, std::uint32_t arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_bangle_on_2>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `bangle_off` (overload 1 of 2).
 /// Calls Functions::Lua_bangle_off_1.
-LUNA_NAMED inline void bangle_off(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, bool arg3) {
+LUNA_NAMED inline void bangle_off(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_bangle_off_1>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `bangle_off` (overload 2 of 2).
 /// Calls Functions::Lua_bangle_off_2.
-LUNA_NAMED inline void bangle_off(::Luna::Games::ACIT::pod_handle arg1, std::int32_t arg2, bool arg3) {
+LUNA_NAMED inline void bangle_off(::Luna::Games::ACIT::pod_handle arg1, std::uint32_t arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_bangle_off_2>(arg1, arg2, arg3);
 }
 
@@ -1383,6 +1437,12 @@ LUNA_NAMED inline void damage(::Luna::Games::ACIT::pod_handle arg1, float arg2) 
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_damage_2>(arg1, arg2);
 }
 
+/// Native of the Lua function `damage_sphere`.
+/// Calls Functions::Lua_damage_sphere.
+LUNA_NAMED inline void damage_sphere(::Luna::Games::ACIT::lua_vector arg1, float arg2, float arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_damage_sphere>(arg1, arg2, arg3);
+}
+
 /// Native of the Lua function `was_damaged` (overload 2 of 4).
 /// Calls Functions::Lua_was_damaged_2.
 LUNA_NAMED inline bool was_damaged(::Luna::Games::ACIT::moby_handle arg1, float arg2, ::Luna::Games::ACIT::moby_handle arg3) {
@@ -1437,6 +1497,18 @@ LUNA_NAMED inline void moby_simple_rotate(::Luna::Games::ACIT::moby_handle arg1,
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_moby_simple_rotate>(arg1, arg2, arg3, arg4);
 }
 
+/// Native of the Lua function `simplemotion_set_dest`.
+/// Calls Functions::Lua_simplemotion_set_dest.
+LUNA_NAMED inline void simplemotion_set_dest(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_simplemotion_set_dest>(arg1, arg2);
+}
+
+/// Native of the Lua function `simplemotion_set_offset`.
+/// Calls Functions::Lua_simplemotion_set_offset.
+LUNA_NAMED inline void simplemotion_set_offset(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_simplemotion_set_offset>(arg1, arg2);
+}
+
 /// Native of the Lua function `simplemotion_set_speed`.
 /// Calls Functions::Lua_simplemotion_set_speed.
 LUNA_NAMED inline void simplemotion_set_speed(::Luna::Games::ACIT::moby_handle arg1, float arg2) {
@@ -1459,6 +1531,12 @@ LUNA_NAMED inline void set_anim_modifier(::Luna::Games::ACIT::moby_handle arg1, 
 /// Calls Functions::Lua_play_anim_by_index.
 LUNA_NAMED inline void play_anim_by_index(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, float arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_play_anim_by_index>(arg1, arg2, arg3);
+}
+
+/// Native of the Lua function `camera_shake` (overload 1 of 3).
+/// Calls Functions::Lua_camera_shake_1.
+LUNA_NAMED inline void camera_shake(::Luna::Games::ACIT::lua_vector arg1, float arg2, float arg3, float arg4, float arg5, float arg6, bool arg7) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_camera_shake_1>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 /// Native of the Lua function `camera_shake` (overload 2 of 3).
@@ -1539,6 +1617,12 @@ LUNA_NAMED inline void lightning(::Luna::Games::ACIT::controller_handle arg1, ::
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_lightning>(arg1, arg2);
 }
 
+/// Native of the Lua function `register_fx_slave`.
+/// Calls Functions::Lua_register_fx_slave.
+LUNA_NAMED inline void register_fx_slave(::Luna::Games::ACIT::controller_handle arg1, ::Luna::Games::ACIT::controller_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_register_fx_slave>(arg1, arg2);
+}
+
 /// Native of the Lua function `post_effect_enable`.
 /// Calls Functions::Lua_post_effect_enable.
 LUNA_NAMED inline void post_effect_enable(std::int32_t arg1, bool arg2) {
@@ -1553,7 +1637,7 @@ LUNA_NAMED inline bool is_post_effect_enabled(std::int32_t arg1) {
 
 /// Native of the Lua function `set_custom_pistol_color`.
 /// Calls Functions::Lua_set_custom_pistol_color.
-LUNA_NAMED inline void set_custom_pistol_color(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline void set_custom_pistol_color(std::int32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_custom_pistol_color>(arg1, arg2);
 }
 
@@ -1817,7 +1901,7 @@ LUNA_NAMED inline void tripad_set_complete(::Luna::Games::ACIT::moby_handle arg1
 
 /// Native of the Lua function `multipad_set`.
 /// Calls Functions::Lua_multipad_set.
-LUNA_NAMED inline void multipad_set(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void multipad_set(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_multipad_set>(arg1, arg2);
 }
 
@@ -2075,37 +2159,37 @@ LUNA_NAMED inline void radar_disable() {
 
 /// Native of the Lua function `radar_add_element` (overload 1 of 12).
 /// Calls Functions::Lua_radar_add_element_1.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_1>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `radar_add_element` (overload 2 of 12).
 /// Calls Functions::Lua_radar_add_element_2.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::pod_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::pod_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_2>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `radar_add_element` (overload 3 of 12).
 /// Calls Functions::Lua_radar_add_element_3.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::clue_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::clue_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_3>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `radar_add_element` (overload 4 of 12).
 /// Calls Functions::Lua_radar_add_element_4.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::scent_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::scent_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_4>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `radar_add_element` (overload 5 of 12).
 /// Calls Functions::Lua_radar_add_element_5.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::volume_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::volume_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_5>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `radar_add_element` (overload 6 of 12).
 /// Calls Functions::Lua_radar_add_element_6.
-LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::area_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void radar_add_element(::Luna::Games::ACIT::area_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_radar_add_element_6>(arg1, arg2, arg3, arg4);
 }
 
@@ -2355,6 +2439,12 @@ LUNA_NAMED inline void hero_give_all_ammo(::Luna::Games::ACIT::moby_handle arg1)
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_give_all_ammo>(arg1);
 }
 
+/// Native of the Lua function `hero_give_gold_bolt`.
+/// Calls Functions::Lua_hero_give_gold_bolt.
+LUNA_NAMED inline void hero_give_gold_bolt(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_give_gold_bolt>(arg1, arg2);
+}
+
 /// Native of the Lua function `hero_set_xp`.
 /// Calls Functions::Lua_hero_set_xp.
 LUNA_NAMED inline void hero_set_xp(::Luna::Games::ACIT::moby_handle arg1, float arg2) {
@@ -2465,7 +2555,7 @@ LUNA_NAMED inline void hero_add_object(::Luna::Games::ACIT::moby_handle arg1, st
 
 /// Native of the Lua function `hero_get_num_objects`.
 /// Calls Functions::Lua_hero_get_num_objects.
-LUNA_NAMED inline std::int32_t hero_get_num_objects(::Luna::Games::ACIT::moby_handle arg1, float arg2) {
+LUNA_NAMED inline std::int32_t hero_get_num_objects(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_get_num_objects>(arg1, arg2);
 }
 
@@ -2519,7 +2609,7 @@ LUNA_NAMED inline void hero_set_soaker_liquid(::Luna::Games::ACIT::moby_handle a
 
 /// Native of the Lua function `hero_get_soaker_liquid`.
 /// Calls Functions::Lua_hero_get_soaker_liquid.
-LUNA_NAMED inline std::int32_t hero_get_soaker_liquid(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t hero_get_soaker_liquid(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_get_soaker_liquid>(arg1);
 }
 
@@ -2583,6 +2673,12 @@ LUNA_NAMED inline void hero_look_at_targets(::Luna::Games::ACIT::moby_handle arg
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_look_at_targets>(arg1);
 }
 
+/// Native of the Lua function `hero_look_at_moby`.
+/// Calls Functions::Lua_hero_look_at_moby.
+LUNA_NAMED inline void hero_look_at_moby(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_look_at_moby>(arg1, arg2);
+}
+
 /// Native of the Lua function `hero_look_at_weapon_target`.
 /// Calls Functions::Lua_hero_look_at_weapon_target.
 LUNA_NAMED inline void hero_look_at_weapon_target(::Luna::Games::ACIT::moby_handle arg1) {
@@ -2615,13 +2711,13 @@ LUNA_NAMED inline std::int32_t global_num_zoni_collected() {
 
 /// Native of the Lua function `set_global_zoni_collected`.
 /// Calls Functions::Lua_set_global_zoni_collected.
-LUNA_NAMED inline void set_global_zoni_collected(std::int32_t arg1) {
+LUNA_NAMED inline void set_global_zoni_collected(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_global_zoni_collected>(arg1);
 }
 
 /// Native of the Lua function `add_global_zoni_collected`.
 /// Calls Functions::Lua_add_global_zoni_collected.
-LUNA_NAMED inline void add_global_zoni_collected(std::int32_t arg1) {
+LUNA_NAMED inline void add_global_zoni_collected(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_add_global_zoni_collected>(arg1);
 }
 
@@ -2649,6 +2745,12 @@ LUNA_NAMED inline std::int32_t num_collected_ryno() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_num_collected_ryno>();
 }
 
+/// Native of the Lua function `is_cranking`.
+/// Calls Functions::Lua_is_cranking.
+LUNA_NAMED inline bool is_cranking(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, bool arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_cranking>(arg1, arg2, arg3);
+}
+
 /// Native of the Lua function `is_on_grav_surface`.
 /// Calls Functions::Lua_is_on_grav_surface.
 LUNA_NAMED inline bool is_on_grav_surface(::Luna::Games::ACIT::moby_handle arg1) {
@@ -2659,6 +2761,12 @@ LUNA_NAMED inline bool is_on_grav_surface(::Luna::Games::ACIT::moby_handle arg1)
 /// Calls Functions::Lua_is_on_gel_cube.
 LUNA_NAMED inline bool is_on_gel_cube(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_on_gel_cube>(arg1);
+}
+
+/// Native of the Lua function `is_using_jump_pad`.
+/// Calls Functions::Lua_is_using_jump_pad.
+LUNA_NAMED inline bool is_using_jump_pad(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_using_jump_pad>(arg1, arg2);
 }
 
 /// Native of the Lua function `is_grinding`.
@@ -2749,6 +2857,12 @@ LUNA_NAMED inline void set_hoverboot_cam_offset_defaults() {
 /// Calls Functions::Lua_set_hoverboots.
 LUNA_NAMED inline void set_hoverboots(::Luna::Games::ACIT::moby_handle arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_hoverboots>(arg1, arg2);
+}
+
+/// Native of the Lua function `hoverboot_band`.
+/// Calls Functions::Lua_hoverboot_band.
+LUNA_NAMED inline float hoverboot_band(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hoverboot_band>(arg1, arg2);
 }
 
 /// Native of the Lua function `set_glide_pitch`.
@@ -2849,7 +2963,7 @@ LUNA_NAMED inline void set_hoverboot_max_thrust(float arg1) {
 
 /// Native of the Lua function `get_nearby_target_count`.
 /// Calls Functions::Lua_get_nearby_target_count.
-LUNA_NAMED inline std::int32_t get_nearby_target_count(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3) {
+LUNA_NAMED inline std::uint32_t get_nearby_target_count(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_nearby_target_count>(arg1, arg2, arg3);
 }
 
@@ -2937,6 +3051,12 @@ LUNA_NAMED inline void hero_ship_add_exit_movie(::Luna::Games::ACIT::moby_handle
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hero_ship_add_exit_movie>(arg1, arg2);
 }
 
+/// Native of the Lua function `head_lookat` (overload 1 of 2).
+/// Calls Functions::Lua_head_lookat_1.
+LUNA_NAMED inline void head_lookat(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_head_lookat_1>(arg1, arg2);
+}
+
 /// Native of the Lua function `head_lookat` (overload 2 of 2).
 /// Calls Functions::Lua_head_lookat_2.
 LUNA_NAMED inline void head_lookat(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2) {
@@ -2963,7 +3083,7 @@ LUNA_NAMED inline void spawn_health(bool arg1, ::Luna::Games::ACIT::volume_handl
 
 /// Native of the Lua function `spawn_bolts`.
 /// Calls Functions::Lua_spawn_bolts.
-LUNA_NAMED inline void spawn_bolts(float arg1, ::Luna::Games::ACIT::volume_handle arg2, float arg3) {
+LUNA_NAMED inline void spawn_bolts(float arg1, ::Luna::Games::ACIT::volume_handle arg2, std::int32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_spawn_bolts>(arg1, arg2, arg3);
 }
 
@@ -3005,7 +3125,7 @@ LUNA_NAMED inline void spawner_clear(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `mobyspawner_spawn`.
 /// Calls Functions::Lua_mobyspawner_spawn.
-LUNA_NAMED inline void mobyspawner_spawn(::Luna::Games::ACIT::controller_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void mobyspawner_spawn(::Luna::Games::ACIT::controller_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_mobyspawner_spawn>(arg1, arg2);
 }
 
@@ -3019,6 +3139,30 @@ LUNA_NAMED inline void mobyspawner_clear(::Luna::Games::ACIT::controller_handle 
 /// Calls Functions::Lua_spawn_lattice_hazard.
 LUNA_NAMED inline void spawn_lattice_hazard(::Luna::Games::ACIT::volume_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_spawn_lattice_hazard>(arg1);
+}
+
+/// Native of the Lua function `spawn_hydra_tank`.
+/// Calls Functions::Lua_spawn_hydra_tank.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_hydra_tank(::Luna::Games::ACIT::volume_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, bool arg3, ::Luna::Games::ACIT::area_handle arg4, ::Luna::Games::ACIT::area_handle arg5, ::Luna::Games::ACIT::area_handle arg6, bool arg7) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_spawn_hydra_tank>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+}
+
+/// Native of the Lua function `spawn_toreshi_war_grok`.
+/// Calls Functions::Lua_spawn_toreshi_war_grok.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_toreshi_war_grok(::Luna::Games::ACIT::volume_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, ::Luna::Games::ACIT::area_handle arg3, ::Luna::Games::ACIT::area_handle arg4, ::Luna::Games::ACIT::volume_handle arg5, bool arg6, std::uint32_t arg7) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_spawn_toreshi_war_grok>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+}
+
+/// Native of the Lua function `boss_register_cam`.
+/// Calls Functions::Lua_boss_register_cam.
+LUNA_NAMED inline void boss_register_cam(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, float arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_boss_register_cam>(arg1, arg2, arg3);
+}
+
+/// Native of the Lua function `boss_unregister_cam`.
+/// Calls Functions::Lua_boss_unregister_cam.
+LUNA_NAMED inline void boss_unregister_cam(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_boss_unregister_cam>(arg1, arg2);
 }
 
 /// Native of the Lua function `vx99_follow_path`.
@@ -3045,6 +3189,12 @@ LUNA_NAMED inline void vx99_open_flaps(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_vx99_open_flaps>(arg1);
 }
 
+/// Native of the Lua function `vx99_attack_path`.
+/// Calls Functions::Lua_vx99_attack_path.
+LUNA_NAMED inline void vx99_attack_path(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::path_handle arg2, ::Luna::Games::ACIT::path_handle arg3, float arg4, std::int32_t arg5) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_vx99_attack_path>(arg1, arg2, arg3, arg4, arg5);
+}
+
 /// Native of the Lua function `vx99_set_fling_data`.
 /// Calls Functions::Lua_vx99_set_fling_data.
 LUNA_NAMED inline void vx99_set_fling_data(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::path_handle arg2, ::Luna::Games::ACIT::volume_handle arg3) {
@@ -3053,13 +3203,13 @@ LUNA_NAMED inline void vx99_set_fling_data(::Luna::Games::ACIT::moby_handle arg1
 
 /// Native of the Lua function `vx99_get_bolt_status`.
 /// Calls Functions::Lua_vx99_get_bolt_status.
-LUNA_NAMED inline float vx99_get_bolt_status(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline float vx99_get_bolt_status(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_vx99_get_bolt_status>(arg1, arg2);
 }
 
 /// Native of the Lua function `vx99_set_bolt_status`.
 /// Calls Functions::Lua_vx99_set_bolt_status.
-LUNA_NAMED inline void vx99_set_bolt_status(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, float arg3) {
+LUNA_NAMED inline void vx99_set_bolt_status(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, float arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_vx99_set_bolt_status>(arg1, arg2, arg3);
 }
 
@@ -3089,7 +3239,7 @@ LUNA_NAMED inline void vx99_start_turret_attack(::Luna::Games::ACIT::moby_handle
 
 /// Native of the Lua function `vx99_arm_ambient_attack`.
 /// Calls Functions::Lua_vx99_arm_ambient_attack.
-LUNA_NAMED inline void vx99_arm_ambient_attack(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, bool arg3) {
+LUNA_NAMED inline void vx99_arm_ambient_attack(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_vx99_arm_ambient_attack>(arg1, arg2, arg3);
 }
 
@@ -3177,6 +3327,12 @@ LUNA_NAMED inline void nefarious_monologue(::Luna::Games::ACIT::moby_handle arg1
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nefarious_monologue>(arg1);
 }
 
+/// Native of the Lua function `nefarious_follow_lawrence`.
+/// Calls Functions::Lua_nefarious_follow_lawrence.
+LUNA_NAMED inline void nefarious_follow_lawrence(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nefarious_follow_lawrence>(arg1, arg2);
+}
+
 /// Native of the Lua function `nefarious_set_speed`.
 /// Calls Functions::Lua_nefarious_set_speed.
 LUNA_NAMED inline void nefarious_set_speed(::Luna::Games::ACIT::moby_handle arg1, float arg2) {
@@ -3187,6 +3343,12 @@ LUNA_NAMED inline void nefarious_set_speed(::Luna::Games::ACIT::moby_handle arg1
 /// Calls Functions::Lua_nefarious_start_taunting.
 LUNA_NAMED inline void nefarious_start_taunting(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nefarious_start_taunting>(arg1);
+}
+
+/// Native of the Lua function `nefarious_spawn_swarmers`.
+/// Calls Functions::Lua_nefarious_spawn_swarmers.
+LUNA_NAMED inline void nefarious_spawn_swarmers(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, ::Luna::Games::ACIT::area_handle arg3, ::Luna::Games::ACIT::pod_handle arg4, ::Luna::Games::ACIT::pod_handle arg5) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nefarious_spawn_swarmers>(arg1, arg2, arg3, arg4, arg5);
 }
 
 /// Native of the Lua function `lawrence_go_to_volume`.
@@ -3217,6 +3379,24 @@ LUNA_NAMED inline void lawrence_stop_moving(::Luna::Games::ACIT::moby_handle arg
 /// Calls Functions::Lua_lawrence_set_speed.
 LUNA_NAMED inline void lawrence_set_speed(::Luna::Games::ACIT::moby_handle arg1, float arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_lawrence_set_speed>(arg1, arg2);
+}
+
+/// Native of the Lua function `skydive_init`.
+/// Calls Functions::Lua_skydive_init.
+LUNA_NAMED inline void skydive_init(::Luna::Games::ACIT::volume_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, float arg3, bool arg4, bool arg5) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_skydive_init>(arg1, arg2, arg3, arg4, arg5);
+}
+
+/// Native of the Lua function `skydive_spawn_missile`.
+/// Calls Functions::Lua_skydive_spawn_missile.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle skydive_spawn_missile(::Luna::Games::ACIT::moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, bool arg9) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_skydive_spawn_missile>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+}
+
+/// Native of the Lua function `skydive_spawn_radial_mine`.
+/// Calls Functions::Lua_skydive_spawn_radial_mine.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle skydive_spawn_radial_mine(::Luna::Games::ACIT::moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, std::uint32_t arg9, std::uint32_t arg10) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_skydive_spawn_radial_mine>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
 }
 
 /// Native of the Lua function `npc_set_speed`.
@@ -3253,6 +3433,18 @@ LUNA_NAMED inline void npc_icon_on(::Luna::Games::ACIT::moby_handle arg1, std::i
 /// Calls Functions::Lua_npc_icon_off.
 LUNA_NAMED inline void npc_icon_off(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_icon_off>(arg1);
+}
+
+/// Native of the Lua function `npc_interact`.
+/// Calls Functions::Lua_npc_interact.
+LUNA_NAMED inline ::Luna::Games::ACIT::event_handle npc_interact(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, Luna::Ptr32<std::int32_t> arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_interact>(arg1, arg2, arg3);
+}
+
+/// Native of the Lua function `npc_set_target` (overload 1 of 3).
+/// Calls Functions::Lua_npc_set_target_1.
+LUNA_NAMED inline void npc_set_target(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_set_target_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `npc_set_target` (overload 2 of 3).
@@ -3303,6 +3495,12 @@ LUNA_NAMED inline void npc_scale_damage(::Luna::Games::ACIT::moby_handle arg1, f
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_scale_damage>(arg1, arg2);
 }
 
+/// Native of the Lua function `sigmund_set_clone_pad`.
+/// Calls Functions::Lua_sigmund_set_clone_pad.
+LUNA_NAMED inline void sigmund_set_clone_pad(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_sigmund_set_clone_pad>(arg1, arg2);
+}
+
 /// Native of the Lua function `sigmund_set_grounded`.
 /// Calls Functions::Lua_sigmund_set_grounded.
 LUNA_NAMED inline void sigmund_set_grounded(::Luna::Games::ACIT::moby_handle arg1, bool arg2) {
@@ -3349,6 +3547,12 @@ LUNA_NAMED inline void npc_vorselon_set_visible(::Luna::Games::ACIT::moby_handle
 /// Calls Functions::Lua_npc_set_face_hero.
 LUNA_NAMED inline void npc_set_face_hero(::Luna::Games::ACIT::moby_handle arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_set_face_hero>(arg1, arg2);
+}
+
+/// Native of the Lua function `npc_set_face_moby`.
+/// Calls Functions::Lua_npc_set_face_moby.
+LUNA_NAMED inline void npc_set_face_moby(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_npc_set_face_moby>(arg1, arg2);
 }
 
 /// Native of the Lua function `npc_clear_face_moby`.
@@ -3425,7 +3629,7 @@ LUNA_NAMED inline void prompt_clear(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `prompt_set_tag`.
 /// Calls Functions::Lua_prompt_set_tag.
-LUNA_NAMED inline void prompt_set_tag(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void prompt_set_tag(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_prompt_set_tag>(arg1, arg2);
 }
 
@@ -3467,7 +3671,7 @@ LUNA_NAMED inline void confirm_clear(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `confirm_set_tag`.
 /// Calls Functions::Lua_confirm_set_tag.
-LUNA_NAMED inline void confirm_set_tag(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void confirm_set_tag(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_confirm_set_tag>(arg1, arg2);
 }
 
@@ -3581,7 +3785,7 @@ LUNA_NAMED inline std::int32_t scene_get_menu_choice_num() {
 
 /// Native of the Lua function `scene_set_title`.
 /// Calls Functions::Lua_scene_set_title.
-LUNA_NAMED inline void scene_set_title(std::int32_t arg1) {
+LUNA_NAMED inline void scene_set_title(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_scene_set_title>(arg1);
 }
 
@@ -3593,7 +3797,7 @@ LUNA_NAMED inline void scene_clear_title() {
 
 /// Native of the Lua function `scene_show_subtitle`.
 /// Calls Functions::Lua_scene_show_subtitle.
-LUNA_NAMED inline void scene_show_subtitle(std::int32_t arg1, ::Luna::Games::ACIT::vo_handle arg2) {
+LUNA_NAMED inline void scene_show_subtitle(std::uint32_t arg1, ::Luna::Games::ACIT::vo_handle arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_scene_show_subtitle>(arg1, arg2);
 }
 
@@ -3647,13 +3851,13 @@ LUNA_NAMED inline void health_set_invulnerability(::Luna::Games::ACIT::moby_hand
 
 /// Native of the Lua function `enemy_spawn` (overload 1 of 2).
 /// Calls Functions::Lua_enemy_spawn_1.
-LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle enemy_spawn(::Luna::Games::ACIT::volume_handle arg1, std::int32_t arg2, std::int32_t arg3, ::Luna::Games::ACIT::pod_handle arg4, ::Luna::Games::ACIT::controller_handle arg5, float arg6, float arg7) {
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle enemy_spawn(::Luna::Games::ACIT::volume_handle arg1, std::uint32_t arg2, std::uint32_t arg3, ::Luna::Games::ACIT::pod_handle arg4, ::Luna::Games::ACIT::controller_handle arg5, float arg6, float arg7) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_enemy_spawn_1>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 /// Native of the Lua function `enemy_spawn` (overload 2 of 2).
 /// Calls Functions::Lua_enemy_spawn_2.
-LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle enemy_spawn(::Luna::Games::ACIT::volume_handle arg1, std::int32_t arg2, std::int32_t arg3, ::Luna::Games::ACIT::pod_handle arg4, float arg5, float arg6) {
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle enemy_spawn(::Luna::Games::ACIT::volume_handle arg1, std::uint32_t arg2, std::uint32_t arg3, ::Luna::Games::ACIT::pod_handle arg4, float arg5, float arg6) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_enemy_spawn_2>(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
@@ -3909,6 +4113,12 @@ LUNA_NAMED inline void swarm_cam_reset() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_swarm_cam_reset>();
 }
 
+/// Native of the Lua function `swarm_set_override_target` (overload 1 of 2).
+/// Calls Functions::Lua_swarm_set_override_target_1.
+LUNA_NAMED inline void swarm_set_override_target(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, float arg3, float arg4) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_swarm_set_override_target_1>(arg1, arg2, arg3, arg4);
+}
+
 /// Native of the Lua function `swarm_set_override_target` (overload 2 of 2).
 /// Calls Functions::Lua_swarm_set_override_target_2.
 LUNA_NAMED inline void swarm_set_override_target(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, float arg3, float arg4) {
@@ -3957,9 +4167,15 @@ LUNA_NAMED inline bool swarm_is_hiding(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_swarm_is_hiding>(arg1);
 }
 
+/// Native of the Lua function `nef_swarmer_fill_template`.
+/// Calls Functions::Lua_nef_swarmer_fill_template.
+LUNA_NAMED inline void nef_swarmer_fill_template(::Luna::Games::ACIT::pod_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, ::Luna::Games::ACIT::pod_handle arg3, std::int32_t arg4, ::Luna::Games::ACIT::pod_handle arg5) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nef_swarmer_fill_template>(arg1, arg2, arg3, arg4, arg5);
+}
+
 /// Native of the Lua function `nef_trooper_spawn_swarmers`.
 /// Calls Functions::Lua_nef_trooper_spawn_swarmers.
-LUNA_NAMED inline void nef_trooper_spawn_swarmers(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, std::int32_t arg3) {
+LUNA_NAMED inline void nef_trooper_spawn_swarmers(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, std::uint32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_nef_trooper_spawn_swarmers>(arg1, arg2, arg3);
 }
 
@@ -3989,19 +4205,19 @@ LUNA_NAMED inline void agorian_set_rush_dists(::Luna::Games::ACIT::moby_handle a
 
 /// Native of the Lua function `agorian_set_shots_per_volley`.
 /// Calls Functions::Lua_agorian_set_shots_per_volley.
-LUNA_NAMED inline void agorian_set_shots_per_volley(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void agorian_set_shots_per_volley(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_agorian_set_shots_per_volley>(arg1, arg2);
 }
 
 /// Native of the Lua function `battlefieldcontroller_addtarget`.
 /// Calls Functions::Lua_battlefieldcontroller_addtarget.
-LUNA_NAMED inline void battlefieldcontroller_addtarget(::Luna::Games::ACIT::controller_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, std::int32_t arg3, std::int32_t arg4) {
+LUNA_NAMED inline void battlefieldcontroller_addtarget(::Luna::Games::ACIT::controller_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, std::uint32_t arg3, std::uint32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_battlefieldcontroller_addtarget>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `battlefieldcontroller_updatetarget`.
 /// Calls Functions::Lua_battlefieldcontroller_updatetarget.
-LUNA_NAMED inline void battlefieldcontroller_updatetarget(::Luna::Games::ACIT::controller_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, std::int32_t arg3, std::int32_t arg4) {
+LUNA_NAMED inline void battlefieldcontroller_updatetarget(::Luna::Games::ACIT::controller_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, std::uint32_t arg3, std::uint32_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_battlefieldcontroller_updatetarget>(arg1, arg2, arg3, arg4);
 }
 
@@ -4031,7 +4247,7 @@ LUNA_NAMED inline void azimuth_should_use_nav(::Luna::Games::ACIT::moby_handle a
 
 /// Native of the Lua function `ally_getcurrentstate`.
 /// Calls Functions::Lua_ally_getcurrentstate.
-LUNA_NAMED inline std::int32_t ally_getcurrentstate(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t ally_getcurrentstate(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_getcurrentstate>(arg1);
 }
 
@@ -4039,6 +4255,18 @@ LUNA_NAMED inline std::int32_t ally_getcurrentstate(::Luna::Games::ACIT::moby_ha
 /// Calls Functions::Lua_ally_setattitude.
 LUNA_NAMED inline void ally_setattitude(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_setattitude>(arg1, arg2);
+}
+
+/// Native of the Lua function `ally_settarget`.
+/// Calls Functions::Lua_ally_settarget.
+LUNA_NAMED inline void ally_settarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_settarget>(arg1, arg2);
+}
+
+/// Native of the Lua function `ally_addtarget` (overload 1 of 2).
+/// Calls Functions::Lua_ally_addtarget_1.
+LUNA_NAMED inline void ally_addtarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, bool arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_addtarget_1>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `ally_addtarget` (overload 2 of 2).
@@ -4057,6 +4285,12 @@ LUNA_NAMED inline void ally_addautotargetvolume(::Luna::Games::ACIT::moby_handle
 /// Calls Functions::Lua_ally_settargetvolume.
 LUNA_NAMED inline void ally_settargetvolume(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, bool arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_settargetvolume>(arg1, arg2, arg3);
+}
+
+/// Native of the Lua function `ally_removetarget` (overload 1 of 2).
+/// Calls Functions::Lua_ally_removetarget_1.
+LUNA_NAMED inline void ally_removetarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_removetarget_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `ally_removetarget` (overload 2 of 2).
@@ -4079,7 +4313,7 @@ LUNA_NAMED inline void ally_cleartargets(::Luna::Games::ACIT::moby_handle arg1) 
 
 /// Native of the Lua function `ally_settargetpreference`.
 /// Calls Functions::Lua_ally_settargetpreference.
-LUNA_NAMED inline void ally_settargetpreference(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, float arg3, std::int32_t arg4, float arg5) {
+LUNA_NAMED inline void ally_settargetpreference(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, float arg3, std::uint32_t arg4, float arg5) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_settargetpreference>(arg1, arg2, arg3, arg4, arg5);
 }
 
@@ -4131,6 +4365,12 @@ LUNA_NAMED inline void ally_gotopointhover(::Luna::Games::ACIT::moby_handle arg1
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_gotopointhover>(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
+/// Native of the Lua function `ally_skydive` (overload 1 of 2).
+/// Calls Functions::Lua_ally_skydive_1.
+LUNA_NAMED inline void ally_skydive(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, ::Luna::Games::ACIT::volume_handle arg3, float arg4) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_skydive_1>(arg1, arg2, arg3, arg4);
+}
+
 /// Native of the Lua function `ally_skydive` (overload 2 of 2).
 /// Calls Functions::Lua_ally_skydive_2.
 LUNA_NAMED inline void ally_skydive(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, ::Luna::Games::ACIT::volume_handle arg3, float arg4, ::Luna::Games::ACIT::area_handle arg5) {
@@ -4153,6 +4393,12 @@ LUNA_NAMED inline void ally_hover_land(::Luna::Games::ACIT::moby_handle arg1) {
 /// Calls Functions::Lua_ally_hackconsole.
 LUNA_NAMED inline void ally_hackconsole(::Luna::Games::ACIT::moby_handle arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_hackconsole>(arg1, arg2);
+}
+
+/// Native of the Lua function `ally_bombingrun`.
+/// Calls Functions::Lua_ally_bombingrun.
+LUNA_NAMED inline void ally_bombingrun(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, bool arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_bombingrun>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `ally_specialidle`.
@@ -4179,15 +4425,21 @@ LUNA_NAMED inline void ally_setaccuracy(::Luna::Games::ACIT::moby_handle arg1, f
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_setaccuracy>(arg1, arg2);
 }
 
+/// Native of the Lua function `ally_setcollisionignore`.
+/// Calls Functions::Lua_ally_setcollisionignore.
+LUNA_NAMED inline void ally_setcollisionignore(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_setcollisionignore>(arg1, arg2);
+}
+
 /// Native of the Lua function `ally_equipitem`.
 /// Calls Functions::Lua_ally_equipitem.
-LUNA_NAMED inline void ally_equipitem(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void ally_equipitem(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_equipitem>(arg1, arg2);
 }
 
 /// Native of the Lua function `ally_unequipitem`.
 /// Calls Functions::Lua_ally_unequipitem.
-LUNA_NAMED inline void ally_unequipitem(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void ally_unequipitem(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_unequipitem>(arg1, arg2);
 }
 
@@ -4221,6 +4473,12 @@ LUNA_NAMED inline void ally_set_speed(::Luna::Games::ACIT::moby_handle arg1, std
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_set_speed>(arg1, arg2);
 }
 
+/// Native of the Lua function `ally_interact`.
+/// Calls Functions::Lua_ally_interact.
+LUNA_NAMED inline ::Luna::Games::ACIT::event_handle ally_interact(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, Luna::Ptr32<std::int32_t> arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_interact>(arg1, arg2, arg3);
+}
+
 /// Native of the Lua function `ally_set_home_area`.
 /// Calls Functions::Lua_ally_set_home_area.
 LUNA_NAMED inline void ally_set_home_area(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::area_handle arg2) {
@@ -4245,15 +4503,21 @@ LUNA_NAMED inline void azimuth_throw_flare(::Luna::Games::ACIT::moby_handle arg1
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_throw_flare>(arg1, arg2);
 }
 
+/// Native of the Lua function `azimuth_backstab`.
+/// Calls Functions::Lua_azimuth_backstab.
+LUNA_NAMED inline void azimuth_backstab(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_backstab>(arg1, arg2);
+}
+
 /// Native of the Lua function `azimuth_setup_deathblows`.
 /// Calls Functions::Lua_azimuth_setup_deathblows.
-LUNA_NAMED inline void azimuth_setup_deathblows(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void azimuth_setup_deathblows(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::uint32_t arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_setup_deathblows>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `azimuth_get_deathblows_left`.
 /// Calls Functions::Lua_azimuth_get_deathblows_left.
-LUNA_NAMED inline std::int32_t azimuth_get_deathblows_left(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t azimuth_get_deathblows_left(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_get_deathblows_left>(arg1);
 }
 
@@ -4269,6 +4533,12 @@ LUNA_NAMED inline void azimuth_end_grind(::Luna::Games::ACIT::moby_handle arg1) 
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_end_grind>(arg1);
 }
 
+/// Native of the Lua function `azimuth_set_chase_distance`.
+/// Calls Functions::Lua_azimuth_set_chase_distance.
+LUNA_NAMED inline void azimuth_set_chase_distance(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, float arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_azimuth_set_chase_distance>(arg1, arg2, arg3);
+}
+
 /// Native of the Lua function `queue_ally_set_cancel_queue_conditions`.
 /// Calls Functions::Lua_queue_ally_set_cancel_queue_conditions.
 LUNA_NAMED inline void queue_ally_set_cancel_queue_conditions(::Luna::Games::ACIT::moby_handle arg1, bool arg2, bool arg3) {
@@ -4277,8 +4547,20 @@ LUNA_NAMED inline void queue_ally_set_cancel_queue_conditions(::Luna::Games::ACI
 
 /// Native of the Lua function `queue_ally_set_attitude`.
 /// Calls Functions::Lua_queue_ally_set_attitude.
-LUNA_NAMED inline void queue_ally_set_attitude(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void queue_ally_set_attitude(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_set_attitude>(arg1, arg2);
+}
+
+/// Native of the Lua function `queue_ally_settarget`.
+/// Calls Functions::Lua_queue_ally_settarget.
+LUNA_NAMED inline void queue_ally_settarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_settarget>(arg1, arg2);
+}
+
+/// Native of the Lua function `queue_ally_addtarget` (overload 1 of 2).
+/// Calls Functions::Lua_queue_ally_addtarget_1.
+LUNA_NAMED inline void queue_ally_addtarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, bool arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_addtarget_1>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `queue_ally_addtarget` (overload 2 of 2).
@@ -4291,6 +4573,12 @@ LUNA_NAMED inline void queue_ally_addtarget(::Luna::Games::ACIT::moby_handle arg
 /// Calls Functions::Lua_queue_ally_addautotargetvolume.
 LUNA_NAMED inline void queue_ally_addautotargetvolume(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_addautotargetvolume>(arg1, arg2);
+}
+
+/// Native of the Lua function `queue_ally_removetarget` (overload 1 of 2).
+/// Calls Functions::Lua_queue_ally_removetarget_1.
+LUNA_NAMED inline void queue_ally_removetarget(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_removetarget_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `queue_ally_removetarget` (overload 2 of 2).
@@ -4313,7 +4601,7 @@ LUNA_NAMED inline void queue_ally_cleartargets(::Luna::Games::ACIT::moby_handle 
 
 /// Native of the Lua function `queue_ally_settargetpreference`.
 /// Calls Functions::Lua_queue_ally_settargetpreference.
-LUNA_NAMED inline void queue_ally_settargetpreference(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, float arg3, std::int32_t arg4, float arg5) {
+LUNA_NAMED inline void queue_ally_settargetpreference(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::pod_handle arg2, float arg3, std::uint32_t arg4, float arg5) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_ally_settargetpreference>(arg1, arg2, arg3, arg4, arg5);
 }
 
@@ -4365,6 +4653,12 @@ LUNA_NAMED inline void queue_azimuth_throw_bomb(::Luna::Games::ACIT::moby_handle
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_queue_azimuth_throw_bomb>(arg1, arg2);
 }
 
+/// Native of the Lua function `ally_set_face_moby`.
+/// Calls Functions::Lua_ally_set_face_moby.
+LUNA_NAMED inline void ally_set_face_moby(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ally_set_face_moby>(arg1, arg2);
+}
+
 /// Native of the Lua function `ally_clear_face_moby`.
 /// Calls Functions::Lua_ally_clear_face_moby.
 LUNA_NAMED inline void ally_clear_face_moby(::Luna::Games::ACIT::moby_handle arg1) {
@@ -4391,7 +4685,7 @@ LUNA_NAMED inline void ftg_set_incomplete(::Luna::Games::ACIT::moby_handle arg1)
 
 /// Native of the Lua function `ftg_spawn_anomaly`.
 /// Calls Functions::Lua_ftg_spawn_anomaly.
-LUNA_NAMED inline void ftg_spawn_anomaly(float arg1, float arg2, float arg3, std::int32_t arg4, bool arg5, bool arg6) {
+LUNA_NAMED inline void ftg_spawn_anomaly(float arg1, float arg2, float arg3, std::uint32_t arg4, bool arg5, bool arg6) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_spawn_anomaly>(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
@@ -4421,13 +4715,13 @@ LUNA_NAMED inline void ftg_spawn_timebomb(float arg1, float arg2, float arg3) {
 
 /// Native of the Lua function `ftg_goto_anomaly`.
 /// Calls Functions::Lua_ftg_goto_anomaly.
-LUNA_NAMED inline void ftg_goto_anomaly(float arg1, float arg2) {
+LUNA_NAMED inline void ftg_goto_anomaly(float arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_goto_anomaly>(arg1, arg2);
 }
 
 /// Native of the Lua function `ftg_goto_seeker`.
 /// Calls Functions::Lua_ftg_goto_seeker.
-LUNA_NAMED inline void ftg_goto_seeker(float arg1, float arg2) {
+LUNA_NAMED inline void ftg_goto_seeker(float arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_goto_seeker>(arg1, arg2);
 }
 
@@ -4445,31 +4739,31 @@ LUNA_NAMED inline void ftg_show_message(float arg1, std::int32_t arg2, float arg
 
 /// Native of the Lua function `ftg_upgrade_anomaly`.
 /// Calls Functions::Lua_ftg_upgrade_anomaly.
-LUNA_NAMED inline void ftg_upgrade_anomaly(float arg1, float arg2) {
+LUNA_NAMED inline void ftg_upgrade_anomaly(float arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_upgrade_anomaly>(arg1, arg2);
 }
 
 /// Native of the Lua function `ftg_set_seeker_target`.
 /// Calls Functions::Lua_ftg_set_seeker_target.
-LUNA_NAMED inline void ftg_set_seeker_target(float arg1, std::int32_t arg2, float arg3) {
+LUNA_NAMED inline void ftg_set_seeker_target(float arg1, std::uint32_t arg2, std::uint32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_set_seeker_target>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `ftg_move_anomaly`.
 /// Calls Functions::Lua_ftg_move_anomaly.
-LUNA_NAMED inline void ftg_move_anomaly(float arg1, std::int32_t arg2, float arg3, float arg4) {
+LUNA_NAMED inline void ftg_move_anomaly(float arg1, std::uint32_t arg2, float arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_move_anomaly>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `ftg_move_seeker`.
 /// Calls Functions::Lua_ftg_move_seeker.
-LUNA_NAMED inline void ftg_move_seeker(float arg1, std::int32_t arg2, float arg3, float arg4) {
+LUNA_NAMED inline void ftg_move_seeker(float arg1, std::uint32_t arg2, float arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_move_seeker>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `ftg_move_powerup`.
 /// Calls Functions::Lua_ftg_move_powerup.
-LUNA_NAMED inline void ftg_move_powerup(float arg1, std::int32_t arg2, float arg3, float arg4) {
+LUNA_NAMED inline void ftg_move_powerup(float arg1, std::uint32_t arg2, float arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ftg_move_powerup>(arg1, arg2, arg3, arg4);
 }
 
@@ -4547,7 +4841,7 @@ LUNA_NAMED inline void smoky_reveal(::Luna::Games::ACIT::moby_handle arg1) {
 
 /// Native of the Lua function `get_player_deaths_on_level`.
 /// Calls Functions::Lua_get_player_deaths_on_level.
-LUNA_NAMED inline std::int32_t get_player_deaths_on_level() {
+LUNA_NAMED inline std::uint32_t get_player_deaths_on_level() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_player_deaths_on_level>();
 }
 
@@ -4671,6 +4965,12 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_pickup_bomb(::Luna::Gam
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_spawn_pickup_bomb>(arg1);
 }
 
+/// Native of the Lua function `attach_battery_bot`.
+/// Calls Functions::Lua_attach_battery_bot.
+LUNA_NAMED inline void attach_battery_bot(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_attach_battery_bot>(arg1, arg2);
+}
+
 /// Native of the Lua function `detach_battery_bot`.
 /// Calls Functions::Lua_detach_battery_bot.
 LUNA_NAMED inline void detach_battery_bot(::Luna::Games::ACIT::moby_handle arg1) {
@@ -4769,13 +5069,13 @@ LUNA_NAMED inline void set_dialogue_threshold(::Luna::Games::ACIT::moby_handle a
 
 /// Native of the Lua function `setup_security_module`.
 /// Calls Functions::Lua_setup_security_module.
-LUNA_NAMED inline void setup_security_module(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, std::int32_t arg3, std::int32_t arg4, float arg5, float arg6, float arg7) {
+LUNA_NAMED inline void setup_security_module(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::volume_handle arg2, std::uint32_t arg3, std::uint32_t arg4, float arg5, float arg6, float arg7) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_setup_security_module>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 /// Native of the Lua function `add_security_module_pattern`.
 /// Calls Functions::Lua_add_security_module_pattern.
-LUNA_NAMED inline void add_security_module_pattern(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2, Luna::Ptr32<std::int32_t> arg3) {
+LUNA_NAMED inline void add_security_module_pattern(::Luna::Games::ACIT::moby_handle arg1, std::uint32_t arg2, Luna::Ptr32<std::int32_t> arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_add_security_module_pattern>(arg1, arg2, arg3);
 }
 
@@ -4783,6 +5083,12 @@ LUNA_NAMED inline void add_security_module_pattern(::Luna::Games::ACIT::moby_han
 /// Calls Functions::Lua_security_module_bypass.
 LUNA_NAMED inline void security_module_bypass(::Luna::Games::ACIT::moby_handle arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_security_module_bypass>(arg1, arg2);
+}
+
+/// Native of the Lua function `restore_orvus_chamber`.
+/// Calls Functions::Lua_restore_orvus_chamber.
+LUNA_NAMED inline void restore_orvus_chamber(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_restore_orvus_chamber>(arg1, arg2);
 }
 
 /// Native of the Lua function `hydroplant_restore`.
@@ -4913,13 +5219,19 @@ LUNA_NAMED inline bool clone_pad_has_clone(::Luna::Games::ACIT::moby_handle arg1
 
 /// Native of the Lua function `clone_pad_get_count`.
 /// Calls Functions::Lua_clone_pad_get_count.
-LUNA_NAMED inline std::int32_t clone_pad_get_count(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t clone_pad_get_count(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_clone_pad_get_count>(arg1);
+}
+
+/// Native of the Lua function `clone_pad_set_reset_pod`.
+/// Calls Functions::Lua_clone_pad_set_reset_pod.
+LUNA_NAMED inline void clone_pad_set_reset_pod(::Luna::Games::ACIT::pod_handle arg1, ::Luna::Games::ACIT::pod_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_clone_pad_set_reset_pod>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_total_clone_count`.
 /// Calls Functions::Lua_get_total_clone_count.
-LUNA_NAMED inline std::int32_t get_total_clone_count() {
+LUNA_NAMED inline std::uint32_t get_total_clone_count() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_total_clone_count>();
 }
 
@@ -4989,6 +5301,12 @@ LUNA_NAMED inline bool is_clone_in_volume(::Luna::Games::ACIT::volume_handle arg
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_clone_in_volume_2>(arg1, arg2, arg3);
 }
 
+/// Native of the Lua function `clank_station_warp`.
+/// Calls Functions::Lua_clank_station_warp.
+LUNA_NAMED inline void clank_station_warp(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_clank_station_warp>(arg1, arg2);
+}
+
 /// Native of the Lua function `clank_enable_puzzle_help`.
 /// Calls Functions::Lua_clank_enable_puzzle_help.
 LUNA_NAMED inline void clank_enable_puzzle_help(::Luna::Games::ACIT::moby_handle arg1) {
@@ -5055,6 +5373,12 @@ LUNA_NAMED inline void qwark_deactivate_nurse_disguise(::Luna::Games::ACIT::moby
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_qwark_deactivate_nurse_disguise>(arg1);
 }
 
+/// Native of the Lua function `qwark_start_smashers`.
+/// Calls Functions::Lua_qwark_start_smashers.
+LUNA_NAMED inline void qwark_start_smashers(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_qwark_start_smashers>(arg1, arg2);
+}
+
 /// Native of the Lua function `qwark_push_smashers`.
 /// Calls Functions::Lua_qwark_push_smashers.
 LUNA_NAMED inline void qwark_push_smashers(::Luna::Games::ACIT::moby_handle arg1) {
@@ -5081,19 +5405,19 @@ LUNA_NAMED inline void qwark_set_roam_radius(::Luna::Games::ACIT::moby_handle ar
 
 /// Native of the Lua function `qwark_setup_deathblows`.
 /// Calls Functions::Lua_qwark_setup_deathblows.
-LUNA_NAMED inline void qwark_setup_deathblows(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::int32_t arg3, float arg4) {
+LUNA_NAMED inline void qwark_setup_deathblows(::Luna::Games::ACIT::moby_handle arg1, float arg2, std::uint32_t arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_qwark_setup_deathblows>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `qwark_get_deathblows_left`.
 /// Calls Functions::Lua_qwark_get_deathblows_left.
-LUNA_NAMED inline std::int32_t qwark_get_deathblows_left(::Luna::Games::ACIT::moby_handle arg1) {
+LUNA_NAMED inline std::uint32_t qwark_get_deathblows_left(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_qwark_get_deathblows_left>(arg1);
 }
 
 /// Native of the Lua function `hud_start_count_timer`.
 /// Calls Functions::Lua_hud_start_count_timer.
-LUNA_NAMED inline void hud_start_count_timer(std::int32_t arg1, float arg2) {
+LUNA_NAMED inline void hud_start_count_timer(std::uint32_t arg1, float arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hud_start_count_timer>(arg1, arg2);
 }
 
@@ -5105,13 +5429,13 @@ LUNA_NAMED inline void hud_start_timer(float arg1) {
 
 /// Native of the Lua function `hud_start_counter`.
 /// Calls Functions::Lua_hud_start_counter.
-LUNA_NAMED inline void hud_start_counter(std::int32_t arg1) {
+LUNA_NAMED inline void hud_start_counter(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hud_start_counter>(arg1);
 }
 
 /// Native of the Lua function `hud_set_count`.
 /// Calls Functions::Lua_hud_set_count.
-LUNA_NAMED inline void hud_set_count(std::int32_t arg1) {
+LUNA_NAMED inline void hud_set_count(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hud_set_count>(arg1);
 }
 
@@ -5123,13 +5447,13 @@ LUNA_NAMED inline void hud_set_time(float arg1) {
 
 /// Native of the Lua function `hud_set_max`.
 /// Calls Functions::Lua_hud_set_max.
-LUNA_NAMED inline void hud_set_max(std::int32_t arg1) {
+LUNA_NAMED inline void hud_set_max(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hud_set_max>(arg1);
 }
 
 /// Native of the Lua function `hud_set_tag`.
 /// Calls Functions::Lua_hud_set_tag.
-LUNA_NAMED inline void hud_set_tag(std::int32_t arg1) {
+LUNA_NAMED inline void hud_set_tag(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_hud_set_tag>(arg1);
 }
 
@@ -5141,7 +5465,7 @@ LUNA_NAMED inline void hud_stop_timer_count() {
 
 /// Native of the Lua function `start_item_bar`.
 /// Calls Functions::Lua_start_item_bar.
-LUNA_NAMED inline void start_item_bar(std::int32_t arg1, std::int32_t arg2, std::int32_t arg3) {
+LUNA_NAMED inline void start_item_bar(std::int32_t arg1, std::uint32_t arg2, std::int32_t arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_start_item_bar>(arg1, arg2, arg3);
 }
 
@@ -5153,7 +5477,7 @@ LUNA_NAMED inline void stop_item_bar() {
 
 /// Native of the Lua function `set_item_bar_amount`.
 /// Calls Functions::Lua_set_item_bar_amount.
-LUNA_NAMED inline void set_item_bar_amount(std::int32_t arg1, bool arg2, float arg3) {
+LUNA_NAMED inline void set_item_bar_amount(std::uint32_t arg1, bool arg2, float arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_item_bar_amount>(arg1, arg2, arg3);
 }
 
@@ -5183,7 +5507,7 @@ LUNA_NAMED inline bool is_hud_timer_done() {
 
 /// Native of the Lua function `set_item_bar_total`.
 /// Calls Functions::Lua_set_item_bar_total.
-LUNA_NAMED inline void set_item_bar_total(std::int32_t arg1) {
+LUNA_NAMED inline void set_item_bar_total(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_item_bar_total>(arg1);
 }
 
@@ -5195,13 +5519,13 @@ LUNA_NAMED inline float time_since_map_activated() {
 
 /// Native of the Lua function `number_times_map_activated`.
 /// Calls Functions::Lua_number_times_map_activated.
-LUNA_NAMED inline std::int32_t number_times_map_activated() {
+LUNA_NAMED inline std::uint32_t number_times_map_activated() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_number_times_map_activated>();
 }
 
 /// Native of the Lua function `change_hud_colour`.
 /// Calls Functions::Lua_change_hud_colour.
-LUNA_NAMED inline void change_hud_colour(std::int32_t arg1, float arg2, float arg3, float arg4) {
+LUNA_NAMED inline void change_hud_colour(std::uint32_t arg1, float arg2, float arg3, float arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_change_hud_colour>(arg1, arg2, arg3, arg4);
 }
 
@@ -5309,13 +5633,13 @@ LUNA_NAMED inline void space_enable_planet(::Luna::Games::ACIT::clue_handle arg1
 
 /// Native of the Lua function `space_set_moon_tag`.
 /// Calls Functions::Lua_space_set_moon_tag.
-LUNA_NAMED inline void space_set_moon_tag(::Luna::Games::ACIT::clue_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void space_set_moon_tag(::Luna::Games::ACIT::clue_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_moon_tag>(arg1, arg2);
 }
 
 /// Native of the Lua function `space_set_planet_tag`.
 /// Calls Functions::Lua_space_set_planet_tag.
-LUNA_NAMED inline void space_set_planet_tag(::Luna::Games::ACIT::clue_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline void space_set_planet_tag(::Luna::Games::ACIT::clue_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_planet_tag>(arg1, arg2);
 }
 
@@ -5327,13 +5651,13 @@ LUNA_NAMED inline void space_enable_takeoff(bool arg1) {
 
 /// Native of the Lua function `space_set_shield_level`.
 /// Calls Functions::Lua_space_set_shield_level.
-LUNA_NAMED inline void space_set_shield_level(std::int32_t arg1) {
+LUNA_NAMED inline void space_set_shield_level(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_shield_level>(arg1);
 }
 
 /// Native of the Lua function `space_set_afterburner_level`.
 /// Calls Functions::Lua_space_set_afterburner_level.
-LUNA_NAMED inline void space_set_afterburner_level(std::int32_t arg1) {
+LUNA_NAMED inline void space_set_afterburner_level(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_afterburner_level>(arg1);
 }
 
@@ -5369,7 +5693,7 @@ LUNA_NAMED inline void space_set_objective(::Luna::Games::ACIT::moby_handle arg1
 
 /// Native of the Lua function `space_set_shield_type`.
 /// Calls Functions::Lua_space_set_shield_type.
-LUNA_NAMED inline void space_set_shield_type(std::int32_t arg1) {
+LUNA_NAMED inline void space_set_shield_type(std::uint32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_shield_type>(arg1);
 }
 
@@ -5381,7 +5705,7 @@ LUNA_NAMED inline void space_enable_barrier(::Luna::Games::ACIT::clue_handle arg
 
 /// Native of the Lua function `space_get_zoni_for_upgrade`.
 /// Calls Functions::Lua_space_get_zoni_for_upgrade.
-LUNA_NAMED inline std::int32_t space_get_zoni_for_upgrade(float arg1) {
+LUNA_NAMED inline std::uint32_t space_get_zoni_for_upgrade(std::int32_t arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_get_zoni_for_upgrade>(arg1);
 }
 
@@ -5403,9 +5727,21 @@ LUNA_NAMED inline void space_set_indestructible(::Luna::Games::ACIT::moby_handle
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_set_indestructible>(arg1, arg2);
 }
 
+/// Native of the Lua function `space_grab_junk`.
+/// Calls Functions::Lua_space_grab_junk.
+LUNA_NAMED inline void space_grab_junk(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_grab_junk>(arg1, arg2);
+}
+
+/// Native of the Lua function `space_match_aphelions`.
+/// Calls Functions::Lua_space_match_aphelions.
+LUNA_NAMED inline void space_match_aphelions(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_match_aphelions>(arg1, arg2);
+}
+
 /// Native of the Lua function `space_num_ships_destroyed`.
 /// Calls Functions::Lua_space_num_ships_destroyed.
-LUNA_NAMED inline std::int32_t space_num_ships_destroyed() {
+LUNA_NAMED inline std::uint32_t space_num_ships_destroyed() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_space_num_ships_destroyed>();
 }
 
@@ -5533,6 +5869,12 @@ LUNA_NAMED inline void time_portal_clear_target_volume(::Luna::Games::ACIT::moby
 /// Calls Functions::Lua_time_portal_set_id.
 LUNA_NAMED inline void time_portal_set_id(::Luna::Games::ACIT::moby_handle arg1, std::int32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_time_portal_set_id>(arg1, arg2);
+}
+
+/// Native of the Lua function `blob_scripted_combine`.
+/// Calls Functions::Lua_blob_scripted_combine.
+LUNA_NAMED inline void blob_scripted_combine(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::moby_handle arg2, ::Luna::Games::ACIT::moby_handle arg3) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_blob_scripted_combine>(arg1, arg2, arg3);
 }
 
 /// Native of the Lua function `tty_out`.
@@ -5721,10 +6063,22 @@ LUNA_NAMED inline bool is_inside(::Luna::Games::ACIT::moby_handle arg1, ::Luna::
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_inside_1>(arg1, arg2);
 }
 
+/// Native of the Lua function `is_inside` (overload 2 of 4).
+/// Calls Functions::Lua_is_inside_2.
+LUNA_NAMED inline bool is_inside(::Luna::Games::ACIT::lua_vector arg1, ::Luna::Games::ACIT::volume_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_inside_2>(arg1, arg2);
+}
+
 /// Native of the Lua function `is_inside` (overload 3 of 4).
 /// Calls Functions::Lua_is_inside_3.
 LUNA_NAMED inline bool is_inside(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::area_handle arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_inside_3>(arg1, arg2);
+}
+
+/// Native of the Lua function `is_inside` (overload 4 of 4).
+/// Calls Functions::Lua_is_inside_4.
+LUNA_NAMED inline bool is_inside(::Luna::Games::ACIT::lua_vector arg1, ::Luna::Games::ACIT::area_handle arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_inside_4>(arg1, arg2);
 }
 
 /// Native of the Lua function `pick_rand` (overload 1 of 2).
@@ -5741,13 +6095,13 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle pick_rand(::Luna::Games::ACIT
 
 /// Native of the Lua function `get_volume`.
 /// Calls Functions::Lua_get_volume.
-LUNA_NAMED inline ::Luna::Games::ACIT::volume_handle get_volume(::Luna::Games::ACIT::area_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::volume_handle get_volume(::Luna::Games::ACIT::area_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_volume>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_area_size`.
 /// Calls Functions::Lua_get_area_size.
-LUNA_NAMED inline std::int32_t get_area_size(::Luna::Games::ACIT::area_handle arg1) {
+LUNA_NAMED inline std::uint32_t get_area_size(::Luna::Games::ACIT::area_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_area_size>(arg1);
 }
 
@@ -5777,7 +6131,7 @@ LUNA_NAMED inline ::Luna::Games::ACIT::lua_vector get_pos(::Luna::Games::ACIT::m
 
 /// Native of the Lua function `create_new_area`.
 /// Calls Functions::Lua_create_new_area.
-LUNA_NAMED inline ::Luna::Games::ACIT::area_handle create_new_area(std::int32_t arg1, std::int32_t arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::area_handle create_new_area(std::uint32_t arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_create_new_area>(arg1, arg2);
 }
 
@@ -5805,6 +6159,18 @@ LUNA_NAMED inline float get_length(::Luna::Games::ACIT::path_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_length_1>(arg1);
 }
 
+/// Native of the Lua function `get_length` (overload 2 of 2).
+/// Calls Functions::Lua_get_length_2.
+LUNA_NAMED inline float get_length(::Luna::Games::ACIT::lua_vector arg1) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_length_2>(arg1);
+}
+
+/// Native of the Lua function `get_dist`.
+/// Calls Functions::Lua_get_dist.
+LUNA_NAMED inline float get_dist(::Luna::Games::ACIT::lua_vector arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_dist>(arg1, arg2);
+}
+
 /// Native of the Lua function `rand`.
 /// Calls Functions::Lua_rand.
 LUNA_NAMED inline float rand(float arg1, float arg2) {
@@ -5827,6 +6193,12 @@ LUNA_NAMED inline std::int32_t get_num_in_pod(::Luna::Games::ACIT::pod_handle ar
 /// Calls Functions::Lua_get_pod_size.
 LUNA_NAMED inline std::int32_t get_pod_size(::Luna::Games::ACIT::pod_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_pod_size>(arg1);
+}
+
+/// Native of the Lua function `get_closest` (overload 1 of 3).
+/// Calls Functions::Lua_get_closest_1.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle get_closest(::Luna::Games::ACIT::pod_handle arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_closest_1>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_closest` (overload 2 of 3).
@@ -5867,7 +6239,7 @@ LUNA_NAMED inline void remove_from_pod(::Luna::Games::ACIT::pod_handle arg1, ::L
 
 /// Native of the Lua function `get_moby`.
 /// Calls Functions::Lua_get_moby.
-LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle get_moby(::Luna::Games::ACIT::pod_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle get_moby(::Luna::Games::ACIT::pod_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_moby>(arg1, arg2);
 }
 
@@ -5903,13 +6275,13 @@ LUNA_NAMED inline void scale(::Luna::Games::ACIT::moby_handle arg1, float arg2) 
 
 /// Native of the Lua function `get_clue`.
 /// Calls Functions::Lua_get_clue.
-LUNA_NAMED inline ::Luna::Games::ACIT::clue_handle get_clue(::Luna::Games::ACIT::scent_handle arg1, std::int32_t arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::clue_handle get_clue(::Luna::Games::ACIT::scent_handle arg1, std::uint32_t arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_clue>(arg1, arg2);
 }
 
 /// Native of the Lua function `get_scent_size`.
 /// Calls Functions::Lua_get_scent_size.
-LUNA_NAMED inline std::int32_t get_scent_size(::Luna::Games::ACIT::scent_handle arg1) {
+LUNA_NAMED inline std::uint32_t get_scent_size(::Luna::Games::ACIT::scent_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_get_scent_size>(arg1);
 }
 
@@ -5923,6 +6295,12 @@ LUNA_NAMED inline bool is_drawn(::Luna::Games::ACIT::moby_handle arg1) {
 /// Calls Functions::Lua_is_hidden.
 LUNA_NAMED inline bool is_hidden(::Luna::Games::ACIT::moby_handle arg1) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_is_hidden>(arg1);
+}
+
+/// Native of the Lua function `set_pos`.
+/// Calls Functions::Lua_set_pos.
+LUNA_NAMED inline void set_pos(::Luna::Games::ACIT::moby_handle arg1, ::Luna::Games::ACIT::lua_vector arg2) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_set_pos>(arg1, arg2);
 }
 
 /// Native of the Lua function `tint`.
@@ -5999,7 +6377,7 @@ LUNA_NAMED inline void stop_all_vo() {
 
 /// Native of the Lua function `sound_group_fade_internal`.
 /// Calls Functions::Lua_sound_group_fade_internal.
-LUNA_NAMED inline void sound_group_fade_internal(std::int32_t arg1, float arg2, float arg3) {
+LUNA_NAMED inline void sound_group_fade_internal(std::uint32_t arg1, float arg2, float arg3) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_sound_group_fade_internal>(arg1, arg2, arg3);
 }
 
@@ -6037,25 +6415,25 @@ LUNA_NAMED inline void move_volume(::Luna::Games::ACIT::volume_handle arg1, floa
 
 /// Native of the Lua function `ProcGen.procPrint`.
 /// Calls Functions::Lua_ProcGen_procPrint.
-LUNA_NAMED inline void procPrint(Luna::Ptr32<char> arg1, std::int32_t arg2, std::int32_t arg3, std::int32_t arg4) {
+LUNA_NAMED inline void procPrint(Luna::Ptr32<char> arg1, std::uint8_t arg2, std::uint8_t arg3, std::uint8_t arg4) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_procPrint>(arg1, arg2, arg3, arg4);
 }
 
 /// Native of the Lua function `ProcGen.getProcSeed`.
 /// Calls Functions::Lua_ProcGen_getProcSeed.
-LUNA_NAMED inline std::int32_t getProcSeed() {
+LUNA_NAMED inline std::uint32_t getProcSeed() {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_getProcSeed>();
 }
 
 /// Native of the Lua function `ProcGen.create_path`.
 /// Calls Functions::Lua_ProcGen_create_path.
-LUNA_NAMED inline ::Luna::Games::ACIT::path_handle create_path(std::int32_t arg1, bool arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::path_handle create_path(std::uint32_t arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_create_path>(arg1, arg2);
 }
 
 /// Native of the Lua function `ProcGen.set_path_point`.
 /// Calls Functions::Lua_ProcGen_set_path_point.
-LUNA_NAMED inline void set_path_point(::Luna::Games::ACIT::path_handle arg1, std::int32_t arg2, float arg3, float arg4, float arg5) {
+LUNA_NAMED inline void set_path_point(::Luna::Games::ACIT::path_handle arg1, std::uint32_t arg2, float arg3, float arg4, float arg5) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_set_path_point>(arg1, arg2, arg3, arg4, arg5);
 }
 
@@ -6067,13 +6445,13 @@ LUNA_NAMED inline void finish_path(::Luna::Games::ACIT::path_handle arg1) {
 
 /// Native of the Lua function `ProcGen.create_railpath`.
 /// Calls Functions::Lua_ProcGen_create_railpath.
-LUNA_NAMED inline ::Luna::Games::ACIT::path_handle create_railpath(std::int32_t arg1, bool arg2) {
+LUNA_NAMED inline ::Luna::Games::ACIT::path_handle create_railpath(std::uint32_t arg1, bool arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_create_railpath>(arg1, arg2);
 }
 
 /// Native of the Lua function `ProcGen.set_railpoint`.
 /// Calls Functions::Lua_ProcGen_set_railpoint.
-LUNA_NAMED inline void set_railpoint(::Luna::Games::ACIT::path_handle arg1, std::int32_t arg2, float arg3, float arg4, float arg5) {
+LUNA_NAMED inline void set_railpoint(::Luna::Games::ACIT::path_handle arg1, std::uint32_t arg2, float arg3, float arg4, float arg5) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_set_railpoint>(arg1, arg2, arg3, arg4, arg5);
 }
 
@@ -6089,9 +6467,33 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_moby(std::int32_t arg1,
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_moby>(arg1, arg2, arg3, arg4, arg5);
 }
 
+/// Native of the Lua function `ProcGen.spawn_floor`.
+/// Calls Functions::Lua_ProcGen_spawn_floor.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_floor(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_floor>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+}
+
+/// Native of the Lua function `ProcGen.spawn_blink`.
+/// Calls Functions::Lua_ProcGen_spawn_blink.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_blink(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, std::uint8_t arg8, std::uint8_t arg9, std::uint8_t arg10, std::int32_t arg11) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_blink>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11);
+}
+
+/// Native of the Lua function `ProcGen.spawn_wall`.
+/// Calls Functions::Lua_ProcGen_spawn_wall.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_wall(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_wall>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+}
+
+/// Native of the Lua function `ProcGen.spawn_wlat`.
+/// Calls Functions::Lua_ProcGen_spawn_wlat.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_wlat(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_wlat>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
+}
+
 /// Native of the Lua function `ProcGen.spawn_flame`.
 /// Calls Functions::Lua_ProcGen_spawn_flame.
-LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_flame(float arg1, float arg2, float arg3, bool arg4, std::int32_t arg5, float arg6) {
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_flame(float arg1, float arg2, float arg3, bool arg4, std::uint32_t arg5, float arg6) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_flame>(arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
@@ -6099,6 +6501,12 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_flame(float arg1, float
 /// Calls Functions::Lua_ProcGen_spawn_simple_flame.
 LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_simple_flame(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_simple_flame>(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+}
+
+/// Native of the Lua function `ProcGen.spawn_moving`.
+/// Calls Functions::Lua_ProcGen_spawn_moving.
+LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_moving(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, std::uint8_t arg11, std::uint8_t arg12, std::uint8_t arg13, std::int32_t arg14) {
+    return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_spawn_moving>(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14);
 }
 
 /// Native of the Lua function `ProcGen.spawn_grindrail`.
@@ -6169,7 +6577,7 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle spawn_agorian_warrior(float a
 
 /// Native of the Lua function `ProcGen.getConfig`.
 /// Calls Functions::Lua_ProcGen_getConfig.
-LUNA_NAMED inline void getConfig(std::int32_t arg1, Luna::Ptr32<char> arg2) {
+LUNA_NAMED inline void getConfig(std::uint8_t arg1, Luna::Ptr32<char> arg2) {
     return ::Luna::Call<::Luna::Games::ACIT::Functions::Lua_ProcGen_getConfig>(arg1, arg2);
 }
 
@@ -6196,25 +6604,42 @@ LUNA_NAMED inline ::Luna::Games::ACIT::moby_handle get_next(Luna::Ptr32<::Luna::
 #pragma GCC diagnostic pop
 
 // Not generated (call the Functions:: descriptor instead):
-//   damage_sphere (Lua_damage_sphere): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
+//   AgorianCapitalShipConfig.new (Lua_AgorianCapitalShipConfig_new): 'new' is a C++ keyword or standard macro
+//   AphelionConfig.new (Lua_AphelionConfig_new): 'new' is a C++ keyword or standard macro
+//   CharConfig.new (Lua_CharConfig_new): 'new' is a C++ keyword or standard macro
+//   EnemyConfig.new (Lua_EnemyConfig_new): 'new' is a C++ keyword or standard macro
+//   FixTimeGameConfig.new (Lua_FixTimeGameConfig_new): 'new' is a C++ keyword or standard macro
+//   NefariousCapitalShipConfig.new (Lua_NefariousCapitalShipConfig_new): 'new' is a C++ keyword or standard macro
+//   NefariousTutorialAttackConfig.new (Lua_NefariousTutorialAttackConfig_new): 'new' is a C++ keyword or standard macro
+//   RadarConfig.new (Lua_RadarConfig_new_1): 'new' is a C++ keyword or standard macro
+//   SkillPointConfig.new (Lua_SkillPointConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceCometConfig.new (Lua_SpaceCometConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceDestructibleConfig.new (Lua_SpaceDestructibleConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceMagneticMineConfig.new (Lua_SpaceMagneticMineConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceShockwaveMineConfig.new (Lua_SpaceShockwaveMineConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceValkyrieBossCarinaConfig.new (Lua_SpaceValkyrieBossCarinaConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceValkyrieBossLibraConfig.new (Lua_SpaceValkyrieBossLibraConfig_new): 'new' is a C++ keyword or standard macro
+//   SpaceVorselonShipConfig.new (Lua_SpaceVorselonShipConfig_new): 'new' is a C++ keyword or standard macro
+//   area_handle.new (Lua_area_handle_new): 'new' is a C++ keyword or standard macro
+//   clue_handle.new (Lua_clue_handle_new): 'new' is a C++ keyword or standard macro
+//   controller_handle.new (Lua_controller_handle_new): 'new' is a C++ keyword or standard macro
 //   delete (Lua_delete_1): 'delete' is a C++ keyword or standard macro
 //   delete (Lua_delete_2): 'delete' is a C++ keyword or standard macro
 //   delete (Lua_delete_3): 'delete' is a C++ keyword or standard macro
 //   delete (Lua_delete_4): 'delete' is a C++ keyword or standard macro
-//   get_closest (Lua_get_closest_1): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   get_length (Lua_get_length_2): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   is_inside (Lua_is_inside_2): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   is_inside (Lua_is_inside_4): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
 //   lua_vector..add (Lua_lua_vector__add): not a C++ name
 //   lua_vector..div (Lua_lua_vector__div): not a C++ name
 //   lua_vector..mul (Lua_lua_vector__mul): not a C++ name
 //   lua_vector..sub (Lua_lua_vector__sub): not a C++ name
-//   patch_set_lua_vector (Lua_patch_set_lua_vector_1): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   patch_set_lua_vector (Lua_patch_set_lua_vector_2): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
+//   moby_handle.new (Lua_moby_handle_new): 'new' is a C++ keyword or standard macro
+//   music_handle.new (Lua_music_handle_new): 'new' is a C++ keyword or standard macro
+//   path_handle.new (Lua_path_handle_new): 'new' is a C++ keyword or standard macro
+//   pod_handle.new (Lua_pod_handle_new): 'new' is a C++ keyword or standard macro
+//   scent_handle.new (Lua_scent_handle_new): 'new' is a C++ keyword or standard macro
 //   screen_out (Lua_screen_out_1): same parameters as Lua_screen_out_2
 //   screen_out (Lua_screen_out_2): same parameters as Lua_screen_out_1
-//   set_pos (Lua_set_pos): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   simplemotion_set_dest (Lua_simplemotion_set_dest): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
-//   simplemotion_set_offset (Lua_simplemotion_set_offset): takes lua_vector (0xC bytes) by value; only 4- and 8-byte value arguments are supported
+//   snd_handle.new (Lua_snd_handle_new): 'new' is a C++ keyword or standard macro
+//   vo_handle.new (Lua_vo_handle_new): 'new' is a C++ keyword or standard macro
+//   volume_handle.new (Lua_volume_handle_new): 'new' is a C++ keyword or standard macro
 
 #endif  // LUNA_GAMES_ACIT_LUA_H

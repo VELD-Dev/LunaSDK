@@ -64,5 +64,22 @@ class Tracker(unittest.TestCase):
         self.assertEqual(F.leaves(v), {("reg", "r3"), ("const", 1)})
 
 
+
+class Conversions(unittest.TestCase):
+    """Integer conversions keep their width and signedness (luabind.int_type)."""
+
+    def test_decode(self):
+        for word, ext in ((0x7C6307B4, "sext32"),    # extsw r3,r3
+                          (0x78640020, "zext32"),    # clrldi r4,r3,32
+                          (0x78640620, "zext8"),     # clrldi r4,r3,56
+                          (0x5464063E, "zext8"),     # clrlwi r4,r3,24
+                          (0xFC400E5E, "toint64"),   # fctidz f2,f1 (0x77D48)
+                          (0xFC40081E, None),        # fctiwz f2,f1
+                          (0xA8810070, "signed"),    # lha r4,112(r1)
+                          (0xA0810070, None),        # lhz r4,112(r1)
+                          (0x78640000, None)):       # rldicl r4,r3,0,0 (a move, not an extension)
+            self.assertEqual(F.decode(0x1000, word).ext, ext, hex(word))
+
+
 if __name__ == "__main__":
     unittest.main()

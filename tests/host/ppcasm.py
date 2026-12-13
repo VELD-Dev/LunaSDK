@@ -29,6 +29,8 @@ def _target(t, l):
 def bl(t): return lambda a, l: (18 << 26) | ((_target(t, l) - a) & 0x03FFFFFC) | 1
 def b(t): return lambda a, l: (18 << 26) | ((_target(t, l) - a) & 0x03FFFFFC)
 def bne(t): return lambda a, l: (16 << 26) | (4 << 21) | (2 << 16) | ((_target(t, l) - a) & 0xFFFC)
+def beq(t): return lambda a, l: (16 << 26) | (12 << 21) | (2 << 16) | ((_target(t, l) - a) & 0xFFFC)
+def std(rs, off, ra): return lambda a, l: _d(62, rs, ra, off & ~3)
 
 
 def assemble(base: int, items: list) -> tuple[bytes, dict[str, int]]:

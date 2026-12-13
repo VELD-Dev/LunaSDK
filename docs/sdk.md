@@ -250,14 +250,18 @@ so a hook on the native sees it. A module function is `Lua::Module::name`
 overload per parameter list. Not generated, listed at the end of the
 header with the reason: two natives with the same parameters (call
 `Functions::Lua_screen_out_1` / `_2`), names that are C++ keywords
-(`delete`), and natives taking a 12-byte `lua_vector` by value. The glues
+(`delete`, `new`) and Lua operators (`lua_vector..add`). The glues
 (the `lua_CFunction`s the Lua VM calls, `kLuaGlue`) are only in
 functions.h: they take a `lua_State*`.
 
 The natives are *named* (not verified in game): a mod using one gets the
 LUNA_NAMED warning unless it defines `LUNA_ALLOW_NAMED`. The handles
 (`moby_handle`, `pod_handle`...) are opaque values: pass on what a native
-returned.
+returned. Integer parameters and results have the type the glue converts
+them with (`std::uint32_t`, `std::uint8_t`, `std::int32_t`...;
+[luabind.md](luabind.md)). A usertype's constructor (`moby_handle.new`) is
+declared as `Functions::Lua_moby_handle_new(moby_handle* self, ...)`: it
+fills an object you provide.
 
 ## Files
 
@@ -343,7 +347,7 @@ LUNA_UNSAFE_PREFIX(sub_4FB5C, ctx) { Luna::Unsafe::Dump(ctx, "sub_4FB5C"); }
 LUNA_UNSAFE_POSTFIX_AT(0x669840, ctx) { ctx.ret = 0; }
 
 // Traces: count, registers and results of the first and the latest calls.
-LUNA_UNSAFE_TRACE(sub_21D45C);
+LUNA_UNSAFE_TRACE(sub_21D5DC);
 ```
 
 A raw prefix may set `ctx.skip_original` (and `ctx.ret` / `ctx.fret`); a
@@ -367,22 +371,32 @@ Integers, enums, `bool`, `float`/`double` and the 4-byte Luna wrappers
 wrappers cross as 32-bit words; the SDK converts them.
 
 Generated value types (types.h structs, such as the Lua handles): 4- and
-8-byte ones can be arguments, in one GPR holding their bytes; any size can
-be a result, returned through memory (the caller passes a buffer in r3 and
+8-byte ones can be arguments, in one GPR holding their bytes; larger ones
+(a multiple of 4 bytes, such as the 12-byte `lua_vector`) cross as
+themselves, left-justified in consecutive GPRs (r3:r4, bytes 8-11 in r4's
+high word), as both the game (`Lua_glue_camera_shake_1`) and ppu-g++ do. Any
+size can be a result, returned through memory (the caller passes a buffer in r3 and
 the arguments move up one register; `Luna::Call` does this). Checked against
 the game's glues: `Lua_glue_get_hero` passes a buffer to `Lua_get_hero`,
 `Lua_glue_on_enter_1` passes two 4-byte handles as words and gets an
 `event_handle` back through memory, and `Lua_glue_get_num_in_pod` loads its
 8-byte `pod_handle` with one `ld r3`. Hooks on a function returning a value
-type are refused at compile time for now (`LUNA_UNSAFE_` raw hooks work). Up to 8 arguments,
-13 of them floating-point; no stack arguments, no variadic functions.
+type, or taking one larger than 8 bytes, are refused at compile time for now
+(`LUNA_UNSAFE_` raw hooks work). No variadic functions.
+
+Calls take any number of arguments: past r10 (or f13) they go in the
+caller's frame at `48 + 8*i(r1)`, a float in the doubleword's low word,
+which ppu-g++ does exactly like the game (checked against `Lua_glue_help`,
+`Lua_glue_ProcGen_spawn_moving` and `Lua_glue_patch_set_f32v16`, 2026-12-13).
+Hooks read registers only: up to 8 integer and 13 floating-point arguments.
 
 Argument *i* is in GPR `r3+i` if it is an integer, else in the next free
 FPR. A float argument also uses up a GPR position: this is what the mod's
 compiler (ppu-g++, 64-bit ELFv1) does, checked with
-`void g(u32, float, u32, double, u32)` (the integers land in r3, r5, r7).
-**Not yet checked against the game's code** for a function with a float
-before an integer; none of the current hook or call tests has one.
+`void g(u32, float, u32, double, u32)` (the integers land in r3, r5, r7),
+and what the game does: `Lua_glue_radar_add_element_1` passes the handle in
+r3, the float in f1 and the two integers in r5 and r6 (2026-12-13); the Lua
+signature reader relies on it for every glue.
 
 ## Files
 

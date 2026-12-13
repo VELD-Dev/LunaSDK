@@ -405,7 +405,9 @@ struct LUNA_NAMED Lua_AddScaleformStatHash {
 /// Native of the Lua function `GetScaleformStatId`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x8be0c, registered as the Lua function 'GetScaleformStatId'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `GetScaleformStatId`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_GetScaleformStatId {
@@ -414,7 +416,7 @@ struct LUNA_NAMED Lua_GetScaleformStatId {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "GetScaleformStatId";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `screen_out` (overload 1 of 2).
@@ -465,7 +467,9 @@ struct LUNA_NAMED Lua_execute {
 /// Native of the Lua function `store_table`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x77cd4, registered as the Lua function 'store_table'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `store_table`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_store_table {
@@ -474,13 +478,15 @@ struct LUNA_NAMED Lua_store_table {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "store_table";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1, std::int32_t arg2, float arg3);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1, std::uint8_t arg2, std::uint32_t arg3);
 };
 
 /// Native of the Lua function `testupg`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294f0c, registered as the Lua function 'testupg'; signature read from the
-/// glue's argument registers.
+/// glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz:
+/// u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it
+/// an integer), 2026-12-13.
 /// Lua name: `testupg`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_testupg {
@@ -489,13 +495,15 @@ struct LUNA_NAMED Lua_testupg {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "testupg";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::int32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `get_core_rand`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294eb8, registered as the Lua function 'get_core_rand'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_core_rand`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_core_rand {
@@ -504,7 +512,7 @@ struct LUNA_NAMED Lua_get_core_rand {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_core_rand";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `patch_close_dialog`.
@@ -555,7 +563,9 @@ struct LUNA_NAMED Lua_patch_set_screen_name {
 /// Native of the Lua function `patch_get_index`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294db0, registered as the Lua function 'patch_get_index'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_index`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_index {
@@ -564,13 +574,15 @@ struct LUNA_NAMED Lua_patch_get_index {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_index";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_key_hash`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294d48, registered as the Lua function 'patch_get_key_hash'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_key_hash`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_key_hash {
@@ -579,13 +591,15 @@ struct LUNA_NAMED Lua_patch_get_key_hash {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_key_hash";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_u8` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294c04, registered as the Lua function 'patch_get_u8'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u8` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u8_1 {
@@ -594,13 +608,15 @@ struct LUNA_NAMED Lua_patch_get_u8_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u8";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint8_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_u8` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294c6c, registered as the Lua function 'patch_get_u8'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u8` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u8_2 {
@@ -609,13 +625,15 @@ struct LUNA_NAMED Lua_patch_get_u8_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u8";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::uint8_t(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_get_u16` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294ac0, registered as the Lua function 'patch_get_u16'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u16` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u16_1 {
@@ -624,13 +642,15 @@ struct LUNA_NAMED Lua_patch_get_u16_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u16";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint16_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_u16` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294b28, registered as the Lua function 'patch_get_u16'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u16` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u16_2 {
@@ -639,13 +659,15 @@ struct LUNA_NAMED Lua_patch_get_u16_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u16";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::uint16_t(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_get_u32` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29497c, registered as the Lua function 'patch_get_u32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u32` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u32_1 {
@@ -654,13 +676,15 @@ struct LUNA_NAMED Lua_patch_get_u32_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u32";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_u32` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2949e4, registered as the Lua function 'patch_get_u32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u32` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u32_2 {
@@ -669,7 +693,7 @@ struct LUNA_NAMED Lua_patch_get_u32_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u32";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::uint32_t(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_get_f32` (overload 1 of 2).
@@ -690,7 +714,9 @@ struct LUNA_NAMED Lua_patch_get_f32_1 {
 /// Native of the Lua function `patch_get_f32` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2948b4, registered as the Lua function 'patch_get_f32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_f32` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_f32_2 {
@@ -699,13 +725,15 @@ struct LUNA_NAMED Lua_patch_get_f32_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_f32";
     static constexpr bool kLuaGlue = false;
-    using Signature = float(std::int32_t arg1);
+    using Signature = float(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_get_u64` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29471c, registered as the Lua function 'patch_get_u64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u64` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u64_1 {
@@ -714,13 +742,15 @@ struct LUNA_NAMED Lua_patch_get_u64_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u64";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(Luna::Ptr32<char> arg1);
+    using Signature = std::uint32_t(Luna::Ptr32<char> arg1);
 };
 
 /// Native of the Lua function `patch_get_u64` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294784, registered as the Lua function 'patch_get_u64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_u64` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_u64_2 {
@@ -729,7 +759,7 @@ struct LUNA_NAMED Lua_patch_get_u64_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_u64";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::uint32_t(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_get_f64` (overload 1 of 2).
@@ -750,7 +780,9 @@ struct LUNA_NAMED Lua_patch_get_f64_1 {
 /// Native of the Lua function `patch_get_f64` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294650, registered as the Lua function 'patch_get_f64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_f64` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_f64_2 {
@@ -759,13 +791,15 @@ struct LUNA_NAMED Lua_patch_get_f64_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_f64";
     static constexpr bool kLuaGlue = false;
-    using Signature = float(std::int32_t arg1);
+    using Signature = float(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `patch_set_u8` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294458, registered as the Lua function 'patch_set_u8'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u8` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u8_1 {
@@ -774,13 +808,15 @@ struct LUNA_NAMED Lua_patch_set_u8_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u8";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint8_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u8` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2944dc, registered as the Lua function 'patch_set_u8'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u8` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u8_2 {
@@ -789,13 +825,15 @@ struct LUNA_NAMED Lua_patch_set_u8_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u8";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::uint32_t arg1, std::uint8_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u16` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2942b8, registered as the Lua function 'patch_set_u16'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u16` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u16_1 {
@@ -804,13 +842,15 @@ struct LUNA_NAMED Lua_patch_set_u16_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u16";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint16_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u16` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29433c, registered as the Lua function 'patch_set_u16'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u16` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u16_2 {
@@ -819,13 +859,15 @@ struct LUNA_NAMED Lua_patch_set_u16_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u16";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::uint32_t arg1, std::uint16_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u32` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x294118, registered as the Lua function 'patch_set_u32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u32` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u32_1 {
@@ -834,13 +876,15 @@ struct LUNA_NAMED Lua_patch_set_u32_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u32";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u32` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29419c, registered as the Lua function 'patch_set_u32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u32` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u32_2 {
@@ -849,7 +893,7 @@ struct LUNA_NAMED Lua_patch_set_u32_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u32";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `patch_set_f32` (overload 1 of 2).
@@ -870,7 +914,9 @@ struct LUNA_NAMED Lua_patch_set_f32_1 {
 /// Native of the Lua function `patch_set_f32` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29400c, registered as the Lua function 'patch_set_f32'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_f32` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_f32_2 {
@@ -879,13 +925,15 @@ struct LUNA_NAMED Lua_patch_set_f32_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_f32";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2);
+    using Signature = void(std::uint32_t arg1, float arg2);
 };
 
 /// Native of the Lua function `patch_set_u64` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293df8, registered as the Lua function 'patch_set_u64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u64` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u64_1 {
@@ -894,13 +942,15 @@ struct LUNA_NAMED Lua_patch_set_u64_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u64";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `patch_set_u64` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293e7c, registered as the Lua function 'patch_set_u64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_u64` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_u64_2 {
@@ -909,7 +959,7 @@ struct LUNA_NAMED Lua_patch_set_u64_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_u64";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `patch_set_f64` (overload 1 of 2).
@@ -930,7 +980,9 @@ struct LUNA_NAMED Lua_patch_set_f64_1 {
 /// Native of the Lua function `patch_set_f64` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293cec, registered as the Lua function 'patch_set_f64'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_f64` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_f64_2 {
@@ -939,7 +991,7 @@ struct LUNA_NAMED Lua_patch_set_f64_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_f64";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2);
+    using Signature = void(std::uint32_t arg1, float arg2);
 };
 
 /// Native of the Lua function `patch_set_f32_array`.
@@ -972,10 +1024,42 @@ struct LUNA_NAMED Lua_patch_set_f32v4 {
     using Signature = void(Luna::Ptr32<char> arg1, float arg2, float arg3, float arg4, float arg5);
 };
 
+/// Native of the Lua function `patch_set_f32v12`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2938f4, registered as the Lua function 'patch_set_f32v12'; signature read
+/// from the glue's argument registers.
+/// Lua name: `patch_set_f32v12`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_patch_set_f32v12 {
+    static constexpr const char* kName = "Lua_patch_set_f32v12";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "patch_set_f32v12";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<char> arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13);
+};
+
+/// Native of the Lua function `patch_set_f32v16`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x293654, registered as the Lua function 'patch_set_f32v16'; signature read
+/// from the glue's argument registers.
+/// Lua name: `patch_set_f32v16`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_patch_set_f32v16 {
+    static constexpr const char* kName = "Lua_patch_set_f32v16";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "patch_set_f32v16";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<char> arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, float arg11, float arg12, float arg13, float arg14, float arg15, float arg16, float arg17);
+};
+
 /// Native of the Lua function `patch_get_lua_vector` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293540, registered as the Lua function 'patch_get_lua_vector'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `patch_get_lua_vector` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_get_lua_vector_2 {
@@ -984,7 +1068,7 @@ struct LUNA_NAMED Lua_patch_get_lua_vector_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_get_lua_vector";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, Luna::Ptr32<lua_vector> arg2);
+    using Signature = void(std::uint32_t arg1, Luna::Ptr32<lua_vector> arg2);
 };
 
 /// Native of the Lua function `patch_set_lua_vector` (overload 1 of 2).
@@ -1005,7 +1089,9 @@ struct LUNA_NAMED Lua_patch_set_lua_vector_1 {
 /// Native of the Lua function `patch_set_lua_vector` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293368, registered as the Lua function 'patch_set_lua_vector'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `patch_set_lua_vector` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_patch_set_lua_vector_2 {
@@ -1014,13 +1100,15 @@ struct LUNA_NAMED Lua_patch_set_lua_vector_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "patch_set_lua_vector";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, lua_vector arg2);
+    using Signature = void(std::uint32_t arg1, lua_vector arg2);
 };
 
 /// Native of the Lua function `get_level`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293250, registered as the Lua function 'get_level'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_level`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_level {
@@ -1029,7 +1117,7 @@ struct LUNA_NAMED Lua_get_level {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_level";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `set_level`.
@@ -1095,7 +1183,9 @@ struct LUNA_NAMED Lua_is_in_replay {
 /// Native of the Lua function `get_difficulty`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x293050, registered as the Lua function 'get_difficulty'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_difficulty`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_difficulty {
@@ -1104,7 +1194,7 @@ struct LUNA_NAMED Lua_get_difficulty {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_difficulty";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `checkpoint`.
@@ -1230,7 +1320,9 @@ struct LUNA_NAMED Lua_is_new_load {
 /// Native of the Lua function `add_mission`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x292b60, registered as the Lua function 'add_mission'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `add_mission`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_add_mission {
@@ -1239,13 +1331,15 @@ struct LUNA_NAMED Lua_add_mission {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "add_mission";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2, std::int32_t arg3, bool arg4, bool arg5, bool arg6);
+    using Signature = void(std::uint32_t arg1, std::uint32_t arg2, std::uint32_t arg3, bool arg4, bool arg5, bool arg6);
 };
 
 /// Native of the Lua function `complete_mission`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x292aac, registered as the Lua function 'complete_mission'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `complete_mission`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_complete_mission {
@@ -1254,13 +1348,15 @@ struct LUNA_NAMED Lua_complete_mission {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "complete_mission";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2, float arg3);
+    using Signature = void(std::uint32_t arg1, std::uint32_t arg2, float arg3);
 };
 
 /// Native of the Lua function `uncomplete_mission`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x292a10, registered as the Lua function 'uncomplete_mission'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `uncomplete_mission`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_uncomplete_mission {
@@ -1269,13 +1365,15 @@ struct LUNA_NAMED Lua_uncomplete_mission {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "uncomplete_mission";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `has_mission`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x292964, registered as the Lua function 'has_mission'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `has_mission`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_has_mission {
@@ -1284,13 +1382,15 @@ struct LUNA_NAMED Lua_has_mission {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "has_mission";
     static constexpr bool kLuaGlue = false;
-    using Signature = bool(std::int32_t arg1, std::int32_t arg2);
+    using Signature = bool(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `did_mission`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2928b8, registered as the Lua function 'did_mission'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `did_mission`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_did_mission {
@@ -1299,7 +1399,7 @@ struct LUNA_NAMED Lua_did_mission {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "did_mission";
     static constexpr bool kLuaGlue = false;
-    using Signature = bool(std::int32_t arg1, std::int32_t arg2);
+    using Signature = bool(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `mission_hud_enable`.
@@ -1335,7 +1435,9 @@ struct LUNA_NAMED Lua_mission_hud_flush_queue {
 /// Native of the Lua function `set_story_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2927f4, registered as the Lua function 'set_story_tag'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `set_story_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_story_tag {
@@ -1344,7 +1446,7 @@ struct LUNA_NAMED Lua_set_story_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_story_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `roll_credits`.
@@ -1672,7 +1774,9 @@ struct LUNA_NAMED Lua_on_death {
 /// Native of the Lua function `on_num_alive`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x291998, registered as the Lua function 'on_num_alive'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `on_num_alive`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_on_num_alive {
@@ -1681,7 +1785,7 @@ struct LUNA_NAMED Lua_on_num_alive {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "on_num_alive";
     static constexpr bool kLuaGlue = false;
-    using Signature = event_handle(pod_handle arg1, std::int32_t arg2, Luna::Ptr32<std::int32_t> arg3);
+    using Signature = event_handle(pod_handle arg1, std::uint32_t arg2, Luna::Ptr32<std::int32_t> arg3);
 };
 
 /// Native of the Lua function `on_elapsed`.
@@ -1802,6 +1906,36 @@ struct LUNA_NAMED Lua_on_deactivate {
     static constexpr const char* kLuaName = "on_deactivate";
     static constexpr bool kLuaGlue = false;
     using Signature = event_handle(moby_handle arg1, Luna::Ptr32<std::int32_t> arg2);
+};
+
+/// Native of the Lua function `on_interact`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x291058, registered as the Lua function 'on_interact'; signature read from
+/// the glue's argument registers.
+/// Lua name: `on_interact`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_on_interact {
+    static constexpr const char* kName = "Lua_on_interact";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "on_interact";
+    static constexpr bool kLuaGlue = false;
+    using Signature = event_handle(moby_handle arg1, moby_handle arg2, Luna::Ptr32<std::int32_t> arg3);
+};
+
+/// Native of the Lua function `on_disengage`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x290f38, registered as the Lua function 'on_disengage'; signature read
+/// from the glue's argument registers.
+/// Lua name: `on_disengage`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_on_disengage {
+    static constexpr const char* kName = "Lua_on_disengage";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "on_disengage";
+    static constexpr bool kLuaGlue = false;
+    using Signature = event_handle(moby_handle arg1, moby_handle arg2, Luna::Ptr32<std::int32_t> arg3);
 };
 
 /// Native of the Lua function `on_next_cine_end`.
@@ -1942,7 +2076,9 @@ struct LUNA_NAMED Lua_queue_cinematic {
 /// Native of the Lua function `queue_cinematic_capture`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x29089c, registered as the Lua function 'queue_cinematic_capture';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `queue_cinematic_capture`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_queue_cinematic_capture {
@@ -1951,7 +2087,7 @@ struct LUNA_NAMED Lua_queue_cinematic_capture {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_cinematic_capture";
     static constexpr bool kLuaGlue = false;
-    using Signature = bool(Luna::Ptr32<char> arg1, std::int32_t arg2, bool arg3, Luna::Ptr32<std::int32_t> arg4);
+    using Signature = bool(Luna::Ptr32<char> arg1, std::uint32_t arg2, bool arg3, Luna::Ptr32<std::int32_t> arg4);
 };
 
 /// Native of the Lua function `queue_scene`.
@@ -2062,7 +2198,9 @@ struct LUNA_NAMED Lua_reset_scene_played {
 /// Native of the Lua function `play_texture_movie`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2905c8, registered as the Lua function 'play_texture_movie'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `play_texture_movie`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_play_texture_movie {
@@ -2071,13 +2209,15 @@ struct LUNA_NAMED Lua_play_texture_movie {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "play_texture_movie";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `stop_texture_movie`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x290574, registered as the Lua function 'stop_texture_movie'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `stop_texture_movie`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_stop_texture_movie {
@@ -2086,13 +2226,15 @@ struct LUNA_NAMED Lua_stop_texture_movie {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "stop_texture_movie";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `set_monitor_shader`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2904d0, registered as the Lua function 'set_monitor_shader'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `set_monitor_shader`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_monitor_shader {
@@ -2101,7 +2243,7 @@ struct LUNA_NAMED Lua_set_monitor_shader {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_monitor_shader";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `show_armor_vendor`.
@@ -2257,7 +2399,9 @@ struct LUNA_NAMED Lua_show_arena_menu {
 /// Native of the Lua function `cannon_set_rate` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28ff50, registered as the Lua function 'cannon_set_rate'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `cannon_set_rate` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_cannon_set_rate_1 {
@@ -2266,13 +2410,15 @@ struct LUNA_NAMED Lua_cannon_set_rate_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "cannon_set_rate";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `cannon_set_rate` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28ffa4, registered as the Lua function 'cannon_set_rate'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `cannon_set_rate` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_cannon_set_rate_2 {
@@ -2281,7 +2427,41 @@ struct LUNA_NAMED Lua_cannon_set_rate_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "cannon_set_rate";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
+};
+
+/// Native of the Lua function `queue_cannon_spawn` (overload 1 of 4).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x28f1ac, registered as the Lua function 'queue_cannon_spawn'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `queue_cannon_spawn` (overload 1 of 4).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_queue_cannon_spawn_1 {
+    static constexpr const char* kName = "Lua_queue_cannon_spawn_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
+    using Signature = bool(volume_handle arg1, std::uint32_t arg2, pod_handle arg3, area_handle arg4, pod_handle arg5, std::uint32_t arg6, float arg7, float arg8);
+};
+
+/// Native of the Lua function `queue_cannon_spawn` (overload 2 of 4).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x28f3c0, registered as the Lua function 'queue_cannon_spawn'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `queue_cannon_spawn` (overload 2 of 4).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_queue_cannon_spawn_2 {
+    static constexpr const char* kName = "Lua_queue_cannon_spawn_2";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_cannon_spawn";
+    static constexpr bool kLuaGlue = false;
+    using Signature = bool(volume_handle arg1, controller_handle arg2, std::uint32_t arg3, pod_handle arg4, area_handle arg5, pod_handle arg6, std::uint32_t arg7, float arg8, float arg9);
 };
 
 /// Native of the Lua function `spawn_sawchucker`.
@@ -2347,7 +2527,9 @@ struct LUNA_NAMED Lua_arena_bring_aphelion {
 /// Native of the Lua function `arena_create_spawnpod`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28ed20, registered as the Lua function 'arena_create_spawnpod'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `arena_create_spawnpod`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_arena_create_spawnpod {
@@ -2356,7 +2538,7 @@ struct LUNA_NAMED Lua_arena_create_spawnpod {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "arena_create_spawnpod";
     static constexpr bool kLuaGlue = false;
-    using Signature = pod_handle(std::int32_t arg1);
+    using Signature = pod_handle(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `arena_warp_vol`.
@@ -2483,6 +2665,8 @@ struct LUNA_NAMED Lua_arena_reset_sniper_ball_count {
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28ea84, registered as the Lua function
 /// 'arena_get_agorian_sniper_ball_count'; signature read from the glue's argument registers.
+/// Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions,
+/// narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `arena_get_agorian_sniper_ball_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_arena_get_agorian_sniper_ball_count {
@@ -2491,7 +2675,7 @@ struct LUNA_NAMED Lua_arena_get_agorian_sniper_ball_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "arena_get_agorian_sniper_ball_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `arena_set_agorian_sniper_ball_speed`.
@@ -2617,7 +2801,9 @@ struct LUNA_NAMED Lua_set_challenge_failure {
 /// Native of the Lua function `get_challenge_successes`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28e7e8, registered as the Lua function 'get_challenge_successes';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `get_challenge_successes`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_challenge_successes {
@@ -2626,13 +2812,15 @@ struct LUNA_NAMED Lua_get_challenge_successes {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_challenge_successes";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::int32_t(std::int32_t arg1);
 };
 
 /// Native of the Lua function `arena_spawn`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28e718, registered as the Lua function 'arena_spawn'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `arena_spawn`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_arena_spawn {
@@ -2641,13 +2829,15 @@ struct LUNA_NAMED Lua_arena_spawn {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "arena_spawn";
     static constexpr bool kLuaGlue = false;
-    using Signature = moby_handle(std::int32_t arg1, std::int32_t arg2);
+    using Signature = moby_handle(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `arena_count`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28e678, registered as the Lua function 'arena_count'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `arena_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_arena_count {
@@ -2656,7 +2846,7 @@ struct LUNA_NAMED Lua_arena_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "arena_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
 };
 
 /// Native of the Lua function `arena_delete`.
@@ -2677,7 +2867,9 @@ struct LUNA_NAMED Lua_arena_delete {
 /// Native of the Lua function `arena_set_advanced`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28e5ac, registered as the Lua function 'arena_set_advanced'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `arena_set_advanced`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_arena_set_advanced {
@@ -2686,7 +2878,7 @@ struct LUNA_NAMED Lua_arena_set_advanced {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "arena_set_advanced";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `arena_set_edge`.
@@ -2932,7 +3124,9 @@ struct LUNA_NAMED Lua_get_tumbler_skillpoint_time {
 /// Native of the Lua function `get_skillpoint_bool`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28e040, registered as the Lua function 'get_skillpoint_bool'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `get_skillpoint_bool`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_skillpoint_bool {
@@ -2941,7 +3135,7 @@ struct LUNA_NAMED Lua_get_skillpoint_bool {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_skillpoint_bool";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint8_t();
 };
 
 /// Native of the Lua function `set_npc_talked_to`.
@@ -2974,10 +3168,29 @@ struct LUNA_NAMED Lua_unlock_all_skillpoints {
     using Signature = void();
 };
 
+/// Native of the Lua function `help`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x28dddc, registered as the Lua function 'help'; signature read from the
+/// glue's argument registers. Number types from the glue's conversions (fctiwz: s32, fctidz:
+/// u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR makes it
+/// an integer), 2026-12-13.
+/// Lua name: `help`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_help {
+    static constexpr const char* kName = "Lua_help";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "help";
+    static constexpr bool kLuaGlue = false;
+    using Signature = bool(std::uint32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8, bool arg9);
+};
+
 /// Native of the Lua function `helptext`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28dc28, registered as the Lua function 'helptext'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `helptext`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_helptext {
@@ -2986,7 +3199,7 @@ struct LUNA_NAMED Lua_helptext {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "helptext";
     static constexpr bool kLuaGlue = false;
-    using Signature = bool(std::int32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8);
+    using Signature = bool(std::uint32_t arg1, Luna::Ptr32<char> arg2, bool arg3, bool arg4, bool arg5, bool arg6, bool arg7, bool arg8);
 };
 
 /// Native of the Lua function `close_help`.
@@ -3022,7 +3235,9 @@ struct LUNA_NAMED Lua_debug_message {
 /// Native of the Lua function `popup_message`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28daa0, registered as the Lua function 'popup_message'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `popup_message`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_popup_message {
@@ -3031,13 +3246,15 @@ struct LUNA_NAMED Lua_popup_message {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "popup_message";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2, bool arg3);
+    using Signature = void(std::uint32_t arg1, float arg2, bool arg3);
 };
 
 /// Native of the Lua function `show_location`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28da20, registered as the Lua function 'show_location'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `show_location`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_show_location {
@@ -3046,7 +3263,7 @@ struct LUNA_NAMED Lua_show_location {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "show_location";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2);
+    using Signature = void(std::uint32_t arg1, float arg2);
 };
 
 /// Native of the Lua function `clear_location`.
@@ -3637,7 +3854,9 @@ struct LUNA_NAMED Lua_maingeom_off {
 /// Native of the Lua function `bangle_on` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28bba0, registered as the Lua function 'bangle_on'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `bangle_on` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_bangle_on_1 {
@@ -3646,13 +3865,15 @@ struct LUNA_NAMED Lua_bangle_on_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "bangle_on";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2, bool arg3);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, bool arg3);
 };
 
 /// Native of the Lua function `bangle_on` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28bc74, registered as the Lua function 'bangle_on'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `bangle_on` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_bangle_on_2 {
@@ -3661,13 +3882,15 @@ struct LUNA_NAMED Lua_bangle_on_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "bangle_on";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(pod_handle arg1, std::int32_t arg2, bool arg3);
+    using Signature = void(pod_handle arg1, std::uint32_t arg2, bool arg3);
 };
 
 /// Native of the Lua function `bangle_off` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28b930, registered as the Lua function 'bangle_off'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `bangle_off` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_bangle_off_1 {
@@ -3676,13 +3899,15 @@ struct LUNA_NAMED Lua_bangle_off_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "bangle_off";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2, bool arg3);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, bool arg3);
 };
 
 /// Native of the Lua function `bangle_off` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28ba04, registered as the Lua function 'bangle_off'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `bangle_off` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_bangle_off_2 {
@@ -3691,7 +3916,7 @@ struct LUNA_NAMED Lua_bangle_off_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "bangle_off";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(pod_handle arg1, std::int32_t arg2, bool arg3);
+    using Signature = void(pod_handle arg1, std::uint32_t arg2, bool arg3);
 };
 
 /// Native of the Lua function `bangle_all_on`.
@@ -4069,6 +4294,21 @@ struct LUNA_NAMED Lua_play_anim_by_index {
     using Signature = void(moby_handle arg1, std::int32_t arg2, float arg3);
 };
 
+/// Native of the Lua function `camera_shake` (overload 1 of 3).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2897a0, registered as the Lua function 'camera_shake'; signature read
+/// from the glue's argument registers.
+/// Lua name: `camera_shake` (overload 1 of 3).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_camera_shake_1 {
+    static constexpr const char* kName = "Lua_camera_shake_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "camera_shake";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(lua_vector arg1, float arg2, float arg3, float arg4, float arg5, float arg6, bool arg7);
+};
+
 /// Native of the Lua function `camera_shake` (overload 2 of 3).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x289928, registered as the Lua function 'camera_shake'; signature read
@@ -4264,6 +4504,21 @@ struct LUNA_NAMED Lua_lightning {
     using Signature = void(controller_handle arg1, volume_handle arg2);
 };
 
+/// Native of the Lua function `register_fx_slave`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x28922c, registered as the Lua function 'register_fx_slave'; signature
+/// read from the glue's argument registers.
+/// Lua name: `register_fx_slave`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_register_fx_slave {
+    static constexpr const char* kName = "Lua_register_fx_slave";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "register_fx_slave";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(controller_handle arg1, controller_handle arg2);
+};
+
 /// Native of the Lua function `post_effect_enable`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x28919c, registered as the Lua function 'post_effect_enable'; signature
@@ -4297,7 +4552,9 @@ struct LUNA_NAMED Lua_is_post_effect_enabled {
 /// Native of the Lua function `set_custom_pistol_color`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x289090, registered as the Lua function 'set_custom_pistol_color';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `set_custom_pistol_color`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_custom_pistol_color {
@@ -4306,7 +4563,7 @@ struct LUNA_NAMED Lua_set_custom_pistol_color {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_custom_pistol_color";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2);
+    using Signature = void(std::int32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `spawn_car` (overload 1 of 2).
@@ -4957,7 +5214,9 @@ struct LUNA_NAMED Lua_tripad_set_complete {
 /// Native of the Lua function `multipad_set`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x286f74, registered as the Lua function 'multipad_set'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `multipad_set`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_multipad_set {
@@ -4966,7 +5225,7 @@ struct LUNA_NAMED Lua_multipad_set {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "multipad_set";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `door_open` (overload 1 of 2).
@@ -5602,7 +5861,9 @@ struct LUNA_NAMED Lua_radar_disable {
 /// Native of the Lua function `radar_add_element` (overload 1 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284648, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 1 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_1 {
@@ -5611,13 +5872,15 @@ struct LUNA_NAMED Lua_radar_add_element_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(moby_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 2 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284744, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 2 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_2 {
@@ -5626,13 +5889,15 @@ struct LUNA_NAMED Lua_radar_add_element_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(pod_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(pod_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 3 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284928, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 3 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_3 {
@@ -5641,13 +5906,15 @@ struct LUNA_NAMED Lua_radar_add_element_3 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(clue_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(clue_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 4 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284b00, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 4 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_4 {
@@ -5656,13 +5923,15 @@ struct LUNA_NAMED Lua_radar_add_element_4 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(scent_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(scent_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 5 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284cd8, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 5 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_5 {
@@ -5671,13 +5940,15 @@ struct LUNA_NAMED Lua_radar_add_element_5 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(volume_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(volume_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 6 of 12).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x284eb0, registered as the Lua function 'radar_add_element'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `radar_add_element` (overload 6 of 12).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_radar_add_element_6 {
@@ -5686,7 +5957,7 @@ struct LUNA_NAMED Lua_radar_add_element_6 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "radar_add_element";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(area_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(area_handle arg1, float arg2, std::int32_t arg3, std::int32_t arg4);
 };
 
 /// Native of the Lua function `radar_add_element` (overload 7 of 12).
@@ -6304,6 +6575,21 @@ struct LUNA_NAMED Lua_hero_give_all_ammo {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `hero_give_gold_bolt`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x282774, registered as the Lua function 'hero_give_gold_bolt'; signature
+/// read from the glue's argument registers.
+/// Lua name: `hero_give_gold_bolt`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_hero_give_gold_bolt {
+    static constexpr const char* kName = "Lua_hero_give_gold_bolt";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hero_give_gold_bolt";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `hero_set_xp`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2826e0, registered as the Lua function 'hero_set_xp'; signature read from
@@ -6577,7 +6863,9 @@ struct LUNA_NAMED Lua_hero_add_object {
 /// Native of the Lua function `hero_get_num_objects`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x281acc, registered as the Lua function 'hero_get_num_objects'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `hero_get_num_objects`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hero_get_num_objects {
@@ -6586,7 +6874,7 @@ struct LUNA_NAMED Lua_hero_get_num_objects {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hero_get_num_objects";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1, float arg2);
+    using Signature = std::int32_t(moby_handle arg1, std::int32_t arg2);
 };
 
 /// Native of the Lua function `hero_set_num_objects`.
@@ -6712,7 +7000,9 @@ struct LUNA_NAMED Lua_hero_set_soaker_liquid {
 /// Native of the Lua function `hero_get_soaker_liquid`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x281488, registered as the Lua function 'hero_get_soaker_liquid';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `hero_get_soaker_liquid`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hero_get_soaker_liquid {
@@ -6721,7 +7011,7 @@ struct LUNA_NAMED Lua_hero_get_soaker_liquid {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hero_get_soaker_liquid";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
 };
 
 /// Native of the Lua function `hero_is_targeted` (overload 1 of 2).
@@ -6874,6 +7164,21 @@ struct LUNA_NAMED Lua_hero_look_at_targets {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `hero_look_at_moby`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x280d24, registered as the Lua function 'hero_look_at_moby'; signature
+/// read from the glue's argument registers.
+/// Lua name: `hero_look_at_moby`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_hero_look_at_moby {
+    static constexpr const char* kName = "Lua_hero_look_at_moby";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hero_look_at_moby";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `hero_look_at_weapon_target`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x280cac, registered as the Lua function 'hero_look_at_weapon_target';
@@ -6952,7 +7257,9 @@ struct LUNA_NAMED Lua_global_num_zoni_collected {
 /// Native of the Lua function `set_global_zoni_collected`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x280b08, registered as the Lua function 'set_global_zoni_collected';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `set_global_zoni_collected`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_global_zoni_collected {
@@ -6961,13 +7268,15 @@ struct LUNA_NAMED Lua_set_global_zoni_collected {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_global_zoni_collected";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `add_global_zoni_collected`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x280ab4, registered as the Lua function 'add_global_zoni_collected';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `add_global_zoni_collected`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_add_global_zoni_collected {
@@ -6976,7 +7285,7 @@ struct LUNA_NAMED Lua_add_global_zoni_collected {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "add_global_zoni_collected";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `zoni_set_forced_idle`.
@@ -7039,6 +7348,21 @@ struct LUNA_NAMED Lua_num_collected_ryno {
     using Signature = std::int32_t();
 };
 
+/// Native of the Lua function `is_cranking`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2807e8, registered as the Lua function 'is_cranking'; signature read from
+/// the glue's argument registers.
+/// Lua name: `is_cranking`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_is_cranking {
+    static constexpr const char* kName = "Lua_is_cranking";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "is_cranking";
+    static constexpr bool kLuaGlue = false;
+    using Signature = bool(moby_handle arg1, moby_handle arg2, bool arg3);
+};
+
 /// Native of the Lua function `is_on_grav_surface`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x280758, registered as the Lua function 'is_on_grav_surface'; signature
@@ -7067,6 +7391,21 @@ struct LUNA_NAMED Lua_is_on_gel_cube {
     static constexpr const char* kLuaName = "is_on_gel_cube";
     static constexpr bool kLuaGlue = false;
     using Signature = bool(moby_handle arg1);
+};
+
+/// Native of the Lua function `is_using_jump_pad`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x280608, registered as the Lua function 'is_using_jump_pad'; signature
+/// read from the glue's argument registers.
+/// Lua name: `is_using_jump_pad`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_is_using_jump_pad {
+    static constexpr const char* kName = "Lua_is_using_jump_pad";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "is_using_jump_pad";
+    static constexpr bool kLuaGlue = false;
+    using Signature = bool(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `is_grinding`.
@@ -7292,6 +7631,21 @@ struct LUNA_NAMED Lua_set_hoverboots {
     static constexpr const char* kLuaName = "set_hoverboots";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, bool arg2);
+};
+
+/// Native of the Lua function `hoverboot_band`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27fc70, registered as the Lua function 'hoverboot_band'; signature read
+/// from the glue's argument registers.
+/// Lua name: `hoverboot_band`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_hoverboot_band {
+    static constexpr const char* kName = "Lua_hoverboot_band";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "hoverboot_band";
+    static constexpr bool kLuaGlue = false;
+    using Signature = float(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `set_glide_pitch`.
@@ -7537,7 +7891,9 @@ struct LUNA_NAMED Lua_set_hoverboot_max_thrust {
 /// Native of the Lua function `get_nearby_target_count`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27f2fc, registered as the Lua function 'get_nearby_target_count';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `get_nearby_target_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_nearby_target_count {
@@ -7546,7 +7902,7 @@ struct LUNA_NAMED Lua_get_nearby_target_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_nearby_target_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1, float arg2, std::int32_t arg3);
+    using Signature = std::uint32_t(moby_handle arg1, float arg2, std::int32_t arg3);
 };
 
 /// Native of the Lua function `ratchet_activate_nefarious_disguise`.
@@ -7760,6 +8116,21 @@ struct LUNA_NAMED Lua_hero_ship_add_exit_movie {
     using Signature = void(moby_handle arg1, Luna::Ptr32<char> arg2);
 };
 
+/// Native of the Lua function `head_lookat` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27e8a4, registered as the Lua function 'head_lookat'; signature read from
+/// the glue's argument registers.
+/// Lua name: `head_lookat` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_head_lookat_1 {
+    static constexpr const char* kName = "Lua_head_lookat_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "head_lookat";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `head_lookat` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27e94c, registered as the Lua function 'head_lookat'; signature read from
@@ -7823,7 +8194,9 @@ struct LUNA_NAMED Lua_spawn_health {
 /// Native of the Lua function `spawn_bolts`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27e608, registered as the Lua function 'spawn_bolts'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `spawn_bolts`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_spawn_bolts {
@@ -7832,7 +8205,7 @@ struct LUNA_NAMED Lua_spawn_bolts {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "spawn_bolts";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, volume_handle arg2, float arg3);
+    using Signature = void(float arg1, volume_handle arg2, std::int32_t arg3);
 };
 
 /// Native of the Lua function `spawn_powerup`.
@@ -7928,7 +8301,9 @@ struct LUNA_NAMED Lua_spawner_clear {
 /// Native of the Lua function `mobyspawner_spawn`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27e264, registered as the Lua function 'mobyspawner_spawn'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `mobyspawner_spawn`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_mobyspawner_spawn {
@@ -7937,7 +8312,7 @@ struct LUNA_NAMED Lua_mobyspawner_spawn {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "mobyspawner_spawn";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(controller_handle arg1, std::int32_t arg2);
+    using Signature = void(controller_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `mobyspawner_clear`.
@@ -7968,6 +8343,68 @@ struct LUNA_NAMED Lua_spawn_lattice_hazard {
     static constexpr const char* kLuaName = "spawn_lattice_hazard";
     static constexpr bool kLuaGlue = false;
     using Signature = void(volume_handle arg1);
+};
+
+/// Native of the Lua function `spawn_hydra_tank`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27df64, registered as the Lua function 'spawn_hydra_tank'; signature read
+/// from the glue's argument registers.
+/// Lua name: `spawn_hydra_tank`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_spawn_hydra_tank {
+    static constexpr const char* kName = "Lua_spawn_hydra_tank";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "spawn_hydra_tank";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(volume_handle arg1, pod_handle arg2, bool arg3, area_handle arg4, area_handle arg5, area_handle arg6, bool arg7);
+};
+
+/// Native of the Lua function `spawn_toreshi_war_grok`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27dd54, registered as the Lua function 'spawn_toreshi_war_grok';
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
+/// Lua name: `spawn_toreshi_war_grok`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_spawn_toreshi_war_grok {
+    static constexpr const char* kName = "Lua_spawn_toreshi_war_grok";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "spawn_toreshi_war_grok";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(volume_handle arg1, pod_handle arg2, area_handle arg3, area_handle arg4, volume_handle arg5, bool arg6, std::uint32_t arg7);
+};
+
+/// Native of the Lua function `boss_register_cam`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27dc90, registered as the Lua function 'boss_register_cam'; signature
+/// read from the glue's argument registers.
+/// Lua name: `boss_register_cam`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_boss_register_cam {
+    static constexpr const char* kName = "Lua_boss_register_cam";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "boss_register_cam";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, float arg3);
+};
+
+/// Native of the Lua function `boss_unregister_cam`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27dbe8, registered as the Lua function 'boss_unregister_cam'; signature
+/// read from the glue's argument registers.
+/// Lua name: `boss_unregister_cam`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_boss_unregister_cam {
+    static constexpr const char* kName = "Lua_boss_unregister_cam";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "boss_unregister_cam";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `vx99_follow_path`.
@@ -8030,6 +8467,23 @@ struct LUNA_NAMED Lua_vx99_open_flaps {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `vx99_attack_path`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27d828, registered as the Lua function 'vx99_attack_path'; signature read
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
+/// Lua name: `vx99_attack_path`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_vx99_attack_path {
+    static constexpr const char* kName = "Lua_vx99_attack_path";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "vx99_attack_path";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, path_handle arg2, path_handle arg3, float arg4, std::int32_t arg5);
+};
+
 /// Native of the Lua function `vx99_set_fling_data`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27d740, registered as the Lua function 'vx99_set_fling_data'; signature
@@ -8048,7 +8502,9 @@ struct LUNA_NAMED Lua_vx99_set_fling_data {
 /// Native of the Lua function `vx99_get_bolt_status`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27d688, registered as the Lua function 'vx99_get_bolt_status'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `vx99_get_bolt_status`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_vx99_get_bolt_status {
@@ -8057,13 +8513,15 @@ struct LUNA_NAMED Lua_vx99_get_bolt_status {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "vx99_get_bolt_status";
     static constexpr bool kLuaGlue = false;
-    using Signature = float(moby_handle arg1, std::int32_t arg2);
+    using Signature = float(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `vx99_set_bolt_status`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27d5c4, registered as the Lua function 'vx99_set_bolt_status'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `vx99_set_bolt_status`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_vx99_set_bolt_status {
@@ -8072,7 +8530,7 @@ struct LUNA_NAMED Lua_vx99_set_bolt_status {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "vx99_set_bolt_status";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2, float arg3);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, float arg3);
 };
 
 /// Native of the Lua function `vx99_lower_turret`.
@@ -8138,7 +8596,9 @@ struct LUNA_NAMED Lua_vx99_start_turret_attack {
 /// Native of the Lua function `vx99_arm_ambient_attack`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27d310, registered as the Lua function 'vx99_arm_ambient_attack';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `vx99_arm_ambient_attack`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_vx99_arm_ambient_attack {
@@ -8147,7 +8607,7 @@ struct LUNA_NAMED Lua_vx99_arm_ambient_attack {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "vx99_arm_ambient_attack";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2, bool arg3);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, bool arg3);
 };
 
 /// Native of the Lua function `vx99_set_bob_active`.
@@ -8360,6 +8820,21 @@ struct LUNA_NAMED Lua_nefarious_monologue {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `nefarious_follow_lawrence`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27c940, registered as the Lua function 'nefarious_follow_lawrence';
+/// signature read from the glue's argument registers.
+/// Lua name: `nefarious_follow_lawrence`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_nefarious_follow_lawrence {
+    static constexpr const char* kName = "Lua_nefarious_follow_lawrence";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nefarious_follow_lawrence";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `nefarious_set_speed`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27c8ac, registered as the Lua function 'nefarious_set_speed'; signature
@@ -8388,6 +8863,23 @@ struct LUNA_NAMED Lua_nefarious_start_taunting {
     static constexpr const char* kLuaName = "nefarious_start_taunting";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1);
+};
+
+/// Native of the Lua function `nefarious_spawn_swarmers`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27c6c0, registered as the Lua function 'nefarious_spawn_swarmers';
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
+/// Lua name: `nefarious_spawn_swarmers`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_nefarious_spawn_swarmers {
+    static constexpr const char* kName = "Lua_nefarious_spawn_swarmers";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nefarious_spawn_swarmers";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, area_handle arg3, pod_handle arg4, pod_handle arg5);
 };
 
 /// Native of the Lua function `lawrence_go_to_volume`.
@@ -8463,6 +8955,53 @@ struct LUNA_NAMED Lua_lawrence_set_speed {
     static constexpr const char* kLuaName = "lawrence_set_speed";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, float arg2);
+};
+
+/// Native of the Lua function `skydive_init`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27c28c, registered as the Lua function 'skydive_init'; signature read
+/// from the glue's argument registers.
+/// Lua name: `skydive_init`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_skydive_init {
+    static constexpr const char* kName = "Lua_skydive_init";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_init";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(volume_handle arg1, volume_handle arg2, float arg3, bool arg4, bool arg5);
+};
+
+/// Native of the Lua function `skydive_spawn_missile`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27c0ac, registered as the Lua function 'skydive_spawn_missile'; signature
+/// read from the glue's argument registers.
+/// Lua name: `skydive_spawn_missile`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_skydive_spawn_missile {
+    static constexpr const char* kName = "Lua_skydive_spawn_missile";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_spawn_missile";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, bool arg9);
+};
+
+/// Native of the Lua function `skydive_spawn_radial_mine`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27be94, registered as the Lua function 'skydive_spawn_radial_mine';
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
+/// Lua name: `skydive_spawn_radial_mine`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_skydive_spawn_radial_mine {
+    static constexpr const char* kName = "Lua_skydive_spawn_radial_mine";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "skydive_spawn_radial_mine";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(moby_handle arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, std::uint32_t arg9, std::uint32_t arg10);
 };
 
 /// Native of the Lua function `npc_set_speed`.
@@ -8553,6 +9092,36 @@ struct LUNA_NAMED Lua_npc_icon_off {
     static constexpr const char* kLuaName = "npc_icon_off";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1);
+};
+
+/// Native of the Lua function `npc_interact`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27b95c, registered as the Lua function 'npc_interact'; signature read
+/// from the glue's argument registers.
+/// Lua name: `npc_interact`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_npc_interact {
+    static constexpr const char* kName = "Lua_npc_interact";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_interact";
+    static constexpr bool kLuaGlue = false;
+    using Signature = event_handle(moby_handle arg1, moby_handle arg2, Luna::Ptr32<std::int32_t> arg3);
+};
+
+/// Native of the Lua function `npc_set_target` (overload 1 of 3).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27b600, registered as the Lua function 'npc_set_target'; signature read
+/// from the glue's argument registers.
+/// Lua name: `npc_set_target` (overload 1 of 3).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_npc_set_target_1 {
+    static constexpr const char* kName = "Lua_npc_set_target_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_set_target";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `npc_set_target` (overload 2 of 3).
@@ -8675,6 +9244,21 @@ struct LUNA_NAMED Lua_npc_scale_damage {
     using Signature = void(moby_handle arg1, float arg2);
 };
 
+/// Native of the Lua function `sigmund_set_clone_pad`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27b26c, registered as the Lua function 'sigmund_set_clone_pad'; signature
+/// read from the glue's argument registers.
+/// Lua name: `sigmund_set_clone_pad`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_sigmund_set_clone_pad {
+    static constexpr const char* kName = "Lua_sigmund_set_clone_pad";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "sigmund_set_clone_pad";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `sigmund_set_grounded`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27b1cc, registered as the Lua function 'sigmund_set_grounded'; signature
@@ -8793,6 +9377,21 @@ struct LUNA_NAMED Lua_npc_set_face_hero {
     static constexpr const char* kLuaName = "npc_set_face_hero";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, bool arg2);
+};
+
+/// Native of the Lua function `npc_set_face_moby`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27ad54, registered as the Lua function 'npc_set_face_moby'; signature
+/// read from the glue's argument registers.
+/// Lua name: `npc_set_face_moby`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_npc_set_face_moby {
+    static constexpr const char* kName = "Lua_npc_set_face_moby";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "npc_set_face_moby";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `npc_clear_face_moby`.
@@ -8978,7 +9577,9 @@ struct LUNA_NAMED Lua_prompt_clear {
 /// Native of the Lua function `prompt_set_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27a690, registered as the Lua function 'prompt_set_tag'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `prompt_set_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_prompt_set_tag {
@@ -8987,7 +9588,7 @@ struct LUNA_NAMED Lua_prompt_set_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "prompt_set_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `prompt_set_debug_text` (overload 1 of 2).
@@ -9083,7 +9684,9 @@ struct LUNA_NAMED Lua_confirm_clear {
 /// Native of the Lua function `confirm_set_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27a178, registered as the Lua function 'confirm_set_tag'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `confirm_set_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_confirm_set_tag {
@@ -9092,7 +9695,7 @@ struct LUNA_NAMED Lua_confirm_set_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "confirm_set_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `confirm_set_debug_text`.
@@ -9368,7 +9971,9 @@ struct LUNA_NAMED Lua_scene_get_menu_choice_num {
 /// Native of the Lua function `scene_set_title`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x279424, registered as the Lua function 'scene_set_title'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `scene_set_title`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_scene_set_title {
@@ -9377,7 +9982,7 @@ struct LUNA_NAMED Lua_scene_set_title {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "scene_set_title";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `scene_clear_title`.
@@ -9398,7 +10003,9 @@ struct LUNA_NAMED Lua_scene_clear_title {
 /// Native of the Lua function `scene_show_subtitle`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x279354, registered as the Lua function 'scene_show_subtitle'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `scene_show_subtitle`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_scene_show_subtitle {
@@ -9407,7 +10014,7 @@ struct LUNA_NAMED Lua_scene_show_subtitle {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "scene_show_subtitle";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, vo_handle arg2);
+    using Signature = void(std::uint32_t arg1, vo_handle arg2);
 };
 
 /// Native of the Lua function `scene_debug_subtitle`.
@@ -9533,7 +10140,9 @@ struct LUNA_NAMED Lua_health_set_invulnerability {
 /// Native of the Lua function `enemy_spawn` (overload 1 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2789d4, registered as the Lua function 'enemy_spawn'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `enemy_spawn` (overload 1 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_enemy_spawn_1 {
@@ -9542,13 +10151,15 @@ struct LUNA_NAMED Lua_enemy_spawn_1 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "enemy_spawn";
     static constexpr bool kLuaGlue = false;
-    using Signature = moby_handle(volume_handle arg1, std::int32_t arg2, std::int32_t arg3, pod_handle arg4, controller_handle arg5, float arg6, float arg7);
+    using Signature = moby_handle(volume_handle arg1, std::uint32_t arg2, std::uint32_t arg3, pod_handle arg4, controller_handle arg5, float arg6, float arg7);
 };
 
 /// Native of the Lua function `enemy_spawn` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x278bc4, registered as the Lua function 'enemy_spawn'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `enemy_spawn` (overload 2 of 2).
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_enemy_spawn_2 {
@@ -9557,7 +10168,7 @@ struct LUNA_NAMED Lua_enemy_spawn_2 {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "enemy_spawn";
     static constexpr bool kLuaGlue = false;
-    using Signature = moby_handle(volume_handle arg1, std::int32_t arg2, std::int32_t arg3, pod_handle arg4, float arg5, float arg6);
+    using Signature = moby_handle(volume_handle arg1, std::uint32_t arg2, std::uint32_t arg3, pod_handle arg4, float arg5, float arg6);
 };
 
 /// Native of the Lua function `trooper_teleport` (overload 1 of 2).
@@ -10190,6 +10801,21 @@ struct LUNA_NAMED Lua_swarm_cam_reset {
     using Signature = void();
 };
 
+/// Native of the Lua function `swarm_set_override_target` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x276454, registered as the Lua function 'swarm_set_override_target';
+/// signature read from the glue's argument registers.
+/// Lua name: `swarm_set_override_target` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_swarm_set_override_target_1 {
+    static constexpr const char* kName = "Lua_swarm_set_override_target_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "swarm_set_override_target";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, float arg3, float arg4);
+};
+
 /// Native of the Lua function `swarm_set_override_target` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x276540, registered as the Lua function 'swarm_set_override_target';
@@ -10310,10 +10936,27 @@ struct LUNA_NAMED Lua_swarm_is_hiding {
     using Signature = bool(moby_handle arg1);
 };
 
+/// Native of the Lua function `nef_swarmer_fill_template`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x275e9c, registered as the Lua function 'nef_swarmer_fill_template';
+/// signature read from the glue's argument registers.
+/// Lua name: `nef_swarmer_fill_template`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_nef_swarmer_fill_template {
+    static constexpr const char* kName = "Lua_nef_swarmer_fill_template";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "nef_swarmer_fill_template";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(pod_handle arg1, pod_handle arg2, pod_handle arg3, std::int32_t arg4, pod_handle arg5);
+};
+
 /// Native of the Lua function `nef_trooper_spawn_swarmers`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x275db4, registered as the Lua function 'nef_trooper_spawn_swarmers';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `nef_trooper_spawn_swarmers`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_nef_trooper_spawn_swarmers {
@@ -10322,7 +10965,7 @@ struct LUNA_NAMED Lua_nef_trooper_spawn_swarmers {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "nef_trooper_spawn_swarmers";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, pod_handle arg2, std::int32_t arg3);
+    using Signature = void(moby_handle arg1, pod_handle arg2, std::uint32_t arg3);
 };
 
 /// Native of the Lua function `zoni_path_follow`.
@@ -10388,7 +11031,9 @@ struct LUNA_NAMED Lua_agorian_set_rush_dists {
 /// Native of the Lua function `agorian_set_shots_per_volley`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x275a1c, registered as the Lua function 'agorian_set_shots_per_volley';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `agorian_set_shots_per_volley`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_agorian_set_shots_per_volley {
@@ -10397,13 +11042,15 @@ struct LUNA_NAMED Lua_agorian_set_shots_per_volley {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "agorian_set_shots_per_volley";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `battlefieldcontroller_addtarget`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x275910, registered as the Lua function 'battlefieldcontroller_addtarget';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `battlefieldcontroller_addtarget`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_battlefieldcontroller_addtarget {
@@ -10412,13 +11059,15 @@ struct LUNA_NAMED Lua_battlefieldcontroller_addtarget {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "battlefieldcontroller_addtarget";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(controller_handle arg1, moby_handle arg2, std::int32_t arg3, std::int32_t arg4);
+    using Signature = void(controller_handle arg1, moby_handle arg2, std::uint32_t arg3, std::uint32_t arg4);
 };
 
 /// Native of the Lua function `battlefieldcontroller_updatetarget`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x275804, registered as the Lua function
 /// 'battlefieldcontroller_updatetarget'; signature read from the glue's argument registers.
+/// Number types from the glue's conversions (fctiwz: s32, fctidz: u32, zero/sign extensions,
+/// narrow loads; an integer conversion in a parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `battlefieldcontroller_updatetarget`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_battlefieldcontroller_updatetarget {
@@ -10427,7 +11076,7 @@ struct LUNA_NAMED Lua_battlefieldcontroller_updatetarget {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "battlefieldcontroller_updatetarget";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(controller_handle arg1, moby_handle arg2, std::int32_t arg3, std::int32_t arg4);
+    using Signature = void(controller_handle arg1, moby_handle arg2, std::uint32_t arg3, std::uint32_t arg4);
 };
 
 /// Native of the Lua function `battlefieldcontroller_removetarget`.
@@ -10493,7 +11142,9 @@ struct LUNA_NAMED Lua_azimuth_should_use_nav {
 /// Native of the Lua function `ally_getcurrentstate`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x275514, registered as the Lua function 'ally_getcurrentstate'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ally_getcurrentstate`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ally_getcurrentstate {
@@ -10502,7 +11153,7 @@ struct LUNA_NAMED Lua_ally_getcurrentstate {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_getcurrentstate";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
 };
 
 /// Native of the Lua function `ally_setattitude`.
@@ -10518,6 +11169,36 @@ struct LUNA_NAMED Lua_ally_setattitude {
     static constexpr const char* kLuaName = "ally_setattitude";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, std::int32_t arg2);
+};
+
+/// Native of the Lua function `ally_settarget`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2753c4, registered as the Lua function 'ally_settarget'; signature read
+/// from the glue's argument registers.
+/// Lua name: `ally_settarget`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_settarget {
+    static constexpr const char* kName = "Lua_ally_settarget";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_settarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
+/// Native of the Lua function `ally_addtarget` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27514c, registered as the Lua function 'ally_addtarget'; signature read
+/// from the glue's argument registers.
+/// Lua name: `ally_addtarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_addtarget_1 {
+    static constexpr const char* kName = "Lua_ally_addtarget_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_addtarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, bool arg3);
 };
 
 /// Native of the Lua function `ally_addtarget` (overload 2 of 2).
@@ -10563,6 +11244,21 @@ struct LUNA_NAMED Lua_ally_settargetvolume {
     static constexpr const char* kLuaName = "ally_settargetvolume";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, volume_handle arg2, bool arg3);
+};
+
+/// Native of the Lua function `ally_removetarget` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x274dbc, registered as the Lua function 'ally_removetarget'; signature
+/// read from the glue's argument registers.
+/// Lua name: `ally_removetarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_removetarget_1 {
+    static constexpr const char* kName = "Lua_ally_removetarget_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_removetarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `ally_removetarget` (overload 2 of 2).
@@ -10613,7 +11309,9 @@ struct LUNA_NAMED Lua_ally_cleartargets {
 /// Native of the Lua function `ally_settargetpreference`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x274b94, registered as the Lua function 'ally_settargetpreference';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `ally_settargetpreference`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ally_settargetpreference {
@@ -10622,7 +11320,7 @@ struct LUNA_NAMED Lua_ally_settargetpreference {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_settargetpreference";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, pod_handle arg2, float arg3, std::int32_t arg4, float arg5);
+    using Signature = void(moby_handle arg1, pod_handle arg2, float arg3, std::uint32_t arg4, float arg5);
 };
 
 /// Native of the Lua function `ally_setawareness` (overload 1 of 2).
@@ -10745,6 +11443,21 @@ struct LUNA_NAMED Lua_ally_gotopointhover {
     using Signature = void(moby_handle arg1, volume_handle arg2, float arg3, float arg4, float arg5, bool arg6);
 };
 
+/// Native of the Lua function `ally_skydive` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x274080, registered as the Lua function 'ally_skydive'; signature read
+/// from the glue's argument registers.
+/// Lua name: `ally_skydive` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_skydive_1 {
+    static constexpr const char* kName = "Lua_ally_skydive_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_skydive";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, volume_handle arg2, volume_handle arg3, float arg4);
+};
+
 /// Native of the Lua function `ally_skydive` (overload 2 of 2).
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27417c, registered as the Lua function 'ally_skydive'; signature read
@@ -10803,6 +11516,21 @@ struct LUNA_NAMED Lua_ally_hackconsole {
     static constexpr const char* kLuaName = "ally_hackconsole";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, bool arg2);
+};
+
+/// Native of the Lua function `ally_bombingrun`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x273e20, registered as the Lua function 'ally_bombingrun'; signature read
+/// from the glue's argument registers.
+/// Lua name: `ally_bombingrun`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_bombingrun {
+    static constexpr const char* kName = "Lua_ally_bombingrun";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_bombingrun";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, bool arg3);
 };
 
 /// Native of the Lua function `ally_specialidle`.
@@ -10865,10 +11593,27 @@ struct LUNA_NAMED Lua_ally_setaccuracy {
     using Signature = void(moby_handle arg1, float arg2);
 };
 
+/// Native of the Lua function `ally_setcollisionignore`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x273b38, registered as the Lua function 'ally_setcollisionignore';
+/// signature read from the glue's argument registers.
+/// Lua name: `ally_setcollisionignore`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_setcollisionignore {
+    static constexpr const char* kName = "Lua_ally_setcollisionignore";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_setcollisionignore";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `ally_equipitem`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x273a94, registered as the Lua function 'ally_equipitem'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ally_equipitem`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ally_equipitem {
@@ -10877,13 +11622,15 @@ struct LUNA_NAMED Lua_ally_equipitem {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_equipitem";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `ally_unequipitem`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2739f0, registered as the Lua function 'ally_unequipitem'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ally_unequipitem`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ally_unequipitem {
@@ -10892,7 +11639,7 @@ struct LUNA_NAMED Lua_ally_unequipitem {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ally_unequipitem";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `ally_debug`.
@@ -10970,6 +11717,21 @@ struct LUNA_NAMED Lua_ally_set_speed {
     using Signature = void(moby_handle arg1, std::int32_t arg2);
 };
 
+/// Native of the Lua function `ally_interact`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x273608, registered as the Lua function 'ally_interact'; signature read
+/// from the glue's argument registers.
+/// Lua name: `ally_interact`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_interact {
+    static constexpr const char* kName = "Lua_ally_interact";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_interact";
+    static constexpr bool kLuaGlue = false;
+    using Signature = event_handle(moby_handle arg1, moby_handle arg2, Luna::Ptr32<std::int32_t> arg3);
+};
+
 /// Native of the Lua function `ally_set_home_area`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x273558, registered as the Lua function 'ally_set_home_area'; signature
@@ -11030,10 +11792,27 @@ struct LUNA_NAMED Lua_azimuth_throw_flare {
     using Signature = void(moby_handle arg1, volume_handle arg2);
 };
 
+/// Native of the Lua function `azimuth_backstab`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2732d8, registered as the Lua function 'azimuth_backstab'; signature read
+/// from the glue's argument registers.
+/// Lua name: `azimuth_backstab`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_azimuth_backstab {
+    static constexpr const char* kName = "Lua_azimuth_backstab";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "azimuth_backstab";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `azimuth_setup_deathblows`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2731ec, registered as the Lua function 'azimuth_setup_deathblows';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `azimuth_setup_deathblows`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_azimuth_setup_deathblows {
@@ -11042,13 +11821,15 @@ struct LUNA_NAMED Lua_azimuth_setup_deathblows {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "azimuth_setup_deathblows";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(moby_handle arg1, float arg2, std::uint32_t arg3, float arg4);
 };
 
 /// Native of the Lua function `azimuth_get_deathblows_left`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27314c, registered as the Lua function 'azimuth_get_deathblows_left';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `azimuth_get_deathblows_left`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_azimuth_get_deathblows_left {
@@ -11057,7 +11838,7 @@ struct LUNA_NAMED Lua_azimuth_get_deathblows_left {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "azimuth_get_deathblows_left";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
 };
 
 /// Native of the Lua function `azimuth_start_grind`.
@@ -11090,6 +11871,21 @@ struct LUNA_NAMED Lua_azimuth_end_grind {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `azimuth_set_chase_distance`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x272f98, registered as the Lua function 'azimuth_set_chase_distance';
+/// signature read from the glue's argument registers.
+/// Lua name: `azimuth_set_chase_distance`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_azimuth_set_chase_distance {
+    static constexpr const char* kName = "Lua_azimuth_set_chase_distance";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "azimuth_set_chase_distance";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, float arg3);
+};
+
 /// Native of the Lua function `queue_ally_set_cancel_queue_conditions`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x272ec8, registered as the Lua function
@@ -11108,7 +11904,9 @@ struct LUNA_NAMED Lua_queue_ally_set_cancel_queue_conditions {
 /// Native of the Lua function `queue_ally_set_attitude`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x272e24, registered as the Lua function 'queue_ally_set_attitude';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `queue_ally_set_attitude`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_queue_ally_set_attitude {
@@ -11117,7 +11915,37 @@ struct LUNA_NAMED Lua_queue_ally_set_attitude {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_ally_set_attitude";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2);
+};
+
+/// Native of the Lua function `queue_ally_settarget`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x272d7c, registered as the Lua function 'queue_ally_settarget'; signature
+/// read from the glue's argument registers.
+/// Lua name: `queue_ally_settarget`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_queue_ally_settarget {
+    static constexpr const char* kName = "Lua_queue_ally_settarget";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_settarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
+/// Native of the Lua function `queue_ally_addtarget` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x272b04, registered as the Lua function 'queue_ally_addtarget'; signature
+/// read from the glue's argument registers.
+/// Lua name: `queue_ally_addtarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_queue_ally_addtarget_1 {
+    static constexpr const char* kName = "Lua_queue_ally_addtarget_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_addtarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, bool arg3);
 };
 
 /// Native of the Lua function `queue_ally_addtarget` (overload 2 of 2).
@@ -11148,6 +11976,21 @@ struct LUNA_NAMED Lua_queue_ally_addautotargetvolume {
     static constexpr const char* kLuaName = "queue_ally_addautotargetvolume";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, volume_handle arg2);
+};
+
+/// Native of the Lua function `queue_ally_removetarget` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x27284c, registered as the Lua function 'queue_ally_removetarget';
+/// signature read from the glue's argument registers.
+/// Lua name: `queue_ally_removetarget` (overload 1 of 2).
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_queue_ally_removetarget_1 {
+    static constexpr const char* kName = "Lua_queue_ally_removetarget_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "queue_ally_removetarget";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `queue_ally_removetarget` (overload 2 of 2).
@@ -11198,7 +12041,9 @@ struct LUNA_NAMED Lua_queue_ally_cleartargets {
 /// Native of the Lua function `queue_ally_settargetpreference`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x272624, registered as the Lua function 'queue_ally_settargetpreference';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `queue_ally_settargetpreference`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_queue_ally_settargetpreference {
@@ -11207,7 +12052,7 @@ struct LUNA_NAMED Lua_queue_ally_settargetpreference {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "queue_ally_settargetpreference";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, pod_handle arg2, float arg3, std::int32_t arg4, float arg5);
+    using Signature = void(moby_handle arg1, pod_handle arg2, float arg3, std::uint32_t arg4, float arg5);
 };
 
 /// Native of the Lua function `queue_ally_followpath`.
@@ -11330,6 +12175,21 @@ struct LUNA_NAMED Lua_queue_azimuth_throw_bomb {
     using Signature = void(moby_handle arg1, volume_handle arg2);
 };
 
+/// Native of the Lua function `ally_set_face_moby`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x272088, registered as the Lua function 'ally_set_face_moby'; signature
+/// read from the glue's argument registers.
+/// Lua name: `ally_set_face_moby`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ally_set_face_moby {
+    static constexpr const char* kName = "Lua_ally_set_face_moby";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ally_set_face_moby";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `ally_clear_face_moby`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x272010, registered as the Lua function 'ally_clear_face_moby'; signature
@@ -11393,7 +12253,9 @@ struct LUNA_NAMED Lua_ftg_set_incomplete {
 /// Native of the Lua function `ftg_spawn_anomaly`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x271d60, registered as the Lua function 'ftg_spawn_anomaly'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ftg_spawn_anomaly`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_spawn_anomaly {
@@ -11402,7 +12264,7 @@ struct LUNA_NAMED Lua_ftg_spawn_anomaly {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_spawn_anomaly";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, float arg2, float arg3, std::int32_t arg4, bool arg5, bool arg6);
+    using Signature = void(float arg1, float arg2, float arg3, std::uint32_t arg4, bool arg5, bool arg6);
 };
 
 /// Native of the Lua function `ftg_spawn_seeker`.
@@ -11468,7 +12330,9 @@ struct LUNA_NAMED Lua_ftg_spawn_timebomb {
 /// Native of the Lua function `ftg_goto_anomaly`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2719d4, registered as the Lua function 'ftg_goto_anomaly'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ftg_goto_anomaly`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_goto_anomaly {
@@ -11477,13 +12341,15 @@ struct LUNA_NAMED Lua_ftg_goto_anomaly {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_goto_anomaly";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, float arg2);
+    using Signature = void(float arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `ftg_goto_seeker`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x271940, registered as the Lua function 'ftg_goto_seeker'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ftg_goto_seeker`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_goto_seeker {
@@ -11492,7 +12358,7 @@ struct LUNA_NAMED Lua_ftg_goto_seeker {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_goto_seeker";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, float arg2);
+    using Signature = void(float arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `ftg_goto_position`.
@@ -11528,7 +12394,9 @@ struct LUNA_NAMED Lua_ftg_show_message {
 /// Native of the Lua function `ftg_upgrade_anomaly`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x27174c, registered as the Lua function 'ftg_upgrade_anomaly'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ftg_upgrade_anomaly`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_upgrade_anomaly {
@@ -11537,13 +12405,15 @@ struct LUNA_NAMED Lua_ftg_upgrade_anomaly {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_upgrade_anomaly";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, float arg2);
+    using Signature = void(float arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `ftg_set_seeker_target`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x271688, registered as the Lua function 'ftg_set_seeker_target'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ftg_set_seeker_target`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_set_seeker_target {
@@ -11552,13 +12422,15 @@ struct LUNA_NAMED Lua_ftg_set_seeker_target {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_set_seeker_target";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, std::int32_t arg2, float arg3);
+    using Signature = void(float arg1, std::uint32_t arg2, std::uint32_t arg3);
 };
 
 /// Native of the Lua function `ftg_move_anomaly`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2715b0, registered as the Lua function 'ftg_move_anomaly'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ftg_move_anomaly`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_move_anomaly {
@@ -11567,13 +12439,15 @@ struct LUNA_NAMED Lua_ftg_move_anomaly {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_move_anomaly";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, std::int32_t arg2, float arg3, float arg4);
+    using Signature = void(float arg1, std::uint32_t arg2, float arg3, float arg4);
 };
 
 /// Native of the Lua function `ftg_move_seeker`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2714d8, registered as the Lua function 'ftg_move_seeker'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ftg_move_seeker`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_move_seeker {
@@ -11582,13 +12456,15 @@ struct LUNA_NAMED Lua_ftg_move_seeker {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_move_seeker";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, std::int32_t arg2, float arg3, float arg4);
+    using Signature = void(float arg1, std::uint32_t arg2, float arg3, float arg4);
 };
 
 /// Native of the Lua function `ftg_move_powerup`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x271400, registered as the Lua function 'ftg_move_powerup'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `ftg_move_powerup`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ftg_move_powerup {
@@ -11597,7 +12473,7 @@ struct LUNA_NAMED Lua_ftg_move_powerup {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ftg_move_powerup";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(float arg1, std::int32_t arg2, float arg3, float arg4);
+    using Signature = void(float arg1, std::uint32_t arg2, float arg3, float arg4);
 };
 
 /// Native of the Lua function `ftg_start_firing`.
@@ -11783,7 +12659,9 @@ struct LUNA_NAMED Lua_smoky_reveal {
 /// Native of the Lua function `get_player_deaths_on_level`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x270dd4, registered as the Lua function 'get_player_deaths_on_level';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `get_player_deaths_on_level`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_player_deaths_on_level {
@@ -11792,7 +12670,7 @@ struct LUNA_NAMED Lua_get_player_deaths_on_level {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_player_deaths_on_level";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `delete_enemies_except`.
@@ -12095,6 +12973,21 @@ struct LUNA_NAMED Lua_spawn_pickup_bomb {
     using Signature = moby_handle(volume_handle arg1);
 };
 
+/// Native of the Lua function `attach_battery_bot`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26fea4, registered as the Lua function 'attach_battery_bot'; signature
+/// read from the glue's argument registers.
+/// Lua name: `attach_battery_bot`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_attach_battery_bot {
+    static constexpr const char* kName = "Lua_attach_battery_bot";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "attach_battery_bot";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `detach_battery_bot`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26fe2c, registered as the Lua function 'detach_battery_bot'; signature
@@ -12338,7 +13231,9 @@ struct LUNA_NAMED Lua_set_dialogue_threshold {
 /// Native of the Lua function `setup_security_module`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26f4e0, registered as the Lua function 'setup_security_module'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `setup_security_module`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_setup_security_module {
@@ -12347,13 +13242,15 @@ struct LUNA_NAMED Lua_setup_security_module {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "setup_security_module";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, volume_handle arg2, std::int32_t arg3, std::int32_t arg4, float arg5, float arg6, float arg7);
+    using Signature = void(moby_handle arg1, volume_handle arg2, std::uint32_t arg3, std::uint32_t arg4, float arg5, float arg6, float arg7);
 };
 
 /// Native of the Lua function `add_security_module_pattern`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26f3f8, registered as the Lua function 'add_security_module_pattern';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `add_security_module_pattern`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_add_security_module_pattern {
@@ -12362,7 +13259,7 @@ struct LUNA_NAMED Lua_add_security_module_pattern {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "add_security_module_pattern";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, std::int32_t arg2, Luna::Ptr32<std::int32_t> arg3);
+    using Signature = void(moby_handle arg1, std::uint32_t arg2, Luna::Ptr32<std::int32_t> arg3);
 };
 
 /// Native of the Lua function `security_module_bypass`.
@@ -12378,6 +13275,21 @@ struct LUNA_NAMED Lua_security_module_bypass {
     static constexpr const char* kLuaName = "security_module_bypass";
     static constexpr bool kLuaGlue = false;
     using Signature = void(moby_handle arg1, bool arg2);
+};
+
+/// Native of the Lua function `restore_orvus_chamber`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26f2b0, registered as the Lua function 'restore_orvus_chamber'; signature
+/// read from the glue's argument registers.
+/// Lua name: `restore_orvus_chamber`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_restore_orvus_chamber {
+    static constexpr const char* kName = "Lua_restore_orvus_chamber";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "restore_orvus_chamber";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
 };
 
 /// Native of the Lua function `hydroplant_restore`.
@@ -12698,7 +13610,9 @@ struct LUNA_NAMED Lua_clone_pad_has_clone {
 /// Native of the Lua function `clone_pad_get_count`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26e85c, registered as the Lua function 'clone_pad_get_count'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `clone_pad_get_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_clone_pad_get_count {
@@ -12707,13 +13621,30 @@ struct LUNA_NAMED Lua_clone_pad_get_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "clone_pad_get_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
+};
+
+/// Native of the Lua function `clone_pad_set_reset_pod`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26e790, registered as the Lua function 'clone_pad_set_reset_pod';
+/// signature read from the glue's argument registers.
+/// Lua name: `clone_pad_set_reset_pod`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_clone_pad_set_reset_pod {
+    static constexpr const char* kName = "Lua_clone_pad_set_reset_pod";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "clone_pad_set_reset_pod";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(pod_handle arg1, pod_handle arg2);
 };
 
 /// Native of the Lua function `get_total_clone_count`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26e73c, registered as the Lua function 'get_total_clone_count'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `get_total_clone_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_total_clone_count {
@@ -12722,7 +13653,7 @@ struct LUNA_NAMED Lua_get_total_clone_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_total_clone_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `clone_pad_delete_one`.
@@ -12890,6 +13821,21 @@ struct LUNA_NAMED Lua_is_clone_in_volume_2 {
     using Signature = bool(volume_handle arg1, moby_handle arg2, bool arg3);
 };
 
+/// Native of the Lua function `clank_station_warp`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26dff0, registered as the Lua function 'clank_station_warp'; signature
+/// read from the glue's argument registers.
+/// Lua name: `clank_station_warp`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_clank_station_warp {
+    static constexpr const char* kName = "Lua_clank_station_warp";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "clank_station_warp";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `clank_enable_puzzle_help`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26df78, registered as the Lua function 'clank_enable_puzzle_help';
@@ -13055,6 +14001,21 @@ struct LUNA_NAMED Lua_qwark_deactivate_nurse_disguise {
     using Signature = void(moby_handle arg1);
 };
 
+/// Native of the Lua function `qwark_start_smashers`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26d9e0, registered as the Lua function 'qwark_start_smashers'; signature
+/// read from the glue's argument registers.
+/// Lua name: `qwark_start_smashers`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_qwark_start_smashers {
+    static constexpr const char* kName = "Lua_qwark_start_smashers";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "qwark_start_smashers";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `qwark_push_smashers`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d968, registered as the Lua function 'qwark_push_smashers'; signature
@@ -13118,7 +14079,9 @@ struct LUNA_NAMED Lua_qwark_set_roam_radius {
 /// Native of the Lua function `qwark_setup_deathblows`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d6c0, registered as the Lua function 'qwark_setup_deathblows';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `qwark_setup_deathblows`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_qwark_setup_deathblows {
@@ -13127,13 +14090,15 @@ struct LUNA_NAMED Lua_qwark_setup_deathblows {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "qwark_setup_deathblows";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(moby_handle arg1, float arg2, std::int32_t arg3, float arg4);
+    using Signature = void(moby_handle arg1, float arg2, std::uint32_t arg3, float arg4);
 };
 
 /// Native of the Lua function `qwark_get_deathblows_left`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d620, registered as the Lua function 'qwark_get_deathblows_left';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `qwark_get_deathblows_left`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_qwark_get_deathblows_left {
@@ -13142,13 +14107,15 @@ struct LUNA_NAMED Lua_qwark_get_deathblows_left {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "qwark_get_deathblows_left";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(moby_handle arg1);
+    using Signature = std::uint32_t(moby_handle arg1);
 };
 
 /// Native of the Lua function `hud_start_count_timer`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d594, registered as the Lua function 'hud_start_count_timer'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `hud_start_count_timer`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hud_start_count_timer {
@@ -13157,7 +14124,7 @@ struct LUNA_NAMED Lua_hud_start_count_timer {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hud_start_count_timer";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2);
+    using Signature = void(std::uint32_t arg1, float arg2);
 };
 
 /// Native of the Lua function `hud_start_timer`.
@@ -13178,7 +14145,9 @@ struct LUNA_NAMED Lua_hud_start_timer {
 /// Native of the Lua function `hud_start_counter`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d4fc, registered as the Lua function 'hud_start_counter'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `hud_start_counter`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hud_start_counter {
@@ -13187,13 +14156,15 @@ struct LUNA_NAMED Lua_hud_start_counter {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hud_start_counter";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `hud_set_count`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d4a8, registered as the Lua function 'hud_set_count'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `hud_set_count`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hud_set_count {
@@ -13202,7 +14173,7 @@ struct LUNA_NAMED Lua_hud_set_count {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hud_set_count";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `hud_set_time`.
@@ -13223,7 +14194,9 @@ struct LUNA_NAMED Lua_hud_set_time {
 /// Native of the Lua function `hud_set_max`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d410, registered as the Lua function 'hud_set_max'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `hud_set_max`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hud_set_max {
@@ -13232,13 +14205,15 @@ struct LUNA_NAMED Lua_hud_set_max {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hud_set_max";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `hud_set_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d3bc, registered as the Lua function 'hud_set_tag'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `hud_set_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_hud_set_tag {
@@ -13247,7 +14222,7 @@ struct LUNA_NAMED Lua_hud_set_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "hud_set_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `hud_stop_timer_count`.
@@ -13268,7 +14243,9 @@ struct LUNA_NAMED Lua_hud_stop_timer_count {
 /// Native of the Lua function `start_item_bar`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d2d0, registered as the Lua function 'start_item_bar'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `start_item_bar`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_start_item_bar {
@@ -13277,7 +14254,7 @@ struct LUNA_NAMED Lua_start_item_bar {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "start_item_bar";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, std::int32_t arg2, std::int32_t arg3);
+    using Signature = void(std::int32_t arg1, std::uint32_t arg2, std::int32_t arg3);
 };
 
 /// Native of the Lua function `stop_item_bar`.
@@ -13298,7 +14275,9 @@ struct LUNA_NAMED Lua_stop_item_bar {
 /// Native of the Lua function `set_item_bar_amount`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26d1f8, registered as the Lua function 'set_item_bar_amount'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `set_item_bar_amount`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_item_bar_amount {
@@ -13307,7 +14286,7 @@ struct LUNA_NAMED Lua_set_item_bar_amount {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_item_bar_amount";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, bool arg2, float arg3);
+    using Signature = void(std::uint32_t arg1, bool arg2, float arg3);
 };
 
 /// Native of the Lua function `force_item_bar` (overload 1 of 2).
@@ -13373,7 +14352,9 @@ struct LUNA_NAMED Lua_is_hud_timer_done {
 /// Native of the Lua function `set_item_bar_total`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26cfcc, registered as the Lua function 'set_item_bar_total'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `set_item_bar_total`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_set_item_bar_total {
@@ -13382,7 +14363,7 @@ struct LUNA_NAMED Lua_set_item_bar_total {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "set_item_bar_total";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `time_since_map_activated`.
@@ -13403,7 +14384,9 @@ struct LUNA_NAMED Lua_time_since_map_activated {
 /// Native of the Lua function `number_times_map_activated`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26cf38, registered as the Lua function 'number_times_map_activated';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `number_times_map_activated`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_number_times_map_activated {
@@ -13412,13 +14395,15 @@ struct LUNA_NAMED Lua_number_times_map_activated {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "number_times_map_activated";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `change_hud_colour`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26ce60, registered as the Lua function 'change_hud_colour'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `change_hud_colour`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_change_hud_colour {
@@ -13427,7 +14412,7 @@ struct LUNA_NAMED Lua_change_hud_colour {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "change_hud_colour";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2, float arg3, float arg4);
+    using Signature = void(std::uint32_t arg1, float arg2, float arg3, float arg4);
 };
 
 /// Native of the Lua function `scripted_qs`.
@@ -13688,7 +14673,9 @@ struct LUNA_NAMED Lua_space_enable_planet {
 /// Native of the Lua function `space_set_moon_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c67c, registered as the Lua function 'space_set_moon_tag'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_set_moon_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_set_moon_tag {
@@ -13697,13 +14684,15 @@ struct LUNA_NAMED Lua_space_set_moon_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_set_moon_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(clue_handle arg1, std::int32_t arg2);
+    using Signature = void(clue_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `space_set_planet_tag`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c5d8, registered as the Lua function 'space_set_planet_tag'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_set_planet_tag`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_set_planet_tag {
@@ -13712,7 +14701,7 @@ struct LUNA_NAMED Lua_space_set_planet_tag {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_set_planet_tag";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(clue_handle arg1, std::int32_t arg2);
+    using Signature = void(clue_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `space_enable_takeoff`.
@@ -13733,7 +14722,9 @@ struct LUNA_NAMED Lua_space_enable_takeoff {
 /// Native of the Lua function `space_set_shield_level`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c53c, registered as the Lua function 'space_set_shield_level';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_set_shield_level`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_set_shield_level {
@@ -13742,13 +14733,15 @@ struct LUNA_NAMED Lua_space_set_shield_level {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_set_shield_level";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `space_set_afterburner_level`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c4e8, registered as the Lua function 'space_set_afterburner_level';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_set_afterburner_level`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_set_afterburner_level {
@@ -13757,7 +14750,7 @@ struct LUNA_NAMED Lua_space_set_afterburner_level {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_set_afterburner_level";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `space_give_weapon`.
@@ -13838,7 +14831,9 @@ struct LUNA_NAMED Lua_space_set_objective_2 {
 /// Native of the Lua function `space_set_shield_type`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c218, registered as the Lua function 'space_set_shield_type'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_set_shield_type`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_set_shield_type {
@@ -13847,7 +14842,7 @@ struct LUNA_NAMED Lua_space_set_shield_type {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_set_shield_type";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1);
+    using Signature = void(std::uint32_t arg1);
 };
 
 /// Native of the Lua function `space_enable_barrier`.
@@ -13868,7 +14863,9 @@ struct LUNA_NAMED Lua_space_enable_barrier {
 /// Native of the Lua function `space_get_zoni_for_upgrade`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26c0f8, registered as the Lua function 'space_get_zoni_for_upgrade';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_get_zoni_for_upgrade`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_get_zoni_for_upgrade {
@@ -13877,7 +14874,7 @@ struct LUNA_NAMED Lua_space_get_zoni_for_upgrade {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_get_zoni_for_upgrade";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(float arg1);
+    using Signature = std::uint32_t(std::int32_t arg1);
 };
 
 /// Native of the Lua function `space_unlock_level`.
@@ -13925,10 +14922,42 @@ struct LUNA_NAMED Lua_space_set_indestructible {
     using Signature = void(moby_handle arg1, bool arg2);
 };
 
+/// Native of the Lua function `space_grab_junk`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26becc, registered as the Lua function 'space_grab_junk'; signature read
+/// from the glue's argument registers.
+/// Lua name: `space_grab_junk`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_space_grab_junk {
+    static constexpr const char* kName = "Lua_space_grab_junk";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "space_grab_junk";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
+/// Native of the Lua function `space_match_aphelions`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26be24, registered as the Lua function 'space_match_aphelions'; signature
+/// read from the glue's argument registers.
+/// Lua name: `space_match_aphelions`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_space_match_aphelions {
+    static constexpr const char* kName = "Lua_space_match_aphelions";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "space_match_aphelions";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2);
+};
+
 /// Native of the Lua function `space_num_ships_destroyed`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x26bdd0, registered as the Lua function 'space_num_ships_destroyed';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `space_num_ships_destroyed`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_space_num_ships_destroyed {
@@ -13937,7 +14966,7 @@ struct LUNA_NAMED Lua_space_num_ships_destroyed {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "space_num_ships_destroyed";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `space_reset_destroyed_ships`.
@@ -14255,6 +15284,21 @@ struct LUNA_NAMED Lua_time_portal_set_id {
     using Signature = void(moby_handle arg1, std::int32_t arg2);
 };
 
+/// Native of the Lua function `blob_scripted_combine`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x26ab98, registered as the Lua function 'blob_scripted_combine'; signature
+/// read from the glue's argument registers.
+/// Lua name: `blob_scripted_combine`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_blob_scripted_combine {
+    static constexpr const char* kName = "Lua_blob_scripted_combine";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "blob_scripted_combine";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(moby_handle arg1, moby_handle arg2, moby_handle arg3);
+};
+
 /// Native of the Lua function `ProcGen.procgen_init`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297fc0, registered as the Lua function 'ProcGen.procgen_init'; signature
@@ -14333,7 +15377,9 @@ struct LUNA_NAMED Lua_ProcGen_move_volume {
 /// Native of the Lua function `ProcGen.procPrint`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297bf8, registered as the Lua function 'ProcGen.procPrint'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.procPrint`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_procPrint {
@@ -14342,13 +15388,15 @@ struct LUNA_NAMED Lua_ProcGen_procPrint {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.procPrint";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(Luna::Ptr32<char> arg1, std::int32_t arg2, std::int32_t arg3, std::int32_t arg4);
+    using Signature = void(Luna::Ptr32<char> arg1, std::uint8_t arg2, std::uint8_t arg3, std::uint8_t arg4);
 };
 
 /// Native of the Lua function `ProcGen.getProcSeed`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297ba4, registered as the Lua function 'ProcGen.getProcSeed'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.getProcSeed`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_getProcSeed {
@@ -14357,13 +15405,15 @@ struct LUNA_NAMED Lua_ProcGen_getProcSeed {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.getProcSeed";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t();
+    using Signature = std::uint32_t();
 };
 
 /// Native of the Lua function `ProcGen.create_path`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297ae0, registered as the Lua function 'ProcGen.create_path'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.create_path`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_create_path {
@@ -14372,13 +15422,15 @@ struct LUNA_NAMED Lua_ProcGen_create_path {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.create_path";
     static constexpr bool kLuaGlue = false;
-    using Signature = path_handle(std::int32_t arg1, bool arg2);
+    using Signature = path_handle(std::uint32_t arg1, bool arg2);
 };
 
 /// Native of the Lua function `ProcGen.set_path_point`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x2979d0, registered as the Lua function 'ProcGen.set_path_point';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.set_path_point`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_set_path_point {
@@ -14387,7 +15439,7 @@ struct LUNA_NAMED Lua_ProcGen_set_path_point {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.set_path_point";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(path_handle arg1, std::int32_t arg2, float arg3, float arg4, float arg5);
+    using Signature = void(path_handle arg1, std::uint32_t arg2, float arg3, float arg4, float arg5);
 };
 
 /// Native of the Lua function `ProcGen.finish_path`.
@@ -14408,7 +15460,9 @@ struct LUNA_NAMED Lua_ProcGen_finish_path {
 /// Native of the Lua function `ProcGen.create_railpath`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297894, registered as the Lua function 'ProcGen.create_railpath';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.create_railpath`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_create_railpath {
@@ -14417,13 +15471,15 @@ struct LUNA_NAMED Lua_ProcGen_create_railpath {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.create_railpath";
     static constexpr bool kLuaGlue = false;
-    using Signature = path_handle(std::int32_t arg1, bool arg2);
+    using Signature = path_handle(std::uint32_t arg1, bool arg2);
 };
 
 /// Native of the Lua function `ProcGen.set_railpoint`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x297784, registered as the Lua function 'ProcGen.set_railpoint'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.set_railpoint`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_set_railpoint {
@@ -14432,7 +15488,7 @@ struct LUNA_NAMED Lua_ProcGen_set_railpoint {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.set_railpoint";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(path_handle arg1, std::int32_t arg2, float arg3, float arg4, float arg5);
+    using Signature = void(path_handle arg1, std::uint32_t arg2, float arg3, float arg4, float arg5);
 };
 
 /// Native of the Lua function `ProcGen.finish_grindrail`.
@@ -14465,10 +15521,80 @@ struct LUNA_NAMED Lua_ProcGen_spawn_moby {
     using Signature = moby_handle(std::int32_t arg1, std::int32_t arg2, float arg3, float arg4, float arg5);
 };
 
+/// Native of the Lua function `ProcGen.spawn_floor`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x2973c4, registered as the Lua function 'ProcGen.spawn_floor'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `ProcGen.spawn_floor`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ProcGen_spawn_floor {
+    static constexpr const char* kName = "Lua_ProcGen_spawn_floor";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_floor";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10);
+};
+
+/// Native of the Lua function `ProcGen.spawn_blink`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x297190, registered as the Lua function 'ProcGen.spawn_blink'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `ProcGen.spawn_blink`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ProcGen_spawn_blink {
+    static constexpr const char* kName = "Lua_ProcGen_spawn_blink";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_blink";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, std::uint8_t arg8, std::uint8_t arg9, std::uint8_t arg10, std::int32_t arg11);
+};
+
+/// Native of the Lua function `ProcGen.spawn_wall`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x296f88, registered as the Lua function 'ProcGen.spawn_wall'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `ProcGen.spawn_wall`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ProcGen_spawn_wall {
+    static constexpr const char* kName = "Lua_ProcGen_spawn_wall";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_wall";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10);
+};
+
+/// Native of the Lua function `ProcGen.spawn_wlat`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x296d80, registered as the Lua function 'ProcGen.spawn_wlat'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `ProcGen.spawn_wlat`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ProcGen_spawn_wlat {
+    static constexpr const char* kName = "Lua_ProcGen_spawn_wlat";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_wlat";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, std::uint8_t arg7, std::uint8_t arg8, std::uint8_t arg9, std::int32_t arg10);
+};
+
 /// Native of the Lua function `ProcGen.spawn_flame`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x296c20, registered as the Lua function 'ProcGen.spawn_flame'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.spawn_flame`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_spawn_flame {
@@ -14477,7 +15603,7 @@ struct LUNA_NAMED Lua_ProcGen_spawn_flame {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.spawn_flame";
     static constexpr bool kLuaGlue = false;
-    using Signature = moby_handle(float arg1, float arg2, float arg3, bool arg4, std::int32_t arg5, float arg6);
+    using Signature = moby_handle(float arg1, float arg2, float arg3, bool arg4, std::uint32_t arg5, float arg6);
 };
 
 /// Native of the Lua function `ProcGen.spawn_simple_flame`.
@@ -14493,6 +15619,23 @@ struct LUNA_NAMED Lua_ProcGen_spawn_simple_flame {
     static constexpr const char* kLuaName = "ProcGen.spawn_simple_flame";
     static constexpr bool kLuaGlue = false;
     using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7);
+};
+
+/// Native of the Lua function `ProcGen.spawn_moving`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x296814, registered as the Lua function 'ProcGen.spawn_moving'; signature
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
+/// Lua name: `ProcGen.spawn_moving`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_ProcGen_spawn_moving {
+    static constexpr const char* kName = "Lua_ProcGen_spawn_moving";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "ProcGen.spawn_moving";
+    static constexpr bool kLuaGlue = false;
+    using Signature = moby_handle(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9, float arg10, std::uint8_t arg11, std::uint8_t arg12, std::uint8_t arg13, std::int32_t arg14);
 };
 
 /// Native of the Lua function `ProcGen.spawn_grindrail`.
@@ -14663,7 +15806,9 @@ struct LUNA_NAMED Lua_ProcGen_spawn_agorian_warrior {
 /// Native of the Lua function `ProcGen.getConfig`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x295b60, registered as the Lua function 'ProcGen.getConfig'; signature
-/// read from the glue's argument registers.
+/// read from the glue's argument registers. Number types from the glue's conversions (fctiwz:
+/// s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's
+/// GPR makes it an integer), 2026-12-13.
 /// Lua name: `ProcGen.getConfig`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_ProcGen_getConfig {
@@ -14672,7 +15817,7 @@ struct LUNA_NAMED Lua_ProcGen_getConfig {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "ProcGen.getConfig";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, Luna::Ptr32<char> arg2);
+    using Signature = void(std::uint8_t arg1, Luna::Ptr32<char> arg2);
 };
 
 /// Native of the Lua function `pod_handle.get_first`.
@@ -15308,7 +16453,9 @@ struct LUNA_NAMED Lua_pick_rand_2 {
 /// Native of the Lua function `get_volume`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51f884, registered as the Lua function 'get_volume'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_volume`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_volume {
@@ -15317,13 +16464,15 @@ struct LUNA_NAMED Lua_get_volume {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_volume";
     static constexpr bool kLuaGlue = false;
-    using Signature = volume_handle(area_handle arg1, std::int32_t arg2);
+    using Signature = volume_handle(area_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `get_area_size`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51f7e4, registered as the Lua function 'get_area_size'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_area_size`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_area_size {
@@ -15332,7 +16481,7 @@ struct LUNA_NAMED Lua_get_area_size {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_area_size";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(area_handle arg1);
+    using Signature = std::uint32_t(area_handle arg1);
 };
 
 /// Native of the Lua function `is_in_view`.
@@ -15398,7 +16547,9 @@ struct LUNA_NAMED Lua_get_pos_2 {
 /// Native of the Lua function `create_new_area`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51f408, registered as the Lua function 'create_new_area'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `create_new_area`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_create_new_area {
@@ -15407,7 +16558,7 @@ struct LUNA_NAMED Lua_create_new_area {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "create_new_area";
     static constexpr bool kLuaGlue = false;
-    using Signature = area_handle(std::int32_t arg1, std::int32_t arg2);
+    using Signature = area_handle(std::uint32_t arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `delete` (overload 1 of 4).
@@ -15543,6 +16694,21 @@ struct LUNA_NAMED Lua_get_length_2 {
     static constexpr const char* kLuaName = "get_length";
     static constexpr bool kLuaGlue = false;
     using Signature = float(lua_vector arg1);
+};
+
+/// Native of the Lua function `get_dist`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x51eba4, registered as the Lua function 'get_dist'; signature read from
+/// the glue's argument registers.
+/// Lua name: `get_dist`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_get_dist {
+    static constexpr const char* kName = "Lua_get_dist";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "get_dist";
+    static constexpr bool kLuaGlue = false;
+    using Signature = float(lua_vector arg1, lua_vector arg2);
 };
 
 /// Native of the Lua function `rand`.
@@ -15713,7 +16879,9 @@ struct LUNA_NAMED Lua_remove_from_pod {
 /// Native of the Lua function `get_moby`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51dfac, registered as the Lua function 'get_moby'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_moby`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_moby {
@@ -15722,7 +16890,7 @@ struct LUNA_NAMED Lua_get_moby {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_moby";
     static constexpr bool kLuaGlue = false;
-    using Signature = moby_handle(pod_handle arg1, std::int32_t arg2);
+    using Signature = moby_handle(pod_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `hide` (overload 1 of 2).
@@ -15803,7 +16971,9 @@ struct LUNA_NAMED Lua_scale {
 /// Native of the Lua function `get_clue`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51da58, registered as the Lua function 'get_clue'; signature read from
-/// the glue's argument registers.
+/// the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_clue`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_clue {
@@ -15812,13 +16982,15 @@ struct LUNA_NAMED Lua_get_clue {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_clue";
     static constexpr bool kLuaGlue = false;
-    using Signature = clue_handle(scent_handle arg1, std::int32_t arg2);
+    using Signature = clue_handle(scent_handle arg1, std::uint32_t arg2);
 };
 
 /// Native of the Lua function `get_scent_size`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51d8d4, registered as the Lua function 'get_scent_size'; signature read
-/// from the glue's argument registers.
+/// from the glue's argument registers. Number types from the glue's conversions (fctiwz: s32,
+/// fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a parameter's GPR
+/// makes it an integer), 2026-12-13.
 /// Lua name: `get_scent_size`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_get_scent_size {
@@ -15827,7 +16999,7 @@ struct LUNA_NAMED Lua_get_scent_size {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "get_scent_size";
     static constexpr bool kLuaGlue = false;
-    using Signature = std::int32_t(scent_handle arg1);
+    using Signature = std::uint32_t(scent_handle arg1);
 };
 
 /// Native of the Lua function `is_drawn`.
@@ -16058,7 +17230,9 @@ struct LUNA_NAMED Lua_stop_all_vo {
 /// Native of the Lua function `sound_group_fade_internal`.
 /// Status: named. Evidence: Static analysis 2026-12-12 (tools/symbols/luabind.py): called by
 /// the tolua++ glue 0x51c094, registered as the Lua function 'sound_group_fade_internal';
-/// signature read from the glue's argument registers.
+/// signature read from the glue's argument registers. Number types from the glue's conversions
+/// (fctiwz: s32, fctidz: u32, zero/sign extensions, narrow loads; an integer conversion in a
+/// parameter's GPR makes it an integer), 2026-12-13.
 /// Lua name: `sound_group_fade_internal`.
 /// Callable, not hookable.
 struct LUNA_NAMED Lua_sound_group_fade_internal {
@@ -16067,7 +17241,7 @@ struct LUNA_NAMED Lua_sound_group_fade_internal {
     static constexpr bool kHookable = false;
     static constexpr const char* kLuaName = "sound_group_fade_internal";
     static constexpr bool kLuaGlue = false;
-    using Signature = void(std::int32_t arg1, float arg2, float arg3);
+    using Signature = void(std::uint32_t arg1, float arg2, float arg3);
 };
 
 /// tolua++ glue of the Lua function `CharConfig.new`: reads the arguments from the Lua stack of
@@ -34214,6 +35388,411 @@ struct LUNA_NAMED Lua_glue_tolua_getpeer {
     static constexpr const char* kLuaName = "tolua.getpeer";
     static constexpr bool kLuaGlue = true;
     using Signature = std::int32_t(Luna::Ptr32<void> L);
+};
+
+/// Native of the Lua function `CharConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c408, registered as the Lua function 'CharConfig.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `CharConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_CharConfig_new {
+    static constexpr const char* kName = "Lua_CharConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "CharConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<CharConfig> self);
+};
+
+/// Native of the Lua function `EnemyConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c390, registered as the Lua function 'EnemyConfig.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `EnemyConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_EnemyConfig_new {
+    static constexpr const char* kName = "Lua_EnemyConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "EnemyConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<EnemyConfig> self);
+};
+
+/// Native of the Lua function `SpaceDestructibleConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8ca98, registered as the Lua function 'SpaceDestructibleConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `SpaceDestructibleConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceDestructibleConfig_new {
+    static constexpr const char* kName = "Lua_SpaceDestructibleConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceDestructibleConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceDestructibleConfig> self);
+};
+
+/// Native of the Lua function `SpaceMagneticMineConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8ca20, registered as the Lua function 'SpaceMagneticMineConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `SpaceMagneticMineConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceMagneticMineConfig_new {
+    static constexpr const char* kName = "Lua_SpaceMagneticMineConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceMagneticMineConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceMagneticMineConfig> self);
+};
+
+/// Native of the Lua function `SpaceShockwaveMineConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c9a8, registered as the Lua function 'SpaceShockwaveMineConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `SpaceShockwaveMineConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceShockwaveMineConfig_new {
+    static constexpr const char* kName = "Lua_SpaceShockwaveMineConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceShockwaveMineConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceShockwaveMineConfig> self);
+};
+
+/// Native of the Lua function `SpaceCometConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c930, registered as the Lua function 'SpaceCometConfig.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `SpaceCometConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceCometConfig_new {
+    static constexpr const char* kName = "Lua_SpaceCometConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceCometConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceCometConfig> self);
+};
+
+/// Native of the Lua function `AphelionConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c8b8, registered as the Lua function 'AphelionConfig.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `AphelionConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_AphelionConfig_new {
+    static constexpr const char* kName = "Lua_AphelionConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "AphelionConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<AphelionConfig> self);
+};
+
+/// Native of the Lua function `SpaceValkyrieBossCarinaConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c840, registered as the Lua function
+/// 'SpaceValkyrieBossCarinaConfig.new'; signature read from the glue's argument registers.
+/// Lua name: `SpaceValkyrieBossCarinaConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceValkyrieBossCarinaConfig_new {
+    static constexpr const char* kName = "Lua_SpaceValkyrieBossCarinaConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceValkyrieBossCarinaConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceValkyrieBossCarinaConfig> self);
+};
+
+/// Native of the Lua function `SpaceValkyrieBossLibraConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c7c8, registered as the Lua function 'SpaceValkyrieBossLibraConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `SpaceValkyrieBossLibraConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceValkyrieBossLibraConfig_new {
+    static constexpr const char* kName = "Lua_SpaceValkyrieBossLibraConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceValkyrieBossLibraConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceValkyrieBossLibraConfig> self);
+};
+
+/// Native of the Lua function `AgorianCapitalShipConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c750, registered as the Lua function 'AgorianCapitalShipConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `AgorianCapitalShipConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_AgorianCapitalShipConfig_new {
+    static constexpr const char* kName = "Lua_AgorianCapitalShipConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "AgorianCapitalShipConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<AgorianCapitalShipConfig> self);
+};
+
+/// Native of the Lua function `NefariousCapitalShipConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c6d8, registered as the Lua function 'NefariousCapitalShipConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `NefariousCapitalShipConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_NefariousCapitalShipConfig_new {
+    static constexpr const char* kName = "Lua_NefariousCapitalShipConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "NefariousCapitalShipConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<NefariousCapitalShipConfig> self);
+};
+
+/// Native of the Lua function `SpaceVorselonShipConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c660, registered as the Lua function 'SpaceVorselonShipConfig.new';
+/// signature read from the glue's argument registers.
+/// Lua name: `SpaceVorselonShipConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SpaceVorselonShipConfig_new {
+    static constexpr const char* kName = "Lua_SpaceVorselonShipConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SpaceVorselonShipConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SpaceVorselonShipConfig> self);
+};
+
+/// Native of the Lua function `NefariousTutorialAttackConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c5e8, registered as the Lua function
+/// 'NefariousTutorialAttackConfig.new'; signature read from the glue's argument registers.
+/// Lua name: `NefariousTutorialAttackConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_NefariousTutorialAttackConfig_new {
+    static constexpr const char* kName = "Lua_NefariousTutorialAttackConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "NefariousTutorialAttackConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<NefariousTutorialAttackConfig> self);
+};
+
+/// Native of the Lua function `RadarConfig.new` (overload 1 of 2).
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c570, registered as the Lua function 'RadarConfig.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `RadarConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_RadarConfig_new_1 {
+    static constexpr const char* kName = "Lua_RadarConfig_new_1";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "RadarConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<RadarConfig> self);
+};
+
+/// Native of the Lua function `FixTimeGameConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c4f8, registered as the Lua function 'FixTimeGameConfig.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `FixTimeGameConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_FixTimeGameConfig_new {
+    static constexpr const char* kName = "Lua_FixTimeGameConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "FixTimeGameConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<FixTimeGameConfig> self);
+};
+
+/// Native of the Lua function `SkillPointConfig.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x8c480, registered as the Lua function 'SkillPointConfig.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `SkillPointConfig.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_SkillPointConfig_new {
+    static constexpr const char* kName = "Lua_SkillPointConfig_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "SkillPointConfig.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<SkillPointConfig> self);
+};
+
+/// Native of the Lua function `moby_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522298, registered as the Lua function 'moby_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `moby_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_moby_handle_new {
+    static constexpr const char* kName = "Lua_moby_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "moby_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<moby_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `clue_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x5221c0, registered as the Lua function 'clue_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `clue_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_clue_handle_new {
+    static constexpr const char* kName = "Lua_clue_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "clue_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<clue_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `volume_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522bb8, registered as the Lua function 'volume_handle.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `volume_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_volume_handle_new {
+    static constexpr const char* kName = "Lua_volume_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "volume_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<volume_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `area_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522ae0, registered as the Lua function 'area_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `area_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_area_handle_new {
+    static constexpr const char* kName = "Lua_area_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "area_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<area_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `path_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522a08, registered as the Lua function 'path_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `path_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_path_handle_new {
+    static constexpr const char* kName = "Lua_path_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "path_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<path_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `pod_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522930, registered as the Lua function 'pod_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `pod_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_pod_handle_new {
+    static constexpr const char* kName = "Lua_pod_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "pod_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<pod_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `scent_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522858, registered as the Lua function 'scent_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `scent_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_scent_handle_new {
+    static constexpr const char* kName = "Lua_scent_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "scent_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<scent_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `controller_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522780, registered as the Lua function 'controller_handle.new'; signature
+/// read from the glue's argument registers.
+/// Lua name: `controller_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_controller_handle_new {
+    static constexpr const char* kName = "Lua_controller_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "controller_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<controller_handle> self, std::int32_t arg2, std::int32_t arg3);
+};
+
+/// Native of the Lua function `vo_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x5226d8, registered as the Lua function 'vo_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `vo_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_vo_handle_new {
+    static constexpr const char* kName = "Lua_vo_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "vo_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<vo_handle> self, std::int32_t arg2);
+};
+
+/// Native of the Lua function `snd_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522630, registered as the Lua function 'snd_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `snd_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_snd_handle_new {
+    static constexpr const char* kName = "Lua_snd_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "snd_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<snd_handle> self, std::int32_t arg2);
+};
+
+/// Native of the Lua function `music_handle.new`.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): called by
+/// the tolua++ glue 0x522588, registered as the Lua function 'music_handle.new'; signature read
+/// from the glue's argument registers.
+/// Lua name: `music_handle.new`.
+/// Callable, not hookable.
+struct LUNA_NAMED Lua_music_handle_new {
+    static constexpr const char* kName = "Lua_music_handle_new";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    static constexpr const char* kLuaName = "music_handle.new";
+    static constexpr bool kLuaGlue = false;
+    using Signature = void(Luna::Ptr32<music_handle> self, std::int32_t arg2);
 };
 
 }  // namespace Luna::Games::ACIT::Functions

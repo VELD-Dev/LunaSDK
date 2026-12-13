@@ -79,6 +79,18 @@ std::int32_t smoke_lua() {
     (void)v;
     return Lua::get_num_in_pod(pod);
 }
+
+// Arguments past r10/f13 (on the stack), a 12-byte value in r3:r4, a value
+// result through memory (never run).
+float smoke_lua_wide() {
+    lua_vector a{}, b{};
+    Lua::camera_shake(a, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, true);
+    Lua::help(1, Luna::Ptr32<char>{}, true, false, true, false, true, false, true);
+    moby_handle m = Lua::ProcGen::spawn_moving(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14);
+    (void)m;
+    Lua::patch_set_f32v16(Luna::Ptr32<char>{}, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
+    return Lua::get_dist(a, b);
+}
 #pragma GCC diagnostic pop
 
 // RE helpers (never run).

@@ -35,6 +35,22 @@ struct scent_handle;
 struct snd_handle;
 struct vo_handle;
 struct volume_handle;
+struct AgorianCapitalShipConfig;
+struct AphelionConfig;
+struct CharConfig;
+struct EnemyConfig;
+struct FixTimeGameConfig;
+struct NefariousCapitalShipConfig;
+struct NefariousTutorialAttackConfig;
+struct RadarConfig;
+struct SkillPointConfig;
+struct SpaceCometConfig;
+struct SpaceDestructibleConfig;
+struct SpaceMagneticMineConfig;
+struct SpaceShockwaveMineConfig;
+struct SpaceValkyrieBossCarinaConfig;
+struct SpaceValkyrieBossLibraConfig;
+struct SpaceVorselonShipConfig;
 
 /// One clock of GameClocks: a time scale, the step of this frame and a total.
 /// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the
@@ -313,6 +329,186 @@ struct volume_handle {
 };
 static_assert(sizeof(volume_handle) == 0x4, "volume_handle size");
 static_assert(std::is_standard_layout<volume_handle>::value, "volume_handle standard layout");
+
+/// The Lua usertype AgorianCapitalShipConfig: 72 bytes, allocated by its Lua constructor
+/// `AgorianCapitalShipConfig.new` (Lua_AgorianCapitalShipConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct AgorianCapitalShipConfig {
+    std::uint8_t _pad_0x0[0x48];
+};
+static_assert(sizeof(AgorianCapitalShipConfig) == 0x48, "AgorianCapitalShipConfig size");
+static_assert(std::is_standard_layout<AgorianCapitalShipConfig>::value, "AgorianCapitalShipConfig standard layout");
+
+/// The Lua usertype AphelionConfig: 192 bytes, allocated by its Lua constructor
+/// `AphelionConfig.new` (Lua_AphelionConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct AphelionConfig {
+    std::uint8_t _pad_0x0[0xC0];
+};
+static_assert(sizeof(AphelionConfig) == 0xC0, "AphelionConfig size");
+static_assert(std::is_standard_layout<AphelionConfig>::value, "AphelionConfig standard layout");
+
+/// The Lua usertype CharConfig: 36 bytes, allocated by its Lua constructor `CharConfig.new`
+/// (Lua_CharConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct CharConfig {
+    std::uint8_t _pad_0x0[0x24];
+};
+static_assert(sizeof(CharConfig) == 0x24, "CharConfig size");
+static_assert(std::is_standard_layout<CharConfig>::value, "CharConfig standard layout");
+
+/// The Lua usertype EnemyConfig: 100 bytes, allocated by its Lua constructor `EnemyConfig.new`
+/// (Lua_EnemyConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct EnemyConfig {
+    std::uint8_t _pad_0x0[0x64];
+};
+static_assert(sizeof(EnemyConfig) == 0x64, "EnemyConfig size");
+static_assert(std::is_standard_layout<EnemyConfig>::value, "EnemyConfig standard layout");
+
+/// The Lua usertype FixTimeGameConfig: 580 bytes, allocated by its Lua constructor
+/// `FixTimeGameConfig.new` (Lua_FixTimeGameConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct FixTimeGameConfig {
+    std::uint8_t _pad_0x0[0x244];
+};
+static_assert(sizeof(FixTimeGameConfig) == 0x244, "FixTimeGameConfig size");
+static_assert(std::is_standard_layout<FixTimeGameConfig>::value, "FixTimeGameConfig standard layout");
+
+/// The Lua usertype NefariousCapitalShipConfig: 80 bytes, allocated by its Lua constructor
+/// `NefariousCapitalShipConfig.new` (Lua_NefariousCapitalShipConfig_new); contents not
+/// declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct NefariousCapitalShipConfig {
+    std::uint8_t _pad_0x0[0x50];
+};
+static_assert(sizeof(NefariousCapitalShipConfig) == 0x50, "NefariousCapitalShipConfig size");
+static_assert(std::is_standard_layout<NefariousCapitalShipConfig>::value, "NefariousCapitalShipConfig standard layout");
+
+/// The Lua usertype NefariousTutorialAttackConfig: 20 bytes, allocated by its Lua constructor
+/// `NefariousTutorialAttackConfig.new` (Lua_NefariousTutorialAttackConfig_new); contents not
+/// declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct NefariousTutorialAttackConfig {
+    std::uint8_t _pad_0x0[0x14];
+};
+static_assert(sizeof(NefariousTutorialAttackConfig) == 0x14, "NefariousTutorialAttackConfig size");
+static_assert(std::is_standard_layout<NefariousTutorialAttackConfig>::value, "NefariousTutorialAttackConfig standard layout");
+
+/// The Lua usertype RadarConfig: 24 bytes, allocated by its Lua constructor `RadarConfig.new`
+/// (Lua_RadarConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct RadarConfig {
+    std::uint8_t _pad_0x0[0x18];
+};
+static_assert(sizeof(RadarConfig) == 0x18, "RadarConfig size");
+static_assert(std::is_standard_layout<RadarConfig>::value, "RadarConfig standard layout");
+
+/// The Lua usertype SkillPointConfig: 24 bytes, allocated by its Lua constructor
+/// `SkillPointConfig.new` (Lua_SkillPointConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SkillPointConfig {
+    std::uint8_t _pad_0x0[0x18];
+};
+static_assert(sizeof(SkillPointConfig) == 0x18, "SkillPointConfig size");
+static_assert(std::is_standard_layout<SkillPointConfig>::value, "SkillPointConfig standard layout");
+
+/// The Lua usertype SpaceCometConfig: 20 bytes, allocated by its Lua constructor
+/// `SpaceCometConfig.new` (Lua_SpaceCometConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceCometConfig {
+    std::uint8_t _pad_0x0[0x14];
+};
+static_assert(sizeof(SpaceCometConfig) == 0x14, "SpaceCometConfig size");
+static_assert(std::is_standard_layout<SpaceCometConfig>::value, "SpaceCometConfig standard layout");
+
+/// The Lua usertype SpaceDestructibleConfig: 80 bytes, allocated by its Lua constructor
+/// `SpaceDestructibleConfig.new` (Lua_SpaceDestructibleConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceDestructibleConfig {
+    std::uint8_t _pad_0x0[0x50];
+};
+static_assert(sizeof(SpaceDestructibleConfig) == 0x50, "SpaceDestructibleConfig size");
+static_assert(std::is_standard_layout<SpaceDestructibleConfig>::value, "SpaceDestructibleConfig standard layout");
+
+/// The Lua usertype SpaceMagneticMineConfig: 100 bytes, allocated by its Lua constructor
+/// `SpaceMagneticMineConfig.new` (Lua_SpaceMagneticMineConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceMagneticMineConfig {
+    std::uint8_t _pad_0x0[0x64];
+};
+static_assert(sizeof(SpaceMagneticMineConfig) == 0x64, "SpaceMagneticMineConfig size");
+static_assert(std::is_standard_layout<SpaceMagneticMineConfig>::value, "SpaceMagneticMineConfig standard layout");
+
+/// The Lua usertype SpaceShockwaveMineConfig: 104 bytes, allocated by its Lua constructor
+/// `SpaceShockwaveMineConfig.new` (Lua_SpaceShockwaveMineConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceShockwaveMineConfig {
+    std::uint8_t _pad_0x0[0x68];
+};
+static_assert(sizeof(SpaceShockwaveMineConfig) == 0x68, "SpaceShockwaveMineConfig size");
+static_assert(std::is_standard_layout<SpaceShockwaveMineConfig>::value, "SpaceShockwaveMineConfig standard layout");
+
+/// The Lua usertype SpaceValkyrieBossCarinaConfig: 100 bytes, allocated by its Lua constructor
+/// `SpaceValkyrieBossCarinaConfig.new` (Lua_SpaceValkyrieBossCarinaConfig_new); contents not
+/// declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceValkyrieBossCarinaConfig {
+    std::uint8_t _pad_0x0[0x64];
+};
+static_assert(sizeof(SpaceValkyrieBossCarinaConfig) == 0x64, "SpaceValkyrieBossCarinaConfig size");
+static_assert(std::is_standard_layout<SpaceValkyrieBossCarinaConfig>::value, "SpaceValkyrieBossCarinaConfig standard layout");
+
+/// The Lua usertype SpaceValkyrieBossLibraConfig: 108 bytes, allocated by its Lua constructor
+/// `SpaceValkyrieBossLibraConfig.new` (Lua_SpaceValkyrieBossLibraConfig_new); contents not
+/// declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceValkyrieBossLibraConfig {
+    std::uint8_t _pad_0x0[0x6C];
+};
+static_assert(sizeof(SpaceValkyrieBossLibraConfig) == 0x6C, "SpaceValkyrieBossLibraConfig size");
+static_assert(std::is_standard_layout<SpaceValkyrieBossLibraConfig>::value, "SpaceValkyrieBossLibraConfig standard layout");
+
+/// The Lua usertype SpaceVorselonShipConfig: 52 bytes, allocated by its Lua constructor
+/// `SpaceVorselonShipConfig.new` (Lua_SpaceVorselonShipConfig_new); contents not declared.
+/// Status: named. Evidence: Static analysis 2026-12-13 (tools/symbols/luabind.py): tolua++
+/// usertype name in the glues' push and 'Invalid ... parameter.' strings; size: the bytes the
+/// glues copy or pass by value, or allocate in its `new` constructor.
+struct SpaceVorselonShipConfig {
+    std::uint8_t _pad_0x0[0x34];
+};
+static_assert(sizeof(SpaceVorselonShipConfig) == 0x34, "SpaceVorselonShipConfig size");
+static_assert(std::is_standard_layout<SpaceVorselonShipConfig>::value, "SpaceVorselonShipConfig standard layout");
 
 }  // namespace Luna::Games::ACIT
 

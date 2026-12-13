@@ -391,7 +391,8 @@ class Generate(unittest.TestCase):
     def test_lua_wrappers(self):
         self.d.structs += [D.Struct("moby_handle", "named", 4, [], "", "Test."),
                            D.Struct("pod_handle", "named", 8, [], "", "Test."),
-                           D.Struct("lua_vector", "named", 0xC, [], "", "Test.")]
+                           D.Struct("lua_vector", "named", 0xC, [], "", "Test."),
+                           D.Struct("odd", "named", 0x6, [], "", "Test.")]
         self.lua_native("Lua_get_hero", "get_hero", "moby_handle ()")
         self.lua_native("Lua_glue_get_hero", "get_hero", "s32 (void* L)", glue=True)
         self.lua_native("Lua_hide_1", "hide", "void (moby_handle arg1)", status="verified")
@@ -400,6 +401,7 @@ class Generate(unittest.TestCase):
         self.lua_native("Lua_say_2", "say", "void (char* arg1)")
         self.lua_native("Lua_delete_1", "delete", "void (moby_handle arg1)")
         self.lua_native("Lua_push", "push", "void (lua_vector arg1)")
+        self.lua_native("Lua_poke", "poke", "void (odd arg1)")
         self.lua_native("Lua_len", "lua_vector.len", "float (lua_vector* self)")
         self.lua_native("Lua_vadd", "lua_vector..add", "void (lua_vector* self)")
         self.lua_native("Lua_ui_open", "Ui.Menu.open", "bool (s32 id)")
@@ -416,11 +418,12 @@ class Generate(unittest.TestCase):
         for skipped in ["say (Lua_say_1): same parameters as Lua_say_2",
                         "say (Lua_say_2): same parameters as Lua_say_1",
                         "delete (Lua_delete_1): 'delete' is a C++ keyword",
-                        "push (Lua_push): takes lua_vector (0xC bytes) by value",
+                        "poke (Lua_poke): takes odd (0x6 bytes) by value",
                         "lua_vector..add (Lua_vadd): not a C++ name"]:
             self.assertIn(f"//   {skipped}", lua)
         self.assertNotIn(" say(", lua)
-        self.assertEqual(lua.count("inline "), 5)
+        self.assertIn("LUNA_NAMED inline void push(::Luna::Games::ACIT::lua_vector arg1) {", lua)   # 12 bytes: as itself
+        self.assertEqual(lua.count("inline "), 6)
 
     def test_invalid_decls_raise(self):
         self.d.functions[0].signature = D.parse_signature("Nope (u32 a)")

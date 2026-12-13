@@ -75934,24 +75934,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x293b04"
 
-  - name: sub_21D45C
+  - name: Lua_patch_set_f32v12
     kind: function
     opd: 0x00CCF8C8
     code: 0x0021D45C
     toc: 0x00D34770
     first_insn: 0x38C00070
     signature: "38C00070 7CE802A6 38A00080 38800090"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2938f4"
 
-  - name: sub_21D304
+  - name: Lua_patch_set_f32v16
     kind: function
     opd: 0x00CCF8C0
     code: 0x0021D304
     toc: 0x00D34770
     first_insn: 0xF821FEC1
     signature: "F821FEC1 7C8802A6 DA6100D8 FE606890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x293654"
 
   - name: sub_21D5DC
@@ -76512,24 +76512,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x291178"
 
-  - name: sub_22762C
+  - name: Lua_on_interact
     kind: function
     opd: 0x00CD0068
     code: 0x0022762C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CE802A6 FBC10080 83C20000/FFFF0000 FB810070 787C0020 386100C8 F8E100A0 908100C8 90A100D0 FBA10078 7CDD3378 48000001/FC000003 60000000 386100D0 48000001/FC000003 60000000 7F83E378 809E0000/FFFF0000 7BA50020 80C100C8 80E100D0 48000001/FC000003 60000000 E80100A0 EBA10078 7F83E378 EBC10080 EB810070 7C0803A6 38210090 4E800020 F821FF71 7CC802A6 FBC10080 83C20000/FFFF0000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x291058"
 
-  - name: sub_2275AC
+  - name: Lua_on_disengage
     kind: function
     opd: 0x00CD0060
     code: 0x002275AC
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CE802A6 FBC10080 83C20000/FFFF0000 FB810070 787C0020 386100C8 F8E100A0 908100C8 90A100D0 FBA10078 7CDD3378 48000001/FC000003 60000000 386100D0 48000001/FC000003 60000000 7F83E378 809E0000/FFFF0000 7BA50020 80C100C8 80E100D0 48000001/FC000003 60000000 E80100A0 EBA10078 7F83E378 EBC10080 EB810070 7C0803A6 38210090 4E800020 F821FF71 7CE802A6 FBC10080 83C20000/FFFF0000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x290f38"
 
   - name: Lua_on_next_cine_end
@@ -76852,24 +76852,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28ffa4"
 
-  - name: sub_2270D0
+  - name: Lua_queue_cannon_spawn_1
     kind: function
     opd: 0x00CD0030
     code: 0x002270D0
     toc: 0x00D34770
     first_insn: 0xF821FF61
     signature: "F821FF61 7D2802A6 F8A100E0 F8E100F0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28f1ac"
 
-  - name: sub_226F24
+  - name: Lua_queue_cannon_spawn_2
     kind: function
     opd: 0x00CD0020
     code: 0x00226F24
     toc: 0x00D34770
     first_insn: 0xF821FF61
     signature: "F821FF61 7D8802A6 F8C100E8 F90100F8"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28f3c0"
 
   - name: sub_226F94
@@ -77362,14 +77362,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28dfc4"
 
-  - name: sub_21F04C
+  - name: Lua_help
     kind: function
     opd: 0x00CCFAF0
     code: 0x0021F04C
     toc: 0x00D34770
     first_insn: 0xF821FF61
     signature: "F821FF61 7C0802A6 FBC10090 83C20000/FFFF0000 2B83270F"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28dddc"
 
   - name: Lua_helptext
@@ -78100,14 +78100,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x289e50"
 
-  - name: sub_21C528
+  - name: Lua_camera_shake_1
     kind: function
     opd: 0x00CCF6F8
     code: 0x0021C528
     toc: 0x00D34770
     first_insn: 0xF821FF41
     signature: "F821FF41 7CA802A6 DB610098 FF602890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2897a0"
 
   - name: Lua_camera_shake_2
@@ -78240,14 +78240,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2892d4"
 
-  - name: sub_2244C0
+  - name: Lua_register_fx_slave
     kind: function
     opd: 0x00CCFEF0
     code: 0x002244C0
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 906100C0 386100C0 FBA10078 787D0020 F8A100A0 7FA3EB78 908100C8 48000001/FC000003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28922c"
 
   - name: Lua_post_effect_enable
@@ -79601,14 +79601,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x28281c"
 
-  - name: sub_2330BC
+  - name: Lua_hero_give_gold_bolt
     kind: function
     opd: 0x00CD0760
     code: 0x002330BC
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 FB810070 FBE10088 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80630040 2C030000 41820000/FFFF0003 78690020 388000E5 80690004 7C6307B4 48000001/FC000003 60000000 388100C8 789C0020 7F83E378 48000001/FC000003 60000000 7F83E378 48000001/FC000003 60000000 2C830000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x282774"
 
   - name: Lua_hero_set_xp
@@ -79991,14 +79991,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x280dcc"
 
-  - name: sub_241208
+  - name: Lua_hero_look_at_moby
     kind: function
     opd: 0x00CD1018
     code: 0x00241208
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 FBC10080 906100C0 83C20000/FFFF0000 7FA3EB78 F8A100A0 908100C8 FB810070"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x280d24"
 
   - name: Lua_hero_look_at_weapon_target
@@ -80111,14 +80111,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2808d0"
 
-  - name: sub_240D84
+  - name: Lua_is_cranking
     kind: function
     opd: 0x00CD0FF0
     code: 0x00240D84
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CC802A6 380100C0 FBA10078 781D0020 FBC10080 906100C0 83C20000/FFFF0000 7FA3EB78 FB810070"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2807e8"
 
   - name: Lua_is_on_grav_surface
@@ -80141,14 +80141,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2806c8"
 
-  - name: sub_2409F0
+  - name: Lua_is_using_jump_pad
     kind: function
     opd: 0x00CD0FD8
     code: 0x002409F0
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 FB810070 FBE10088 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80630040 2C030000 41820000/FFFF0003 78690020 388000E5 80690004 7C6307B4 48000001/FC000003 60000000 388100C8 789C0020 7F83E378 48000001/FC000003 60000000 2C830000 41860000/FFFF0003 386100C0 48000001/FC000003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x280608"
 
   - name: Lua_is_grinding
@@ -80301,14 +80301,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27fd2c"
 
-  - name: sub_22A4D4
+  - name: Lua_hoverboot_band
     kind: function
     opd: 0x00CD02E0
     code: 0x0022A4D4
     toc: 0x00D34770
     first_insn: 0xF821FF41
     signature: "F821FF41 7CA802A6 906100F0 386100F0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27fc70"
 
   - name: Lua_set_glide_pitch
@@ -80619,14 +80619,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27eaa0"
 
-  - name: sub_22A300
+  - name: Lua_head_lookat_1
     kind: function
     opd: 0x00CD02C8
     code: 0x0022A300
     toc: 0x00D34770
     first_insn: 0xF821FF81
     signature: "F821FF81 7CA802A6 380100B0 FBE10078"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27e8a4"
 
   - name: Lua_head_lookat_2
@@ -80769,44 +80769,44 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27e174"
 
-  - name: sub_2258C8
+  - name: Lua_spawn_hydra_tank
     kind: function
     opd: 0x00CCFF60
     code: 0x002258C8
     toc: 0x00D34770
     first_insn: 0xF821FEC1
     signature: "F821FEC1 7D8802A6 39610178 FB810120"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27df64"
 
-  - name: sub_225648
+  - name: Lua_spawn_toreshi_war_grok
     kind: function
     opd: 0x00CCFF58
     code: 0x00225648
     toc: 0x00D34770
     first_insn: 0xF821FED1
     signature: "F821FED1 7D8802A6 39610168 FB810110"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27dd54"
 
-  - name: sub_23EC3C
+  - name: Lua_boss_register_cam
     kind: function
     opd: 0x00CD0EC0
     code: 0x0023EC3C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 DBE10088 FBA10070 FFE00890 781D0020 FBC10078 906100C0 83C20000/FFFF0000 7FA3EB78 F8A100A0 908100C8 FBE10080"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27dc90"
 
-  - name: sub_23EAD0
+  - name: Lua_boss_unregister_cam
     kind: function
     opd: 0x00CD0EB8
     code: 0x0023EAD0
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80630040 2C030000 41820000/FFFF0003 78690020"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27dbe8"
 
   - name: Lua_vx99_follow_path
@@ -80849,14 +80849,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27d960"
 
-  - name: sub_23E690
+  - name: Lua_vx99_attack_path
     kind: function
     opd: 0x00CD0E90
     code: 0x0023E690
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 DBE10088 FBA10070 FFE00890 781D0020 906100C0 7FA3EB78 F8A100A0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27d828"
 
   - name: Lua_vx99_set_fling_data
@@ -81074,14 +81074,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c9e8"
 
-  - name: sub_23D770
+  - name: Lua_nefarious_follow_lawrence
     kind: function
     opd: 0x00CD0DD8
     code: 0x0023D770
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 388007BF 2C060000 78C90020 41820000/FFFF0003 80690004 7C6307B4 48000001/FC000003 60000000 388100C8 789D0020 7FA3EB78 48000001/FC000003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c940"
 
   - name: Lua_nefarious_set_speed
@@ -81104,14 +81104,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c834"
 
-  - name: sub_229ECC
+  - name: Lua_nefarious_spawn_swarmers
     kind: function
     opd: 0x00CD02B0
     code: 0x00229ECC
     toc: 0x00D34770
     first_insn: 0xF821FE51
     signature: "F821FE51 7D0802A6 906101E0 386101E0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c6c0"
 
   - name: Lua_lawrence_go_to_volume
@@ -81164,34 +81164,34 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c3b4"
 
-  - name: sub_225558
+  - name: Lua_skydive_init
     kind: function
     opd: 0x00CCFF50
     code: 0x00225558
     toc: 0x00D34770
     first_insn: 0xF821FF51
     signature: "F821FF51 7C0802A6 DBE100A8 FFE00890 FBC10098 83C20000/FFFF0000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c28c"
 
-  - name: sub_229DD4
+  - name: Lua_skydive_spawn_missile
     kind: function
     opd: 0x00CD02A8
     code: 0x00229DD4
     toc: 0x00D34770
     first_insn: 0xF821FF31
     signature: "F821FF31 7C0802A6 DB210098 FF203890 DB4100A0 FF403090 DB6100A8 FF602890 DB8100B0 FF802090 DBA100B8 FFA01890 DBC100C0 FFC01090 DBE100C8 FFE00890 FBE10088 787F0020 38610108 F80100E0 90810108 48000001/FC000003 60000000 FCA0D890 8801014F 2F830000 FC80E090 FC60E890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27c0ac"
 
-  - name: sub_229CD4
+  - name: Lua_skydive_spawn_radial_mine
     kind: function
     opd: 0x00CD02A0
     code: 0x00229CD4
     toc: 0x00D34770
     first_insn: 0xF821FF31
     signature: "F821FF31 7C0802A6 DB210098 FF203890 DB4100A0 FF403090 DB6100A8 FF602890 DB8100B0 FF802090 DBA100B8 FFA01890 DBC100C0 FFC01090 DBE100C8 FFE00890 FBE10088 787F0020 38610108 F80100E0 90810108 48000001/FC000003 60000000 FCA0D890 8001014C 2F830000 FC80E090 FC60E890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27be94"
 
   - name: Lua_npc_set_speed
@@ -81254,24 +81254,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27ba7c"
 
-  - name: sub_23D0E0
+  - name: Lua_npc_interact
     kind: function
     opd: 0x00CD0D98
     code: 0x0023D0E0
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CE802A6 380100C8 FBE10088 781F0020 FB810070 FBC10080 787C0020 83C20000/FFFF0000 7FE3FB78 FBA10078 F8E100A0 90A100D0 908100C8 7CDD3378 48000001/FC000003 60000000 2F830000 386100D0 419E0000/FFFF0003 48000001/FC000003 60000000 7BBD0020 2C030000 7FE3FB78 41820000/FFFF0003 48000001/FC000003 60000000 7FE3FB78 48000001/FC000003 60000000 2C830000 41860000/FFFF0003 80A30040 38800187 2F050000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27b95c"
 
-  - name: sub_23CC60
+  - name: Lua_npc_set_target_1
     kind: function
     opd: 0x00CD0D60
     code: 0x0023CC60
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 38800187 2C060000 78C90020 41820000/FFFF0003 80690004 7C6307B4 48000001/FC000003 60000000 386100C8 48000001/FC000003 60000000 386100C0 48000001/FC000003 60000000 808100C8 80630040 48000001/FC000003 60000000 E88100A0 EBA10078 7C8803A6 38210090 4E800020 F821FF71 7C8802A6 380100C0 FBA10078"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27b600"
 
   - name: Lua_npc_set_target_2
@@ -81352,14 +81352,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27b314"
 
-  - name: sub_23C6C8
+  - name: Lua_sigmund_set_clone_pad
     kind: function
     opd: 0x00CD0D18
     code: 0x0023C6C8
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 388006E7 2C060000 78C90020 41820000/FFFF0003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27b26c"
 
   - name: Lua_sigmund_set_grounded
@@ -81439,14 +81439,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27adfc"
 
-  - name: sub_23C0E8
+  - name: Lua_npc_set_face_moby
     kind: function
     opd: 0x00CD0CD0
     code: 0x0023C0E8
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 FB810070 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 38800187 2C060000 78C90020"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27ad54"
 
   - name: Lua_npc_clear_face_moby
@@ -82374,14 +82374,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x276714"
 
-  - name: sub_23906C
+  - name: Lua_swarm_set_override_target_1
     kind: function
     opd: 0x00CD0B20
     code: 0x0023906C
     toc: 0x00D34770
     first_insn: 0xF821FF61
     signature: "F821FF61 7CA802A6 380100D0 DBC10090 FBA10078 FFC01090 781D0020 DBE10098 906100D0 FFE00890 7FA3EB78 F8A100B0 908100D8 48000001/FC000003 60000000 386100D8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 3880055B 2C060000 78C90020 41820000/FFFF0003 80690004 7C6307B4 48000001/FC000003 60000000 386100D0 48000001/FC000003 60000000 83A30040 386100D8"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x276454"
 
   - name: Lua_swarm_set_override_target_2
@@ -82461,14 +82461,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x276060"
 
-  - name: sub_21DE6C
+  - name: Lua_nef_swarmer_fill_template
     kind: function
     opd: 0x00CCF9D8
     code: 0x0021DE6C
     toc: 0x00D34770
     first_insn: 0xF821FF61
     signature: "F821FF61 7D0802A6 F86100D0 386100D0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x275e9c"
 
   - name: Lua_nef_trooper_spawn_swarmers
@@ -82611,24 +82611,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27546c"
 
-  - name: sub_27B68
+  - name: Lua_ally_settarget
     kind: function
     opd: 0x00CA92D0
     code: 0x00027B68
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 2F830000 386100C8"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2753c4"
 
-  - name: sub_27A88
+  - name: Lua_ally_addtarget_1
     kind: function
     opd: 0x00CA92C8
     code: 0x00027A88
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CC802A6 380100C0 FBE10088 781F0020 906100C0 7FE3FB78 FBA10078 F8C100A0 908100C8 7CBD2B78 48000001/FC000003 60000000 2F830000 386100C8"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27514c"
 
   - name: Lua_ally_addtarget_2
@@ -82661,14 +82661,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x274fc4"
 
-  - name: sub_276C4
+  - name: Lua_ally_removetarget_1
     kind: function
     opd: 0x00CA92A0
     code: 0x000276C4
     toc: 0x00D34770
     first_insn: 0xF821FF81
     signature: "F821FF81 7CA802A6 380100B0 FBE10070 781F0020 906100B0 7FE3FB78 F8A10090 908100B8 48000001/FC000003 60000000 2F830000 386100B8"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x274dbc"
 
   - name: Lua_ally_removetarget_2
@@ -82791,14 +82791,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2743c8"
 
-  - name: sub_25D98
+  - name: Lua_ally_skydive_1
     kind: function
     opd: 0x00CA9190
     code: 0x00025D98
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7C6802A6 38800000 F86100A0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x274080"
 
   - name: Lua_ally_skydive_2
@@ -82841,14 +82841,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273ef0"
 
-  - name: sub_27004
+  - name: Lua_ally_bombingrun
     kind: function
     opd: 0x00CA9258
     code: 0x00027004
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CC802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 FBE10088"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273e20"
 
   - name: Lua_ally_specialidle
@@ -82891,14 +82891,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273be0"
 
-  - name: sub_26CA4
+  - name: Lua_ally_setcollisionignore
     kind: function
     opd: 0x00CA9230
     code: 0x00026CA4
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 FBC10080 906100C0 83C20000/FFFF0000 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 2F830000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273b38"
 
   - name: Lua_ally_equipitem
@@ -82971,14 +82971,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273728"
 
-  - name: sub_2677C
+  - name: Lua_ally_interact
     kind: function
     opd: 0x00CA9200
     code: 0x0002677C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CE802A6 380100C8 FBE10088 781F0020 FB810070 FBC10080 787C0020 83C20000/FFFF0000 7FE3FB78 FBA10078 F8E100A0 90A100D0 908100C8 7CDD3378 48000001/FC000003 60000000 2F830000 386100D0 419E0000/FFFF0003 48000001/FC000003 60000000 7BBD0020 2C030000 7FE3FB78 41820000/FFFF0003 48000001/FC000003 60000000 7FE3FB78 48000001/FC000003 60000000 2C830000 41860000/FFFF0003 80A30040 38800141 2F050000"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273608"
 
   - name: Lua_ally_set_home_area
@@ -83021,14 +83021,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x273380"
 
-  - name: sub_2755C
+  - name: Lua_azimuth_backstab
     kind: function
     opd: 0x00CA9290
     code: 0x0002755C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 388004C7 2C060000 78C90020 41820000/FFFF0003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2732d8"
 
   - name: Lua_azimuth_setup_deathblows
@@ -83071,14 +83071,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27305c"
 
-  - name: sub_271E8
+  - name: Lua_azimuth_set_chase_distance
     kind: function
     opd: 0x00CA9268
     code: 0x000271E8
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 DBE10088 FBE10078"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272f98"
 
   - name: Lua_queue_ally_set_cancel_queue_conditions
@@ -83101,24 +83101,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272e24"
 
-  - name: sub_25D50
+  - name: Lua_queue_ally_settarget
     kind: function
     opd: 0x00CA90F0
     code: 0x00025D50
     toc: 0x00D34770
     first_insn: 0x4E800020
     signature: "4E800020 4E800020 F8810038 4E800020 4E800020 4E800020 F8810038 4E800020 4E800020 4E800020 F8810038"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272d7c"
 
-  - name: sub_25D54
+  - name: Lua_queue_ally_addtarget_1
     kind: function
     opd: 0x00CA90F8
     code: 0x00025D54
     toc: 0x00D34770
     first_insn: 0x4E800020
     signature: "4E800020 F8810038 4E800020 4E800020 4E800020 F8810038 4E800020 4E800020 4E800020 F8810038"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272b04"
 
   - name: Lua_queue_ally_addtarget_2
@@ -83141,14 +83141,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272a54"
 
-  - name: sub_25D64
+  - name: Lua_queue_ally_removetarget_1
     kind: function
     opd: 0x00CA9110
     code: 0x00025D64
     toc: 0x00D34770
     first_insn: 0x4E800020
     signature: "4E800020 F8810038 4E800020 4E800020 4E800020 F8810038 4E800020 4E800020 4E800020 4E800020"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x27284c"
 
   - name: Lua_queue_ally_removetarget_2
@@ -83271,14 +83271,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272130"
 
-  - name: sub_26130
+  - name: Lua_ally_set_face_moby
     kind: function
     opd: 0x00CA91B8
     code: 0x00026130
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 FB810070 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 38800141 2C060000 78C90020"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x272088"
 
   - name: Lua_ally_clear_face_moby
@@ -83783,14 +83783,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26ff4c"
 
-  - name: sub_236F10
+  - name: Lua_attach_battery_bot
     kind: function
     opd: 0x00CD09C8
     code: 0x00236F10
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 906100C0 386100C0 FB810070"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26fea4"
 
   - name: Lua_detach_battery_bot
@@ -83981,14 +83981,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26f358"
 
-  - name: sub_230C70
+  - name: Lua_restore_orvus_chamber
     kind: function
     opd: 0x00CD0628
     code: 0x00230C70
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 38800804 2C060000 78C90020 41820000/FFFF0003"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26f2b0"
 
   - name: Lua_hydroplant_restore
@@ -84208,14 +84208,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26e85c"
 
-  - name: sub_230160
+  - name: Lua_clone_pad_set_reset_pod
     kind: function
     opd: 0x00CD05B8
     code: 0x00230160
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 FBC10080 F86100C0"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26e790"
 
   - name: Lua_get_total_clone_count
@@ -84332,14 +84332,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26e150"
 
-  - name: sub_22FD18
+  - name: Lua_clank_station_warp
     kind: function
     opd: 0x00CD05A0
     code: 0x0022FD18
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8A100A0 908100C8 48000001/FC000003 60000000 386100C8 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 7FA3EB78 48000001/FC000003 60000000 2F830000 419E0000/FFFF0003 80C30040 38800192"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26dff0"
 
   - name: Lua_clank_enable_puzzle_help
@@ -84451,13 +84451,13 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26da88"
 
-  - name: sub_236A1C
+  - name: Lua_qwark_start_smashers
     kind: function
     opd: 0x00CD0988
     code: 0x00236A1C
     toc: 0x00D34770
     first_insn: 0xF821FF71
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26d9e0"
 
   - name: Lua_qwark_push_smashers
@@ -85030,24 +85030,24 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26bf74"
 
-  - name: sub_22BB1C
+  - name: Lua_space_grab_junk
     kind: function
     opd: 0x00CD03D8
     code: 0x0022BB1C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CA802A6 906100C0 386100C0 FBA10078 787D0020 F8A100A0 7FA3EB78 908100C8 FBE10088"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26becc"
 
-  - name: sub_228B44
+  - name: Lua_space_match_aphelions
     kind: function
     opd: 0x00CD01A8
     code: 0x00228B44
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7D8802A6 390100C0 FB810070"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26be24"
 
   - name: Lua_space_num_ships_destroyed
@@ -85270,14 +85270,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26b1a0"
 
-  - name: sub_22B28C
+  - name: Lua_blob_scripted_combine
     kind: function
     opd: 0x00CD0378
     code: 0x0022B28C
     toc: 0x00D34770
     first_insn: 0xF821FF71
     signature: "F821FF71 7CC802A6 380100C0 FBA10078 781D0020 906100C0 7FA3EB78 F8C100A0 908100C8 90A100D0 FB810070"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x26ab98"
 
   - name: Lua_ProcGen_procgen_init
@@ -85420,42 +85420,42 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2975cc"
 
-  - name: sub_243A50
+  - name: Lua_ProcGen_spawn_floor
     kind: function
     opd: 0x00CD1168
     code: 0x00243A50
     toc: 0x00D34770
     first_insn: 0xF821FEF1
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x2973c4"
 
-  - name: sub_244A70
+  - name: Lua_ProcGen_spawn_blink
     kind: function
     opd: 0x00CD11D0
     code: 0x00244A70
     toc: 0x00D34770
     first_insn: 0xF821FEE1
     signature: "F821FEE1 7C8802A6 DB0100E0 FF000890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x297190"
 
-  - name: sub_2448F4
+  - name: Lua_ProcGen_spawn_wall
     kind: function
     opd: 0x00CD11C8
     code: 0x002448F4
     toc: 0x00D34770
     first_insn: 0xF821FEF1
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x296f88"
 
-  - name: sub_244770
+  - name: Lua_ProcGen_spawn_wlat
     kind: function
     opd: 0x00CD11C0
     code: 0x00244770
     toc: 0x00D34770
     first_insn: 0xF821FEF1
     signature: "F821FEF1 7D8802A6 DB4100E0 FF400890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x296d80"
 
   - name: Lua_ProcGen_spawn_flame
@@ -85478,14 +85478,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x296ab4"
 
-  - name: sub_244F98
+  - name: Lua_ProcGen_spawn_moving
     kind: function
     opd: 0x00CD11E0
     code: 0x00244F98
     toc: 0x00D34770
     first_insn: 0xF821FEB1
     signature: "F821FEB1 7C8802A6 DB210118 FF200890"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x296814"
 
   - name: Lua_ProcGen_spawn_grindrail
@@ -86188,14 +86188,14 @@ symbols:
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x51ed4c"
 
-  - name: sub_4FB458
+  - name: Lua_get_dist
     kind: function
     opd: 0x00D0C0B0
     code: 0x004FB458
     toc: 0x00D34770
     first_insn: 0xF8610030
     signature: "F8610030 F8A10040 C1010034 C1210044"
-    status: unknown
+    status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x51eba4"
 
   - name: Lua_rand
@@ -97639,3 +97639,273 @@ symbols:
     signature: "F821FF81 7C0802A6 FBE10070 3880FFFF"
     status: named
     evidence: "Static analysis: .opd descriptor; passed to tolua_function as a glue"
+
+  - name: Lua_CharConfig_new
+    kind: function
+    opd: 0x00CAC8F0
+    code: 0x0004F720
+    toc: 0x00D34770
+    first_insn: 0x3C003F80
+    signature: "3C000000/FFFF0000 90030018 90030000 4E800020 2F830001"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c408"
+
+  - name: Lua_EnemyConfig_new
+    kind: function
+    opd: 0x00CAC968
+    code: 0x0004FA3C
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 3D200000/FFFF0000 3960FFFF 38A00001 3880001D 3C000000/FFFF0000 80DE0000/FFFF0000 EBC1FFF0 90C30000 90A30048 90830004 9123004C 91630060 90030030 91230008 9163005C 4E800020 FBC1FFF0 83C20000/FFFF0000 38000000/FFFF0000 3D200000/FFFF0000 90030234 91230240"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c390"
+
+  - name: Lua_SpaceDestructibleConfig_new
+    kind: function
+    opd: 0x00CAC9C8
+    code: 0x0004FE04
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 39200000 3D600000/FFFF0000 39400000 3880001D 3C000000/FFFF0000 80BE0000/FFFF0000 EBC1FFF0 9143004C 90A30000 90830004 9163002C 90030030 9123003C 91630008 9163000C 91630010 91230014 91230018 9123001C 91230020 91230024 91230028 91230034 91230038 91430040 91430044 91430048 4E800020 38000000/FFFF0000 9003000C"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8ca98"
+
+  - name: Lua_SpaceMagneticMineConfig_new
+    kind: function
+    opd: 0x00CACA68
+    code: 0x000505F8
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 3D400000/FFFF0000 39600000 39000000 3C800000/FFFF0000 3800001D 80FE0000/FFFF0000 EBC1FFF0 90830030 9163003C 91430008 9143000C 91430010 91630014 91630018 9163001C 91630020 91630024 91630028 9143002C 91630034 91630038 9103004C 90E30000 90030004 91430060 91030040 91030044 91030048 91430050 91430054 91430058 9143005C 4E800020 FBC1FFF0 83C20000/FFFF0000 807E0000/FFFF0000 EBC1FFF0 4E800020"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8ca20"
+
+  - name: Lua_SpaceShockwaveMineConfig_new
+    kind: function
+    opd: 0x00CACA58
+    code: 0x000504F0
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 39600000 3D400000/FFFF0000 39000000 3C800000/FFFF0000 3800001D 80FE0000/FFFF0000 EBC1FFF0 90830030 9163003C 91430008 9143000C 91430010 91630014 91630018 9163001C 91630020 91630024 91630028 9143002C 91630034 91630038 9103004C 90E30000 90030004 91430064 91030040 91030044 91030048 91430050 91430054 4E800020 FBC1FFF0 83C20000/FFFF0000 39600000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c9a8"
+
+  - name: Lua_SpaceCometConfig_new
+    kind: function
+    opd: 0x00CAC9D8
+    code: 0x0004FE94
+    toc: 0x00D34770
+    first_insn: 0x38000000
+    signature: "38000000 9003000C 90030000 90030004 90030008 4E800020 3C000000/FFFF0000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c930"
+
+  - name: Lua_AphelionConfig_new
+    kind: function
+    opd: 0x00CAC9E8
+    code: 0x0004FF5C
+    toc: 0x00D34770
+    first_insn: 0x3C003F80
+    signature: "3C000000/FFFF0000 39600000/FFFF0000 39400000/FFFF0000 39200000/FFFF0000 91430098 91230080 9163009C 90030000 90030004 90030008 9003000C 90030010 90030014 90030018 90030024 90030028 91630020 9003002C 90030030 90030034 90030038 9003003C 90030040 90030044 90030048 9003006C 90030070 90030074 90030078 9003007C 91430084 91630088 9163008C 91630090 91630094 900300A0 900300A4 900300A8 900300BC 900300AC 900300B0 900300B4 900300B8 4E800020 3C000000/FFFF0000 39200000/FFFF0000 90030044 91230028"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c8b8"
+
+  - name: Lua_SpaceValkyrieBossCarinaConfig_new
+    kind: function
+    opd: 0x00CACA48
+    code: 0x000503D0
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 39600000 3D000000/FFFF0000 39400000 38C00001 3880001D 80FE0000/FFFF0000 3C000000/FFFF0000 EBC1FFF0 90830004 9143004C 91430040 91430044 91430048 90030030 9163003C 91030008 9103000C 91030010 91630014 91630018 9163001C 91630020 91630024 91630028 9103002C 91630034 91630038 90E30000 91430050 90C30058 91030060 90C30054 9103005C 4E800020 FBC1FFF0 83C20000/FFFF0000 39600000/FFFF0000 3D000000/FFFF0000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c840"
+
+  - name: Lua_SpaceValkyrieBossLibraConfig_new
+    kind: function
+    opd: 0x00CACA38
+    code: 0x000502A0
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 39600000 3D000000/FFFF0000 39400000 38E00001 3880001D 80DE0000/FFFF0000 3C000000/FFFF0000 EBC1FFF0 90830004 9143004C 91430040 91430044 91430048 90030030 9163003C 91030008 9103000C 91030010 91630014 91630018 9163001C 91630020 91630024 91630028 9103002C 91630034 91630038 90C30000 91430050 90E30060 91030068 90E30054 90E30058 90E3005C 91030064 4E800020 FBC1FFF0 83C20000/FFFF0000 39600000/FFFF0000 3D000000/FFFF0000 39400000/FFFF0000 38E00000/FFFF0000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c7c8"
+
+  - name: Lua_AgorianCapitalShipConfig_new
+    kind: function
+    opd: 0x00CAC9F8
+    code: 0x00050060
+    toc: 0x00D34770
+    first_insn: 0x3C003F80
+    signature: "3C000000/FFFF0000 39200000/FFFF0000 90030044 91230028 91230000 90030004 90030008 9003000C 90030010 90030014 90030018 9003001C 91230020 91230024 9003002C 90030030 90030034 90030038 9003003C 90030040 4E800020 3C000000/FFFF0000 39200000/FFFF0000 9003004C"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c750"
+
+  - name: Lua_NefariousCapitalShipConfig_new
+    kind: function
+    opd: 0x00CACA08
+    code: 0x0005010C
+    toc: 0x00D34770
+    first_insn: 0x3C003F80
+    signature: "3C000000/FFFF0000 39200000/FFFF0000 9003004C 91230034 90030004 91230008 9003000C 90030010 90030014 90030018 9003001C 90030020 90030024 90030028 9123002C 91230030 90030038 9003003C 90030040 90030044 90030048 4E800020 3D600000/FFFF0000 39200000/FFFF0000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c6d8"
+
+  - name: Lua_SpaceVorselonShipConfig_new
+    kind: function
+    opd: 0x00CACA18
+    code: 0x0005019C
+    toc: 0x00D34770
+    first_insn: 0x3D603F80
+    signature: "3D600000/FFFF0000 39200001 38000000 91230010 90030018 91630030 91230000 91230008 9123000C 91630014 91630024 91630028 9163002C 4E800020 38000001"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c660"
+
+  - name: Lua_NefariousTutorialAttackConfig_new
+    kind: function
+    opd: 0x00CACA28
+    code: 0x000501F4
+    toc: 0x00D34770
+    first_insn: 0x38000001
+    signature: "38000001 3D200000/FFFF0000 90030008 91230010 90030000 90030004 9123000C 4E800020 FBC1FFF0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c5e8"
+
+  - name: Lua_RadarConfig_new_1
+    kind: function
+    opd: 0x00CAC990
+    code: 0x0004FC00
+    toc: 0x00D34770
+    first_insn: 0x3D203F80
+    signature: "3D200000/FFFF0000 380000B4 91230014 90030000 91230004 91230008 9123000C 91230010 4E800020 FBC1FFF0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c570"
+
+  - name: Lua_FixTimeGameConfig_new
+    kind: function
+    opd: 0x00CAC978
+    code: 0x0004FAF0
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0
+    signature: "FBC1FFF0 83C20000/FFFF0000 38000000 3D200000/FFFF0000 90030234 91230240 9003018C C1BE0000/FFFF0000 C01E0000/FFFF0000 EBC1FFF0 D0030238 D1A3023C 90030190 90030194 90030198 900301C0 900301C4 900301C8 900301CC 900301F4 900301F8 900301FC 90030200 90030228 9003022C 90030230 4E800020 2F850000"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c4f8"
+
+  - name: Lua_SkillPointConfig_new
+    kind: function
+    opd: 0x00CAC9B8
+    code: 0x0004FD6C
+    toc: 0x00D34770
+    first_insn: 0x38000000
+    signature: "38000000 39200000 90030010 91230008 90030000 91230004 9003000C 4E800020 FBC1FFF0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x8c480"
+
+  - name: Lua_moby_handle_new
+    kind: function
+    opd: 0x00D0C080
+    code: 0x004FB038
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600000 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522298"
+
+  - name: Lua_clue_handle_new
+    kind: function
+    opd: 0x00D0BF78
+    code: 0x004FA2C0
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600003 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71 7CC802A6 FBA10078 7C7D1B78 38600002 F8C100A0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x5221c0"
+
+  - name: Lua_volume_handle_new
+    kind: function
+    opd: 0x00D0C090
+    code: 0x004FB0A8
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600002 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF81"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522bb8"
+
+  - name: Lua_area_handle_new
+    kind: function
+    opd: 0x00D0C060
+    code: 0x004FAF58
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600006 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71 7CC802A6 FBA10078 7C7D1B78 38600007 F8C100A0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522ae0"
+
+  - name: Lua_path_handle_new
+    kind: function
+    opd: 0x00D0C088
+    code: 0x004FB070
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600001 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71 7CC802A6 FBA10078 7C7D1B78 38600002 F8C100A0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522a08"
+
+  - name: Lua_pod_handle_new
+    kind: function
+    opd: 0x00D0C068
+    code: 0x004FAF90
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600007 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 2F830001"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522930"
+
+  - name: Lua_scent_handle_new
+    kind: function
+    opd: 0x00D0C058
+    code: 0x004FAF20
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600005 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71 7CC802A6 FBA10078 7C7D1B78 38600006 F8C100A0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522858"
+
+  - name: Lua_controller_handle_new
+    kind: function
+    opd: 0x00D0C050
+    code: 0x004FAEE8
+    toc: 0x00D34770
+    first_insn: 0xF821FF71
+    signature: "F821FF71 7CC802A6 FBA10078 7C7D1B78 38600004 F8C100A0 48000001/FC000003 60000000 E80100A0 907D0000 7C0803A6 EBA10078 38210090 4E800020 F821FF71 7CC802A6 FBA10078 7C7D1B78 38600005 F8C100A0"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522780"
+
+  - name: Lua_vo_handle_new
+    kind: function
+    opd: 0x00D0BDE8
+    code: 0x004F982C
+    toc: 0x00D34770
+    first_insn: 0x90830000
+    signature: "90830000 4E800020 90830000 4E800020 90830000 4E800020 90830000 4E800020 90830000 4E800020 F8A10040"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x5226d8"
+
+  - name: Lua_snd_handle_new
+    kind: function
+    opd: 0x00D0BDF8
+    code: 0x004F983C
+    toc: 0x00D34770
+    first_insn: 0x90830000
+    signature: "90830000 4E800020 90830000 4E800020 90830000 4E800020 F8A10040"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522630"
+
+  - name: Lua_music_handle_new
+    kind: function
+    opd: 0x00D0BE08
+    code: 0x004F984C
+    toc: 0x00D34770
+    first_insn: 0x90830000
+    signature: "90830000 4E800020 F8A10040 F8C10048"
+    status: named
+    evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522588"

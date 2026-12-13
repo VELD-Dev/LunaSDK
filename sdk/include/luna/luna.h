@@ -74,8 +74,12 @@ template <class G> inline std::uint32_t g_global = 0;
 // caller passes a buffer in r3, the arguments move up one register). That
 // is what the game's tolua++ glues do (Lua_glue_on_enter_1, Lua_glue_get_hero;
 // Lua_glue_get_num_in_pod loads its 8-byte pod_handle with one ld r3) and
-// what ppu-g++ does for a plain struct. Other sizes as arguments: not
-// checked, refused.
+// what ppu-g++ does for a plain struct. One larger than 8 bytes (a
+// multiple of 4) crosses as itself: both compilers pass it left-justified
+// in consecutive doublewords (the 12-byte lua_vector in r3:r4, bytes 8-11
+// in r4's high word: Lua_glue_camera_shake_1 0x2898D8, and ppu-g++,
+// 2026-12-13). Other sizes: refused. Hooks take neither (they map one
+// argument to one register).
 
 template <class T> struct IsWord : std::false_type {};
 template <class T> struct IsWord<Ptr32<T>> : std::true_type {};
@@ -88,6 +92,11 @@ template <class T>
 inline constexpr bool kStructReg = std::is_class_v<T> && !IsWord<T>::value &&
                                    (sizeof(T) == 4 || sizeof(T) == 8) && std::is_trivially_copyable_v<T> &&
                                    std::is_standard_layout_v<T>;
+// A generated value type larger than 8 bytes: passed as itself (see above).
+template <class T>
+inline constexpr bool kStructWide = std::is_class_v<T> && !IsWord<T>::value && sizeof(T) > 8 &&
+                                    sizeof(T) % 4 == 0 && std::is_trivially_copyable_v<T> &&
+                                    std::is_standard_layout_v<T>;
 // A result the game returns through memory (a buffer the caller passes in r3).
 template <class T>
 inline constexpr bool kMemoryResult = std::is_class_v<T> && !IsWord<T>::value;
@@ -96,7 +105,15 @@ template <class T, class = void>
 struct Abi {
     static_assert(std::is_arithmetic_v<T> || std::is_enum_v<T> || std::is_pointer_v<T>,
                   "this type cannot cross a game function boundary as an argument (supported: integers, "
-                  "enums, floats, pointers, Luna::Ptr32/Handle/Id/RefList, 4- and 8-byte generated value types)");
+                  "enums, floats, pointers, Luna::Ptr32/Handle/Id/RefList, generated value types of 4, 8 "
+                  "or a multiple of 4 above 8 bytes)");
+    using type = T;
+    static type to(T v) { return v; }
+    static T from(type v) { return v; }
+};
+
+template <class T>
+struct Abi<T, std::enable_if_t<kStructWide<T>>> {
     using type = T;
     static type to(T v) { return v; }
     static T from(type v) { return v; }
@@ -141,6 +158,10 @@ template <class T> using Plain = std::remove_cv_t<std::remove_reference_t<T>>;
 
 // Register of each argument (64-bit ELFv1, checked with ppu-g++): argument i
 // uses GPR r3+i if it is an integer, else the next free FPR (f1, f2, ...).
+// Past r10 (or f13) an argument is in the caller's frame at 48 + 8*i(r1)
+// (a float in the doubleword's low word). Calls pass those like the game
+// (the mod's compiler follows the same ABI: checked against the game's Lua
+// glues, 2026-12-13); hooks read registers only, hence fits().
 template <class... A>
 struct Layout {
     static constexpr std::size_t count = sizeof...(A);
@@ -248,7 +269,6 @@ template <class Fn> inline GameDescriptor g_descriptor{};
 template <class Fn, class Sig = typename Fn::Signature> struct Function;
 template <class Fn, class R, class... A>
 struct Function<Fn, R(A...)> {
-    static_assert(Layout<A...>::fits(), "too many register arguments for a game function call");
     using Lowered = typename AbiResult<R>::type(AbiT<A>...);
 
     static R call(A... args) {
@@ -282,7 +302,6 @@ inline std::uint32_t read_word(std::uint32_t address) {
 template <class Sig> struct SlotCall;
 template <class R, class... A>
 struct SlotCall<R(A...)> {
-    static_assert(Layout<A...>::fits(), "too many register arguments for a game function call");
     using Lowered = typename AbiResult<R>::type(AbiT<A>...);
 
     static R at(std::uint32_t vtable, std::uint32_t slot, A... args) {
@@ -417,6 +436,8 @@ template <class Fn, class Self, class R, class... A>
 struct Hook<Fn, Self, R(A...)> {
     static_assert(Fn::kHookable, "this function is not hookable (kHookable is false in functions.h)");
     static_assert(Layout<A...>::fits(), "too many register arguments to hook this function");
+    static_assert(!(kStructWide<Plain<A>> || ...), "hooks on a function that takes a value type larger than "
+                                                   "8 bytes are not supported (it spans several registers)");
     static_assert(!kMemoryResult<R>, "hooks on a function that returns a value type are not supported yet "
                                      "(its result goes through memory); use a LUNA_UNSAFE_ raw hook");
     using Sig = R(A...);

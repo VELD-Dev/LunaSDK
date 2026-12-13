@@ -282,9 +282,10 @@ class DeclsGenerator:
         structs = {st.name: st for st in self.d.structs}
         for p in f.signature.params:
             st = structs.get(p.type.base)
-            if st is not None and p.type.pointers == 0 and st.size not in (4, 8):
-                return (f"takes {p.type.base} ({hx(st.size)} bytes) by value; only 4- and 8-byte "
-                        f"value arguments are supported")
+            if st is not None and p.type.pointers == 0 and not (st.size in (4, 8) or
+                                                                (st.size > 8 and st.size % 4 == 0)):
+                return (f"takes {p.type.base} ({hx(st.size)} bytes) by value; value arguments must be "
+                        f"4 or 8 bytes, or a multiple of 4 above 8")
         return None
 
     def lua_h(self) -> str:

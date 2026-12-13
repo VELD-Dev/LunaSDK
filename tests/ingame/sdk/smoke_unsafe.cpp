@@ -16,7 +16,7 @@ LUNA_UNSAFE_PREFIX(sub_4FB5C, ctx) { Luna::Unsafe::Dump(ctx, "sub_4FB5C"); }
 LUNA_UNSAFE_POSTFIX_AT(0x669840, ctx) {
     if (ctx.gpr[1] == 1) ctx.ret = 0;
 }
-LUNA_UNSAFE_TRACE(sub_21D45C);
+LUNA_UNSAFE_TRACE(sub_21D5DC);
 LUNA_UNSAFE_TRACE_AT(0x21703C);
 
 // Calls, memory (never run).
