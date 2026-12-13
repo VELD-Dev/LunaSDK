@@ -19,9 +19,12 @@ in the running game's symbol table: no address appears in a mod.
 
 ## Starting a mod
 
-Copy `sdk/template/` anywhere and follow its README: set `PS3DEV` and
-`LUNA_SDK` (this checkout), change the GUID and name in its
-`CMakeLists.txt`, then `cmake --preset ppu && cmake --build --preset ppu`.
+Copy `sdk/template/` anywhere (or into `examples/<mod>/` here) and follow
+its README: copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json`
+with `PS3DEV` and `LUNA_SDK` (this checkout; found on its own inside it),
+change the GUID and name in its `CMakeLists.txt`, then open the folder in
+CLion (profile `ppu-local`) or `cmake --preset ppu-local && cmake --build
+--preset ppu-local`.
 The target `<name>_install` installs the staged mod into RPCS3 (`luna
 install`, which regenerates the patch with the mod's hook stubs). CI builds
 the template as an outside project (`ppu.template_builds`).

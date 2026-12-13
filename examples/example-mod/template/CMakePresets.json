@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "ppu",
+      "displayName": "PS3 PPU mod",
+      "description": "Needs the PS3DEV and LUNA_SDK environment variables.",
+      "binaryDir": "${sourceDir}/build/ppu",
+      "generator": "Unix Makefiles",
+      "toolchainFile": "$env{LUNA_SDK}/sdk/cmake/ps3-ppu.toolchain.cmake",
+      "cacheVariables": { "LUNA_SDK": "$env{LUNA_SDK}" }
+    }
+  ],
+  "buildPresets": [{ "name": "ppu", "configurePreset": "ppu" }]
+}
