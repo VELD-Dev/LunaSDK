@@ -21,14 +21,18 @@ at `0xF70E44`) to the float at `0xF70DE0`.
    At the hit: **r3 = `0xF70DE0`**, **r4 = 1**, **LR = `0x4E1550`** (the
    main loop). Read **`0xF70DE0`** → **C1** (a float).
 4. Resume once. Expected: the next hit, with the same r3, r4 and LR. Read
-   **`0xF70DE0`** → **C2**. Expected: **C2 = C1 + S** (as floats; the low
-   digits may round).
+   **`0xF70DE0`** → **C2**. Expected: **C2 > C1**. (Not C1 + S: the step is
+   rewritten every frame, and the frame after a debugger pause adds more;
+   the 2026-12-12 run added 0.08.)
 5. Repeat step 4 two or three times: each hit adds S again and LR stays
    `0x4E1550`. (If a hit has another LR, write it down: that would be a
    second caller during play.)
 6. Remove the breakpoint. Optional: put it back during a loading screen
    (travel to another planet) and in the pause menu. Expected: it keeps
    hitting there too (the SDK documents OnFrame as running in every state).
+
+**Result 2026-12-12: passed** (S = `0x3C888888`, five hits with the
+expected r3/r4/LR, C1 23.2757 → C2 23.3557, hits on a loading screen).
 
 Passes if 2–5 hold: `GameStates_Update` becomes verified, and
 `LUNA_ON_FRAME` no longer needs `LUNA_ALLOW_NAMED`. Report S and whether

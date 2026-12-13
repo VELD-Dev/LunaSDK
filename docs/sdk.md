@@ -124,9 +124,7 @@ LUNA_ON_FRAME() { /* once per frame */ }
 `LUNA_ON_LEVEL_LOAD` is a postfix of `Level_StartGameplay` (verified): once
 per level load, data loaded, before gameplay. `LUNA_ON_FRAME` is a postfix of
 `GameStates_Update` that runs only for the main loop's call: once per
-frame, in every state (menus, loading). `GameStates_Update` is still
-*named*: until docs/procedures/acit-phase6.md step 1 passes, a mod using
-`LUNA_ON_FRAME` gets a warning unless it defines `LUNA_ALLOW_NAMED`.
+frame, in every state (menus, loading). Both are verified in RPCS3.
 A mod may define several of each; they are separate hooks.
 
 Resolve takes the handle a moby stores (`MobyInstance::handle`). Whether

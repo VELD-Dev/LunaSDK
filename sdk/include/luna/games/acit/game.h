@@ -9,7 +9,7 @@
 //   Luna::Ptr32<MobyInstance> m = Game::Resolve(handle);   // null once the moby is gone
 //
 //   LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
-//   LUNA_ON_FRAME() { ... }                     // needs LUNA_ALLOW_NAMED (see below)
+//   LUNA_ON_FRAME() { ... }
 #ifndef LUNA_GAMES_ACIT_GAME_H
 #define LUNA_GAMES_ACIT_GAME_H
 
@@ -45,10 +45,8 @@ inline Luna::Ptr32<MobyInstance> Resolve(std::uint32_t handle) {
 #define LUNA_ON_LEVEL_LOAD() LUNA_POSTFIX(::Luna::Games::ACIT::Functions::Level_StartGameplay, ())
 
 /// Runs once per frame, after the game's update, in every state (menus and
-/// loading screens included). A postfix of GameStates_Update, which is
-/// *named*, not yet verified in game: until it is
-/// (docs/procedures/acit-phase6.md), using it warns unless the mod defines
-/// LUNA_ALLOW_NAMED before its includes.
+/// loading screens included). A postfix of GameStates_Update (verified,
+/// docs/procedures/acit-phase6.md step 1) on the main loop's call.
 ///   LUNA_ON_FRAME() { ... }
 #define LUNA_ON_FRAME() LUNA_DETAIL_ON_FRAME(LUNA_DETAIL_CAT(luna_on_frame_, __COUNTER__))
 #define LUNA_DETAIL_ON_FRAME(Id)                                                                     \

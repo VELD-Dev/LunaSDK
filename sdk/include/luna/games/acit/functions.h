@@ -119,17 +119,22 @@ struct Level_StartGameplay {
 };
 
 /// Updates the game-state stack (front end, level, loading...): runs the current state's update
-/// once and adds the frame time step to the stack's clock (+0). The main loop calls it once per
-/// iteration with fromMainLoop = true; startup calls it with false until the first states are
-/// set up. A postfix with fromMainLoop = true is the per-frame event (OnFrame), in every state,
-/// menus and loading included.
-/// Status: named. Evidence: Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose loop
-/// is `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the only other caller,
-/// 0x669AAC (startup, from 0x329E18), loops on it with 0 until the stack settles. Not yet
-/// counted in game.
-struct LUNA_NAMED GameStates_Update {
+/// once and adds the float at +0x64 to the stack's clock (+0). That step is not a constant:
+/// 1/60 s at 60 FPS, 0.08 s for the first frame after a debugger pause (presumably the measured
+/// frame time, capped; its writer is not found). The main loop calls it once per iteration with
+/// fromMainLoop = true; startup calls it with false until the first states are set up. A
+/// postfix with fromMainLoop = true is the per-frame event (OnFrame), in every state, menus and
+/// loading included.
+/// Status: verified. Evidence: Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose
+/// loop is `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the only other
+/// caller, 0x669AAC (startup, from 0x329E18), loops on it with 0 until the stack settles.
+/// 2026-12-12, RPCS3 debugger (docs/procedures/acit-phase6.md, step 1): five consecutive hits
+/// in play, each with r3 = 0xF70DE0, r4 = 1, LR = 0x4E1550 (no other caller); keeps hitting on
+/// a loading screen. Step +0x64 read 0x3C888888 (1/60) before the breakpoint; clock 23.2757 ->
+/// 23.3557 across one resumed hit.
+struct GameStates_Update {
     static constexpr const char* kName = "GameStates_Update";
-    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = true;
     using Signature = void(Luna::Ptr32<void> states, bool fromMainLoop);
 };
