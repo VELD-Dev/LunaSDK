@@ -131,6 +131,54 @@ Resolve takes the handle a moby stores (`MobyInstance::handle`). Whether
 the `Handle<Ref::Moby>` fields of class settings hold the same kind of
 value is not established yet, so Resolve does not take them.
 
+## Reverse-engineering helpers (ACIT)
+
+`<luna/games/acit/re.h>`, read-only (it never writes game memory), for every
+mod, not only unsafe ones:
+
+```cpp
+using namespace Luna::Games::ACIT;
+Re::Describe(0x337);   // class 0x337 SimplePathFollower: size 0x158, vtable 0xC45230
+                       //   parent 0x47 MobyBaseUpdate ...
+int n = Re::ForEach<SimplePathFollowerSettings>(
+    [](Luna::Ptr32<SimplePathFollowerSettings> obj, Luna::Ptr32<MobyInstance> moby) { Re::Dump(obj); });
+```
+
+| Helper | What it gives | From |
+|---|---|---|
+| `ClassOf(obj)` | the class number of a class object | its `classNumber` field (+4) |
+| `NameOf(n)` | the class's name in `ClassNumber` | classinfo.h (generated) |
+| `SizeOf(n)`, `ParentOf(n)`, `IsA(n, ancestor)`, `ParentChain` | size and parents | the running game's class table (verified globals) |
+| `VtableOf(n)` | the vtable address | `ClassTable_Vtables` (*named*: not yet checked in game) |
+| `Describe(n)` | logs all of the above | |
+| `ForEachMoby(f)` | every moby of the level: `f(moby, index)` | `Moby_Table` |
+| `ForEachObject(n, f)`, `ForEach<T>(f)` | mobies whose update object is of class n or a subclass: `f(object, moby)`; returns the count | `Moby_Table` and the class table |
+| `Dump(obj, label)` | logs the class, then every known field of each class of its chain, root first, with its value | classinfo.h |
+| `Watch(obj, offset, size, label)` + `Poll()` | logs the 4-byte words of a range (up to 256 bytes) that changed since the last poll | a copy of the bytes |
+
+A dump line reads `+0x44 u32 handle = 65538 (0x10002)`: offset in the
+object, the type as the `.fields` spells it, the classes.h member name, the
+value. Only the fields classes.h has are shown (the same omissions); bytes
+no class names are left out: `Luna::Unsafe::Dump` or the RPCS3 memory
+viewer show those.
+
+Limits:
+
+- **Live objects are mobies only.** The game keeps no known list of other
+  class objects. `ForEachMoby` keeps the entries `0..lastIndex` whose update
+  object is set and whose handle carries their index; whether a freed entry
+  always fails that test is not established yet.
+- **Watches poll.** Call `Poll()` from `LUNA_ON_FRAME`: the bytes are compared
+  once per frame, so a change undone within the frame is missed, and the
+  watch cannot tell who wrote. To find the writer, set a memory breakpoint in
+  RPCS3 on the address the watch reports. The watched object must stay alive
+  (a moby can be freed: check it with `Moby_FromHandle`). Construct the watch
+  at run time (in `OnLoad` or a hook), not as a global's initializer: static
+  constructors do not run in a mod.
+
+The generic part (`<luna/reflect.h>`, `sdk/src/reflect.cpp`: field formatting,
+dumps, watches on plain pointers) is game-independent and host-tested.
+
 ## Lua functions (ACIT)
 
 `<luna/games/acit/lua.h>` (generated from the decls `lua` key) calls the
@@ -294,6 +342,9 @@ before an integer; none of the current hook or call tests has one.
 | `tools/ghidra/LunaTraceImport.java` | trace import into Ghidra |
 | `sdk/include/luna/games/acit/game.h` | ACIT helpers and events (hand-written; the rest of the folder is generated) |
 | `sdk/include/luna/games/acit/lua.h` | `Lua::<name>` wrappers (generated) |
+| `sdk/include/luna/games/acit/re.h` | RE helpers for ACIT (hand-written) |
+| `sdk/include/luna/games/acit/classinfo.h` | field table of classes.h, for dumps (generated) |
+| `sdk/include/luna/reflect.h`, `sdk/src/reflect.cpp` | field formatting, dumps, polled watches (game-independent) |
 | `sdk/src/runtime.cpp` | `module_start`, hook registration, `Log`, name resolution |
 | `sdk/src/files.cpp`, `json.cpp`, `config.cpp` | their implementation (`json.cpp`, `config.cpp` host-tested: `tests/host/sdk`) |
 | `sdk/prx/prx.ld` | `.luna.hookreg` (hook records, between `__luna_hookreg_start` and `__luna_hookreg_end`) |

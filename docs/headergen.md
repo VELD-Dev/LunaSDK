@@ -5,6 +5,7 @@
 | Header | From | Described in |
 | --- | --- | --- |
 | `classes.h` | the pinned ReLunacy `.fields` (rule 9: class fields come only from there) | this page |
+| `classinfo.h` | the same layouts as classes.h, as data: each class's own fields (offset, size, kind, member name, `.fields` type), for the RE helpers (`luna/reflect.h`) | [sdk.md](sdk.md) |
 | `types.h`, `functions.h`, `globals.h`, `unsafe.h` | `decls/<game>/` (`tools/headergen/declsgen.py`) | [decls-format.md](decls-format.md) |
 
 The output is committed; CTest checks it is current. If `decls/` has errors,

@@ -133,6 +133,7 @@ function(luna_add_mod target)
     # and the loader's text formatter and memcpy/memset, compiled into each mod.
     set(_runtime "${LUNA_SDK_ROOT}/sdk/src/runtime.cpp" "${LUNA_SDK_ROOT}/sdk/src/files.cpp"
                  "${LUNA_SDK_ROOT}/sdk/src/json.cpp" "${LUNA_SDK_ROOT}/sdk/src/config.cpp"
+                 "${LUNA_SDK_ROOT}/sdk/src/reflect.cpp"
                  "${LUNA_SDK_ROOT}/loader/core/text.cpp"
                  "${LUNA_SDK_ROOT}/loader/core/rt.cpp")
     if(MOD_UNSAFE)

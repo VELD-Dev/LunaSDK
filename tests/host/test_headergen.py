@@ -179,6 +179,31 @@ class Layout(unittest.TestCase):
         self.assertEqual([(o.field.name, o.reason[:7]) for o in lay.omitted], [("Crossing", "crosses")])
         self.assertEqual(lay.size, 0x30)
 
+    def test_classinfo(self):
+        g = generator("""\
+            class 0x10 Thing
+            {
+                [0x10, component(0x10)] Prompt
+                [0x14, text] Prompt text
+                [0x18, u8] Prompt shown
+                [0x28, component(0x6)] Raw
+            }
+            class 0x11 Child : 0x10
+            {
+                [0x30, float] Speed
+                [0x34, u32] Target
+            }
+            """)
+        self.assertEqual(H.reflect_fields(g.layout(0x10)), [
+            (0x14, 4, "Id", "prompt.promptText", "text"),
+            (0x18, 1, "U8", "prompt.promptShown", "u8"),
+            (0x28, 6, "Bytes", "raw", "component(0x6)")])
+        self.assertEqual([f[3] for f in H.reflect_fields(g.layout(0x11))], ["speed", "target"])   # own fields only
+        text = H.classinfo_h(g, "test")
+        self.assertIn('{0x14, 0x4, K::Id, "prompt.promptText", "text"},', text)
+        self.assertIn('{0x10, ::Luna::Reflect::kNoClass, 0x30, "Thing", 0, 3},', text)
+        self.assertIn('{0x11, 0x10, 0x38, "Child", 3, 2},', text)
+
     def test_undeclared_parent_and_empty(self):
         g = generator("""\
             class 0x11 Orphan : 0x99

@@ -9,6 +9,7 @@
 #include <vector>
 
 #include <luna/luna.h>
+#include <luna/reflect.h>
 
 #include "internal.h"
 #include "json.h"   // loader/core: the parser behind json_parse
@@ -215,7 +216,90 @@ static void test_config() {
     CHECK(g_log.size() == 2);
 }
 
+static void collect(const char* line, void* user) { static_cast<std::vector<std::string>*>(user)->push_back(line); }
+
+static void test_reflect() {
+    using Luna::Reflect::Kind;
+    // Two classes: 0x10 (root, fields at 0x0 and 0x4) and 0x20 : 0x10.
+    static const Luna::Reflect::Field fields[] = {
+        {0x0, 4, Kind::Ptr, "vtable", "ptr"},
+        {0x4, 4, Kind::U32, "classNumber", "u32"},
+        {0x8, 4, Kind::F32, "speed", "float"},
+        {0xC, 1, Kind::Bool, "on", "bool(1)"},
+        {0xD, 1, Kind::U8, "count", "u8"},
+        {0xE, 2, Kind::Enum, "mode", "enum Mode"},
+        {0x10, 4, Kind::S32, "delta", "s32"},
+        {0x14, 6, Kind::Bytes, "raw", "component(0x6)"},
+    };
+    static const Luna::Reflect::Class classes[] = {
+        {0x10, Luna::Reflect::kNoClass, 0x8, "Base", 0, 2},
+        {0x20, 0x10, 0x1C, "Thing", 2, 6},
+    };
+    const Luna::Reflect::Table table{classes, 2, fields};
+    CHECK(Luna::Reflect::Find(table, 0x10) == &classes[0]);
+    CHECK(Luna::Reflect::Find(table, 0x20) == &classes[1]);
+    CHECK(Luna::Reflect::Find(table, 0x15) == nullptr && Luna::Reflect::Find(table, 0x30) == nullptr);
+
+    alignas(4) unsigned char obj[0x1C] = {};
+    std::uint32_t u = 0xC45230, cls = 0x20;
+    float speed = 1.5f;
+    std::int32_t delta = -3;
+    std::uint16_t mode = 2;
+    std::memcpy(obj, &u, 4);
+    std::memcpy(obj + 4, &cls, 4);
+    std::memcpy(obj + 8, &speed, 4);
+    obj[0xC] = 1;
+    obj[0xD] = 200;
+    std::memcpy(obj + 0xE, &mode, 2);
+    std::memcpy(obj + 0x10, &delta, 4);
+    for (int i = 0; i < 6; ++i) obj[0x14 + i] = static_cast<unsigned char>(0xA0 + i);
+
+    char v[64];
+    Luna::Reflect::FormatValue(fields[0], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "0x00C45230") == 0);
+    Luna::Reflect::FormatValue(fields[1], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "32 (0x20)") == 0);
+    Luna::Reflect::FormatValue(fields[2], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "1.5") == 0);
+    Luna::Reflect::FormatValue(fields[3], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "true") == 0);
+    Luna::Reflect::FormatValue(fields[4], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "200 (0xC8)") == 0);
+    Luna::Reflect::FormatValue(fields[5], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "2") == 0);
+    Luna::Reflect::FormatValue(fields[6], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "-3") == 0);
+    Luna::Reflect::FormatValue(fields[7], obj, v, sizeof v);
+    CHECK(std::strcmp(v, "A0A1A2A3 A4A5") == 0);
+    CHECK(Luna::Reflect::FormatValue(fields[1], obj, v, 4) == 3 && std::strcmp(v, "32 ") == 0);   // truncated
+
+    std::vector<std::string> lines;
+    Luna::Reflect::DumpFields(table, classes[1], obj, collect, &lines);
+    CHECK(lines.size() == 6);
+    CHECK(lines.size() == 6 && lines[0] == "  +0x8 float speed = 1.5");
+    CHECK(lines.size() == 6 && lines[5] == "  +0x14 component(0x6) raw = A0A1A2A3 A4A5");
+
+    // Watch: words 0x8 and 0x10 change, 0xC changes then changes back.
+    Luna::Reflect::Watch w(obj, 0x8, 0xE, "thing");   // rounded up to 0x10 bytes
+    CHECK(w.size() == 0x10);
+    lines.clear();
+    CHECK(w.Poll(collect, &lines) == 0 && lines.empty());
+    speed = 2.0f;
+    std::memcpy(obj + 8, &speed, 4);
+    delta = 7;
+    std::memcpy(obj + 0x10, &delta, 4);
+    obj[0xC] = 0;
+    obj[0xC] = 1;
+    CHECK(w.Poll(collect, &lines) == 2);
+    CHECK(lines.size() == 2 && lines[0] == "thing +0x8: 0x3FC00000 -> 0x40000000 (float 1.5 -> 2.0)");
+    CHECK(lines.size() == 2 && lines[1].rfind("thing +0x10: 0xFFFFFFFD -> 0x7 (float ", 0) == 0);
+    lines.clear();
+    CHECK(w.Poll(collect, &lines) == 0);
+    CHECK(Luna::Reflect::Watch(obj, 0, 1000, nullptr).size() == Luna::Reflect::Watch::kMaxBytes);
+}
+
 int main() {
+    test_reflect();
     test_json_values();
     test_json_writer();
     test_config();

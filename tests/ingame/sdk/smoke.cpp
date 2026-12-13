@@ -6,6 +6,7 @@
 #include <luna/games/acit/functions.h>
 #include <luna/games/acit/game.h>
 #include <luna/games/acit/lua.h>
+#include <luna/games/acit/re.h>
 #include <luna/luna.h>
 
 using namespace Luna::Games::ACIT;
@@ -78,6 +79,17 @@ std::int32_t smoke_lua() {
     return Lua::get_num_in_pod(pod);
 }
 #pragma GCC diagnostic pop
+
+// RE helpers (never run).
+Re::Watch g_watch;
+int smoke_re() {
+    Re::Describe(0x337);
+    int n = Re::ForEach<SimplePathFollowerSettings>([](Luna::Ptr32<SimplePathFollowerSettings> o,
+                                                       Luna::Ptr32<MobyInstance>) { Re::Dump(o, "follower"); });
+    Re::ForEachMoby([](Luna::Ptr32<MobyInstance> m, std::uint32_t) { Re::Dump(m->settings); });
+    g_watch = Re::Watch(Game::GetHero(), 0x40, 0x10, "hero");
+    return n + g_watch.Poll() + (Re::IsA(0x337, 0x47) ? 1 : 0) + int(Re::SizeOf(0x337));
+}
 
 void Luna::OnLoad() {
     auto hero = Luna::Call<Hero_Get>(0u);
