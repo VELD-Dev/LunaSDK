@@ -21,7 +21,7 @@ distrobox enter ps3dev -- tools/ps3dev/build-toolchain.sh ~/ps3dev   # 30-90 min
 ```
 
 From an IDE or CMake, the `ps3dev-image` and `ps3dev-toolchain` targets do the
-same, without distrobox (`docs/clion.md`, "Tasks").
+same, without distrobox (`docs/clion.md`, "Shared run configurations").
 
 `build-toolchain.sh` checks out ps3toolchain at the pinned commit and builds
 it into `PS3DEV`. ps3toolchain checks GCC, binutils and newlib against SHA-256,
