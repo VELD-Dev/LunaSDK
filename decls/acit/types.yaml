@@ -1628,6 +1628,7 @@ vtables:
     status: named
     slots: 58
     names: { 6: Update }
+    signatures: { 6: "void (MobyBaseUpdateSettings* self)" }
     doc: "Vtable of MobyBaseUpdate (class 0x47). Slot 6 is Update, called once per frame for each live moby."
     evidence: >-
       Slot count measured in the EBOOT by tools/symbols/skeletons.py
@@ -1635,7 +1636,9 @@ vtables:
       calls +0x18 of each moby's update object through bctrl (0x2A1F14);
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md,
       step 4): Ratchet's slot 6 (0x1705C4) hit once per frame with r3 the
-      hero's update object and LR 0x2A1F18.
+      hero's update object and LR 0x2A1F18. Signature of slot 6: the caller
+      sets only r3 (the object) before bctrl and ignores r3 after it
+      (0x2A1EF4-0x2A1F18), so it takes the object alone and returns nothing.
   - { class: 0x4D, status: named, slots: 59, evidence: "Slot count measured in the EBOOT by tools/symbols/skeletons.py (docs/decls-format.md, Vtables)." }
   - { class: 0x4F, status: named, slots: 59, evidence: "Slot count measured in the EBOOT by tools/symbols/skeletons.py (docs/decls-format.md, Vtables)." }
   - { class: 0x52, status: named, slots: 58, evidence: "Slot count measured in the EBOOT by tools/symbols/skeletons.py (docs/decls-format.md, Vtables)." }

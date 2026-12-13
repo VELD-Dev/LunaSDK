@@ -298,6 +298,29 @@ class SlotFunctions(unittest.TestCase):
                                ("vtable 0x11", "slot"), ("vtable 0x99", "slot")])
 
 
+class SlotSignatures(unittest.TestCase):
+    def test_lint(self):
+        known = D.Known(enums={}, classes={"BaseSettings": (8, 4)}, class_names={"Base"}, class_numbers={0x10})
+        types = TYPES + textwrap.dedent("""\
+            vtables:
+              - class: 0x10
+                status: named
+                slots: 9
+                names: { 6: Update, 7: Hit, 8: Bad }
+                signatures:
+                  6: "void (BaseSettings* self)"
+                  7: "bool (BaseSettings* self, float damage)"
+                  5: "void (BaseSettings* self)"
+                  8: "void (float damage)"
+                evidence: "test"
+            """)
+        d, issues = load(types=types, known=known)
+        v = d.vtables[0]
+        self.assertEqual(sorted(v.signatures), [6, 7])
+        self.assertEqual(v.signatures[7].params[1].name, "damage")
+        self.assertEqual(sorted(i.rule for i in issues if "vtable" in i.where), ["self", "slot"])
+
+
 class Symbols(unittest.TestCase):
     def check(self, symbols: str):
         with tempfile.TemporaryDirectory() as tmp:
@@ -407,11 +430,14 @@ class Generate(unittest.TestCase):
     @unittest.skipUnless(HAVE_FIELDS and cxx(), "needs the .fields and a host C++ compiler")
     def test_compiles(self):
         gen = H.class_generator("acit")
+        gen.functions = self.d.functions                     # members from this test's decls
+        gen.global_names = {g.name for g in self.d.globals}
         classes = gen.generate()
         out = self.generator(H.known_from(gen)).generate()
         inc = os.path.join(self.tmp, "include", "luna", "games", "acit")
         os.makedirs(inc)
         out["classes.h"] = classes
+        out["members.h"] = gen.members_h()
         for name, text in out.items():
             with open(os.path.join(inc, name), "w") as fh:
                 fh.write(text)

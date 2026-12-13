@@ -34218,4 +34218,8 @@ struct LUNA_NAMED Lua_glue_tolua_getpeer {
 
 }  // namespace Luna::Games::ACIT::Functions
 
+// Member functions of the classes (declared in classes.h, defined from these
+// descriptors): ratchet->Update(), Impl, Super (docs/sdk.md, "Member functions").
+#include <luna/games/acit/members.h>
+
 #endif  // LUNA_GAMES_ACIT_FUNCTIONS_H

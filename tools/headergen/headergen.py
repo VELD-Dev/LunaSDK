@@ -189,11 +189,29 @@ class Layout:
     note: str | None
 
 
+@dataclasses.dataclass
+class MemberFn:
+    """A member function of a generated class (docs/decls-format.md, "Member
+    functions"): a named vtable slot with a signature (virtual: it reads the
+    object's own game vtable), or a function declared with `class`."""
+    name: str
+    ret: str                            # C++ return type
+    params: list[tuple[str, str]]       # (C++ type, name), without self
+    status: str
+    slot: int | None                    # vtable slot (virtual), or None
+    descriptor: str | None              # Functions:: path (function of a class), or None
+    owner: int                          # class number that declares it
+    doc: str
+
+
 class Generator:
     def __init__(self, ff: F.FieldsFile, namespace: str, title: str, source: str,
                  names: dict[int, str] | None = None, skeletons: list[D.Skeleton] | None = None,
-                 vtables: list[D.Vtable] | None = None):
+                 vtables: list[D.Vtable] | None = None, functions: list[D.Function] | None = None,
+                 globals_: list[D.Global] | None = None):
         self.ff = ff
+        self.functions = functions or []
+        self.global_names = {g.name for g in globals_ or []}
         self.names = names or {}
         self.fields_numbers = set(ff.classes)
         self.vtables = {v.cls: v for v in vtables or []}
@@ -208,6 +226,10 @@ class Generator:
         self.enum_names = {e.name: type_name(e.name) for e in ff.enums.values()}
         self.struct_names = self._struct_names()
         self.layouts: dict[int, Layout] = {}
+        self.game_dir = namespace.lower()
+        self.members: dict[int, list[MemberFn]] = {}    # by class number: member functions (plan_members)
+        self.impl: dict[int, list[MemberFn]] = {}       # by class number: its Impl (named slots of its chain)
+        self.member_notes: dict[int, list[str]] = {}    # by class number: functions not made members
 
     def _struct_names(self) -> dict[int, str]:
         names: dict[int, str] = {}
@@ -408,6 +430,222 @@ class Generator:
         return members, omitted
 
     # Output.
+    def sig_type(self, t: D.TypeRef, ret: bool) -> str | None:
+        """C++ spelling of a signature type that classes.h can name (builtins,
+        .fields enums, class structs); None for a types.yaml type (declared
+        after classes.h) or anything else."""
+        structs = set(self.struct_names.values())
+        enums = set(self.enum_names.values())
+        if t.array is not None:
+            return None
+        if t.pointers:
+            if t.base == "void":
+                cpp = "void"
+            elif t.base in D.SCALARS:
+                cpp = D.SCALARS[t.base][0]
+            elif t.base in structs or t.base in enums:
+                cpp = t.base
+            else:
+                return None
+            for _ in range(t.pointers):
+                cpp = f"Luna::Ptr32<{cpp}>"
+            return cpp
+        if t.base == "void":
+            return "void" if ret else None
+        if t.base == "bool":
+            return "bool"
+        if t.base in D.SCALARS:
+            return D.SCALARS[t.base][0]
+        if t.base in enums:
+            return t.base
+        return None
+
+    def chain_names(self, number: int) -> set[str]:
+        """C++ names a class and its parents already use (fields, components, constants)."""
+        used = {"Parent", "Impl", "Super", "kClassNumber", "kVtableSlots"}
+        for n in dict.fromkeys([number] + self.ff.chain(number)):
+            lay = self.layouts.get(n)
+            if not lay:
+                continue
+            used.update(m.name for m in lay.members)
+            used.update(cpp for cpp, *_ in lay.components)
+            vt = self.vtables.get(n)
+            if vt:
+                used.update(f"kSlot{x}" for x in vt.names.values())
+        return used
+
+    def plan_members(self) -> None:
+        """Which classes get which member functions. Call after the layouts."""
+        def build(name, sig, status, slot, descriptor, owner, doc, where):
+            params, ok = [], True
+            for prm in sig.params[1:]:
+                cpp = self.sig_type(prm.type, False)
+                if cpp is None:
+                    ok = False
+                    break
+                params.append((cpp, prm.name))
+            ret = self.sig_type(sig.ret, True)
+            if not ok or ret is None:
+                self.member_notes.setdefault(owner, []).append(
+                    f"{name}: not a member: its signature uses a type classes.h cannot name ({where}).")
+                return None
+            return MemberFn(name, ret, params, status, slot, descriptor, owner, doc)
+
+        for number, vt in sorted(self.vtables.items()):
+            lay = self.layouts.get(number)
+            if not lay:
+                continue
+            for slot, sig in sorted(vt.signatures.items()):
+                name = vt.names[slot]
+                if sig.params[0].type.base != lay.struct:
+                    raise ValueError(f"vtable {hx(number)} slot {slot}: self must be {lay.struct}*")
+                if name in self.chain_names(number):
+                    raise ValueError(f"vtable {hx(number)} slot {slot}: '{name}' is already a member name")
+                m = build(name, sig, vt.status, slot, None, number, "", f"vtable {hx(number)} slot {slot}")
+                if m:
+                    self.members.setdefault(number, []).append(m)
+        by_name = {lay.struct[:-len("Settings")]: n for n, lay in self.layouts.items()}
+        for f in self.functions:
+            if not f.cls or f.status == "unknown" or f.signature is None or f.slot is not None or f.glue:
+                continue
+            number = by_name.get(f.cls)
+            if number is None:
+                continue
+            lay = self.layouts[number]
+            self_t = f.signature.params[0].type
+            if self_t.base != lay.struct or self_t.pointers != 1:
+                self.member_notes.setdefault(number, []).append(
+                    f"{f.name}: not a member: takes {self_t.spelling} as self "
+                    f"(call Functions::{f.cls}::{f.name}).")
+                continue
+            taken = self.chain_names(number) | {x.name for x in self.members.get(number, [])}
+            if f.name in taken:
+                self.member_notes.setdefault(number, []).append(
+                    f"{f.name}: not a member: the name is already used in the class.")
+                continue
+            m = build(f.name, f.signature, f.status, None, f"Functions::{f.cls}::{f.name}", number, f.doc,
+                      f"Functions::{f.cls}::{f.name}")
+            if m:
+                self.members.setdefault(number, []).append(m)
+        # Impl: every class whose chain introduces virtual members, if the class
+        # table's vtables can be read (global ClassTable_Vtables).
+        if "ClassTable_Vtables" not in self.global_names:
+            return
+        for number in self.layouts:
+            chain = list(dict.fromkeys([number] + self.ff.chain(number)))
+            virt = [m for n in reversed(chain) for m in self.members.get(n, []) if m.slot is not None]
+            if virt:
+                self.impl[number] = virt
+
+    def emit_member_decls(self, lay: Layout, out: list[str]) -> None:
+        number = lay.cls.number
+        ms = self.members.get(number, [])
+        impl = self.impl.get(number, [])
+        notes = self.member_notes.get(number, [])
+        if not (ms or impl or notes):
+            return
+        s = lay.struct
+        for m in ms:
+            out.append("")
+            doc = [m.doc] if m.doc else []
+            if m.slot is not None:
+                doc.append(f"Virtual (game vtable slot {m.slot}, +{hx(4 * m.slot)}): runs the object's own "
+                           f"implementation, as a C++ virtual call does. One class's implementation: "
+                           f"<Class>Settings::Impl::{m.name}(obj), or Super::{m.name}(this) for the parent's.")
+            else:
+                doc.append(f"Calls {m.descriptor} with this object as self.")
+            doc.append(f"Status: {m.status}. Defined in members.h (included by functions.h).")
+            out.extend(doc_comment(doc, "    "))
+            named = "LUNA_NAMED " if m.status == "named" else ""
+            args = ", ".join(f"{t} {n}" for t, n in m.params)
+            out.append(f"    {named}{m.ret} {m.name}({args});")
+        if impl:
+            out.append("")
+            out.append(f"    /// This class's own implementations of its virtual functions (its game vtable,")
+            out.append(f"    /// from the class table), like {s[:-len('Settings')]}::F() in C++.")
+            out.append("    struct Impl {")
+            for m in impl:
+                named = "LUNA_NAMED " if m.status == "named" else ""
+                rest = "".join(f", {t} {n}" for t, n in m.params)
+                out.append(f"        {named}static {m.ret} {m.name}(Luna::Ptr32<{s}> self{rest});")
+                out.append(f"        {named}static {m.ret} {m.name}({s}* self{rest});")
+            out.append("    };")
+        parent = lay.cls.parent
+        if impl and parent is not None and parent in self.impl:
+            out.append("    /// The parent's implementations: Super::F(this) runs the parent's version of F.")
+            out.append(f"    using Super = {lay.parent}::Impl;")
+        for note in notes:
+            out.append(f"    // {note}")
+
+    def members_h(self) -> str:
+        """members.h: the definitions of the member functions classes.h declares."""
+        ns = self.namespace
+        out = [
+            "// Generated by tools/headergen/headergen.py. Do not edit: the members come from",
+            "// decls/<game>/ (vtable 'signatures', functions with 'class'), regenerate.",
+            f"// Game: {self.title}.",
+            "//",
+            "// Definitions of the member functions declared in classes.h. Included at the end",
+            "// of functions.h: a mod that calls a member includes functions.h (or game.h).",
+            "",
+            f"#ifndef LUNA_GAMES_{ns}_MEMBERS_H",
+            f"#define LUNA_GAMES_{ns}_MEMBERS_H",
+            "",
+            "#include <cstdint>",
+            "",
+            "#include <luna/luna.h>",
+            f"#include <luna/games/{self.game_dir}/classes.h>",
+            f"#include <luna/games/{self.game_dir}/functions.h>",
+            f"#include <luna/games/{self.game_dir}/globals.h>",
+            "",
+            "// Members of named declarations are LUNA_NAMED; defining them is not a use.",
+            "#pragma GCC diagnostic push",
+            "#pragma GCC diagnostic ignored \"-Wdeprecated-declarations\"",
+            "",
+            f"namespace Luna::Games::{ns} {{",
+            "",
+        ]
+        if self.impl:
+            out += [
+                "namespace detail {",
+                "/// Vtable address of a class, from the class table (0 if unknown).",
+                "inline std::uint32_t class_vtable(std::uint32_t number) {",
+                "    auto table = ::Luna::GlobalPtr<Globals::ClassTable_Vtables>();",
+                "    constexpr std::uint32_t count = sizeof(Globals::ClassTable_Vtables::Type) / 4;",
+                "    return table && number < count ? (*table)[number] : 0;",
+                "}",
+                "}  // namespace detail",
+                "",
+            ]
+        for number in sorted(self.layouts):
+            s = self.layouts[number].struct
+            for m in self.members.get(number, []):
+                params = ", ".join(f"{t} {n}" for t, n in m.params)
+                fwd = "".join(f", {n}" for _, n in m.params)
+                out.append(f"inline {m.ret} {s}::{m.name}({params}) {{")
+                if m.slot is not None:
+                    sig = f"{m.ret}(Luna::Ptr32<{s}>" + "".join(f", {t}" for t, _ in m.params) + ")"
+                    out.append(f"    auto self = ::Luna::AddressOf(*this);")
+                    out.append(f"    return ::Luna::detail::SlotCall<{sig}>::at(::Luna::detail::read_word(self.address()), "
+                               f"{m.slot}, self{fwd});")
+                else:
+                    out.append(f"    return ::Luna::Call<{m.descriptor}>(::Luna::AddressOf(*this){fwd});")
+                out.append("}")
+            for m in self.impl.get(number, []):
+                rest = "".join(f", {t} {n}" for t, n in m.params)
+                fwd = "".join(f", {n}" for _, n in m.params)
+                sig = f"{m.ret}(Luna::Ptr32<{s}>" + "".join(f", {t}" for t, _ in m.params) + ")"
+                out.append(f"inline {m.ret} {s}::Impl::{m.name}(Luna::Ptr32<{s}> self{rest}) {{")
+                out.append(f"    return ::Luna::detail::SlotCall<{sig}>::at(detail::class_vtable({hx(number)}), "
+                           f"{m.slot}, self{fwd});")
+                out.append("}")
+                out.append(f"inline {m.ret} {s}::Impl::{m.name}({s}* self{rest}) {{")
+                out.append(f"    return {m.name}(::Luna::AddressOf(*self){fwd});")
+                out.append("}")
+        out += ["", f"}}  // namespace Luna::Games::{ns}", "", "#pragma GCC diagnostic pop", "",
+                f"#endif  // LUNA_GAMES_{ns}_MEMBERS_H"]
+        return "\n".join(out) + "\n"
+
     def emit_members(self, members: list[Member], start: int, indent: str, out: list[str]) -> None:
         cursor = start
         for m in members:
@@ -471,6 +709,7 @@ class Generator:
                            + (f" \"{f.name}\"" if f.name else "") + f": {o.reason} (.fields line {f.line}).")
         if not lay.members and not lay.parent:
             out.append("    std::uint8_t _empty[1];  // no field known yet")
+        self.emit_member_decls(lay, out)
         out.append("};")
         # Checks.
         s = lay.struct
@@ -518,6 +757,7 @@ class Generator:
         for cls in sorted(self.ff.classes.values(), key=lambda c: c.number):
             visit(cls.number)
         layouts = [self.layout(n) for n in order]
+        self.plan_members()
 
         out = [
             "// Generated by tools/headergen/headergen.py from ReLunacy's .fields. Do not edit:",
@@ -539,6 +779,7 @@ class Generator:
             "#include <cstdint>",
             "#include <type_traits>",
             "",
+            "#include <luna/decl.h>",
             "#include <luna/types.h>",
             "",
             "// offsetof on a class with a base class: supported by GCC and Clang for",
@@ -670,8 +911,10 @@ def class_generator(game: str, classes_dir: str = CLASSES_DIR, source: str | Non
     ff = F.load(path)
     names = load_names(os.path.join(NAMES_DIR, f"{game}.csv"), ff)
     d, _ = D.load(decls_dir or os.path.join(ROOT, "decls", game))   # errors: reported by generate_game
-    return Generator(ff, info["namespace"], info["title"], source or source_line(path), names, d.classes,
-                     d.vtables)
+    gen = Generator(ff, info["namespace"], info["title"], source or source_line(path), names, d.classes,
+                    d.vtables, d.functions, d.globals)
+    gen.game_dir = game
+    return gen
 
 
 def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None = None,
@@ -679,7 +922,7 @@ def generate_game(game: str, classes_dir: str = CLASSES_DIR, source: str | None 
     """Every header of the game, by file name. Raises D.DeclsError if decls/
     has errors (tools/declslint reports the same ones)."""
     gen = class_generator(game, classes_dir, source, decls_dir)
-    out = {"classes.h": gen.generate(), "classinfo.h": classinfo_h(gen, game)}
+    out = {"classes.h": gen.generate(), "classinfo.h": classinfo_h(gen, game), "members.h": gen.members_h()}
     d, issues = D.load(decls_dir or os.path.join(ROOT, "decls", game))
     if issues:
         raise D.DeclsError(issues)

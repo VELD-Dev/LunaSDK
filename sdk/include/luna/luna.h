@@ -237,6 +237,12 @@ struct GameDescriptor {
 
 bool resolve(const char* name, GameDescriptor& out);   // runtime.cpp; logs failures
 
+// A descriptor built on the stack must be stored before the call reads it:
+// the compiler does not see that an indirect call through &d reads d (it
+// dropped the stores and called through uninitialized stack, ppu-g++
+// 2026-12-13). This barrier makes d escape.
+inline void publish(const GameDescriptor& d) { asm volatile("" : : "r"(&d) : "memory"); }
+
 template <class Fn> inline GameDescriptor g_descriptor{};
 
 template <class Fn, class Sig = typename Fn::Signature> struct Function;
@@ -253,6 +259,42 @@ struct Function<Fn, R(A...)> {
             else
                 return R{};
         }
+        auto* fn = reinterpret_cast<Lowered*>(&d);
+        if constexpr (std::is_void_v<R>)
+            fn(Abi<A>::to(args)...);
+        else
+            return AbiResult<R>::from(fn(Abi<A>::to(args)...));
+    }
+};
+
+// A word of game memory (big-endian, the machine's order on the PPU).
+inline std::uint32_t read_word(std::uint32_t address) {
+    return *reinterpret_cast<const volatile std::uint32_t*>(static_cast<std::uintptr_t>(address));
+}
+
+// A call through a game vtable: entry `slot` of the vtable at `vtable` is the
+// address of the function's 8-byte .opd descriptor {code, toc}, as the game
+// itself reads it (MobyList_Update, 0x2A1EF8 in ACIT 01.20). Members of the
+// generated classes use it (classes.h, members.h): a virtual call reads the
+// object's own vtable (+0), a call of one class's implementation reads that
+// class's vtable from the class table. A null vtable or entry calls nothing
+// and returns a zero value.
+template <class Sig> struct SlotCall;
+template <class R, class... A>
+struct SlotCall<R(A...)> {
+    static_assert(Layout<A...>::fits(), "too many register arguments for a game function call");
+    using Lowered = typename AbiResult<R>::type(AbiT<A>...);
+
+    static R at(std::uint32_t vtable, std::uint32_t slot, A... args) {
+        const std::uint32_t opd = vtable ? read_word(vtable + 4 * slot) : 0;
+        if (!opd) {
+            if constexpr (std::is_void_v<R>)
+                return;
+            else
+                return R{};
+        }
+        GameDescriptor d{read_word(opd), read_word(opd + 4), 0};
+        publish(d);
         auto* fn = reinterpret_cast<Lowered*>(&d);
         if constexpr (std::is_void_v<R>)
             fn(Abi<A>::to(args)...);

@@ -193,6 +193,27 @@ vtables:
     evidence: "... RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 4) ..."
 ```
 
+A named slot can also have a **signature**, the object first as `self`
+(a pointer to the class's own settings struct):
+
+```yaml
+  - class: 0x47
+    names: { 6: Update }
+    signatures: { 6: "void (MobyBaseUpdateSettings* self)" }
+```
+
+The slot then becomes a member function of the class (and, through C++
+inheritance, of its children), declared in `classes.h` and defined in
+`members.h` (see [sdk.md](sdk.md), "Member functions"). It carries the
+vtable entry's status (`LUNA_NAMED` when named). A signature may only use
+types `classes.h` can name (built-in types, `.fields` enums, class structs);
+the generator refuses a member whose name is already a field or constant of
+the class.
+
+Functions with **`class`** whose `self` is `<Class>Settings*` also become
+members of that class; the others stay `Functions::<Class>::<Name>` only,
+with a comment in the class saying why.
+
 One entry per class with a vtable (`.fields` classes and skeletons). `slots`
 is its number of entries; `doc` is optional (default "Vtable of class
 0x…"). In `classes.h` each class gets `kVtableSlots`, and a class that names

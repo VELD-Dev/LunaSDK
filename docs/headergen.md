@@ -5,6 +5,7 @@
 | Header | From | Described in |
 | --- | --- | --- |
 | `classes.h` | the pinned ReLunacy `.fields` (rule 9: class fields come only from there) | this page |
+| `members.h` | the definitions of the member functions classes.h declares (virtual slots, `Impl`, functions of a class); included at the end of functions.h | [sdk.md](sdk.md) |
 | `classinfo.h` | the same layouts as classes.h, as data: each class's own fields (offset, size, kind, member name, `.fields` type), for the RE helpers (`luna/reflect.h`) | [sdk.md](sdk.md) |
 | `types.h`, `functions.h`, `globals.h`, `unsafe.h` | `decls/<game>/` (`tools/headergen/declsgen.py`) | [decls-format.md](decls-format.md) |
 

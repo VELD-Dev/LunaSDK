@@ -113,6 +113,7 @@ struct CallAt<R(A...)> {
         using namespace ::Luna::detail;
         // The game's functions all run with the game's TOC (one r2 per EBOOT).
         GameDescriptor d{code, GameInfo().toc, 0};
+        publish(d);
         auto* fn = reinterpret_cast<typename AbiResult<R>::type (*)(AbiT<A>...)>(&d);
         if constexpr (std::is_void_v<R>)
             fn(Abi<A>::to(args)...);

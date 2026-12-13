@@ -269,6 +269,83 @@ class Layout(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
 
 
+class Members(unittest.TestCase):
+    """Member functions: named vtable slots with a signature (virtual, with
+    Impl and Super), and functions declared with a class."""
+
+    def make(self, functions=(), globals_=("ClassTable_Vtables",)):
+        ff = F.parse(HEADER + textwrap.dedent("""\
+            class 0x10 Base
+            {
+                [0x4, u32] Number
+            }
+            class 0x11 Mid : 0x10
+            {
+                [0x8, float] Speed
+            }
+            class 0x12 Leaf : 0x11
+            {
+                [0xC, u32] Hits
+            }
+            """), "test.fields")
+        vt = D.Vtable(0x10, "named", 8, {6: "Update", 7: "Hit"}, "", "test",
+                      {6: D.parse_signature("void (BaseSettings* self)"),
+                       7: D.parse_signature("bool (BaseSettings* self, float damage, MidSettings* by)")})
+        gl = [D.Global(n, "named", D.parse_type("u32[0x20]"), "", "") for n in globals_]
+        return H.Generator(ff, "Test", "Test game", "test.fields", vtables=[vt], functions=list(functions),
+                           globals_=gl)
+
+    def fn(self, cls, name, sig, status="named"):
+        return D.Function(name, cls, status, D.parse_signature(sig), False, "Doc.", "Test.", [])
+
+    def test_virtual_impl_super(self):
+        g = self.make()
+        text = g.generate()
+        base = text[text.index("struct BaseSettings"):text.index("struct MidSettings")]
+        self.assertIn("    LUNA_NAMED void Update();", base)
+        self.assertIn("    LUNA_NAMED bool Hit(float damage, Luna::Ptr32<MidSettings> by);", base)
+        self.assertIn("    struct Impl {", base)
+        self.assertNotIn("Super", base.split("struct Impl")[1])          # no parent with an Impl
+        leaf = text[text.index("struct LeafSettings"):]
+        self.assertIn("static void Update(Luna::Ptr32<LeafSettings> self);", leaf)
+        self.assertIn("static void Update(LeafSettings* self);", leaf)
+        self.assertIn("using Super = MidSettings::Impl;", leaf)
+        self.assertNotIn("void Update();", leaf)                          # inherited, not redeclared
+        m = g.members_h()
+        self.assertIn("inline void BaseSettings::Update() {", m)
+        self.assertIn("SlotCall<bool(Luna::Ptr32<BaseSettings>, float, Luna::Ptr32<MidSettings>)>::at("
+                      "::Luna::detail::read_word(self.address()), 7, self, damage, by);", m)
+        self.assertIn("SlotCall<void(Luna::Ptr32<LeafSettings>)>::at(detail::class_vtable(0x12), 6, self);", m)
+        self.assertEqual(m.count("inline void LeafSettings::Impl::Update("), 2)
+
+    def test_no_impl_without_class_table(self):
+        g = self.make(globals_=())
+        text = g.generate()
+        self.assertIn("void Update();", text)
+        self.assertNotIn("struct Impl", text)
+        self.assertNotIn("class_vtable", g.members_h())
+
+    def test_class_functions(self):
+        g = self.make([self.fn("Mid", "Boost", "float (MidSettings* self, u32 times)", "verified"),
+                       self.fn("Mid", "Grab", "void (void* self)"),
+                       self.fn("Mid", "Aim", "void (MidSettings* self, CameraState* cam)"),
+                       self.fn("Mid", "Speed2", "void (MidSettings* self)", "unknown")])
+        text = g.generate()
+        mid = text[text.index("struct MidSettings"):text.index("struct LeafSettings")]
+        self.assertIn("    float Boost(std::uint32_t times);", mid)        # verified: no LUNA_NAMED
+        self.assertIn("// Grab: not a member: takes void* as self (call Functions::Mid::Grab).", mid)
+        self.assertIn("// Aim: not a member: its signature uses a type classes.h cannot name", mid)
+        self.assertNotIn("Speed2", mid)
+        self.assertIn("return ::Luna::Call<Functions::Mid::Boost>(::Luna::AddressOf(*this), times);",
+                      g.members_h())
+
+    def test_name_clash(self):
+        g = self.make()
+        g.vtables[0x10].names[6] = "number"
+        with self.assertRaises(ValueError):
+            g.generate()
+
+
 class Skeletons(unittest.TestCase):
     """Classes missing from the .fields come from decls/ as opaque skeletons,
     and .fields classes can inherit from them."""

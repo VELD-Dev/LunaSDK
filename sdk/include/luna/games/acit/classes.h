@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <type_traits>
 
+#include <luna/decl.h>
 #include <luna/types.h>
 
 // offsetof on a class with a base class: supported by GCC and Clang for
@@ -2597,6 +2598,17 @@ struct MobyBaseUpdateSettings : IGGGameObjectUpdateSettings {
     /// Offset 0x5A, u8 "Initialised"; written by the game (runtime).
     Luna::ReadOnly<std::uint8_t> initialised;
     std::uint8_t _pad_0x5B[0x1];  // explicit tail padding
+
+    /// Virtual (game vtable slot 6, +0x18): runs the object's own implementation, as a C++ virtual call does. One class's implementation: <Class>Settings::Impl::Update(obj), or Super::Update(this) for the parent's.
+    /// Status: named. Defined in members.h (included by functions.h).
+    LUNA_NAMED void Update();
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MobyBaseUpdate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MobyBaseUpdateSettings> self);
+        LUNA_NAMED static void Update(MobyBaseUpdateSettings* self);
+    };
 };
 static_assert(offsetof(MobyBaseUpdateSettings, baseFlag) == 0x10, "MobyBaseUpdateSettings::baseFlag");
 static_assert(offsetof(MobyBaseUpdateSettings, mobyInstance) == 0x14, "MobyBaseUpdateSettings::mobyInstance");
@@ -2667,6 +2679,15 @@ struct PlatformGrappleBaseSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 59;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleBaseSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PlatformGrappleBaseSettings) == 0x5C, "PlatformGrappleBaseSettings size");
 
@@ -2698,6 +2719,15 @@ struct PlatformGrappleCatapultSettings : PlatformGrappleBaseSettings {
     std::uint8_t _pad_0x474[0x18];
     /// Offset 0x48C, Controller "Camera".
     Luna::Handle<Luna::Ref::Controller> camera;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleCatapult::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleCatapultSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleCatapultSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformGrappleCatapultSettings, targetVolume) == 0x468, "PlatformGrappleCatapultSettings::targetVolume");
 static_assert(offsetof(PlatformGrappleCatapultSettings, flightPath) == 0x46C, "PlatformGrappleCatapultSettings::flightPath");
@@ -2737,6 +2767,15 @@ struct Class_0x52Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x52::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x52Settings> self);
+        LUNA_NAMED static void Update(Class_0x52Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x52Settings, timer) == 0x174, "Class_0x52Settings::timer");
 static_assert(sizeof(Class_0x52Settings) == 0x178, "Class_0x52Settings size");
@@ -4098,6 +4137,15 @@ struct Class_0xD5Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0xD5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0xD5Settings> self);
+        LUNA_NAMED static void Update(Class_0xD5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0xD5Settings, unk) == 0x5C, "Class_0xD5Settings::unk");
 static_assert(sizeof(Class_0xD5Settings) == 0x78, "Class_0xD5Settings size");
@@ -4109,6 +4157,15 @@ struct Class_0xD6Settings : Class_0xD5Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0xD6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0xD6Settings> self);
+        LUNA_NAMED static void Update(Class_0xD6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0xD5Settings::Impl;
 };
 static_assert(sizeof(Class_0xD6Settings) == 0x78, "Class_0xD6Settings size");
 
@@ -4163,6 +4220,15 @@ struct PickupBaseSettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PickupBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PickupBaseSettings> self);
+        LUNA_NAMED static void Update(PickupBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PickupBaseSettings, unk_0x60) == 0x60, "PickupBaseSettings::unk_0x60");
 static_assert(offsetof(PickupBaseSettings, unk_0x64) == 0x64, "PickupBaseSettings::unk_0x64");
@@ -4193,6 +4259,15 @@ struct PickupSpecialBaseSettings : PickupBaseSettings {
     /// Volume that triggers pickup and camera
     /// Offset 0xE4, Volume "Pickup Trigger".
     Luna::Handle<Luna::Ref::Volume> pickupTrigger;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PickupSpecialBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PickupSpecialBaseSettings> self);
+        LUNA_NAMED static void Update(PickupSpecialBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(PickupSpecialBaseSettings, revealCamera) == 0xE0, "PickupSpecialBaseSettings::revealCamera");
 static_assert(offsetof(PickupSpecialBaseSettings, pickupTrigger) == 0xE4, "PickupSpecialBaseSettings::pickupTrigger");
@@ -4340,6 +4415,15 @@ struct PlayerBaseSettings : MobyBaseUpdateSettings {
     /// Assumed because used by the script functions default_follow_cam_pos, get_follow_cam_dist, get_follow_cam_pitch.
     /// Offset 0x5C, Controller "Player camera?"; written by the game (runtime).
     Luna::ReadOnly<Luna::Handle<Luna::Ref::Controller>> playerCamera;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlayerBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlayerBaseSettings> self);
+        LUNA_NAMED static void Update(PlayerBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PlayerBaseSettings, playerCamera) == 0x5C, "PlayerBaseSettings::playerCamera");
 static_assert(sizeof(PlayerBaseSettings) == 0x60, "PlayerBaseSettings size");
@@ -4355,6 +4439,15 @@ struct HEROHeroBaseSettings : PlayerBaseSettings {
     /// Used by the script function is_hoverboot_thrusting.
     /// Offset 0x6C, u32.
     std::uint32_t unk_0x6C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HEROHeroBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HEROHeroBaseSettings> self);
+        LUNA_NAMED static void Update(HEROHeroBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlayerBaseSettings::Impl;
 };
 static_assert(offsetof(HEROHeroBaseSettings, unk_0x6C) == 0x6C, "HEROHeroBaseSettings::unk_0x6C");
 static_assert(sizeof(HEROHeroBaseSettings) == 0x70, "HEROHeroBaseSettings size");
@@ -4536,6 +4629,15 @@ struct HEROHeroCharacterSettings : HEROHeroBaseSettings {
     /// Used by the script functions hero_has_object, hero_add_object, hero_get_num_objects.
     /// Offset 0x1908, u32.
     std::uint32_t unk_0x1908;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HEROHeroCharacter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HEROHeroCharacterSettings> self);
+        LUNA_NAMED static void Update(HEROHeroCharacterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroBaseSettings::Impl;
 };
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x11BC) == 0x11BC, "HEROHeroCharacterSettings::unk_0x11BC");
 static_assert(offsetof(HEROHeroCharacterSettings, unk_0x11FC) == 0x11FC, "HEROHeroCharacterSettings::unk_0x11FC");
@@ -4586,6 +4688,15 @@ struct RatchetSettings : HEROHeroCharacterSettings {
     /// Used by the script function ratchet_set_lawrence_hologram_pod.
     /// Offset 0x2938, Pod "Lawrence hologram pod".
     Luna::Handle<Luna::Ref::Pod> lawrenceHologramPod;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Ratchet::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RatchetSettings> self);
+        LUNA_NAMED static void Update(RatchetSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroCharacterSettings::Impl;
 };
 static_assert(offsetof(RatchetSettings, unk_0x2510) == 0x2510, "RatchetSettings::unk_0x2510");
 static_assert(offsetof(RatchetSettings, unk_0x2631) == 0x2631, "RatchetSettings::unk_0x2631");
@@ -5246,6 +5357,15 @@ struct Class_0x138Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x560.
     std::uint8_t unk[0x504];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x138::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x138Settings> self);
+        LUNA_NAMED static void Update(Class_0x138Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x138Settings, unk) == 0x5C, "Class_0x138Settings::unk");
 static_assert(sizeof(Class_0x138Settings) == 0x560, "Class_0x138Settings size");
@@ -5437,6 +5557,15 @@ struct CharacterBaseSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Area> homeArea;
     /// Offset 0x818, Path "Extra path".
     Luna::Handle<Luna::Ref::Path> extraPath;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CharacterBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CharacterBaseSettings> self);
+        LUNA_NAMED static void Update(CharacterBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(CharacterBaseSettings, unk_0x70) == 0x70, "CharacterBaseSettings::unk_0x70");
 static_assert(offsetof(CharacterBaseSettings, class_) == 0x78, "CharacterBaseSettings::class_");
@@ -5540,6 +5669,15 @@ struct Class_0x141Settings : CharacterBaseSettings {
     /// Used by the script functions ally_set_face_moby, ally_clear_face_moby.
     /// Offset 0x1148, u32 "Face moby".
     std::uint32_t faceMoby;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x141::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x141Settings> self);
+        LUNA_NAMED static void Update(Class_0x141Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = CharacterBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x141Settings, unk_0xB70) == 0xB70, "Class_0x141Settings::unk_0xB70");
 static_assert(offsetof(Class_0x141Settings, unk_0xB78) == 0xB78, "Class_0x141Settings::unk_0xB78");
@@ -5628,6 +5766,15 @@ struct Class_0x148Settings : MobyBaseUpdateSettings {
     /// Damage it deals.
     /// Offset 0x98, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x148::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x148Settings> self);
+        LUNA_NAMED static void Update(Class_0x148Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x148Settings, mobyLink) == 0x60, "Class_0x148Settings::mobyLink");
 static_assert(offsetof(Class_0x148Settings, vector) == 0x80, "Class_0x148Settings::vector");
@@ -5643,6 +5790,15 @@ struct Class_0x149Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xB0.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x149::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x149Settings> self);
+        LUNA_NAMED static void Update(Class_0x149Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x149Settings, unk) == 0x9C, "Class_0x149Settings::unk");
 static_assert(sizeof(Class_0x149Settings) == 0xB0, "Class_0x149Settings size");
@@ -5661,6 +5817,15 @@ struct Class_0x14ASettings : Class_0x149Settings {
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x14A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x14ASettings> self);
+        LUNA_NAMED static void Update(Class_0x14ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x149Settings::Impl;
 };
 static_assert(offsetof(Class_0x14ASettings, vector1) == 0xE0, "Class_0x14ASettings::vector1");
 static_assert(offsetof(Class_0x14ASettings, vector2) == 0xF0, "Class_0x14ASettings::vector2");
@@ -5767,6 +5932,15 @@ struct WeaponBaseSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x168, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like WeaponBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<WeaponBaseSettings> self);
+        LUNA_NAMED static void Update(WeaponBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(WeaponBaseSettings, timer) == 0x168, "WeaponBaseSettings::timer");
 static_assert(sizeof(WeaponBaseSettings) == 0x16C, "WeaponBaseSettings size");
@@ -5817,6 +5991,15 @@ struct SimpleAnimatedSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, u32 "Animation-like index".
     std::uint32_t animationLikeIndex;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimpleAnimated::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimpleAnimatedSettings> self);
+        LUNA_NAMED static void Update(SimpleAnimatedSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimpleAnimatedSettings, animationLikeIndex) == 0x6C, "SimpleAnimatedSettings::animationLikeIndex");
 static_assert(sizeof(SimpleAnimatedSettings) == 0x70, "SimpleAnimatedSettings size");
@@ -6025,6 +6208,15 @@ struct EnemyBaseSettings : CharacterBaseSettings {
     /// Used by the script function hydra_tank_kill.
     /// Offset 0x91C, u32.
     std::uint32_t unk_0x91C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like EnemyBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<EnemyBaseSettings> self);
+        LUNA_NAMED static void Update(EnemyBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = CharacterBaseSettings::Impl;
 };
 static_assert(offsetof(EnemyBaseSettings, startState) == 0x840, "EnemyBaseSettings::startState");
 static_assert(offsetof(EnemyBaseSettings, spawnRule) == 0x844, "EnemyBaseSettings::spawnRule");
@@ -6058,6 +6250,15 @@ struct EnemyBurrowerBeetleSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 100;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like EnemyBurrowerBeetle::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<EnemyBurrowerBeetleSettings> self);
+        LUNA_NAMED static void Update(EnemyBurrowerBeetleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(EnemyBurrowerBeetleSettings) == 0x920, "EnemyBurrowerBeetleSettings size");
 
@@ -6088,6 +6289,15 @@ struct RotaterBaseSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like RotaterBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RotaterBaseSettings> self);
+        LUNA_NAMED static void Update(RotaterBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(RotaterBaseSettings) == 0x5C, "RotaterBaseSettings size");
 
@@ -6259,6 +6469,15 @@ struct NPCBaseSettings : CharacterBaseSettings {
     /// Offset 0xD28, bool "Visible".
     std::uint8_t visible_0xD28;
     std::uint8_t _pad_0xD29[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NPCBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NPCBaseSettings> self);
+        LUNA_NAMED static void Update(NPCBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = CharacterBaseSettings::Impl;
 };
 static_assert(sizeof(NPCBaseSettings::Component_0x910) == 0x98, "NPCBaseSettings::Component_0x910 size");
 static_assert(offsetof(NPCBaseSettings::Component_0x910, promptText) == 0x58, "NPCBaseSettings::Component_0x910::promptText");
@@ -6364,6 +6583,15 @@ struct Class_0x18ESettings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xE0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x18E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x18ESettings> self);
+        LUNA_NAMED static void Update(Class_0x18ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x18ESettings, vector) == 0xC0, "Class_0x18ESettings::vector");
 static_assert(offsetof(Class_0x18ESettings, timer) == 0xE0, "Class_0x18ESettings::timer");
@@ -6403,6 +6631,15 @@ struct ClankSettings : HEROHeroCharacterSettings {
     /// A scale it moves or sizes something by.
     /// Offset 0x2094, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Clank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ClankSettings> self);
+        LUNA_NAMED static void Update(ClankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroCharacterSettings::Impl;
 };
 static_assert(offsetof(ClankSettings, factor) == 0x2094, "ClankSettings::factor");
 static_assert(sizeof(ClankSettings) == 0x2098, "ClankSettings size");
@@ -6435,6 +6672,15 @@ struct Class_0x196Settings : MobyBaseUpdateSettings {
     /// A scale it moves or sizes something by.
     /// Offset 0xB8, float "Factor 2"; written by the game (runtime).
     Luna::ReadOnly<float> factor2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x196::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x196Settings> self);
+        LUNA_NAMED static void Update(Class_0x196Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x196Settings, factor1) == 0xA4, "Class_0x196Settings::factor1");
 static_assert(offsetof(Class_0x196Settings, factor2) == 0xB8, "Class_0x196Settings::factor2");
@@ -6449,6 +6695,15 @@ struct Class_0x197Settings : PickupBaseSettings {
 
     /// Not understood yet: bytes 0xD0 to 0x100.
     std::uint8_t unk[0x30];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x197::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x197Settings> self);
+        LUNA_NAMED static void Update(Class_0x197Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x197Settings, unk) == 0xD0, "Class_0x197Settings::unk");
 static_assert(sizeof(Class_0x197Settings) == 0x100, "Class_0x197Settings size");
@@ -6462,6 +6717,15 @@ struct SmugglerSettings : NPCBaseSettings {
 
 
     // Omitted [0xD24, ref]: in the parent's bytes (inherited fields belong to the parent) (.fields line 483).
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Smuggler::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SmugglerSettings> self);
+        LUNA_NAMED static void Update(SmugglerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(SmugglerSettings) == 0xD2C, "SmugglerSettings size");
 
@@ -6485,6 +6749,15 @@ struct SwampFlyerWaspSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SwampFlyerWasp::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SwampFlyerWaspSettings> self);
+        LUNA_NAMED static void Update(SwampFlyerWaspSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(SwampFlyerWaspSettings) == 0x920, "SwampFlyerWaspSettings size");
 
@@ -6495,6 +6768,15 @@ struct MonitorBaseSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 59;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MonitorBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MonitorBaseSettings> self);
+        LUNA_NAMED static void Update(MonitorBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(MonitorBaseSettings) == 0x5C, "MonitorBaseSettings size");
 
@@ -6507,6 +6789,15 @@ struct Class_0x1A0Settings : MonitorBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x1A0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x1A0Settings> self);
+        LUNA_NAMED static void Update(Class_0x1A0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MonitorBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x1A0Settings, unk) == 0x5C, "Class_0x1A0Settings::unk");
 static_assert(sizeof(Class_0x1A0Settings) == 0x78, "Class_0x1A0Settings size");
@@ -7435,6 +7726,15 @@ struct Class_0x1FDSettings : SimpleAnimatedSettings {
     /// Counts down to zero.
     /// Offset 0x88, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x1FD::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x1FDSettings> self);
+        LUNA_NAMED static void Update(Class_0x1FDSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SimpleAnimatedSettings::Impl;
 };
 static_assert(offsetof(Class_0x1FDSettings, timer) == 0x88, "Class_0x1FDSettings::timer");
 static_assert(sizeof(Class_0x1FDSettings) == 0x8C, "Class_0x1FDSettings size");
@@ -7450,6 +7750,15 @@ struct PlatformBaseSettings : MobyBaseUpdateSettings {
     /// Used by the script function gear_hazard_set_speed.
     /// Offset 0x11C, float "Speed".
     float speed;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformBaseSettings> self);
+        LUNA_NAMED static void Update(PlatformBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PlatformBaseSettings, speed) == 0x11C, "PlatformBaseSettings::speed");
 static_assert(sizeof(PlatformBaseSettings) == 0x120, "PlatformBaseSettings size");
@@ -7661,6 +7970,15 @@ struct Class_0x20CSettings : MobyBaseUpdateSettings {
     /// The damage it deals, built at run time.
     /// Offset 0x60, component(0x44) "Damage info".
     std::uint8_t damageInfo[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x20C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x20CSettings> self);
+        LUNA_NAMED static void Update(Class_0x20CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x20CSettings, damageInfo) == 0x60, "Class_0x20CSettings::damageInfo");
 static_assert(sizeof(Class_0x20CSettings) == 0xA4, "Class_0x20CSettings size");
@@ -7711,6 +8029,15 @@ struct PickupGoldBoltSettings : PickupSpecialBaseSettings {
     /// 3 by default.
     /// Offset 0x104, float.
     float unk_0x104;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PickupGoldBolt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PickupGoldBoltSettings> self);
+        LUNA_NAMED static void Update(PickupGoldBoltSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(offsetof(PickupGoldBoltSettings, unk_0x104) == 0x104, "PickupGoldBoltSettings::unk_0x104");
 static_assert(sizeof(PickupGoldBoltSettings) == 0x108, "PickupGoldBoltSettings size");
@@ -7732,6 +8059,15 @@ struct ButtonSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Button::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ButtonSettings> self);
+        LUNA_NAMED static void Update(ButtonSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(ButtonSettings) == 0x5C, "ButtonSettings size");
 
@@ -7753,6 +8089,15 @@ struct ButtonPressureSettings : ButtonSettings {
     /// Counts down to zero.
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ButtonPressure::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ButtonPressureSettings> self);
+        LUNA_NAMED static void Update(ButtonPressureSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = ButtonSettings::Impl;
 };
 static_assert(offsetof(ButtonPressureSettings, unk_0x138) == 0x138, "ButtonPressureSettings::unk_0x138");
 static_assert(offsetof(ButtonPressureSettings, vector) == 0x140, "ButtonPressureSettings::vector");
@@ -7823,6 +8168,15 @@ struct PickupBoltSettings : PickupBaseSettings {
     std::uint8_t _pad_0xD0[0x14];
     /// Offset 0xE4, float "Bolt Value".
     float boltValue;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PickupBolt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PickupBoltSettings> self);
+        LUNA_NAMED static void Update(PickupBoltSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(PickupBoltSettings, boltValue) == 0xE4, "PickupBoltSettings::boltValue");
 static_assert(sizeof(PickupBoltSettings) == 0xE8, "PickupBoltSettings size");
@@ -7855,6 +8209,15 @@ struct PlatformBuoyantSettings : PlatformBaseSettings {
     /// Counts down to zero.
     /// Offset 0x1CC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformBuoyant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformBuoyantSettings> self);
+        LUNA_NAMED static void Update(PlatformBuoyantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformBuoyantSettings, water) == 0x180, "PlatformBuoyantSettings::water");
 static_assert(offsetof(PlatformBuoyantSettings, timer1) == 0x1C8, "PlatformBuoyantSettings::timer1");
@@ -7938,6 +8301,15 @@ struct VendorBaseSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x2A4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VendorBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VendorBaseSettings> self);
+        LUNA_NAMED static void Update(VendorBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(VendorBaseSettings::Component_0x1C0) == 0x98, "VendorBaseSettings::Component_0x1C0 size");
 static_assert(offsetof(VendorBaseSettings::Component_0x1C0, promptText) == 0x58, "VendorBaseSettings::Component_0x1C0::promptText");
@@ -7969,6 +8341,15 @@ struct VendorArmorSettings : VendorBaseSettings {
     Luna::Handle<Luna::Ref::Controller> camera;
     /// Offset 0x2BC, Moby "Armor pad".
     Luna::Handle<Luna::Ref::Moby> armorPad;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VendorArmor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VendorArmorSettings> self);
+        LUNA_NAMED static void Update(VendorArmorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = VendorBaseSettings::Impl;
 };
 static_assert(offsetof(VendorArmorSettings, camera) == 0x2B8, "VendorArmorSettings::camera");
 static_assert(offsetof(VendorArmorSettings, armorPad) == 0x2BC, "VendorArmorSettings::armorPad");
@@ -8025,6 +8406,15 @@ struct BridgeBaseSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Any> unk_0x6C;
     /// Offset 0x70, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x70;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BridgeBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BridgeBaseSettings> self);
+        LUNA_NAMED static void Update(BridgeBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BridgeBaseSettings, unk_0x5C) == 0x5C, "BridgeBaseSettings::unk_0x5C");
 static_assert(offsetof(BridgeBaseSettings, unk_0x6C) == 0x6C, "BridgeBaseSettings::unk_0x6C");
@@ -8040,6 +8430,15 @@ struct Class_0x226Settings : BridgeBaseSettings {
 
     /// Not understood yet: bytes 0x74 to 0x88.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x226::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x226Settings> self);
+        LUNA_NAMED static void Update(Class_0x226Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BridgeBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x226Settings, unk) == 0x74, "Class_0x226Settings::unk");
 static_assert(sizeof(Class_0x226Settings) == 0x88, "Class_0x226Settings size");
@@ -8114,6 +8513,15 @@ struct SpaceObjectBaseSettings : MobyBaseUpdateSettings {
     std::uint8_t destroyEffects;
     /// Offset 0x4AE, u16 "State flags"; written by the game (runtime).
     Luna::ReadOnly<std::uint16_t> stateFlags;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceObjectBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceObjectBaseSettings> self);
+        LUNA_NAMED static void Update(SpaceObjectBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SpaceObjectBaseSettings, unk_0x60) == 0x60, "SpaceObjectBaseSettings::unk_0x60");
 static_assert(offsetof(SpaceObjectBaseSettings, unk_0x64) == 0x64, "SpaceObjectBaseSettings::unk_0x64");
@@ -8208,6 +8616,15 @@ struct Class_0x240Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x240::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x240Settings> self);
+        LUNA_NAMED static void Update(Class_0x240Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x240Settings, unk) == 0x5C, "Class_0x240Settings::unk");
 static_assert(sizeof(Class_0x240Settings) == 0xC0, "Class_0x240Settings size");
@@ -8259,6 +8676,15 @@ struct ShotTargetBaseSettings : MobyBaseUpdateSettings {
     /// 8 by default.
     /// Offset 0x94, float.
     float unk_0x94;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ShotTargetBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ShotTargetBaseSettings> self);
+        LUNA_NAMED static void Update(ShotTargetBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ShotTargetBaseSettings, range) == 0x70, "ShotTargetBaseSettings::range");
 static_assert(offsetof(ShotTargetBaseSettings, areaWhere) == 0x74, "ShotTargetBaseSettings::areaWhere");
@@ -8275,6 +8701,15 @@ struct ShotTargetSwingSettings : ShotTargetBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ShotTargetSwing::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ShotTargetSwingSettings> self);
+        LUNA_NAMED static void Update(ShotTargetSwingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = ShotTargetBaseSettings::Impl;
 };
 static_assert(sizeof(ShotTargetSwingSettings) == 0x98, "ShotTargetSwingSettings size");
 
@@ -8398,6 +8833,15 @@ struct PathFollowerSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x54A[0x2];  // explicit tail padding
 
     // Omitted [0x54A, float] "Far draw distance": misaligned: a 4-byte field at 0x54A (.fields line 661).
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PathFollower::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PathFollowerSettings> self);
+        LUNA_NAMED static void Update(PathFollowerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PathFollowerSettings::Component_0xB0) == 0xA0, "PathFollowerSettings::Component_0xB0 size");
 static_assert(offsetof(PathFollowerSettings::Component_0xB0, unk_0xCC) == 0x1C, "PathFollowerSettings::Component_0xB0::unk_0xCC");
@@ -8447,6 +8891,15 @@ struct TaxiSettings : PathFollowerSettings {
     /// Prompt shown when the taxi is at volume 4
     /// Offset 0x5C8, text "Stop Prompt 4".
     Luna::TextId stopPrompt4;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Taxi::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TaxiSettings> self);
+        LUNA_NAMED static void Update(TaxiSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PathFollowerSettings::Impl;
 };
 static_assert(offsetof(TaxiSettings, stopPrompt1) == 0x5BC, "TaxiSettings::stopPrompt1");
 static_assert(offsetof(TaxiSettings, stopPrompt2) == 0x5C0, "TaxiSettings::stopPrompt2");
@@ -8573,6 +9026,15 @@ struct Class_0x259Settings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x5C0.
     std::uint8_t unk[0x4A0];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x259::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x259Settings> self);
+        LUNA_NAMED static void Update(Class_0x259Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x259Settings, unk) == 0x120, "Class_0x259Settings::unk");
 static_assert(sizeof(Class_0x259Settings) == 0x5C0, "Class_0x259Settings size");
@@ -8588,6 +9050,15 @@ struct Class_0x25ASettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x25A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x25ASettings> self);
+        LUNA_NAMED static void Update(Class_0x25ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x25ASettings, timer) == 0x74, "Class_0x25ASettings::timer");
 static_assert(sizeof(Class_0x25ASettings) == 0x78, "Class_0x25ASettings size");
@@ -8604,6 +9075,15 @@ struct PlatformGrappleExtendingSettings : PlatformGrappleBaseSettings {
     Luna::Handle<Luna::Ref::Path> unk_0x468;
     /// Offset 0x46C, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x46C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleExtending::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleExtendingSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleExtendingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformGrappleExtendingSettings, unk_0x468) == 0x468, "PlatformGrappleExtendingSettings::unk_0x468");
 static_assert(offsetof(PlatformGrappleExtendingSettings, unk_0x46C) == 0x46C, "PlatformGrappleExtendingSettings::unk_0x46C");
@@ -8639,6 +9119,15 @@ struct Class_0x261Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x1D0.
     std::uint8_t unk[0x174];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x261::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x261Settings> self);
+        LUNA_NAMED static void Update(Class_0x261Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x261Settings, unk) == 0x5C, "Class_0x261Settings::unk");
 static_assert(sizeof(Class_0x261Settings) == 0x1D0, "Class_0x261Settings size");
@@ -8668,6 +9157,15 @@ struct Class_0x263Settings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x580, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x263::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x263Settings> self);
+        LUNA_NAMED static void Update(Class_0x263Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x263Settings, timer1) == 0x578, "Class_0x263Settings::timer1");
 static_assert(offsetof(Class_0x263Settings, timer2) == 0x580, "Class_0x263Settings::timer2");
@@ -8688,6 +9186,15 @@ struct Class_0x264Settings : MobyBaseUpdateSettings {
     /// The damage it deals, built at run time.
     /// Offset 0xB0, component(0x44) "Damage info".
     std::uint8_t damageInfo[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x264::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x264Settings> self);
+        LUNA_NAMED static void Update(Class_0x264Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x264Settings, vector) == 0x90, "Class_0x264Settings::vector");
 static_assert(offsetof(Class_0x264Settings, damageInfo) == 0xB0, "Class_0x264Settings::damageInfo");
@@ -8754,6 +9261,15 @@ struct ArenaCrateSpawnerSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x98, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ArenaCrateSpawner::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ArenaCrateSpawnerSettings> self);
+        LUNA_NAMED static void Update(ArenaCrateSpawnerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ArenaCrateSpawnerSettings, timer) == 0x98, "ArenaCrateSpawnerSettings::timer");
 static_assert(sizeof(ArenaCrateSpawnerSettings) == 0x9C, "ArenaCrateSpawnerSettings size");
@@ -8778,6 +9294,15 @@ struct Class_0x26BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x6C0.
     std::uint8_t unk[0x664];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x26B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x26BSettings> self);
+        LUNA_NAMED static void Update(Class_0x26BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x26BSettings, unk) == 0x5C, "Class_0x26BSettings::unk");
 static_assert(sizeof(Class_0x26BSettings) == 0x6C0, "Class_0x26BSettings size");
@@ -8851,6 +9376,15 @@ struct SimpleElevatorSettings : MobyBaseUpdateSettings {
     /// Used by the script functions elevator_warp_to_first_node, elevator_warp_to_second_node.
     /// Offset 0x17C, u32.
     std::uint32_t unk_0x17C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimpleElevator::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimpleElevatorSettings> self);
+        LUNA_NAMED static void Update(SimpleElevatorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimpleElevatorSettings, unk_0x5C) == 0x5C, "SimpleElevatorSettings::unk_0x5C");
 static_assert(offsetof(SimpleElevatorSettings, bottomVolume) == 0x74, "SimpleElevatorSettings::bottomVolume");
@@ -8903,6 +9437,15 @@ struct Class_0x273Settings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0xB0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x273::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x273Settings> self);
+        LUNA_NAMED static void Update(Class_0x273Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x273Settings, vector) == 0xB0, "Class_0x273Settings::vector");
 static_assert(sizeof(Class_0x273Settings) == 0xC0, "Class_0x273Settings size");
@@ -8916,6 +9459,15 @@ struct Class_0x274Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x274::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x274Settings> self);
+        LUNA_NAMED static void Update(Class_0x274Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x274Settings, unk) == 0x16C, "Class_0x274Settings::unk");
 static_assert(sizeof(Class_0x274Settings) == 0x170, "Class_0x274Settings size");
@@ -8942,6 +9494,15 @@ struct Class_0x276Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x276::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x276Settings> self);
+        LUNA_NAMED static void Update(Class_0x276Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x276Settings, unk) == 0x5C, "Class_0x276Settings::unk");
 static_assert(sizeof(Class_0x276Settings) == 0x60, "Class_0x276Settings size");
@@ -9075,6 +9636,15 @@ struct Class_0x285Settings : SimpleAnimatedSettings {
 
     /// Not understood yet: bytes 0x70 to 0x88.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x285::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x285Settings> self);
+        LUNA_NAMED static void Update(Class_0x285Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SimpleAnimatedSettings::Impl;
 };
 static_assert(offsetof(Class_0x285Settings, unk) == 0x70, "Class_0x285Settings::unk");
 static_assert(sizeof(Class_0x285Settings) == 0x88, "Class_0x285Settings size");
@@ -9110,6 +9680,15 @@ struct Class_0x287Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x438, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x287::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x287Settings> self);
+        LUNA_NAMED static void Update(Class_0x287Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x287Settings, vector) == 0x400, "Class_0x287Settings::vector");
 static_assert(offsetof(Class_0x287Settings, timer1) == 0x434, "Class_0x287Settings::timer1");
@@ -9125,6 +9704,15 @@ struct Class_0x289Settings : PickupBaseSettings {
 
     /// Not understood yet: bytes 0xD0 to 0xE0.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x289::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x289Settings> self);
+        LUNA_NAMED static void Update(Class_0x289Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x289Settings, unk) == 0xD0, "Class_0x289Settings::unk");
 static_assert(sizeof(Class_0x289Settings) == 0xE0, "Class_0x289Settings size");
@@ -9138,6 +9726,15 @@ struct Class_0x28ASettings : PickupBaseSettings {
 
     /// Not understood yet: bytes 0xD0 to 0x110.
     std::uint8_t unk[0x40];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x28A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x28ASettings> self);
+        LUNA_NAMED static void Update(Class_0x28ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x28ASettings, unk) == 0xD0, "Class_0x28ASettings::unk");
 static_assert(sizeof(Class_0x28ASettings) == 0x110, "Class_0x28ASettings size");
@@ -9329,6 +9926,15 @@ struct AphelionShipHeroSettings : HEROHeroBaseSettings {
     /// Offset 0x1A04, bool.
     std::uint8_t unk_0x1A04;
     std::uint8_t _pad_0x1A05[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AphelionShipHero::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AphelionShipHeroSettings> self);
+        LUNA_NAMED static void Update(AphelionShipHeroSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroBaseSettings::Impl;
 };
 static_assert(sizeof(AphelionShipHeroSettings::Component_0x70) == 0x98, "AphelionShipHeroSettings::Component_0x70 size");
 static_assert(offsetof(AphelionShipHeroSettings::Component_0x70, promptText) == 0x58, "AphelionShipHeroSettings::Component_0x70::promptText");
@@ -9408,6 +10014,15 @@ struct StationaryLaserSettings : MobyBaseUpdateSettings {
     /// A joint's position, read each frame.
     /// Offset 0xE0, component(0x10) "Joint position".
     std::uint8_t jointPosition[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like StationaryLaser::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<StationaryLaserSettings> self);
+        LUNA_NAMED static void Update(StationaryLaserSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(StationaryLaserSettings, state) == 0x5C, "StationaryLaserSettings::state");
 static_assert(offsetof(StationaryLaserSettings, firstPart) == 0x6C, "StationaryLaserSettings::firstPart");
@@ -9448,6 +10063,15 @@ struct DamageableSettings : MobyBaseUpdateSettings {
     /// Offset 0x1FC, u16.
     std::uint16_t unk_0x1FC;
     std::uint8_t _pad_0x1FE[0x2];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Damageable::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DamageableSettings> self);
+        LUNA_NAMED static void Update(DamageableSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(DamageableSettings, spawnRule) == 0x5C, "DamageableSettings::spawnRule");
 static_assert(offsetof(DamageableSettings, reward) == 0x60, "DamageableSettings::reward");
@@ -9476,6 +10100,15 @@ struct BreakableSettings : DamageableSettings {
     /// Seconds the pieces stay; negative for the default.
     /// Offset 0x234, float "Piece lifetime".
     float pieceLifetime;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Breakable::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableSettings> self);
+        LUNA_NAMED static void Update(BreakableSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DamageableSettings::Impl;
 };
 static_assert(offsetof(BreakableSettings, strongBreak) == 0x208, "BreakableSettings::strongBreak");
 static_assert(offsetof(BreakableSettings, breakForce) == 0x230, "BreakableSettings::breakForce");
@@ -9500,6 +10133,15 @@ struct BreakableCrateBaseSettings : BreakableSettings {
     /// A vector it works with.
     /// Offset 0x570, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableCrateBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableCrateBaseSettings> self);
+        LUNA_NAMED static void Update(BreakableCrateBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(offsetof(BreakableCrateBaseSettings, timer1) == 0x558, "BreakableCrateBaseSettings::timer1");
 static_assert(offsetof(BreakableCrateBaseSettings, timer2) == 0x55C, "BreakableCrateBaseSettings::timer2");
@@ -9520,6 +10162,15 @@ struct BreakableBombCrateSettings : BreakableCrateBaseSettings {
     /// Counts down to zero.
     /// Offset 0x5B0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableBombCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableBombCrateSettings> self);
+        LUNA_NAMED static void Update(BreakableBombCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(offsetof(BreakableBombCrateSettings, vector) == 0x5A0, "BreakableBombCrateSettings::vector");
 static_assert(offsetof(BreakableBombCrateSettings, timer) == 0x5B0, "BreakableBombCrateSettings::timer");
@@ -9606,6 +10257,15 @@ struct ActorBaseSettings : MobyBaseUpdateSettings {
     /// Used by the script function actor_move.
     /// Offset 0x480, u32.
     std::uint32_t unk_0x480;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ActorBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ActorBaseSettings> self);
+        LUNA_NAMED static void Update(ActorBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ActorBaseSettings, color) == 0x6C, "ActorBaseSettings::color");
 static_assert(offsetof(ActorBaseSettings, idleFaceHero) == 0x70, "ActorBaseSettings::idleFaceHero");
@@ -9717,6 +10377,15 @@ struct Class_0x2A1Settings : BreakableCrateBaseSettings {
 
     /// Not understood yet: bytes 0x580 to 0x590.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2A1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2A1Settings> self);
+        LUNA_NAMED static void Update(Class_0x2A1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x2A1Settings, unk) == 0x580, "Class_0x2A1Settings::unk");
 static_assert(sizeof(Class_0x2A1Settings) == 0x590, "Class_0x2A1Settings size");
@@ -9728,6 +10397,15 @@ struct PadBaseSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PadBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PadBaseSettings> self);
+        LUNA_NAMED static void Update(PadBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PadBaseSettings) == 0x5C, "PadBaseSettings size");
 
@@ -9874,6 +10552,15 @@ struct ShotTargetHookSettings : ShotTargetBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ShotTargetHook::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ShotTargetHookSettings> self);
+        LUNA_NAMED static void Update(ShotTargetHookSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = ShotTargetBaseSettings::Impl;
 };
 static_assert(sizeof(ShotTargetHookSettings) == 0x98, "ShotTargetHookSettings size");
 
@@ -10002,6 +10689,15 @@ struct AphelionZoniSettings : MobyBaseUpdateSettings {
     /// Offset 0x532, bool.
     std::uint8_t unk_0x532;
     std::uint8_t _pad_0x533[0x1];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AphelionZoni::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AphelionZoniSettings> self);
+        LUNA_NAMED static void Update(AphelionZoniSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(AphelionZoniSettings, flyoffPrompt) == 0xB8, "AphelionZoniSettings::flyoffPrompt");
 static_assert(offsetof(AphelionZoniSettings, unk_0xC4) == 0xC4, "AphelionZoniSettings::unk_0xC4");
@@ -10121,6 +10817,15 @@ struct PlatformFloatingSettings : PlatformBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 59;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformFloating::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformFloatingSettings> self);
+        LUNA_NAMED static void Update(PlatformFloatingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(sizeof(PlatformFloatingSettings) == 0x120, "PlatformFloatingSettings size");
 
@@ -10131,6 +10836,15 @@ struct BreakableMetalCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableMetalCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableMetalCrateSettings> self);
+        LUNA_NAMED static void Update(BreakableMetalCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(BreakableMetalCrateSettings) == 0x580, "BreakableMetalCrateSettings size");
 
@@ -10211,6 +10925,15 @@ struct Class_0x2E1Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2E1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2E1Settings> self);
+        LUNA_NAMED static void Update(Class_0x2E1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x2E1Settings, unk) == 0xE4, "Class_0x2E1Settings::unk");
 static_assert(sizeof(Class_0x2E1Settings) == 0x100, "Class_0x2E1Settings size");
@@ -10245,6 +10968,15 @@ struct BreakableAmmoCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableAmmoCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableAmmoCrateSettings> self);
+        LUNA_NAMED static void Update(BreakableAmmoCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(BreakableAmmoCrateSettings) == 0x580, "BreakableAmmoCrateSettings size");
 
@@ -10299,6 +11031,15 @@ struct MachineBurnerSettings : MobyBaseUpdateSettings {
     /// Used by the script functions flame_jet_on, flame_jet_off, flame_jet_restart.
     /// Offset 0x83, bool "Also Burner status (needs tests)".
     std::uint8_t alsoBurnerStatusNeedsTests;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MachineBurner::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MachineBurnerSettings> self);
+        LUNA_NAMED static void Update(MachineBurnerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(MachineBurnerSettings, burnDuration) == 0x70, "MachineBurnerSettings::burnDuration");
 static_assert(offsetof(MachineBurnerSettings, idleDuration) == 0x74, "MachineBurnerSettings::idleDuration");
@@ -10316,6 +11057,15 @@ struct Class_0x2EDSettings : VendorBaseSettings {
 
     /// Not understood yet: bytes 0x2A8 to 0x2C0.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2ED::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2EDSettings> self);
+        LUNA_NAMED static void Update(Class_0x2EDSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = VendorBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x2EDSettings, unk) == 0x2A8, "Class_0x2EDSettings::unk");
 static_assert(sizeof(Class_0x2EDSettings) == 0x2C0, "Class_0x2EDSettings size");
@@ -10329,6 +11079,15 @@ struct Class_0x2EFSettings : SimpleAnimatedSettings {
 
     /// Not understood yet: bytes 0x70 to 0x88.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2EF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2EFSettings> self);
+        LUNA_NAMED static void Update(Class_0x2EFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SimpleAnimatedSettings::Impl;
 };
 static_assert(offsetof(Class_0x2EFSettings, unk) == 0x70, "Class_0x2EFSettings::unk");
 static_assert(sizeof(Class_0x2EFSettings) == 0x88, "Class_0x2EFSettings size");
@@ -10355,6 +11114,15 @@ struct Class_0x2F3Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2F3::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2F3Settings> self);
+        LUNA_NAMED static void Update(Class_0x2F3Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x2F3Settings, unk) == 0x5C, "Class_0x2F3Settings::unk");
 static_assert(sizeof(Class_0x2F3Settings) == 0x88, "Class_0x2F3Settings size");
@@ -10368,6 +11136,15 @@ struct Class_0x2F5Settings : PickupBaseSettings {
 
     /// Not understood yet: bytes 0xD0 to 0xF0.
     std::uint8_t unk[0x20];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2F5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2F5Settings> self);
+        LUNA_NAMED static void Update(Class_0x2F5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x2F5Settings, unk) == 0xD0, "Class_0x2F5Settings::unk");
 static_assert(sizeof(Class_0x2F5Settings) == 0xF0, "Class_0x2F5Settings size");
@@ -10394,6 +11171,15 @@ struct Class_0x2FASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xD8.
     std::uint8_t unk[0x7C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x2FA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x2FASettings> self);
+        LUNA_NAMED static void Update(Class_0x2FASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x2FASettings, unk) == 0x5C, "Class_0x2FASettings::unk");
 static_assert(sizeof(Class_0x2FASettings) == 0xD8, "Class_0x2FASettings size");
@@ -10519,6 +11305,15 @@ struct Class_0x308Settings : PadBaseSettings {
     /// Counts down to zero.
     /// Offset 0x128, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x308::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x308Settings> self);
+        LUNA_NAMED static void Update(Class_0x308Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x308Settings, timer) == 0x128, "Class_0x308Settings::timer");
 static_assert(sizeof(Class_0x308Settings) == 0x12C, "Class_0x308Settings size");
@@ -10550,6 +11345,15 @@ struct Class_0x30CSettings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x30C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x30CSettings> self);
+        LUNA_NAMED static void Update(Class_0x30CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x30CSettings, vector1) == 0xE0, "Class_0x30CSettings::vector1");
 static_assert(offsetof(Class_0x30CSettings, vector2) == 0xF0, "Class_0x30CSettings::vector2");
@@ -10566,6 +11370,15 @@ struct Class_0x30DSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x88, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x30D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x30DSettings> self);
+        LUNA_NAMED static void Update(Class_0x30DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x30DSettings, timer) == 0x88, "Class_0x30DSettings::timer");
 static_assert(sizeof(Class_0x30DSettings) == 0x8C, "Class_0x30DSettings size");
@@ -10605,6 +11418,15 @@ struct Class_0x314Settings : HEROHeroBaseSettings {
 
     /// Not understood yet: bytes 0x70 to 0x78.
     std::uint8_t unk[0x8];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x314::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x314Settings> self);
+        LUNA_NAMED static void Update(Class_0x314Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x314Settings, unk) == 0x70, "Class_0x314Settings::unk");
 static_assert(sizeof(Class_0x314Settings) == 0x78, "Class_0x314Settings size");
@@ -10623,6 +11445,15 @@ struct Class_0x315Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0xF4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x315::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x315Settings> self);
+        LUNA_NAMED static void Update(Class_0x315Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x315Settings, timer1) == 0xF0, "Class_0x315Settings::timer1");
 static_assert(offsetof(Class_0x315Settings, timer2) == 0xF4, "Class_0x315Settings::timer2");
@@ -10639,6 +11470,15 @@ struct HazardFlameColumnSettings : MobyBaseUpdateSettings {
     /// Path the burner moves along
     /// Offset 0x150, Path "Move Path".
     Luna::Handle<Luna::Ref::Path> movePath;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HazardFlameColumn::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HazardFlameColumnSettings> self);
+        LUNA_NAMED static void Update(HazardFlameColumnSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(HazardFlameColumnSettings, movePath) == 0x150, "HazardFlameColumnSettings::movePath");
 static_assert(sizeof(HazardFlameColumnSettings) == 0x154, "HazardFlameColumnSettings size");
@@ -10663,6 +11503,15 @@ struct Class_0x318Settings : PlatformBaseSettings {
     /// Joint of the Moby.
     /// Offset 0x120, u32 "Joint".
     std::uint32_t joint;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x318::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x318Settings> self);
+        LUNA_NAMED static void Update(Class_0x318Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x318Settings, joint) == 0x120, "Class_0x318Settings::joint");
 static_assert(sizeof(Class_0x318Settings) == 0x124, "Class_0x318Settings size");
@@ -10674,6 +11523,15 @@ struct GrindRailElectroRingSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GrindRailElectroRing::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GrindRailElectroRingSettings> self);
+        LUNA_NAMED static void Update(GrindRailElectroRingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(GrindRailElectroRingSettings) == 0x5C, "GrindRailElectroRingSettings size");
 
@@ -10686,6 +11544,15 @@ struct Class_0x31ASettings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x170.
     std::uint8_t unk[0x50];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x31A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x31ASettings> self);
+        LUNA_NAMED static void Update(Class_0x31ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x31ASettings, unk) == 0x120, "Class_0x31ASettings::unk");
 static_assert(sizeof(Class_0x31ASettings) == 0x170, "Class_0x31ASettings size");
@@ -10714,6 +11581,15 @@ struct Class_0x31CSettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x160, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x31C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x31CSettings> self);
+        LUNA_NAMED static void Update(Class_0x31CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x31CSettings, vector) == 0x160, "Class_0x31CSettings::vector");
 static_assert(sizeof(Class_0x31CSettings) == 0x170, "Class_0x31CSettings size");
@@ -10747,6 +11623,15 @@ struct Class_0x31FSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x31F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x31FSettings> self);
+        LUNA_NAMED static void Update(Class_0x31FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x31FSettings, unk) == 0x5C, "Class_0x31FSettings::unk");
 static_assert(sizeof(Class_0x31FSettings) == 0x60, "Class_0x31FSettings size");
@@ -10786,6 +11671,15 @@ struct Class_0x326Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x326::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x326Settings> self);
+        LUNA_NAMED static void Update(Class_0x326Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x326Settings, unk) == 0x5C, "Class_0x326Settings::unk");
 static_assert(sizeof(Class_0x326Settings) == 0x80, "Class_0x326Settings size");
@@ -10799,6 +11693,15 @@ struct Class_0x327Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x327::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x327Settings> self);
+        LUNA_NAMED static void Update(Class_0x327Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x327Settings, unk) == 0x5C, "Class_0x327Settings::unk");
 static_assert(sizeof(Class_0x327Settings) == 0x78, "Class_0x327Settings size");
@@ -10861,6 +11764,15 @@ struct Class_0x332Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x332::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x332Settings> self);
+        LUNA_NAMED static void Update(Class_0x332Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x332Settings, unk) == 0x5C, "Class_0x332Settings::unk");
 static_assert(sizeof(Class_0x332Settings) == 0x80, "Class_0x332Settings size");
@@ -10920,6 +11832,15 @@ struct SimplePathFollowerSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x154, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimplePathFollower::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimplePathFollowerSettings> self);
+        LUNA_NAMED static void Update(SimplePathFollowerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimplePathFollowerSettings, pathFollowed) == 0x110, "SimplePathFollowerSettings::pathFollowed");
 static_assert(offsetof(SimplePathFollowerSettings, speedLikeValue) == 0x130, "SimplePathFollowerSettings::speedLikeValue");
@@ -10936,6 +11857,15 @@ struct Class_0x339Settings : PickupSpecialBaseSettings {
 
     /// Not understood yet: bytes 0xE8 to 0xF0.
     std::uint8_t unk[0x8];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x339::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x339Settings> self);
+        LUNA_NAMED static void Update(Class_0x339Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x339Settings, unk) == 0xE8, "Class_0x339Settings::unk");
 static_assert(sizeof(Class_0x339Settings) == 0xF0, "Class_0x339Settings size");
@@ -10951,6 +11881,15 @@ struct Class_0x33ASettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0xA0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x33A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x33ASettings> self);
+        LUNA_NAMED static void Update(Class_0x33ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x33ASettings, vector) == 0xA0, "Class_0x33ASettings::vector");
 static_assert(sizeof(Class_0x33ASettings) == 0xB0, "Class_0x33ASettings size");
@@ -10970,6 +11909,15 @@ struct Class_0x33BSettings : WeaponBaseSettings {
     /// A vector it works with.
     /// Offset 0x1260, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x33B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x33BSettings> self);
+        LUNA_NAMED static void Update(Class_0x33BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x33BSettings, vector1) == 0x220, "Class_0x33BSettings::vector1");
 static_assert(offsetof(Class_0x33BSettings, vector2) == 0x1260, "Class_0x33BSettings::vector2");
@@ -11154,6 +12102,15 @@ struct Class_0x34ESettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x64, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x34E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x34ESettings> self);
+        LUNA_NAMED static void Update(Class_0x34ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x34ESettings, timer) == 0x64, "Class_0x34ESettings::timer");
 static_assert(sizeof(Class_0x34ESettings) == 0x68, "Class_0x34ESettings size");
@@ -11188,6 +12145,15 @@ struct TjAgoArenaCrowdSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TjAgoArenaCrowd::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TjAgoArenaCrowdSettings> self);
+        LUNA_NAMED static void Update(TjAgoArenaCrowdSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(TjAgoArenaCrowdSettings) == 0x5C, "TjAgoArenaCrowdSettings size");
 
@@ -11372,6 +12338,15 @@ struct TurretBaseSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TurretBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TurretBaseSettings> self);
+        LUNA_NAMED static void Update(TurretBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(TurretBaseSettings) == 0x5C, "TurretBaseSettings size");
 
@@ -11384,6 +12359,15 @@ struct Class_0x368Settings : PickupSpecialBaseSettings {
 
     /// Not understood yet: bytes 0xE8 to 0xF0.
     std::uint8_t unk[0x8];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x368::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x368Settings> self);
+        LUNA_NAMED static void Update(Class_0x368Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x368Settings, unk) == 0xE8, "Class_0x368Settings::unk");
 static_assert(sizeof(Class_0x368Settings) == 0xF0, "Class_0x368Settings size");
@@ -11451,6 +12435,15 @@ struct Class_0x36CSettings : MobyBaseUpdateSettings {
     /// Damage it deals.
     /// Offset 0xD4, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x36C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x36CSettings> self);
+        LUNA_NAMED static void Update(Class_0x36CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x36CSettings, vector1) == 0x80, "Class_0x36CSettings::vector1");
 static_assert(offsetof(Class_0x36CSettings, vector2) == 0xB0, "Class_0x36CSettings::vector2");
@@ -11467,6 +12460,15 @@ struct Class_0x36DSettings : PlatformGrappleBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x36D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x36DSettings> self);
+        LUNA_NAMED static void Update(Class_0x36DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x36DSettings, unk) == 0x5C, "Class_0x36DSettings::unk");
 static_assert(sizeof(Class_0x36DSettings) == 0x480, "Class_0x36DSettings size");
@@ -11497,6 +12499,15 @@ struct PlatformGrappleTwoAxisSettings : PlatformGrappleBaseSettings {
     Luna::Handle<Luna::Ref::Any> unk_0x4E0;
     /// Offset 0x4E4, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x4E4;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleTwoAxis::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleTwoAxisSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleTwoAxisSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, vector) == 0x4C0, "PlatformGrappleTwoAxisSettings::vector");
 static_assert(offsetof(PlatformGrappleTwoAxisSettings, unk_0x4E0) == 0x4E0, "PlatformGrappleTwoAxisSettings::unk_0x4E0");
@@ -11547,6 +12558,15 @@ struct TempCollisionDisableSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TempCollisionDisable::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TempCollisionDisableSettings> self);
+        LUNA_NAMED static void Update(TempCollisionDisableSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(TempCollisionDisableSettings) == 0x5C, "TempCollisionDisableSettings size");
 
@@ -11559,6 +12579,15 @@ struct Class_0x376Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x376::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x376Settings> self);
+        LUNA_NAMED static void Update(Class_0x376Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x376Settings, unk) == 0x5C, "Class_0x376Settings::unk");
 static_assert(sizeof(Class_0x376Settings) == 0xA0, "Class_0x376Settings size");
@@ -11572,6 +12601,15 @@ struct Class_0x377Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x377::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x377Settings> self);
+        LUNA_NAMED static void Update(Class_0x377Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x377Settings, unk) == 0x5C, "Class_0x377Settings::unk");
 static_assert(sizeof(Class_0x377Settings) == 0x70, "Class_0x377Settings size");
@@ -11608,6 +12646,15 @@ struct Class_0x37BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x37B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x37BSettings> self);
+        LUNA_NAMED static void Update(Class_0x37BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x37BSettings, unk) == 0x5C, "Class_0x37BSettings::unk");
 static_assert(sizeof(Class_0x37BSettings) == 0x100, "Class_0x37BSettings size");
@@ -11634,6 +12681,15 @@ struct Class_0x37ESettings : RotaterBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x37E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x37ESettings> self);
+        LUNA_NAMED static void Update(Class_0x37ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = RotaterBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x37ESettings, unk) == 0x5C, "Class_0x37ESettings::unk");
 static_assert(sizeof(Class_0x37ESettings) == 0xC0, "Class_0x37ESettings size");
@@ -11671,6 +12727,15 @@ struct PlatformBoltCrankSettings : MobyBaseUpdateSettings {
     /// The bolt crank that drives the platform.
     /// Offset 0x5C, Moby "Bolt crank".
     Luna::Handle<Luna::Ref::Moby> boltCrank;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformBoltCrank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformBoltCrankSettings> self);
+        LUNA_NAMED static void Update(PlatformBoltCrankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PlatformBoltCrankSettings, boltCrank) == 0x5C, "PlatformBoltCrankSettings::boltCrank");
 static_assert(sizeof(PlatformBoltCrankSettings) == 0x60, "PlatformBoltCrankSettings size");
@@ -11694,6 +12759,15 @@ struct Class_0x386Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x350.
     std::uint8_t unk[0x2F4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x386::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x386Settings> self);
+        LUNA_NAMED static void Update(Class_0x386Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x386Settings, unk) == 0x5C, "Class_0x386Settings::unk");
 static_assert(sizeof(Class_0x386Settings) == 0x350, "Class_0x386Settings size");
@@ -11705,6 +12779,15 @@ struct ShakingPlantSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ShakingPlant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ShakingPlantSettings> self);
+        LUNA_NAMED static void Update(ShakingPlantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(ShakingPlantSettings) == 0x5C, "ShakingPlantSettings size");
 
@@ -11748,6 +12831,15 @@ struct Class_0x390Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x390::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x390Settings> self);
+        LUNA_NAMED static void Update(Class_0x390Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x390Settings, unk) == 0x5C, "Class_0x390Settings::unk");
 static_assert(sizeof(Class_0x390Settings) == 0x70, "Class_0x390Settings size");
@@ -11775,6 +12867,15 @@ struct SimpleMotionSettings : MobyBaseUpdateSettings {
     /// Used by the script function simplemotion_set_speed.
     /// Offset 0x70, float "Speed".
     float speed;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimpleMotion::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimpleMotionSettings> self);
+        LUNA_NAMED static void Update(SimpleMotionSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimpleMotionSettings, unk_0x60) == 0x60, "SimpleMotionSettings::unk_0x60");
 static_assert(offsetof(SimpleMotionSettings, unk_0x64) == 0x64, "SimpleMotionSettings::unk_0x64");
@@ -11792,6 +12893,15 @@ struct Class_0x392Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x392::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x392Settings> self);
+        LUNA_NAMED static void Update(Class_0x392Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x392Settings, unk) == 0x5C, "Class_0x392Settings::unk");
 static_assert(sizeof(Class_0x392Settings) == 0xF0, "Class_0x392Settings size");
@@ -11877,6 +12987,15 @@ struct Class_0x39FSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x3A0.
     std::uint8_t unk[0x344];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x39F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x39FSettings> self);
+        LUNA_NAMED static void Update(Class_0x39FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x39FSettings, unk) == 0x5C, "Class_0x39FSettings::unk");
 static_assert(sizeof(Class_0x39FSettings) == 0x3A0, "Class_0x39FSettings size");
@@ -11913,6 +13032,15 @@ struct Class_0x3A5Settings : Class_0x149Settings {
 
     /// Not understood yet: bytes 0xB0 to 0x540.
     std::uint8_t unk[0x490];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3A5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3A5Settings> self);
+        LUNA_NAMED static void Update(Class_0x3A5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x149Settings::Impl;
 };
 static_assert(offsetof(Class_0x3A5Settings, unk) == 0xB0, "Class_0x3A5Settings::unk");
 static_assert(sizeof(Class_0x3A5Settings) == 0x540, "Class_0x3A5Settings size");
@@ -11980,6 +13108,15 @@ struct PromptTeleporterSettings : MobyBaseUpdateSettings {
     std::uint8_t unk_0x13A;
     /// Offset 0x13B, bool.
     std::uint8_t unk_0x13B;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PromptTeleporter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PromptTeleporterSettings> self);
+        LUNA_NAMED static void Update(PromptTeleporterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PromptTeleporterSettings::Component_0x80) == 0x98, "PromptTeleporterSettings::Component_0x80 size");
 static_assert(offsetof(PromptTeleporterSettings::Component_0x80, promptText) == 0x58, "PromptTeleporterSettings::Component_0x80::promptText");
@@ -12008,6 +13145,15 @@ struct Class_0x3A8Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3A8::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3A8Settings> self);
+        LUNA_NAMED static void Update(Class_0x3A8Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3A8Settings, unk) == 0x5C, "Class_0x3A8Settings::unk");
 static_assert(sizeof(Class_0x3A8Settings) == 0x78, "Class_0x3A8Settings size");
@@ -12044,6 +13190,15 @@ struct Class_0x3ABSettings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x140.
     std::uint8_t unk[0x20];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3AB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3ABSettings> self);
+        LUNA_NAMED static void Update(Class_0x3ABSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x3ABSettings, unk) == 0x120, "Class_0x3ABSettings::unk");
 static_assert(sizeof(Class_0x3ABSettings) == 0x140, "Class_0x3ABSettings size");
@@ -12102,6 +13257,15 @@ struct PadFlingSettings : PadBaseSettings {
     Luna::Handle<Luna::Ref::Controller> cameraDuringTheFlight;
     /// Offset 0xCC, float "Flight tuning".
     float flightTuning;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PadFling::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PadFlingSettings> self);
+        LUNA_NAMED static void Update(PadFlingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(PadFlingSettings, promptText) == 0xBC, "PadFlingSettings::promptText");
 static_assert(offsetof(PadFlingSettings, landVolume) == 0xC0, "PadFlingSettings::landVolume");
@@ -12120,6 +13284,15 @@ struct SpawnerBaseSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x2C];
     /// Offset 0x88, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x88;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpawnerBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpawnerBaseSettings> self);
+        LUNA_NAMED static void Update(SpawnerBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SpawnerBaseSettings, unk_0x88) == 0x88, "SpawnerBaseSettings::unk_0x88");
 static_assert(sizeof(SpawnerBaseSettings) == 0x8C, "SpawnerBaseSettings size");
@@ -12131,6 +13304,15 @@ struct VendorWeaponSettings : VendorBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VendorWeapon::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VendorWeaponSettings> self);
+        LUNA_NAMED static void Update(VendorWeaponSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = VendorBaseSettings::Impl;
 };
 static_assert(sizeof(VendorWeaponSettings) == 0x2A8, "VendorWeaponSettings size");
 
@@ -12195,6 +13377,15 @@ struct Class_0x3B8Settings : MobyBaseUpdateSettings {
     /// A scale it moves or sizes something by.
     /// Offset 0x68, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3B8::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3B8Settings> self);
+        LUNA_NAMED static void Update(Class_0x3B8Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3B8Settings, timer) == 0x60, "Class_0x3B8Settings::timer");
 static_assert(offsetof(Class_0x3B8Settings, factor) == 0x68, "Class_0x3B8Settings::factor");
@@ -12229,6 +13420,15 @@ struct DoorSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x100[0x8];
     /// Offset 0x108, float "Speed-like value".
     float speedLikeValue;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Door::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DoorSettings> self);
+        LUNA_NAMED static void Update(DoorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(DoorSettings, unk_0x70) == 0x70, "DoorSettings::unk_0x70");
 static_assert(offsetof(DoorSettings, openVolume) == 0xE8, "DoorSettings::openVolume");
@@ -12253,6 +13453,15 @@ struct DoorSlideSettings : DoorSettings {
     std::uint8_t _pad_0x154[0x4];
     /// Offset 0x158, float "Close Speed?".
     float closeSpeed;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DoorSlide::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DoorSlideSettings> self);
+        LUNA_NAMED static void Update(DoorSlideSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorSettings::Impl;
 };
 static_assert(offsetof(DoorSlideSettings, closeDoorTrigger) == 0x150, "DoorSlideSettings::closeDoorTrigger");
 static_assert(offsetof(DoorSlideSettings, closeSpeed) == 0x158, "DoorSlideSettings::closeSpeed");
@@ -12296,6 +13505,15 @@ struct Class_0x3C0Settings : Class_0x274Settings {
     /// Counts down to zero.
     /// Offset 0x1C4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3C0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3C0Settings> self);
+        LUNA_NAMED static void Update(Class_0x3C0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x274Settings::Impl;
 };
 static_assert(offsetof(Class_0x3C0Settings, vector) == 0x1B0, "Class_0x3C0Settings::vector");
 static_assert(offsetof(Class_0x3C0Settings, timer) == 0x1C4, "Class_0x3C0Settings::timer");
@@ -12310,6 +13528,15 @@ struct Class_0x3C1Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xB8.
     std::uint8_t unk[0x5C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3C1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3C1Settings> self);
+        LUNA_NAMED static void Update(Class_0x3C1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3C1Settings, unk) == 0x5C, "Class_0x3C1Settings::unk");
 static_assert(sizeof(Class_0x3C1Settings) == 0xB8, "Class_0x3C1Settings size");
@@ -12346,6 +13573,15 @@ struct Class_0x3C7Settings : Class_0x149Settings {
 
     /// Not understood yet: bytes 0xB0 to 0x490.
     std::uint8_t unk[0x3E0];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3C7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3C7Settings> self);
+        LUNA_NAMED static void Update(Class_0x3C7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x149Settings::Impl;
 };
 static_assert(offsetof(Class_0x3C7Settings, unk) == 0xB0, "Class_0x3C7Settings::unk");
 static_assert(sizeof(Class_0x3C7Settings) == 0x490, "Class_0x3C7Settings size");
@@ -12372,6 +13608,15 @@ struct DropShipBaseSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Volume> unk_0x104;
     /// Offset 0x108, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x108;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DropShipBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DropShipBaseSettings> self);
+        LUNA_NAMED static void Update(DropShipBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(DropShipBaseSettings, vector1) == 0xA0, "DropShipBaseSettings::vector1");
 static_assert(offsetof(DropShipBaseSettings, vector2) == 0xB0, "DropShipBaseSettings::vector2");
@@ -12410,6 +13655,15 @@ struct ShotTargetHangSettings : ShotTargetBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ShotTargetHang::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ShotTargetHangSettings> self);
+        LUNA_NAMED static void Update(ShotTargetHangSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = ShotTargetBaseSettings::Impl;
 };
 static_assert(sizeof(ShotTargetHangSettings) == 0x98, "ShotTargetHangSettings size");
 
@@ -12422,6 +13676,15 @@ struct Class_0x3CFSettings : BridgeBaseSettings {
 
     /// Not understood yet: bytes 0x74 to 0xA0.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3CF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3CFSettings> self);
+        LUNA_NAMED static void Update(Class_0x3CFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BridgeBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x3CFSettings, unk) == 0x74, "Class_0x3CFSettings::unk");
 static_assert(sizeof(Class_0x3CFSettings) == 0xA0, "Class_0x3CFSettings size");
@@ -12643,6 +13906,15 @@ struct Class_0x3DCSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3DC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3DCSettings> self);
+        LUNA_NAMED static void Update(Class_0x3DCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3DCSettings, unk) == 0x5C, "Class_0x3DCSettings::unk");
 static_assert(sizeof(Class_0x3DCSettings) == 0xF0, "Class_0x3DCSettings size");
@@ -12692,6 +13964,15 @@ struct Class_0x3E1Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3E1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3E1Settings> self);
+        LUNA_NAMED static void Update(Class_0x3E1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3E1Settings, unk) == 0x5C, "Class_0x3E1Settings::unk");
 static_assert(sizeof(Class_0x3E1Settings) == 0x100, "Class_0x3E1Settings size");
@@ -12751,6 +14032,15 @@ struct Class_0x3E6Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x130.
     std::uint8_t unk[0xD4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3E6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3E6Settings> self);
+        LUNA_NAMED static void Update(Class_0x3E6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3E6Settings, unk) == 0x5C, "Class_0x3E6Settings::unk");
 static_assert(sizeof(Class_0x3E6Settings) == 0x130, "Class_0x3E6Settings size");
@@ -12762,6 +14052,15 @@ struct PhysicsObjectSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PhysicsObject::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PhysicsObjectSettings> self);
+        LUNA_NAMED static void Update(PhysicsObjectSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PhysicsObjectSettings) == 0x5C, "PhysicsObjectSettings size");
 
@@ -12797,6 +14096,15 @@ struct Class_0x3ECSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3EC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3ECSettings> self);
+        LUNA_NAMED static void Update(Class_0x3ECSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3ECSettings, unk) == 0x5C, "Class_0x3ECSettings::unk");
 static_assert(sizeof(Class_0x3ECSettings) == 0x60, "Class_0x3ECSettings size");
@@ -12825,6 +14133,15 @@ struct PlatformMovingSettings : PlatformBaseSettings {
     float speedLikeValue;
     /// Offset 0x19C, float "Wait-like value".
     float waitLikeValue;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformMoving::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformMovingSettings> self);
+        LUNA_NAMED static void Update(PlatformMovingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformMovingSettings, endVolume) == 0x180, "PlatformMovingSettings::endVolume");
 static_assert(offsetof(PlatformMovingSettings, startVolume) == 0x184, "PlatformMovingSettings::startVolume");
@@ -12857,6 +14174,15 @@ struct Class_0x3F2Settings : DoorSettings {
 
     /// Not understood yet: bytes 0x10C to 0x120.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3F2::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3F2Settings> self);
+        LUNA_NAMED static void Update(Class_0x3F2Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorSettings::Impl;
 };
 static_assert(offsetof(Class_0x3F2Settings, unk) == 0x10C, "Class_0x3F2Settings::unk");
 static_assert(sizeof(Class_0x3F2Settings) == 0x120, "Class_0x3F2Settings size");
@@ -12906,6 +14232,15 @@ struct Class_0x3F9Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x3F9::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x3F9Settings> self);
+        LUNA_NAMED static void Update(Class_0x3F9Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x3F9Settings, unk) == 0x5C, "Class_0x3F9Settings::unk");
 static_assert(sizeof(Class_0x3F9Settings) == 0xB0, "Class_0x3F9Settings size");
@@ -12931,6 +14266,15 @@ struct PlatformGrappleSlidingSettings : PlatformGrappleBaseSettings {
     std::uint8_t _pad_0x5C[0x40C];
     /// Offset 0x468, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x468;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleSliding::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleSlidingSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleSlidingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformGrappleSlidingSettings, unk_0x468) == 0x468, "PlatformGrappleSlidingSettings::unk_0x468");
 static_assert(sizeof(PlatformGrappleSlidingSettings) == 0x46C, "PlatformGrappleSlidingSettings size");
@@ -12979,6 +14323,15 @@ struct Class_0x403Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x403::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x403Settings> self);
+        LUNA_NAMED static void Update(Class_0x403Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x403Settings, unk) == 0x5C, "Class_0x403Settings::unk");
 static_assert(sizeof(Class_0x403Settings) == 0x68, "Class_0x403Settings size");
@@ -13014,6 +14367,15 @@ struct SimpleRotatedSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x75[0x3];
     /// Offset 0x78, float "Run-time state"; written by the game (runtime).
     Luna::ReadOnly<float> runTimeState;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimpleRotated::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimpleRotatedSettings> self);
+        LUNA_NAMED static void Update(SimpleRotatedSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimpleRotatedSettings, rotationAxis) == 0x5C, "SimpleRotatedSettings::rotationAxis");
 static_assert(offsetof(SimpleRotatedSettings, joint) == 0x60, "SimpleRotatedSettings::joint");
@@ -13044,6 +14406,15 @@ struct Class_0x408Settings : PickupSpecialBaseSettings {
 
     /// Not understood yet: bytes 0xE8 to 0x110.
     std::uint8_t unk[0x28];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x408::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x408Settings> self);
+        LUNA_NAMED static void Update(Class_0x408Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x408Settings, unk) == 0xE8, "Class_0x408Settings::unk");
 static_assert(sizeof(Class_0x408Settings) == 0x110, "Class_0x408Settings size");
@@ -13121,6 +14492,15 @@ struct Class_0x410Settings : PadBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0xD8.
     std::uint8_t unk[0x7C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x410::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x410Settings> self);
+        LUNA_NAMED static void Update(Class_0x410Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x410Settings, unk) == 0x5C, "Class_0x410Settings::unk");
 static_assert(sizeof(Class_0x410Settings) == 0xD8, "Class_0x410Settings size");
@@ -13156,6 +14536,15 @@ struct Class_0x412Settings : PlatformBaseSettings {
     /// A vector it works with.
     /// Offset 0x1F0, component(0x10) "Vector 3".
     std::uint8_t vector3[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x412::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x412Settings> self);
+        LUNA_NAMED static void Update(Class_0x412Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x412Settings, vector1) == 0x1A0, "Class_0x412Settings::vector1");
 static_assert(offsetof(Class_0x412Settings, vector2) == 0x1E0, "Class_0x412Settings::vector2");
@@ -13347,6 +14736,15 @@ struct BoltCrankBaseSettings : MobyBaseUpdateSettings {
     /// Offset 0x3CA, bool.
     std::uint8_t unk_0x3CA;
     std::uint8_t _pad_0x3CB[0x1];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BoltCrankBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BoltCrankBaseSettings> self);
+        LUNA_NAMED static void Update(BoltCrankBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x380) == 0x380, "BoltCrankBaseSettings::unk_0x380");
 static_assert(offsetof(BoltCrankBaseSettings, unk_0x384) == 0x384, "BoltCrankBaseSettings::unk_0x384");
@@ -13375,6 +14773,15 @@ struct Class_0x426Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x208, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x426::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x426Settings> self);
+        LUNA_NAMED static void Update(Class_0x426Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x426Settings, vector) == 0x1E0, "Class_0x426Settings::vector");
 static_assert(offsetof(Class_0x426Settings, timer) == 0x208, "Class_0x426Settings::timer");
@@ -13479,6 +14886,15 @@ struct Class_0x431Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x431::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x431Settings> self);
+        LUNA_NAMED static void Update(Class_0x431Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x431Settings, unk) == 0x5C, "Class_0x431Settings::unk");
 static_assert(sizeof(Class_0x431Settings) == 0x70, "Class_0x431Settings size");
@@ -13539,6 +14955,15 @@ struct Class_0x437Settings : MobyBaseUpdateSettings {
     /// Damage it deals.
     /// Offset 0x88, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x437::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x437Settings> self);
+        LUNA_NAMED static void Update(Class_0x437Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x437Settings, vector) == 0x70, "Class_0x437Settings::vector");
 static_assert(offsetof(Class_0x437Settings, damage) == 0x88, "Class_0x437Settings::damage");
@@ -13566,6 +14991,15 @@ struct Class_0x439Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x130.
     std::uint8_t unk[0xD4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x439::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x439Settings> self);
+        LUNA_NAMED static void Update(Class_0x439Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x439Settings, unk) == 0x5C, "Class_0x439Settings::unk");
 static_assert(sizeof(Class_0x439Settings) == 0x130, "Class_0x439Settings size");
@@ -13577,6 +15011,15 @@ struct BreakableBoltCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableBoltCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableBoltCrateSettings> self);
+        LUNA_NAMED static void Update(BreakableBoltCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(BreakableBoltCrateSettings) == 0x580, "BreakableBoltCrateSettings size");
 
@@ -13589,6 +15032,15 @@ struct Class_0x43CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x43C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x43CSettings> self);
+        LUNA_NAMED static void Update(Class_0x43CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x43CSettings, unk) == 0x5C, "Class_0x43CSettings::unk");
 static_assert(sizeof(Class_0x43CSettings) == 0x100, "Class_0x43CSettings size");
@@ -13678,6 +15130,15 @@ struct Class_0x445Settings : NPCBaseSettings {
 
     /// Not understood yet: bytes 0xD2C to 0xD30.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x445::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x445Settings> self);
+        LUNA_NAMED static void Update(Class_0x445Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x445Settings, unk) == 0xD2C, "Class_0x445Settings::unk");
 static_assert(sizeof(Class_0x445Settings) == 0xD30, "Class_0x445Settings size");
@@ -13713,6 +15174,15 @@ struct Class_0x448Settings : BreakableSettings {
     /// Counts down to zero.
     /// Offset 0x310, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x448::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x448Settings> self);
+        LUNA_NAMED static void Update(Class_0x448Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(offsetof(Class_0x448Settings, timer) == 0x310, "Class_0x448Settings::timer");
 static_assert(sizeof(Class_0x448Settings) == 0x314, "Class_0x448Settings size");
@@ -13726,6 +15196,15 @@ struct Class_0x44ASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x44A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x44ASettings> self);
+        LUNA_NAMED static void Update(Class_0x44ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x44ASettings, unk) == 0x5C, "Class_0x44ASettings::unk");
 static_assert(sizeof(Class_0x44ASettings) == 0x60, "Class_0x44ASettings size");
@@ -13739,6 +15218,15 @@ struct Class_0x44BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x44B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x44BSettings> self);
+        LUNA_NAMED static void Update(Class_0x44BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x44BSettings, unk) == 0x5C, "Class_0x44BSettings::unk");
 static_assert(sizeof(Class_0x44BSettings) == 0x88, "Class_0x44BSettings size");
@@ -13754,6 +15242,15 @@ struct Class_0x44CSettings : Class_0x44BSettings {
     /// A vector it works with.
     /// Offset 0x90, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x44C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x44CSettings> self);
+        LUNA_NAMED static void Update(Class_0x44CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x44BSettings::Impl;
 };
 static_assert(offsetof(Class_0x44CSettings, vector) == 0x90, "Class_0x44CSettings::vector");
 static_assert(sizeof(Class_0x44CSettings) == 0xA0, "Class_0x44CSettings size");
@@ -13826,6 +15323,15 @@ struct Class_0x454Settings : PlatformGrappleBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x454::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x454Settings> self);
+        LUNA_NAMED static void Update(Class_0x454Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x454Settings, unk) == 0x5C, "Class_0x454Settings::unk");
 static_assert(sizeof(Class_0x454Settings) == 0x480, "Class_0x454Settings size");
@@ -13839,6 +15345,15 @@ struct Class_0x459Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xC8.
     std::uint8_t unk[0x6C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x459::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x459Settings> self);
+        LUNA_NAMED static void Update(Class_0x459Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x459Settings, unk) == 0x5C, "Class_0x459Settings::unk");
 static_assert(sizeof(Class_0x459Settings) == 0xC8, "Class_0x459Settings size");
@@ -13852,6 +15367,15 @@ struct Class_0x45ASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x88.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x45A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x45ASettings> self);
+        LUNA_NAMED static void Update(Class_0x45ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x45ASettings, unk) == 0x5C, "Class_0x45ASettings::unk");
 static_assert(sizeof(Class_0x45ASettings) == 0x88, "Class_0x45ASettings size");
@@ -13865,6 +15389,15 @@ struct Class_0x45BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x45B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x45BSettings> self);
+        LUNA_NAMED static void Update(Class_0x45BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x45BSettings, unk) == 0x5C, "Class_0x45BSettings::unk");
 static_assert(sizeof(Class_0x45BSettings) == 0x60, "Class_0x45BSettings size");
@@ -13891,6 +15424,15 @@ struct Class_0x45DSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x45D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x45DSettings> self);
+        LUNA_NAMED static void Update(Class_0x45DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x45DSettings, unk) == 0x5C, "Class_0x45DSettings::unk");
 static_assert(sizeof(Class_0x45DSettings) == 0x68, "Class_0x45DSettings size");
@@ -13917,6 +15459,15 @@ struct Class_0x460Settings : PadBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0xC8.
     std::uint8_t unk[0x6C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x460::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x460Settings> self);
+        LUNA_NAMED static void Update(Class_0x460Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x460Settings, unk) == 0x5C, "Class_0x460Settings::unk");
 static_assert(sizeof(Class_0x460Settings) == 0xC8, "Class_0x460Settings size");
@@ -13948,6 +15499,15 @@ struct Class_0x462Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x480, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x462::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x462Settings> self);
+        LUNA_NAMED static void Update(Class_0x462Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x462Settings, vector1) == 0x470, "Class_0x462Settings::vector1");
 static_assert(offsetof(Class_0x462Settings, vector2) == 0x480, "Class_0x462Settings::vector2");
@@ -13972,6 +15532,15 @@ struct Class_0x464Settings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x1B0.
     std::uint8_t unk[0x90];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x464::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x464Settings> self);
+        LUNA_NAMED static void Update(Class_0x464Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x464Settings, unk) == 0x120, "Class_0x464Settings::unk");
 static_assert(sizeof(Class_0x464Settings) == 0x1B0, "Class_0x464Settings size");
@@ -13985,6 +15554,15 @@ struct Class_0x465Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x465::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x465Settings> self);
+        LUNA_NAMED static void Update(Class_0x465Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x465Settings, unk) == 0x5C, "Class_0x465Settings::unk");
 static_assert(sizeof(Class_0x465Settings) == 0x60, "Class_0x465Settings size");
@@ -13998,6 +15576,15 @@ struct Class_0x466Settings : PlatformGrappleBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x470.
     std::uint8_t unk[0x414];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x466::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x466Settings> self);
+        LUNA_NAMED static void Update(Class_0x466Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x466Settings, unk) == 0x5C, "Class_0x466Settings::unk");
 static_assert(sizeof(Class_0x466Settings) == 0x470, "Class_0x466Settings size");
@@ -14011,6 +15598,15 @@ struct Class_0x46ASettings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x46A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x46ASettings> self);
+        LUNA_NAMED static void Update(Class_0x46ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x46ASettings, unk) == 0xE4, "Class_0x46ASettings::unk");
 static_assert(sizeof(Class_0x46ASettings) == 0x100, "Class_0x46ASettings size");
@@ -14022,6 +15618,15 @@ struct BreakableHealthCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakableHealthCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakableHealthCrateSettings> self);
+        LUNA_NAMED static void Update(BreakableHealthCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(BreakableHealthCrateSettings) == 0x580, "BreakableHealthCrateSettings size");
 
@@ -14044,6 +15649,15 @@ struct Class_0x46DSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x46D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x46DSettings> self);
+        LUNA_NAMED static void Update(Class_0x46DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x46DSettings, unk) == 0x5C, "Class_0x46DSettings::unk");
 static_assert(sizeof(Class_0x46DSettings) == 0x68, "Class_0x46DSettings size");
@@ -14084,6 +15698,15 @@ struct PlatformGrappleSpringSettings : PlatformGrappleBaseSettings {
     std::uint8_t _pad_0x5C[0x42C];
     /// Offset 0x488, float "Launch strength".
     float launchStrength;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformGrappleSpring::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformGrappleSpringSettings> self);
+        LUNA_NAMED static void Update(PlatformGrappleSpringSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformGrappleSpringSettings, launchStrength) == 0x488, "PlatformGrappleSpringSettings::launchStrength");
 static_assert(sizeof(PlatformGrappleSpringSettings) == 0x48C, "PlatformGrappleSpringSettings size");
@@ -14143,6 +15766,15 @@ struct RotaterConstantSettings : RotaterBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like RotaterConstant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RotaterConstantSettings> self);
+        LUNA_NAMED static void Update(RotaterConstantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = RotaterBaseSettings::Impl;
 };
 static_assert(sizeof(RotaterConstantSettings) == 0x5C, "RotaterConstantSettings size");
 
@@ -14155,6 +15787,15 @@ struct Class_0x475Settings : PlatformGrappleBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x490.
     std::uint8_t unk[0x434];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x475::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x475Settings> self);
+        LUNA_NAMED static void Update(Class_0x475Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x475Settings, unk) == 0x5C, "Class_0x475Settings::unk");
 static_assert(sizeof(Class_0x475Settings) == 0x490, "Class_0x475Settings size");
@@ -14183,6 +15824,15 @@ struct Class_0x477Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x477::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x477Settings> self);
+        LUNA_NAMED static void Update(Class_0x477Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x477Settings, vector) == 0xF0, "Class_0x477Settings::vector");
 static_assert(sizeof(Class_0x477Settings) == 0x100, "Class_0x477Settings size");
@@ -14232,6 +15882,15 @@ struct Class_0x47CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xC0.
     std::uint8_t unk[0x64];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x47C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x47CSettings> self);
+        LUNA_NAMED static void Update(Class_0x47CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x47CSettings, unk) == 0x5C, "Class_0x47CSettings::unk");
 static_assert(sizeof(Class_0x47CSettings) == 0xC0, "Class_0x47CSettings size");
@@ -14258,6 +15917,15 @@ struct Class_0x47ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x47E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x47ESettings> self);
+        LUNA_NAMED static void Update(Class_0x47ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x47ESettings, unk) == 0x5C, "Class_0x47ESettings::unk");
 static_assert(sizeof(Class_0x47ESettings) == 0x60, "Class_0x47ESettings size");
@@ -14269,6 +15937,15 @@ struct Class_0x480Settings : Class_0x464Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 59;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x480::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x480Settings> self);
+        LUNA_NAMED static void Update(Class_0x480Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x464Settings::Impl;
 };
 static_assert(sizeof(Class_0x480Settings) == 0x1B0, "Class_0x480Settings size");
 
@@ -14281,6 +15958,15 @@ struct Class_0x481Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x481::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x481Settings> self);
+        LUNA_NAMED static void Update(Class_0x481Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x481Settings, unk) == 0x5C, "Class_0x481Settings::unk");
 static_assert(sizeof(Class_0x481Settings) == 0x60, "Class_0x481Settings size");
@@ -14307,6 +15993,15 @@ struct Class_0x484Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x484::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x484Settings> self);
+        LUNA_NAMED static void Update(Class_0x484Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x484Settings, unk) == 0x5C, "Class_0x484Settings::unk");
 static_assert(sizeof(Class_0x484Settings) == 0x70, "Class_0x484Settings size");
@@ -14353,6 +16048,15 @@ struct Class_0x48CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x48C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x48CSettings> self);
+        LUNA_NAMED static void Update(Class_0x48CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x48CSettings, unk) == 0x5C, "Class_0x48CSettings::unk");
 static_assert(sizeof(Class_0x48CSettings) == 0xF0, "Class_0x48CSettings size");
@@ -14405,6 +16109,15 @@ struct Class_0x490Settings : Class_0x148Settings {
     /// Damage it deals.
     /// Offset 0xB8, float "Damage"; written by the game (runtime).
     Luna::ReadOnly<float> damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x490::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x490Settings> self);
+        LUNA_NAMED static void Update(Class_0x490Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x490Settings, timer) == 0xB4, "Class_0x490Settings::timer");
 static_assert(offsetof(Class_0x490Settings, damage) == 0xB8, "Class_0x490Settings::damage");
@@ -14429,6 +16142,15 @@ struct Class_0x492Settings : PlatformGrappleBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x480.
     std::uint8_t unk[0x424];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x492::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x492Settings> self);
+        LUNA_NAMED static void Update(Class_0x492Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformGrappleBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x492Settings, unk) == 0x5C, "Class_0x492Settings::unk");
 static_assert(sizeof(Class_0x492Settings) == 0x480, "Class_0x492Settings size");
@@ -14461,6 +16183,15 @@ struct Class_0x494Settings : SpawnerBaseSettings {
 
     /// Not understood yet: bytes 0x8C to 0xA0.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x494::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x494Settings> self);
+        LUNA_NAMED static void Update(Class_0x494Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpawnerBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x494Settings, unk) == 0x8C, "Class_0x494Settings::unk");
 static_assert(sizeof(Class_0x494Settings) == 0xA0, "Class_0x494Settings size");
@@ -14474,6 +16205,15 @@ struct Class_0x497Settings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x270.
     std::uint8_t unk[0x150];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x497::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x497Settings> self);
+        LUNA_NAMED static void Update(Class_0x497Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x497Settings, unk) == 0x120, "Class_0x497Settings::unk");
 static_assert(sizeof(Class_0x497Settings) == 0x270, "Class_0x497Settings size");
@@ -14498,6 +16238,15 @@ struct Class_0x498Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x100, component(0x10) "Vector 4".
     std::uint8_t vector4[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x498::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x498Settings> self);
+        LUNA_NAMED static void Update(Class_0x498Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x498Settings, vector1) == 0xD0, "Class_0x498Settings::vector1");
 static_assert(offsetof(Class_0x498Settings, vector2) == 0xE0, "Class_0x498Settings::vector2");
@@ -14932,6 +16681,15 @@ struct SpinnerBotSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpinnerBot::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpinnerBotSettings> self);
+        LUNA_NAMED static void Update(SpinnerBotSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(SpinnerBotSettings) == 0x920, "SpinnerBotSettings size");
 
@@ -15096,6 +16854,15 @@ struct SpaceNPCSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x11C[0x8];
     /// Offset 0x124, float.
     float unk_0x124;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceNPC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceNPCSettings> self);
+        LUNA_NAMED static void Update(SpaceNPCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(SpaceNPCSettings::Component_0x70) == 0x98, "SpaceNPCSettings::Component_0x70 size");
 static_assert(offsetof(SpaceNPCSettings::Component_0x70, promptText) == 0x58, "SpaceNPCSettings::Component_0x70::promptText");
@@ -15163,6 +16930,15 @@ struct AzimuthSettings : Class_0x141Settings {
     /// Used by the script function azimuth_setup_deathblows.
     /// Offset 0x1498, float.
     float unk_0x1498;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Azimuth::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AzimuthSettings> self);
+        LUNA_NAMED static void Update(AzimuthSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x141Settings::Impl;
 };
 static_assert(offsetof(AzimuthSettings, chaseDistance) == 0x142C, "AzimuthSettings::chaseDistance");
 static_assert(offsetof(AzimuthSettings, chaseDistance_0x1430) == 0x1430, "AzimuthSettings::chaseDistance_0x1430");
@@ -15234,6 +17010,15 @@ struct Class_0x4CESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x4CE::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x4CESettings> self);
+        LUNA_NAMED static void Update(Class_0x4CESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x4CESettings, unk) == 0x5C, "Class_0x4CESettings::unk");
 static_assert(sizeof(Class_0x4CESettings) == 0x60, "Class_0x4CESettings size");
@@ -15270,6 +17055,15 @@ struct Class_0x4D1Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x80.
     std::uint8_t unk[0x24];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x4D1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x4D1Settings> self);
+        LUNA_NAMED static void Update(Class_0x4D1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x4D1Settings, unk) == 0x5C, "Class_0x4D1Settings::unk");
 static_assert(sizeof(Class_0x4D1Settings) == 0x80, "Class_0x4D1Settings size");
@@ -15390,6 +17184,15 @@ struct Class_0x4DBSettings : Class_0x274Settings {
     /// Handle of a Moby it follows.
     /// Offset 0x228, component(0xC) "Moby link".
     std::uint8_t mobyLink[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x4DB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x4DBSettings> self);
+        LUNA_NAMED static void Update(Class_0x4DBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x274Settings::Impl;
 };
 static_assert(offsetof(Class_0x4DBSettings, factor) == 0x1F4, "Class_0x4DBSettings::factor");
 static_assert(offsetof(Class_0x4DBSettings, mobyLink) == 0x228, "Class_0x4DBSettings::mobyLink");
@@ -15445,6 +17248,15 @@ struct Class_0x521Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xC0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x521::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x521Settings> self);
+        LUNA_NAMED static void Update(Class_0x521Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x521Settings, timer) == 0xC0, "Class_0x521Settings::timer");
 static_assert(sizeof(Class_0x521Settings) == 0xC4, "Class_0x521Settings size");
@@ -15458,6 +17270,15 @@ struct Class_0x522Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0x130.
     std::uint8_t unk[0x6C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x522::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x522Settings> self);
+        LUNA_NAMED static void Update(Class_0x522Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x522Settings, unk) == 0xC4, "Class_0x522Settings::unk");
 static_assert(sizeof(Class_0x522Settings) == 0x130, "Class_0x522Settings size");
@@ -15473,6 +17294,15 @@ struct Class_0x4E0Settings : Class_0x522Settings {
     /// Counts down to zero.
     /// Offset 0x1A0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x4E0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x4E0Settings> self);
+        LUNA_NAMED static void Update(Class_0x4E0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x522Settings::Impl;
 };
 static_assert(offsetof(Class_0x4E0Settings, timer) == 0x1A0, "Class_0x4E0Settings::timer");
 static_assert(sizeof(Class_0x4E0Settings) == 0x1A4, "Class_0x4E0Settings size");
@@ -15498,6 +17328,15 @@ struct AgorianWarriorSettings : EnemyBaseSettings {
     /// Used by the script function agorian_set_shots_per_volley.
     /// Offset 0xD0C, u32 "Shots per volley".
     std::uint32_t shotsPerVolley;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AgorianWarrior::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AgorianWarriorSettings> self);
+        LUNA_NAMED static void Update(AgorianWarriorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(AgorianWarriorSettings, rushDists) == 0xCF4, "AgorianWarriorSettings::rushDists");
 static_assert(offsetof(AgorianWarriorSettings, rushDists_0xCF8) == 0xCF8, "AgorianWarriorSettings::rushDists_0xCF8");
@@ -15658,6 +17497,15 @@ struct Class_0x4EFSettings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x168, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x4EF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x4EFSettings> self);
+        LUNA_NAMED static void Update(Class_0x4EFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x4EFSettings, timer1) == 0xB4, "Class_0x4EFSettings::timer1");
 static_assert(offsetof(Class_0x4EFSettings, vector1) == 0xC0, "Class_0x4EFSettings::vector1");
@@ -15845,6 +17693,15 @@ struct Class_0x517Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x517::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x517Settings> self);
+        LUNA_NAMED static void Update(Class_0x517Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x517Settings, unk) == 0x5C, "Class_0x517Settings::unk");
 static_assert(sizeof(Class_0x517Settings) == 0x68, "Class_0x517Settings size");
@@ -15900,6 +17757,15 @@ struct Class_0x51CSettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x250, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x51C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x51CSettings> self);
+        LUNA_NAMED static void Update(Class_0x51CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x51CSettings, vector) == 0x250, "Class_0x51CSettings::vector");
 static_assert(sizeof(Class_0x51CSettings) == 0x260, "Class_0x51CSettings size");
@@ -15950,6 +17816,15 @@ struct KbGreatClockTimeRecordPadSettings : MobyBaseUpdateSettings {
     /// Used by the script function clone_pad_set_sigmund_path.
     /// Offset 0xFC, u32 "Sigmund path".
     std::uint32_t sigmundPath;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGreatClockTimeRecordPad::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGreatClockTimeRecordPadSettings> self);
+        LUNA_NAMED static void Update(KbGreatClockTimeRecordPadSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0x8C) == 0x8C, "KbGreatClockTimeRecordPadSettings::unk_0x8C");
 static_assert(offsetof(KbGreatClockTimeRecordPadSettings, unk_0x90) == 0x90, "KbGreatClockTimeRecordPadSettings::unk_0x90");
@@ -15973,6 +17848,15 @@ struct Class_0x51FSettings : Class_0x274Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 77;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x51F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x51FSettings> self);
+        LUNA_NAMED static void Update(Class_0x51FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x274Settings::Impl;
 };
 static_assert(sizeof(Class_0x51FSettings) == 0x170, "Class_0x51FSettings size");
 
@@ -15996,6 +17880,15 @@ struct Class_0x523Settings : Class_0x522Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 63;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x523::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x523Settings> self);
+        LUNA_NAMED static void Update(Class_0x523Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x522Settings::Impl;
 };
 static_assert(sizeof(Class_0x523Settings) == 0x130, "Class_0x523Settings size");
 
@@ -16006,6 +17899,15 @@ struct Class_0x524Settings : Class_0x522Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 63;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x524::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x524Settings> self);
+        LUNA_NAMED static void Update(Class_0x524Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x522Settings::Impl;
 };
 static_assert(sizeof(Class_0x524Settings) == 0x130, "Class_0x524Settings size");
 
@@ -16016,6 +17918,15 @@ struct Class_0x525Settings : Class_0x522Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 63;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x525::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x525Settings> self);
+        LUNA_NAMED static void Update(Class_0x525Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x522Settings::Impl;
 };
 static_assert(sizeof(Class_0x525Settings) == 0x130, "Class_0x525Settings size");
 
@@ -16028,6 +17939,15 @@ struct Class_0x526Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x526::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x526Settings> self);
+        LUNA_NAMED static void Update(Class_0x526Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x526Settings, unk) == 0x5C, "Class_0x526Settings::unk");
 static_assert(sizeof(Class_0x526Settings) == 0x78, "Class_0x526Settings size");
@@ -16166,6 +18086,15 @@ struct Class_0x534Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x98.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x534::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x534Settings> self);
+        LUNA_NAMED static void Update(Class_0x534Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x534Settings, unk) == 0x5C, "Class_0x534Settings::unk");
 static_assert(sizeof(Class_0x534Settings) == 0x98, "Class_0x534Settings size");
@@ -16177,6 +18106,15 @@ struct Class_0x535Settings : Class_0x534Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x535::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x535Settings> self);
+        LUNA_NAMED static void Update(Class_0x535Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x534Settings::Impl;
 };
 static_assert(sizeof(Class_0x535Settings) == 0x98, "Class_0x535Settings size");
 
@@ -16189,6 +18127,15 @@ struct Class_0x537Settings : Class_0x534Settings {
 
     /// Not understood yet: bytes 0x98 to 0x400.
     std::uint8_t unk[0x368];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x537::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x537Settings> self);
+        LUNA_NAMED static void Update(Class_0x537Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x534Settings::Impl;
 };
 static_assert(offsetof(Class_0x537Settings, unk) == 0x98, "Class_0x537Settings::unk");
 static_assert(sizeof(Class_0x537Settings) == 0x400, "Class_0x537Settings size");
@@ -16200,6 +18147,15 @@ struct Class_0x539Settings : Class_0x534Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x539::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x539Settings> self);
+        LUNA_NAMED static void Update(Class_0x539Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x534Settings::Impl;
 };
 static_assert(sizeof(Class_0x539Settings) == 0x98, "Class_0x539Settings size");
 
@@ -16223,6 +18179,15 @@ struct Class_0x53BSettings : Class_0x537Settings {
 
     /// Not understood yet: bytes 0x400 to 0x450.
     std::uint8_t unk[0x50];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x53B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x53BSettings> self);
+        LUNA_NAMED static void Update(Class_0x53BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x537Settings::Impl;
 };
 static_assert(offsetof(Class_0x53BSettings, unk) == 0x400, "Class_0x53BSettings::unk");
 static_assert(sizeof(Class_0x53BSettings) == 0x450, "Class_0x53BSettings size");
@@ -16236,6 +18201,15 @@ struct Class_0x53CSettings : Class_0x537Settings {
 
     /// Not understood yet: bytes 0x400 to 0x410.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x53C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x53CSettings> self);
+        LUNA_NAMED static void Update(Class_0x53CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x537Settings::Impl;
 };
 static_assert(offsetof(Class_0x53CSettings, unk) == 0x400, "Class_0x53CSettings::unk");
 static_assert(sizeof(Class_0x53CSettings) == 0x410, "Class_0x53CSettings size");
@@ -16285,6 +18259,15 @@ struct Class_0x543Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x543::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x543Settings> self);
+        LUNA_NAMED static void Update(Class_0x543Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x543Settings, unk) == 0x5C, "Class_0x543Settings::unk");
 static_assert(sizeof(Class_0x543Settings) == 0x60, "Class_0x543Settings size");
@@ -16296,6 +18279,15 @@ struct BurningTorchSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BurningTorch::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BurningTorchSettings> self);
+        LUNA_NAMED static void Update(BurningTorchSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(BurningTorchSettings) == 0x5C, "BurningTorchSettings size");
 
@@ -16306,6 +18298,15 @@ struct ConveyorBeltSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ConveyorBelt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ConveyorBeltSettings> self);
+        LUNA_NAMED static void Update(ConveyorBeltSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(ConveyorBeltSettings) == 0x5C, "ConveyorBeltSettings size");
 
@@ -16347,6 +18348,15 @@ struct DoorAnimatedSettings : DoorSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DoorAnimated::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DoorAnimatedSettings> self);
+        LUNA_NAMED static void Update(DoorAnimatedSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorSettings::Impl;
 };
 static_assert(sizeof(DoorAnimatedSettings) == 0x10C, "DoorAnimatedSettings size");
 
@@ -16394,6 +18404,15 @@ struct PlatformRotatingSettings : PlatformBaseSettings {
     std::uint8_t b3RotationDirection;
     /// Offset 0x127, bool "b4 Rotation Direction?".
     std::uint8_t b4RotationDirection;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformRotating::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformRotatingSettings> self);
+        LUNA_NAMED static void Update(PlatformRotatingSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformRotatingSettings, unk) == 0x120, "PlatformRotatingSettings::unk");
 static_assert(offsetof(PlatformRotatingSettings, b1RotationDirection) == 0x124, "PlatformRotatingSettings::b1RotationDirection");
@@ -16418,6 +18437,15 @@ struct BatteryBotSettings : EnemyBaseSettings {
     /// A no-lock volume.
     /// Offset 0xC84, Volume "No-lock volume".
     Luna::Handle<Luna::Ref::Volume> noLockVolume;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BatteryBot::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BatteryBotSettings> self);
+        LUNA_NAMED static void Update(BatteryBotSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BatteryBotSettings, unk_0x940) == 0x940, "BatteryBotSettings::unk_0x940");
 static_assert(offsetof(BatteryBotSettings, areaOfFleePaths) == 0xC80, "BatteryBotSettings::areaOfFleePaths");
@@ -16439,6 +18467,15 @@ struct Class_0x54FSettings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x184, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x54F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x54FSettings> self);
+        LUNA_NAMED static void Update(Class_0x54FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x54FSettings, vector) == 0x170, "Class_0x54FSettings::vector");
 static_assert(offsetof(Class_0x54FSettings, timer) == 0x184, "Class_0x54FSettings::timer");
@@ -16455,6 +18492,15 @@ struct Class_0x550Settings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x550::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x550Settings> self);
+        LUNA_NAMED static void Update(Class_0x550Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x550Settings, vector) == 0xC0, "Class_0x550Settings::vector");
 static_assert(sizeof(Class_0x550Settings) == 0xD0, "Class_0x550Settings size");
@@ -16468,6 +18514,15 @@ struct Class_0x551Settings : EnemyBaseSettings {
 
     /// Not understood yet: bytes 0x920 to 0xC00.
     std::uint8_t unk[0x2E0];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x551::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x551Settings> self);
+        LUNA_NAMED static void Update(Class_0x551Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x551Settings, unk) == 0x920, "Class_0x551Settings::unk");
 static_assert(sizeof(Class_0x551Settings) == 0xC00, "Class_0x551Settings size");
@@ -16483,6 +18538,15 @@ struct Class_0x552Settings : PlatformBaseSettings {
     /// Counts down to zero.
     /// Offset 0x13C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x552::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x552Settings> self);
+        LUNA_NAMED static void Update(Class_0x552Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x552Settings, timer) == 0x13C, "Class_0x552Settings::timer");
 static_assert(sizeof(Class_0x552Settings) == 0x140, "Class_0x552Settings size");
@@ -16500,6 +18564,15 @@ struct PlatformProceduralSettings : PlatformBaseSettings {
     Luna::Handle<Luna::Ref::Moby> unk_0x124;
 
     // Omitted [0x11C, Volume]: in the parent's bytes (inherited fields belong to the parent) (.fields line 1602).
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformProcedural::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformProceduralSettings> self);
+        LUNA_NAMED static void Update(PlatformProceduralSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformProceduralSettings, unk_0x120) == 0x120, "PlatformProceduralSettings::unk_0x120");
 static_assert(offsetof(PlatformProceduralSettings, unk_0x124) == 0x124, "PlatformProceduralSettings::unk_0x124");
@@ -16548,6 +18621,15 @@ struct SpaceDriftingObjectBaseSettings : SpaceObjectBaseSettings {
     /// Offset 0x50E, bool "Flotsam".
     std::uint8_t flotsam;
     std::uint8_t _pad_0x50F[0x1];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceDriftingObjectBase::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceDriftingObjectBaseSettings> self);
+        LUNA_NAMED static void Update(SpaceDriftingObjectBaseSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, vector1) == 0x4D0, "SpaceDriftingObjectBaseSettings::vector1");
 static_assert(offsetof(SpaceDriftingObjectBaseSettings, unk_0x4E0) == 0x4E0, "SpaceDriftingObjectBaseSettings::unk_0x4E0");
@@ -16567,6 +18649,15 @@ struct SpaceAsteroidSettings : SpaceDriftingObjectBaseSettings {
     /// Offset 0x528, bool "Irradiated".
     std::uint8_t irradiated;
     std::uint8_t _pad_0x529[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceAsteroid::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceAsteroidSettings> self);
+        LUNA_NAMED static void Update(SpaceAsteroidSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceDriftingObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceAsteroidSettings, irradiated) == 0x528, "SpaceAsteroidSettings::irradiated");
 static_assert(sizeof(SpaceAsteroidSettings) == 0x52C, "SpaceAsteroidSettings size");
@@ -16590,6 +18681,15 @@ struct Class_0x55ASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x55A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x55ASettings> self);
+        LUNA_NAMED static void Update(Class_0x55ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x55ASettings, unk) == 0x5C, "Class_0x55ASettings::unk");
 static_assert(sizeof(Class_0x55ASettings) == 0x70, "Class_0x55ASettings size");
@@ -16646,6 +18746,15 @@ struct AntSwarmSettings : MobyBaseUpdateSettings {
     /// Used by the script function swarm_force_retreat.
     /// Offset 0x27C, float.
     float unk_0x27C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AntSwarm::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AntSwarmSettings> self);
+        LUNA_NAMED static void Update(AntSwarmSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(AntSwarmSettings, vector) == 0x80, "AntSwarmSettings::vector");
 static_assert(offsetof(AntSwarmSettings, unk_0x190) == 0x190, "AntSwarmSettings::unk_0x190");
@@ -16683,6 +18792,15 @@ struct Class_0x55DSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x55D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x55DSettings> self);
+        LUNA_NAMED static void Update(Class_0x55DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x55DSettings, unk) == 0x5C, "Class_0x55DSettings::unk");
 static_assert(sizeof(Class_0x55DSettings) == 0x60, "Class_0x55DSettings size");
@@ -16696,6 +18814,15 @@ struct Class_0x55ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x55E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x55ESettings> self);
+        LUNA_NAMED static void Update(Class_0x55ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x55ESettings, unk) == 0x5C, "Class_0x55ESettings::unk");
 static_assert(sizeof(Class_0x55ESettings) == 0x60, "Class_0x55ESettings size");
@@ -16716,6 +18843,15 @@ struct ConveyorJunkSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0xE4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ConveyorJunk::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ConveyorJunkSettings> self);
+        LUNA_NAMED static void Update(ConveyorJunkSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ConveyorJunkSettings, unk_0xDC) == 0xDC, "ConveyorJunkSettings::unk_0xDC");
 static_assert(offsetof(ConveyorJunkSettings, timer1) == 0xE0, "ConveyorJunkSettings::timer1");
@@ -16787,6 +18923,15 @@ struct Class_0x564Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0xBC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x564::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x564Settings> self);
+        LUNA_NAMED static void Update(Class_0x564Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x564Settings, vector1) == 0x70, "Class_0x564Settings::vector1");
 static_assert(offsetof(Class_0x564Settings, vector2) == 0x80, "Class_0x564Settings::vector2");
@@ -16803,6 +18948,15 @@ struct Class_0x565Settings : Class_0x564Settings {
 
     /// Not understood yet: bytes 0xC0 to 0xD0.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x565::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x565Settings> self);
+        LUNA_NAMED static void Update(Class_0x565Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x564Settings::Impl;
 };
 static_assert(offsetof(Class_0x565Settings, unk) == 0xC0, "Class_0x565Settings::unk");
 static_assert(sizeof(Class_0x565Settings) == 0xD0, "Class_0x565Settings size");
@@ -16821,6 +18975,15 @@ struct Class_0x566Settings : Class_0x564Settings {
     /// A vector it works with.
     /// Offset 0xE0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x566::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x566Settings> self);
+        LUNA_NAMED static void Update(Class_0x566Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x564Settings::Impl;
 };
 static_assert(offsetof(Class_0x566Settings, vector1) == 0xD0, "Class_0x566Settings::vector1");
 static_assert(offsetof(Class_0x566Settings, vector2) == 0xE0, "Class_0x566Settings::vector2");
@@ -16855,6 +19018,15 @@ struct Class_0x56BSettings : BreakableSettings {
 
     /// Not understood yet: bytes 0x238 to 0x2B0.
     std::uint8_t unk[0x78];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x56B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x56BSettings> self);
+        LUNA_NAMED static void Update(Class_0x56BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(offsetof(Class_0x56BSettings, unk) == 0x238, "Class_0x56BSettings::unk");
 static_assert(sizeof(Class_0x56BSettings) == 0x2B0, "Class_0x56BSettings size");
@@ -16873,6 +19045,15 @@ struct Class_0x56CSettings : Class_0x564Settings {
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector 2".
     std::uint8_t vector2[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x56C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x56CSettings> self);
+        LUNA_NAMED static void Update(Class_0x56CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x564Settings::Impl;
 };
 static_assert(offsetof(Class_0x56CSettings, vector1) == 0xE0, "Class_0x56CSettings::vector1");
 static_assert(offsetof(Class_0x56CSettings, vector2) == 0xF0, "Class_0x56CSettings::vector2");
@@ -16895,6 +19076,15 @@ struct DestructibleSettings : BreakableSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Destructible::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DestructibleSettings> self);
+        LUNA_NAMED static void Update(DestructibleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(sizeof(DestructibleSettings) == 0x238, "DestructibleSettings size");
 
@@ -16918,6 +19108,15 @@ struct HydroPlantSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HydroPlant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HydroPlantSettings> self);
+        LUNA_NAMED static void Update(HydroPlantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(HydroPlantSettings) == 0x5C, "HydroPlantSettings size");
 
@@ -16932,6 +19131,15 @@ struct Class_0x571Settings : Class_0x521Settings {
     /// Counts down to zero.
     /// Offset 0x104, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x571::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x571Settings> self);
+        LUNA_NAMED static void Update(Class_0x571Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x571Settings, timer) == 0x104, "Class_0x571Settings::timer");
 static_assert(sizeof(Class_0x571Settings) == 0x108, "Class_0x571Settings size");
@@ -16945,6 +19153,15 @@ struct Class_0x572Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xF0.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x572::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x572Settings> self);
+        LUNA_NAMED static void Update(Class_0x572Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x572Settings, unk) == 0xC4, "Class_0x572Settings::unk");
 static_assert(sizeof(Class_0x572Settings) == 0xF0, "Class_0x572Settings size");
@@ -16956,6 +19173,15 @@ struct AmbrosiaPlantSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AmbrosiaPlant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AmbrosiaPlantSettings> self);
+        LUNA_NAMED static void Update(AmbrosiaPlantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(AmbrosiaPlantSettings) == 0x5C, "AmbrosiaPlantSettings size");
 
@@ -17016,6 +19242,15 @@ struct HoverbootRampKickPadSettings : PadBaseSettings {
     /// Offset 0x114, bool "Mode flag B".
     std::uint8_t modeFlagB;
     std::uint8_t _pad_0x115[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HoverbootRampKickPad::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HoverbootRampKickPadSettings> self);
+        LUNA_NAMED static void Update(HoverbootRampKickPadSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(HoverbootRampKickPadSettings, flightPath) == 0xC8, "HoverbootRampKickPadSettings::flightPath");
 static_assert(offsetof(HoverbootRampKickPadSettings, triggerVolume) == 0xCC, "HoverbootRampKickPadSettings::triggerVolume");
@@ -17168,6 +19403,15 @@ struct Class_0x585Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xC0.
     std::uint8_t unk[0x24];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x585::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x585Settings> self);
+        LUNA_NAMED static void Update(Class_0x585Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x585Settings, unk) == 0x9C, "Class_0x585Settings::unk");
 static_assert(sizeof(Class_0x585Settings) == 0xC0, "Class_0x585Settings size");
@@ -17189,6 +19433,15 @@ struct Class_0x586Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x598, float "Timer 3"; written by the game (runtime).
     Luna::ReadOnly<float> timer3;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x586::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x586Settings> self);
+        LUNA_NAMED static void Update(Class_0x586Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x586Settings, timer1) == 0x590, "Class_0x586Settings::timer1");
 static_assert(offsetof(Class_0x586Settings, timer2) == 0x594, "Class_0x586Settings::timer2");
@@ -17204,6 +19457,15 @@ struct Class_0x587Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xC0.
     std::uint8_t unk[0x24];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x587::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x587Settings> self);
+        LUNA_NAMED static void Update(Class_0x587Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x587Settings, unk) == 0x9C, "Class_0x587Settings::unk");
 static_assert(sizeof(Class_0x587Settings) == 0xC0, "Class_0x587Settings size");
@@ -17217,6 +19479,15 @@ struct Class_0x588Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x588::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x588Settings> self);
+        LUNA_NAMED static void Update(Class_0x588Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x588Settings, unk) == 0x16C, "Class_0x588Settings::unk");
 static_assert(sizeof(Class_0x588Settings) == 0x170, "Class_0x588Settings size");
@@ -17294,6 +19565,15 @@ struct AgorianBattlebotSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AgorianBattlebot::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AgorianBattlebotSettings> self);
+        LUNA_NAMED static void Update(AgorianBattlebotSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(AgorianBattlebotSettings) == 0x920, "AgorianBattlebotSettings size");
 
@@ -17347,6 +19627,15 @@ struct GenericPromptSettings : MobyBaseUpdateSettings {
     /// Offset 0x15C, bool.
     std::uint8_t unk_0x15C;
     std::uint8_t _pad_0x15D[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GenericPrompt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GenericPromptSettings> self);
+        LUNA_NAMED static void Update(GenericPromptSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(GenericPromptSettings::Component_0x60) == 0x98, "GenericPromptSettings::Component_0x60 size");
 static_assert(offsetof(GenericPromptSettings::Component_0x60, promptText) == 0x58, "GenericPromptSettings::Component_0x60::promptText");
@@ -17440,6 +19729,15 @@ struct LvAntSwarmSpawnerSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LvAntSwarmSpawner::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LvAntSwarmSpawnerSettings> self);
+        LUNA_NAMED static void Update(LvAntSwarmSpawnerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(LvAntSwarmSpawnerSettings, timer) == 0x74, "LvAntSwarmSpawnerSettings::timer");
 static_assert(sizeof(LvAntSwarmSpawnerSettings) == 0x78, "LvAntSwarmSpawnerSettings size");
@@ -17559,6 +19857,15 @@ struct Class_0x5A2Settings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x1B4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5A2::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5A2Settings> self);
+        LUNA_NAMED static void Update(Class_0x5A2Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5A2Settings, vector) == 0x190, "Class_0x5A2Settings::vector");
 static_assert(offsetof(Class_0x5A2Settings, timer) == 0x1B4, "Class_0x5A2Settings::timer");
@@ -17575,6 +19882,15 @@ struct CustomPistolSettings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x174, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CustomPistol::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CustomPistolSettings> self);
+        LUNA_NAMED static void Update(CustomPistolSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(CustomPistolSettings, timer) == 0x174, "CustomPistolSettings::timer");
 static_assert(sizeof(CustomPistolSettings) == 0x178, "CustomPistolSettings size");
@@ -17586,6 +19902,15 @@ struct CustomShotgunSettings : WeaponBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 76;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CustomShotgun::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CustomShotgunSettings> self);
+        LUNA_NAMED static void Update(CustomShotgunSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(sizeof(CustomShotgunSettings) == 0x16C, "CustomShotgunSettings size");
 
@@ -17604,6 +19929,15 @@ struct Class_0x5A5Settings : Class_0x148Settings {
     /// Damage it deals.
     /// Offset 0x12C, float "Damage"; written by the game (runtime).
     Luna::ReadOnly<float> damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5A5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5A5Settings> self);
+        LUNA_NAMED static void Update(Class_0x5A5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5A5Settings, vector) == 0xF0, "Class_0x5A5Settings::vector");
 static_assert(offsetof(Class_0x5A5Settings, damage) == 0x12C, "Class_0x5A5Settings::damage");
@@ -17701,6 +20035,15 @@ struct BatteryBotSocketSettings : MobyBaseUpdateSettings {
     /// Used by the script function get_attached_battery_bot.
     /// Offset 0x5C, Moby "Attached Socket Bot"; written by the game (runtime).
     Luna::ReadOnly<Luna::Handle<Luna::Ref::Moby>> attachedSocketBot;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BatteryBotSocket::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BatteryBotSocketSettings> self);
+        LUNA_NAMED static void Update(BatteryBotSocketSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BatteryBotSocketSettings, attachedSocketBot) == 0x5C, "BatteryBotSocketSettings::attachedSocketBot");
 static_assert(sizeof(BatteryBotSocketSettings) == 0x60, "BatteryBotSocketSettings size");
@@ -17744,6 +20087,15 @@ struct ConveyorSmasherSettings : MobyBaseUpdateSettings {
     /// Used by the script functions open_smasher, close_smasher, restart_smasher.
     /// Offset 0x76, u16.
     std::uint16_t unk_0x76;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ConveyorSmasher::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ConveyorSmasherSettings> self);
+        LUNA_NAMED static void Update(ConveyorSmasherSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ConveyorSmasherSettings, idleTime) == 0x60, "ConveyorSmasherSettings::idleTime");
 static_assert(offsetof(ConveyorSmasherSettings, speed) == 0x64, "ConveyorSmasherSettings::speed");
@@ -17761,6 +20113,15 @@ struct JunkTraderSettings : NPCBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 82;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like JunkTrader::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<JunkTraderSettings> self);
+        LUNA_NAMED static void Update(JunkTraderSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(JunkTraderSettings) == 0xD2C, "JunkTraderSettings size");
 
@@ -17773,6 +20134,15 @@ struct Class_0x5B1Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5B1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5B1Settings> self);
+        LUNA_NAMED static void Update(Class_0x5B1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5B1Settings, unk) == 0x16C, "Class_0x5B1Settings::unk");
 static_assert(sizeof(Class_0x5B1Settings) == 0x180, "Class_0x5B1Settings size");
@@ -17786,6 +20156,15 @@ struct Class_0x5B2Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5B2::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5B2Settings> self);
+        LUNA_NAMED static void Update(Class_0x5B2Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5B2Settings, unk) == 0x9C, "Class_0x5B2Settings::unk");
 static_assert(sizeof(Class_0x5B2Settings) == 0xE0, "Class_0x5B2Settings size");
@@ -17799,6 +20178,15 @@ struct Class_0x5B3Settings : CharacterBaseSettings {
 
     /// Not understood yet: bytes 0x81C to 0xB10.
     std::uint8_t unk[0x2F4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5B3::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5B3Settings> self);
+        LUNA_NAMED static void Update(Class_0x5B3Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = CharacterBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5B3Settings, unk) == 0x81C, "Class_0x5B3Settings::unk");
 static_assert(sizeof(Class_0x5B3Settings) == 0xB10, "Class_0x5B3Settings size");
@@ -17849,6 +20237,15 @@ struct WebtacleWallSettings : DoorAnimatedSettings {
     /// Used by the script function is_webtacle_thrashing.
     /// Offset 0x11C, float.
     float unk_0x11C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like WebtacleWall::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<WebtacleWallSettings> self);
+        LUNA_NAMED static void Update(WebtacleWallSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorAnimatedSettings::Impl;
 };
 static_assert(offsetof(WebtacleWallSettings, unk_0x10C) == 0x10C, "WebtacleWallSettings::unk_0x10C");
 static_assert(offsetof(WebtacleWallSettings, unk_0x11C) == 0x11C, "WebtacleWallSettings::unk_0x11C");
@@ -17899,6 +20296,15 @@ struct Class_0x5BBSettings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5BB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5BBSettings> self);
+        LUNA_NAMED static void Update(Class_0x5BBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x5BBSettings, unk) == 0xC4, "Class_0x5BBSettings::unk");
 static_assert(sizeof(Class_0x5BBSettings) == 0xD0, "Class_0x5BBSettings size");
@@ -17970,6 +20376,15 @@ struct HydraSettings : EnemyBaseSettings {
     /// Offset 0x1159, bool.
     std::uint8_t unk_0x1159;
     std::uint8_t _pad_0x115A[0x2];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Hydra::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HydraSettings> self);
+        LUNA_NAMED static void Update(HydraSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(HydraSettings, unk_0xC40) == 0xC40, "HydraSettings::unk_0xC40");
 static_assert(offsetof(HydraSettings, unk_0xDB0) == 0xDB0, "HydraSettings::unk_0xDB0");
@@ -17993,6 +20408,15 @@ struct Class_0x5BFSettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x2480, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5BF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5BFSettings> self);
+        LUNA_NAMED static void Update(Class_0x5BFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x5BFSettings, vector) == 0x2480, "Class_0x5BFSettings::vector");
 static_assert(sizeof(Class_0x5BFSettings) == 0x2490, "Class_0x5BFSettings size");
@@ -18012,6 +20436,15 @@ struct Class_0x5C0Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x110, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5C0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5C0Settings> self);
+        LUNA_NAMED static void Update(Class_0x5C0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5C0Settings, vector) == 0xC0, "Class_0x5C0Settings::vector");
 static_assert(offsetof(Class_0x5C0Settings, timer) == 0x110, "Class_0x5C0Settings::timer");
@@ -18184,6 +20617,15 @@ struct Class_0x5CFSettings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5CF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5CFSettings> self);
+        LUNA_NAMED static void Update(Class_0x5CFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5CFSettings, unk) == 0x16C, "Class_0x5CFSettings::unk");
 static_assert(sizeof(Class_0x5CFSettings) == 0x170, "Class_0x5CFSettings size");
@@ -18197,6 +20639,15 @@ struct Class_0x5D0Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xF0.
     std::uint8_t unk[0x54];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5D0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5D0Settings> self);
+        LUNA_NAMED static void Update(Class_0x5D0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5D0Settings, unk) == 0x9C, "Class_0x5D0Settings::unk");
 static_assert(sizeof(Class_0x5D0Settings) == 0xF0, "Class_0x5D0Settings size");
@@ -18236,6 +20687,15 @@ struct HoverbootBoltCrankSettings : BoltCrankBaseSettings {
     /// Counts down to zero.
     /// Offset 0x410, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HoverbootBoltCrank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HoverbootBoltCrankSettings> self);
+        LUNA_NAMED static void Update(HoverbootBoltCrankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BoltCrankBaseSettings::Impl;
 };
 static_assert(offsetof(HoverbootBoltCrankSettings, crankCamera) == 0x3D0, "HoverbootBoltCrankSettings::crankCamera");
 static_assert(offsetof(HoverbootBoltCrankSettings, unk_0x3D4) == 0x3D4, "HoverbootBoltCrankSettings::unk_0x3D4");
@@ -18285,6 +20745,15 @@ struct ZoniSettings : EnemyBaseSettings {
     /// Used by the script function zoni_resurrect.
     /// Offset 0xCC0, u32.
     std::uint32_t unk_0xCC0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Zoni::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ZoniSettings> self);
+        LUNA_NAMED static void Update(ZoniSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(ZoniSettings, f409) == 0x920, "ZoniSettings::f409");
 static_assert(offsetof(ZoniSettings, forcedIdle) == 0xB90, "ZoniSettings::forcedIdle");
@@ -18338,6 +20807,15 @@ struct PanelHydroidSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x6E0, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PanelHydroid::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PanelHydroidSettings> self);
+        LUNA_NAMED static void Update(PanelHydroidSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PanelHydroidSettings, timer1) == 0x6DC, "PanelHydroidSettings::timer1");
 static_assert(offsetof(PanelHydroidSettings, timer2) == 0x6E0, "PanelHydroidSettings::timer2");
@@ -18354,6 +20832,15 @@ struct Class_0x5D7Settings : EnemyBaseSettings {
     /// Counts down to zero.
     /// Offset 0xC04, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5D7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5D7Settings> self);
+        LUNA_NAMED static void Update(Class_0x5D7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5D7Settings, timer) == 0xC04, "Class_0x5D7Settings::timer");
 static_assert(sizeof(Class_0x5D7Settings) == 0xC08, "Class_0x5D7Settings size");
@@ -18386,6 +20873,15 @@ struct GrindVineSeedSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GrindVineSeed::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GrindVineSeedSettings> self);
+        LUNA_NAMED static void Update(GrindVineSeedSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(GrindVineSeedSettings) == 0x5C, "GrindVineSeedSettings size");
 
@@ -18398,6 +20894,15 @@ struct Class_0x5DBSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5DB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5DBSettings> self);
+        LUNA_NAMED static void Update(Class_0x5DBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x5DBSettings, unk) == 0x5C, "Class_0x5DBSettings::unk");
 static_assert(sizeof(Class_0x5DBSettings) == 0x68, "Class_0x5DBSettings size");
@@ -18421,6 +20926,15 @@ struct Class_0x5DDSettings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x120.
     std::uint8_t unk[0x84];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5DD::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5DDSettings> self);
+        LUNA_NAMED static void Update(Class_0x5DDSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5DDSettings, unk) == 0x9C, "Class_0x5DDSettings::unk");
 static_assert(sizeof(Class_0x5DDSettings) == 0x120, "Class_0x5DDSettings size");
@@ -18461,6 +20975,15 @@ struct FongoidSettings : NPCBaseSettings {
     std::uint8_t _pad_0xD2C[0x18];
     /// Offset 0xD44, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0xD44;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Fongoid::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<FongoidSettings> self);
+        LUNA_NAMED static void Update(FongoidSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(offsetof(FongoidSettings, unk_0xD44) == 0xD44, "FongoidSettings::unk_0xD44");
 static_assert(sizeof(FongoidSettings) == 0xD48, "FongoidSettings size");
@@ -18474,6 +20997,15 @@ struct Class_0x5E1Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5E1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5E1Settings> self);
+        LUNA_NAMED static void Update(Class_0x5E1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x5E1Settings, unk) == 0xE4, "Class_0x5E1Settings::unk");
 static_assert(sizeof(Class_0x5E1Settings) == 0x100, "Class_0x5E1Settings size");
@@ -18523,6 +21055,15 @@ struct DropshipAAgorianSettings : DropShipBaseSettings {
     /// Counts down to zero.
     /// Offset 0x598, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DropshipAAgorian::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DropshipAAgorianSettings> self);
+        LUNA_NAMED static void Update(DropshipAAgorianSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DropShipBaseSettings::Impl;
 };
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x578) == 0x578, "DropshipAAgorianSettings::unk_0x578");
 static_assert(offsetof(DropshipAAgorianSettings, unk_0x57C) == 0x57C, "DropshipAAgorianSettings::unk_0x57C");
@@ -18543,6 +21084,15 @@ struct Class_0x5E5Settings : Class_0x148Settings {
     /// Damage it deals.
     /// Offset 0xE4, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5E5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5E5Settings> self);
+        LUNA_NAMED static void Update(Class_0x5E5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5E5Settings, damage) == 0xE4, "Class_0x5E5Settings::damage");
 static_assert(sizeof(Class_0x5E5Settings) == 0xE8, "Class_0x5E5Settings size");
@@ -18556,6 +21106,15 @@ struct Class_0x5E6Settings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5E6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5E6Settings> self);
+        LUNA_NAMED static void Update(Class_0x5E6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x5E6Settings, unk) == 0xE8, "Class_0x5E6Settings::unk");
 static_assert(sizeof(Class_0x5E6Settings) == 0x100, "Class_0x5E6Settings size");
@@ -18591,6 +21150,15 @@ struct SpawnerCannonSettings : MobyBaseUpdateSettings {
     /// Joint of the Moby.
     /// Offset 0x154, u32 "Joint"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> joint;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpawnerCannon::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpawnerCannonSettings> self);
+        LUNA_NAMED static void Update(SpawnerCannonSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SpawnerCannonSettings, unk_0x6C) == 0x6C, "SpawnerCannonSettings::unk_0x6C");
 static_assert(offsetof(SpawnerCannonSettings, unk_0x70) == 0x70, "SpawnerCannonSettings::unk_0x70");
@@ -18632,6 +21200,15 @@ struct Class_0x5ECSettings : Class_0x18ESettings {
     /// Counts down to zero.
     /// Offset 0x104, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5EC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5ECSettings> self);
+        LUNA_NAMED static void Update(Class_0x5ECSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x5ECSettings, timer) == 0x104, "Class_0x5ECSettings::timer");
 static_assert(sizeof(Class_0x5ECSettings) == 0x108, "Class_0x5ECSettings size");
@@ -18643,6 +21220,15 @@ struct ZoniVesselSettings : PickupSpecialBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ZoniVessel::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ZoniVesselSettings> self);
+        LUNA_NAMED static void Update(ZoniVesselSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(sizeof(ZoniVesselSettings) == 0xE8, "ZoniVesselSettings size");
 
@@ -18665,6 +21251,15 @@ struct Class_0x5F0Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5F0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5F0Settings> self);
+        LUNA_NAMED static void Update(Class_0x5F0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5F0Settings, unk) == 0x9C, "Class_0x5F0Settings::unk");
 static_assert(sizeof(Class_0x5F0Settings) == 0xE0, "Class_0x5F0Settings size");
@@ -18683,6 +21278,15 @@ struct Class_0x5F1Settings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x1F4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5F1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5F1Settings> self);
+        LUNA_NAMED static void Update(Class_0x5F1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x5F1Settings, timer1) == 0x1F0, "Class_0x5F1Settings::timer1");
 static_assert(offsetof(Class_0x5F1Settings, timer2) == 0x1F4, "Class_0x5F1Settings::timer2");
@@ -18697,6 +21301,15 @@ struct Class_0x5F2Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x580.
     std::uint8_t unk[0x4E4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5F2::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5F2Settings> self);
+        LUNA_NAMED static void Update(Class_0x5F2Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x5F2Settings, unk) == 0x9C, "Class_0x5F2Settings::unk");
 static_assert(sizeof(Class_0x5F2Settings) == 0x580, "Class_0x5F2Settings size");
@@ -18761,6 +21374,15 @@ struct GeneralShipSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x668[0x4];
     /// Offset 0x66C, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x66C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GeneralShip::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GeneralShipSettings> self);
+        LUNA_NAMED static void Update(GeneralShipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(GeneralShipSettings, unk_0x5CC) == 0x5CC, "GeneralShipSettings::unk_0x5CC");
 static_assert(offsetof(GeneralShipSettings, unk_0x5D8) == 0x5D8, "GeneralShipSettings::unk_0x5D8");
@@ -18843,6 +21465,15 @@ struct Class_0x5FBSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x110.
     std::uint8_t unk[0xB4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x5FB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x5FBSettings> self);
+        LUNA_NAMED static void Update(Class_0x5FBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x5FBSettings, unk) == 0x5C, "Class_0x5FBSettings::unk");
 static_assert(sizeof(Class_0x5FBSettings) == 0x110, "Class_0x5FBSettings size");
@@ -18921,6 +21552,15 @@ struct Class_0x601Settings : EnemyBaseSettings {
 
     /// Not understood yet: bytes 0x920 to 0xBE0.
     std::uint8_t unk[0x2C0];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x601::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x601Settings> self);
+        LUNA_NAMED static void Update(Class_0x601Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x601Settings, unk) == 0x920, "Class_0x601Settings::unk");
 static_assert(sizeof(Class_0x601Settings) == 0xBE0, "Class_0x601Settings size");
@@ -18934,6 +21574,15 @@ struct Class_0x602Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x602::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x602Settings> self);
+        LUNA_NAMED static void Update(Class_0x602Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x602Settings, unk) == 0x5C, "Class_0x602Settings::unk");
 static_assert(sizeof(Class_0x602Settings) == 0x90, "Class_0x602Settings size");
@@ -18947,6 +21596,15 @@ struct Class_0x603Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x603::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x603Settings> self);
+        LUNA_NAMED static void Update(Class_0x603Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x603Settings, unk) == 0x5C, "Class_0x603Settings::unk");
 static_assert(sizeof(Class_0x603Settings) == 0xB0, "Class_0x603Settings size");
@@ -18962,6 +21620,15 @@ struct Class_0x604Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x70, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x604::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x604Settings> self);
+        LUNA_NAMED static void Update(Class_0x604Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x604Settings, vector) == 0x70, "Class_0x604Settings::vector");
 static_assert(sizeof(Class_0x604Settings) == 0x80, "Class_0x604Settings size");
@@ -18975,6 +21642,15 @@ struct Class_0x605Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x605::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x605Settings> self);
+        LUNA_NAMED static void Update(Class_0x605Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x605Settings, unk) == 0x9C, "Class_0x605Settings::unk");
 static_assert(sizeof(Class_0x605Settings) == 0xE0, "Class_0x605Settings size");
@@ -18988,6 +21664,15 @@ struct Class_0x606Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x606::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x606Settings> self);
+        LUNA_NAMED static void Update(Class_0x606Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x606Settings, unk) == 0xE4, "Class_0x606Settings::unk");
 static_assert(sizeof(Class_0x606Settings) == 0x100, "Class_0x606Settings size");
@@ -19003,6 +21688,15 @@ struct Class_0x607Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x930, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x607::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x607Settings> self);
+        LUNA_NAMED static void Update(Class_0x607Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x607Settings, vector) == 0x930, "Class_0x607Settings::vector");
 static_assert(sizeof(Class_0x607Settings) == 0x940, "Class_0x607Settings size");
@@ -19028,6 +21722,15 @@ struct FirstTBridgeSettings : PlatformProceduralSettings {
     /// Counts down to zero.
     /// Offset 0x138, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like FirstTBridge::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<FirstTBridgeSettings> self);
+        LUNA_NAMED static void Update(FirstTBridgeSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformProceduralSettings::Impl;
 };
 static_assert(offsetof(FirstTBridgeSettings, timer) == 0x138, "FirstTBridgeSettings::timer");
 static_assert(sizeof(FirstTBridgeSettings) == 0x13C, "FirstTBridgeSettings size");
@@ -19039,6 +21742,15 @@ struct CollisionStickerSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CollisionSticker::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CollisionStickerSettings> self);
+        LUNA_NAMED static void Update(CollisionStickerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(CollisionStickerSettings) == 0x5C, "CollisionStickerSettings size");
 
@@ -19064,6 +21776,15 @@ struct HangarTurretSettings : TurretBaseSettings {
     /// Counts down to zero.
     /// Offset 0x630, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HangarTurret::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HangarTurretSettings> self);
+        LUNA_NAMED static void Update(HangarTurretSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = TurretBaseSettings::Impl;
 };
 static_assert(offsetof(HangarTurretSettings, timer) == 0x630, "HangarTurretSettings::timer");
 static_assert(sizeof(HangarTurretSettings) == 0x634, "HangarTurretSettings size");
@@ -19077,6 +21798,15 @@ struct Class_0x610Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x610::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x610Settings> self);
+        LUNA_NAMED static void Update(Class_0x610Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x610Settings, unk) == 0xE4, "Class_0x610Settings::unk");
 static_assert(sizeof(Class_0x610Settings) == 0x100, "Class_0x610Settings size");
@@ -19092,6 +21822,15 @@ struct Class_0x611Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xE4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x611::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x611Settings> self);
+        LUNA_NAMED static void Update(Class_0x611Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x611Settings, timer) == 0xE4, "Class_0x611Settings::timer");
 static_assert(sizeof(Class_0x611Settings) == 0xE8, "Class_0x611Settings size");
@@ -19105,6 +21844,15 @@ struct Class_0x612Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x612::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x612Settings> self);
+        LUNA_NAMED static void Update(Class_0x612Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x612Settings, unk) == 0xE4, "Class_0x612Settings::unk");
 static_assert(sizeof(Class_0x612Settings) == 0x100, "Class_0x612Settings size");
@@ -19121,6 +21869,15 @@ struct AgorianStraferSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Path> unk_0x570;
     /// Offset 0x574, Area.
     Luna::Handle<Luna::Ref::Area> unk_0x574;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AgorianStrafer::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AgorianStraferSettings> self);
+        LUNA_NAMED static void Update(AgorianStraferSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(AgorianStraferSettings, unk_0x570) == 0x570, "AgorianStraferSettings::unk_0x570");
 static_assert(offsetof(AgorianStraferSettings, unk_0x574) == 0x574, "AgorianStraferSettings::unk_0x574");
@@ -19137,6 +21894,15 @@ struct Class_0x614Settings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x170, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x614::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x614Settings> self);
+        LUNA_NAMED static void Update(Class_0x614Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x614Settings, timer) == 0x170, "Class_0x614Settings::timer");
 static_assert(sizeof(Class_0x614Settings) == 0x174, "Class_0x614Settings size");
@@ -19152,6 +21918,15 @@ struct Class_0x615Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xC4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x615::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x615Settings> self);
+        LUNA_NAMED static void Update(Class_0x615Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x615Settings, timer) == 0xC4, "Class_0x615Settings::timer");
 static_assert(sizeof(Class_0x615Settings) == 0xC8, "Class_0x615Settings size");
@@ -19174,6 +21949,15 @@ struct ParkingArmSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Moby> unk_0x78;
     /// Offset 0x7C, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x7C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ParkingArm::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ParkingArmSettings> self);
+        LUNA_NAMED static void Update(ParkingArmSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ParkingArmSettings, unk_0x6C) == 0x6C, "ParkingArmSettings::unk_0x6C");
 static_assert(offsetof(ParkingArmSettings, unk_0x70) == 0x70, "ParkingArmSettings::unk_0x70");
@@ -19217,6 +22001,15 @@ struct Class_0x619Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xF8.
     std::uint8_t unk[0x9C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x619::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x619Settings> self);
+        LUNA_NAMED static void Update(Class_0x619Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x619Settings, unk) == 0x5C, "Class_0x619Settings::unk");
 static_assert(sizeof(Class_0x619Settings) == 0xF8, "Class_0x619Settings size");
@@ -19254,6 +22047,15 @@ struct DestructibleJunkPileSettings : DestructibleSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DestructibleJunkPile::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DestructibleJunkPileSettings> self);
+        LUNA_NAMED static void Update(DestructibleJunkPileSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DestructibleSettings::Impl;
 };
 static_assert(sizeof(DestructibleJunkPileSettings) == 0x238, "DestructibleJunkPileSettings size");
 
@@ -19271,6 +22073,15 @@ struct Class_0x61DSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x3FC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x61D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x61DSettings> self);
+        LUNA_NAMED static void Update(Class_0x61DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x61DSettings, timer1) == 0x3F8, "Class_0x61DSettings::timer1");
 static_assert(offsetof(Class_0x61DSettings, timer2) == 0x3FC, "Class_0x61DSettings::timer2");
@@ -19285,6 +22096,15 @@ struct Class_0x61ESettings : PickupBaseSettings {
 
     /// Not understood yet: bytes 0xD0 to 0xF0.
     std::uint8_t unk[0x20];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x61E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x61ESettings> self);
+        LUNA_NAMED static void Update(Class_0x61ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x61ESettings, unk) == 0xD0, "Class_0x61ESettings::unk");
 static_assert(sizeof(Class_0x61ESettings) == 0xF0, "Class_0x61ESettings size");
@@ -19328,6 +22148,15 @@ struct DamageDistributerSettings : MobyBaseUpdateSettings {
     std::uint8_t unk_0x62;
     /// Offset 0x63, bool.
     std::uint8_t unk_0x63;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DamageDistributer::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DamageDistributerSettings> self);
+        LUNA_NAMED static void Update(DamageDistributerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(DamageDistributerSettings, unk_0x60) == 0x60, "DamageDistributerSettings::unk_0x60");
 static_assert(offsetof(DamageDistributerSettings, unk_0x61) == 0x61, "DamageDistributerSettings::unk_0x61");
@@ -19389,6 +22218,15 @@ struct Class_0x627Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xD0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x627::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x627Settings> self);
+        LUNA_NAMED static void Update(Class_0x627Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x627Settings, vector) == 0xC0, "Class_0x627Settings::vector");
 static_assert(offsetof(Class_0x627Settings, timer) == 0xD0, "Class_0x627Settings::timer");
@@ -19413,6 +22251,15 @@ struct Class_0x62ASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x170.
     std::uint8_t unk[0x114];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x62A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x62ASettings> self);
+        LUNA_NAMED static void Update(Class_0x62ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x62ASettings, unk) == 0x5C, "Class_0x62ASettings::unk");
 static_assert(sizeof(Class_0x62ASettings) == 0x170, "Class_0x62ASettings size");
@@ -19445,6 +22292,15 @@ struct CamArgPathTravelerSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CamArgPathTraveler::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CamArgPathTravelerSettings> self);
+        LUNA_NAMED static void Update(CamArgPathTravelerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(CamArgPathTravelerSettings) == 0x5C, "CamArgPathTravelerSettings size");
 
@@ -19467,6 +22323,15 @@ struct Class_0x62FSettings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x62F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x62FSettings> self);
+        LUNA_NAMED static void Update(Class_0x62FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x62FSettings, unk) == 0xE8, "Class_0x62FSettings::unk");
 static_assert(sizeof(Class_0x62FSettings) == 0x100, "Class_0x62FSettings size");
@@ -19481,6 +22346,15 @@ struct TbGcClankSubTilePlatformSettings : PlatformBaseSettings {
     std::uint8_t _pad_0x120[0x190];
     /// Offset 0x2B0, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x2B0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TbGcClankSubTilePlatform::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TbGcClankSubTilePlatformSettings> self);
+        LUNA_NAMED static void Update(TbGcClankSubTilePlatformSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(TbGcClankSubTilePlatformSettings, unk_0x2B0) == 0x2B0, "TbGcClankSubTilePlatformSettings::unk_0x2B0");
 static_assert(sizeof(TbGcClankSubTilePlatformSettings) == 0x2B4, "TbGcClankSubTilePlatformSettings size");
@@ -19496,6 +22370,15 @@ struct Class_0x631Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x90, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x631::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x631Settings> self);
+        LUNA_NAMED static void Update(Class_0x631Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x631Settings, vector) == 0x90, "Class_0x631Settings::vector");
 static_assert(sizeof(Class_0x631Settings) == 0xA0, "Class_0x631Settings size");
@@ -19597,6 +22480,15 @@ struct PrizedJunkPickupSettings : PickupSpecialBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PrizedJunkPickup::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PrizedJunkPickupSettings> self);
+        LUNA_NAMED static void Update(PrizedJunkPickupSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(sizeof(PrizedJunkPickupSettings) == 0xE8, "PrizedJunkPickupSettings size");
 
@@ -19614,6 +22506,15 @@ struct MachineSawbladeHazardSettings : MobyBaseUpdateSettings {
     /// Used by the script functions open_saw, close_saw, restart_saw.
     /// Offset 0x7E, u16.
     std::uint16_t unk_0x7E;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MachineSawbladeHazard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MachineSawbladeHazardSettings> self);
+        LUNA_NAMED static void Update(MachineSawbladeHazardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(MachineSawbladeHazardSettings, unk_0x7C) == 0x7C, "MachineSawbladeHazardSettings::unk_0x7C");
 static_assert(offsetof(MachineSawbladeHazardSettings, unk_0x7E) == 0x7E, "MachineSawbladeHazardSettings::unk_0x7E");
@@ -19634,6 +22535,15 @@ struct FlareSettings : PickupBaseSettings {
     /// Used by the script function reset_flares.
     /// Offset 0x120, u32.
     std::uint32_t unk_0x120;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Flare::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<FlareSettings> self);
+        LUNA_NAMED static void Update(FlareSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupBaseSettings::Impl;
 };
 static_assert(offsetof(FlareSettings, unk_0x110) == 0x110, "FlareSettings::unk_0x110");
 static_assert(offsetof(FlareSettings, unk_0x120) == 0x120, "FlareSettings::unk_0x120");
@@ -19660,6 +22570,15 @@ struct ConfirmPromptSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x10C];
     /// Offset 0x168, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x168;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ConfirmPrompt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ConfirmPromptSettings> self);
+        LUNA_NAMED static void Update(ConfirmPromptSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(ConfirmPromptSettings, unk_0x168) == 0x168, "ConfirmPromptSettings::unk_0x168");
 static_assert(sizeof(ConfirmPromptSettings) == 0x16C, "ConfirmPromptSettings size");
@@ -19695,6 +22614,15 @@ struct QwarkSettings : Class_0x141Settings {
     /// Used by the script function qwark_setup_deathblows.
     /// Offset 0x149C, float.
     float unk_0x149C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Qwark::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<QwarkSettings> self);
+        LUNA_NAMED static void Update(QwarkSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x141Settings::Impl;
 };
 static_assert(offsetof(QwarkSettings, timer1) == 0x1460, "QwarkSettings::timer1");
 static_assert(offsetof(QwarkSettings, timer2) == 0x1468, "QwarkSettings::timer2");
@@ -19719,6 +22647,15 @@ struct DeathBeamAsteroidSettings : BreakableSettings {
     /// Counts down to zero.
     /// Offset 0x630, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DeathBeamAsteroid::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DeathBeamAsteroidSettings> self);
+        LUNA_NAMED static void Update(DeathBeamAsteroidSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(offsetof(DeathBeamAsteroidSettings, unk_0x5F0) == 0x5F0, "DeathBeamAsteroidSettings::unk_0x5F0");
 static_assert(offsetof(DeathBeamAsteroidSettings, timer) == 0x630, "DeathBeamAsteroidSettings::timer");
@@ -19734,6 +22671,15 @@ struct PlatformAnimatedSettings : PlatformBaseSettings {
     std::uint8_t _pad_0x120[0xC];
     /// Offset 0x12C, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x12C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlatformAnimated::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlatformAnimatedSettings> self);
+        LUNA_NAMED static void Update(PlatformAnimatedSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(PlatformAnimatedSettings, unk_0x12C) == 0x12C, "PlatformAnimatedSettings::unk_0x12C");
 static_assert(sizeof(PlatformAnimatedSettings) == 0x130, "PlatformAnimatedSettings size");
@@ -19747,6 +22693,15 @@ struct Class_0x649Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x3E0.
     std::uint8_t unk[0x384];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x649::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x649Settings> self);
+        LUNA_NAMED static void Update(Class_0x649Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x649Settings, unk) == 0x5C, "Class_0x649Settings::unk");
 static_assert(sizeof(Class_0x649Settings) == 0x3E0, "Class_0x649Settings size");
@@ -19772,6 +22727,15 @@ struct Class_0x64BSettings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x178, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x64B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x64BSettings> self);
+        LUNA_NAMED static void Update(Class_0x64BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x64BSettings, timer) == 0x178, "Class_0x64BSettings::timer");
 static_assert(sizeof(Class_0x64BSettings) == 0x17C, "Class_0x64BSettings size");
@@ -19790,6 +22754,15 @@ struct Class_0x64DSettings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x1C4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x64D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x64DSettings> self);
+        LUNA_NAMED static void Update(Class_0x64DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x64DSettings, timer1) == 0x1C0, "Class_0x64DSettings::timer1");
 static_assert(offsetof(Class_0x64DSettings, timer2) == 0x1C4, "Class_0x64DSettings::timer2");
@@ -19804,6 +22777,15 @@ struct Class_0x64ESettings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x64E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x64ESettings> self);
+        LUNA_NAMED static void Update(Class_0x64ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x64ESettings, unk) == 0x16C, "Class_0x64ESettings::unk");
 static_assert(sizeof(Class_0x64ESettings) == 0x180, "Class_0x64ESettings size");
@@ -19817,6 +22799,15 @@ struct Class_0x64FSettings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x250.
     std::uint8_t unk[0xE4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x64F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x64FSettings> self);
+        LUNA_NAMED static void Update(Class_0x64FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x64FSettings, unk) == 0x16C, "Class_0x64FSettings::unk");
 static_assert(sizeof(Class_0x64FSettings) == 0x250, "Class_0x64FSettings size");
@@ -19830,6 +22821,15 @@ struct Class_0x650Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x180.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x650::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x650Settings> self);
+        LUNA_NAMED static void Update(Class_0x650Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x650Settings, unk) == 0x16C, "Class_0x650Settings::unk");
 static_assert(sizeof(Class_0x650Settings) == 0x180, "Class_0x650Settings size");
@@ -19843,6 +22843,15 @@ struct Class_0x651Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x651::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x651Settings> self);
+        LUNA_NAMED static void Update(Class_0x651Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x651Settings, unk) == 0x16C, "Class_0x651Settings::unk");
 static_assert(sizeof(Class_0x651Settings) == 0x170, "Class_0x651Settings size");
@@ -19858,6 +22867,15 @@ struct Class_0x653Settings : WeaponBaseSettings {
     /// Counts down to zero.
     /// Offset 0x17C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x653::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x653Settings> self);
+        LUNA_NAMED static void Update(Class_0x653Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x653Settings, timer) == 0x17C, "Class_0x653Settings::timer");
 static_assert(sizeof(Class_0x653Settings) == 0x180, "Class_0x653Settings size");
@@ -19871,6 +22889,15 @@ struct Class_0x654Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x170.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x654::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x654Settings> self);
+        LUNA_NAMED static void Update(Class_0x654Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x654Settings, unk) == 0x16C, "Class_0x654Settings::unk");
 static_assert(sizeof(Class_0x654Settings) == 0x170, "Class_0x654Settings size");
@@ -19884,6 +22911,15 @@ struct Class_0x655Settings : WeaponBaseSettings {
 
     /// Not understood yet: bytes 0x16C to 0x1A0.
     std::uint8_t unk[0x34];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x655::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x655Settings> self);
+        LUNA_NAMED static void Update(Class_0x655Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WeaponBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x655Settings, unk) == 0x16C, "Class_0x655Settings::unk");
 static_assert(sizeof(Class_0x655Settings) == 0x1A0, "Class_0x655Settings size");
@@ -19907,6 +22943,15 @@ struct Class_0x659Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x5A0.
     std::uint8_t unk[0x544];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x659::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x659Settings> self);
+        LUNA_NAMED static void Update(Class_0x659Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x659Settings, unk) == 0x5C, "Class_0x659Settings::unk");
 static_assert(sizeof(Class_0x659Settings) == 0x5A0, "Class_0x659Settings size");
@@ -19941,6 +22986,15 @@ struct CrankDrivenPlatformSettings : MobyBaseUpdateSettings {
     /// A swingshot target that drives it instead.
     /// Offset 0x90, Moby "Swingshot target".
     Luna::Handle<Luna::Ref::Moby> swingshotTarget;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CrankDrivenPlatform::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CrankDrivenPlatformSettings> self);
+        LUNA_NAMED static void Update(CrankDrivenPlatformSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(CrankDrivenPlatformSettings, startVolume) == 0x84, "CrankDrivenPlatformSettings::startVolume");
 static_assert(offsetof(CrankDrivenPlatformSettings, endVolume) == 0x88, "CrankDrivenPlatformSettings::endVolume");
@@ -19979,6 +23033,15 @@ struct PlanetGameCSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0xA4[0xEC];
     /// Offset 0x190, Controller.
     Luna::Handle<Luna::Ref::Controller> unk_0x190;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PlanetGameC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlanetGameCSettings> self);
+        LUNA_NAMED static void Update(PlanetGameCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PlanetGameCSettings, incomplete) == 0x5C, "PlanetGameCSettings::incomplete");
 static_assert(offsetof(PlanetGameCSettings, unk_0x80) == 0x80, "PlanetGameCSettings::unk_0x80");
@@ -20022,6 +23085,15 @@ struct Class_0x65FSettings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x65F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x65FSettings> self);
+        LUNA_NAMED static void Update(Class_0x65FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x65FSettings, unk) == 0xE4, "Class_0x65FSettings::unk");
 static_assert(sizeof(Class_0x65FSettings) == 0x100, "Class_0x65FSettings size");
@@ -20095,6 +23167,15 @@ struct WinchCrankSettings : BoltCrankBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 65;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like WinchCrank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<WinchCrankSettings> self);
+        LUNA_NAMED static void Update(WinchCrankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BoltCrankBaseSettings::Impl;
 };
 static_assert(sizeof(WinchCrankSettings) == 0x3CC, "WinchCrankSettings size");
 
@@ -20107,6 +23188,15 @@ struct Class_0x666Settings : Class_0x274Settings {
 
     /// Not understood yet: bytes 0x170 to 0x180.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x666::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x666Settings> self);
+        LUNA_NAMED static void Update(Class_0x666Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x274Settings::Impl;
 };
 static_assert(offsetof(Class_0x666Settings, unk) == 0x170, "Class_0x666Settings::unk");
 static_assert(sizeof(Class_0x666Settings) == 0x180, "Class_0x666Settings size");
@@ -20130,6 +23220,15 @@ struct Class_0x667Settings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0xF0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x667::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x667Settings> self);
+        LUNA_NAMED static void Update(Class_0x667Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x667Settings, timer1) == 0xB4, "Class_0x667Settings::timer1");
 static_assert(offsetof(Class_0x667Settings, timer2) == 0xE0, "Class_0x667Settings::timer2");
@@ -20159,6 +23258,15 @@ struct BlasterGameSettings : MobyBaseUpdateSettings {
     /// (Can run MBRH or nah ?)
     /// Offset 0x157, bool "Arcade game".
     std::uint8_t arcadeGame;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BlasterGame::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BlasterGameSettings> self);
+        LUNA_NAMED static void Update(BlasterGameSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BlasterGameSettings, promptText) == 0xD8, "BlasterGameSettings::promptText");
 static_assert(offsetof(BlasterGameSettings, promptVolume) == 0xDC, "BlasterGameSettings::promptVolume");
@@ -20184,6 +23292,15 @@ struct QwarkDoorSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x74, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like QwarkDoor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<QwarkDoorSettings> self);
+        LUNA_NAMED static void Update(QwarkDoorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(QwarkDoorSettings, broken) == 0x68, "QwarkDoorSettings::broken");
 static_assert(offsetof(QwarkDoorSettings, unk_0x6C) == 0x6C, "QwarkDoorSettings::unk_0x6C");
@@ -20267,6 +23384,15 @@ struct BlobSettings : EnemyBaseSettings {
     /// Offset 0xC78, bool.
     std::uint8_t unk_0xC78;
     std::uint8_t _pad_0xC79[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Blob::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BlobSettings> self);
+        LUNA_NAMED static void Update(BlobSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BlobSettings, f322) == 0x920, "BlobSettings::f322");
 static_assert(offsetof(BlobSettings, unk_0xB74) == 0xB74, "BlobSettings::unk_0xB74");
@@ -20313,6 +23439,15 @@ struct Class_0x66CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xF0.
     std::uint8_t unk[0x94];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x66C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x66CSettings> self);
+        LUNA_NAMED static void Update(Class_0x66CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x66CSettings, unk) == 0x5C, "Class_0x66CSettings::unk");
 static_assert(sizeof(Class_0x66CSettings) == 0xF0, "Class_0x66CSettings size");
@@ -20326,6 +23461,15 @@ struct Class_0x66DSettings : Class_0x66CSettings {
 
     /// Not understood yet: bytes 0xF0 to 0x130.
     std::uint8_t unk[0x40];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x66D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x66DSettings> self);
+        LUNA_NAMED static void Update(Class_0x66DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(offsetof(Class_0x66DSettings, unk) == 0xF0, "Class_0x66DSettings::unk");
 static_assert(sizeof(Class_0x66DSettings) == 0x130, "Class_0x66DSettings size");
@@ -20339,6 +23483,15 @@ struct Class_0x66ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x66E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x66ESettings> self);
+        LUNA_NAMED static void Update(Class_0x66ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x66ESettings, unk) == 0x5C, "Class_0x66ESettings::unk");
 static_assert(sizeof(Class_0x66ESettings) == 0x60, "Class_0x66ESettings size");
@@ -20352,6 +23505,15 @@ struct Class_0x66FSettings : Class_0x66CSettings {
 
     /// Not understood yet: bytes 0xF0 to 0x110.
     std::uint8_t unk[0x20];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x66F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x66FSettings> self);
+        LUNA_NAMED static void Update(Class_0x66FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(offsetof(Class_0x66FSettings, unk) == 0xF0, "Class_0x66FSettings::unk");
 static_assert(sizeof(Class_0x66FSettings) == 0x110, "Class_0x66FSettings size");
@@ -20363,6 +23525,15 @@ struct Class_0x670Settings : Class_0x66CSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x670::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x670Settings> self);
+        LUNA_NAMED static void Update(Class_0x670Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(sizeof(Class_0x670Settings) == 0xF0, "Class_0x670Settings size");
 
@@ -20379,6 +23550,15 @@ struct Class_0x671Settings : Class_0x66CSettings {
     /// Counts down to zero.
     /// Offset 0xF4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x671::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x671Settings> self);
+        LUNA_NAMED static void Update(Class_0x671Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(offsetof(Class_0x671Settings, damageRadius) == 0xF0, "Class_0x671Settings::damageRadius");
 static_assert(offsetof(Class_0x671Settings, timer) == 0xF4, "Class_0x671Settings::timer");
@@ -20393,6 +23573,15 @@ struct Class_0x672Settings : Class_0x66CSettings {
 
     /// Not understood yet: bytes 0xF0 to 0x100.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x672::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x672Settings> self);
+        LUNA_NAMED static void Update(Class_0x672Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(offsetof(Class_0x672Settings, unk) == 0xF0, "Class_0x672Settings::unk");
 static_assert(sizeof(Class_0x672Settings) == 0x100, "Class_0x672Settings size");
@@ -20408,6 +23597,15 @@ struct Class_0x674Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0xB0, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x674::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x674Settings> self);
+        LUNA_NAMED static void Update(Class_0x674Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x674Settings, timer) == 0xB0, "Class_0x674Settings::timer");
 static_assert(sizeof(Class_0x674Settings) == 0xB4, "Class_0x674Settings size");
@@ -20452,6 +23650,15 @@ struct KbGreatClockPressurePadSettings : ButtonPressureSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGreatClockPressurePad::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGreatClockPressurePadSettings> self);
+        LUNA_NAMED static void Update(KbGreatClockPressurePadSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = ButtonPressureSettings::Impl;
 };
 static_assert(sizeof(KbGreatClockPressurePadSettings) == 0x178, "KbGreatClockPressurePadSettings size");
 
@@ -20489,6 +23696,15 @@ struct Class_0x67BSettings : Class_0x66CSettings {
     /// Counts down to zero.
     /// Offset 0xF4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x67B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x67BSettings> self);
+        LUNA_NAMED static void Update(Class_0x67BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x66CSettings::Impl;
 };
 static_assert(offsetof(Class_0x67BSettings, timer) == 0xF4, "Class_0x67BSettings::timer");
 static_assert(sizeof(Class_0x67BSettings) == 0xF8, "Class_0x67BSettings size");
@@ -20512,6 +23728,15 @@ struct Class_0x67ESettings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x67E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x67ESettings> self);
+        LUNA_NAMED static void Update(Class_0x67ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x67ESettings, unk) == 0xE8, "Class_0x67ESettings::unk");
 static_assert(sizeof(Class_0x67ESettings) == 0x100, "Class_0x67ESettings size");
@@ -20547,6 +23772,15 @@ struct Class_0x681Settings : MobyBaseUpdateSettings {
     /// Joint of the Moby.
     /// Offset 0x224, u32 "Joint".
     std::uint32_t joint;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x681::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x681Settings> self);
+        LUNA_NAMED static void Update(Class_0x681Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x681Settings, joint) == 0x224, "Class_0x681Settings::joint");
 static_assert(sizeof(Class_0x681Settings) == 0x228, "Class_0x681Settings size");
@@ -20560,6 +23794,15 @@ struct Class_0x682Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x580.
     std::uint8_t unk[0x524];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x682::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x682Settings> self);
+        LUNA_NAMED static void Update(Class_0x682Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x682Settings, unk) == 0x5C, "Class_0x682Settings::unk");
 static_assert(sizeof(Class_0x682Settings) == 0x580, "Class_0x682Settings size");
@@ -20618,6 +23861,15 @@ struct NPCStateGotoPointSettings : MobyBaseUpdateSettings {
     /// Offset 0x43E, bool "Bob active".
     std::uint8_t bobActive;
     std::uint8_t _pad_0x43F[0x1];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NPCStateGotoPoint::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NPCStateGotoPointSettings> self);
+        LUNA_NAMED static void Update(NPCStateGotoPointSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x5C) == 0x5C, "NPCStateGotoPointSettings::unk_0x5C");
 static_assert(offsetof(NPCStateGotoPointSettings, unk_0x98) == 0x98, "NPCStateGotoPointSettings::unk_0x98");
@@ -20845,6 +24097,15 @@ struct Class_0x694Settings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x500, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x694::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x694Settings> self);
+        LUNA_NAMED static void Update(Class_0x694Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x694Settings, timer) == 0x500, "Class_0x694Settings::timer");
 static_assert(sizeof(Class_0x694Settings) == 0x504, "Class_0x694Settings size");
@@ -20864,6 +24125,15 @@ struct Class_0x74BSettings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x110, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x74B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x74BSettings> self);
+        LUNA_NAMED static void Update(Class_0x74BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x74BSettings, vector) == 0xC0, "Class_0x74BSettings::vector");
 static_assert(offsetof(Class_0x74BSettings, timer) == 0x110, "Class_0x74BSettings::timer");
@@ -20878,6 +24148,15 @@ struct Class_0x696Settings : Class_0x74BSettings {
 
     /// Not understood yet: bytes 0x114 to 0x150.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x696::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x696Settings> self);
+        LUNA_NAMED static void Update(Class_0x696Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x74BSettings::Impl;
 };
 static_assert(offsetof(Class_0x696Settings, unk) == 0x114, "Class_0x696Settings::unk");
 static_assert(sizeof(Class_0x696Settings) == 0x150, "Class_0x696Settings size");
@@ -20891,6 +24170,15 @@ struct Class_0x697Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x697::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x697Settings> self);
+        LUNA_NAMED static void Update(Class_0x697Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x697Settings, unk) == 0x5C, "Class_0x697Settings::unk");
 static_assert(sizeof(Class_0x697Settings) == 0x70, "Class_0x697Settings size");
@@ -20915,6 +24203,15 @@ struct NefariousSwarmerSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefariousSwarmer::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefariousSwarmerSettings> self);
+        LUNA_NAMED static void Update(NefariousSwarmerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(NefariousSwarmerSettings) == 0x920, "NefariousSwarmerSettings size");
 
@@ -20976,6 +24273,15 @@ struct NefariousTrooperSettings : EnemyBaseSettings {
     /// Counts down to zero.
     /// Offset 0xEDC, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefariousTrooper::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefariousTrooperSettings> self);
+        LUNA_NAMED static void Update(NefariousTrooperSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(NefariousTrooperSettings, f409) == 0x920, "NefariousTrooperSettings::f409");
 static_assert(offsetof(NefariousTrooperSettings, unk_0xB74) == 0xB74, "NefariousTrooperSettings::unk_0xB74");
@@ -21036,6 +24342,15 @@ struct EnemyStateFollowTargetDebugDataSettings : PlatformMovingSettings {
     Luna::Handle<Luna::Ref::Volume> unk_0x1C8;
     /// Offset 0x1CC, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x1CC;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like EnemyStateFollowTargetDebugData::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<EnemyStateFollowTargetDebugDataSettings> self);
+        LUNA_NAMED static void Update(EnemyStateFollowTargetDebugDataSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformMovingSettings::Impl;
 };
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C0) == 0x1C0, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C0");
 static_assert(offsetof(EnemyStateFollowTargetDebugDataSettings, unk_0x1C4) == 0x1C4, "EnemyStateFollowTargetDebugDataSettings::unk_0x1C4");
@@ -21052,6 +24367,15 @@ struct Class_0x69ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x69E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x69ESettings> self);
+        LUNA_NAMED static void Update(Class_0x69ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x69ESettings, unk) == 0x5C, "Class_0x69ESettings::unk");
 static_assert(sizeof(Class_0x69ESettings) == 0xA0, "Class_0x69ESettings size");
@@ -21083,6 +24407,15 @@ struct AzimuthTankBStrafeSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0xB4];
     /// Offset 0x110, Path.
     Luna::Handle<Luna::Ref::Path> unk_0x110;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AzimuthTankBStrafe::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AzimuthTankBStrafeSettings> self);
+        LUNA_NAMED static void Update(AzimuthTankBStrafeSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(AzimuthTankBStrafeSettings, unk_0x110) == 0x110, "AzimuthTankBStrafeSettings::unk_0x110");
 static_assert(sizeof(AzimuthTankBStrafeSettings) == 0x114, "AzimuthTankBStrafeSettings size");
@@ -21096,6 +24429,15 @@ struct Class_0x6A1Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6A1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6A1Settings> self);
+        LUNA_NAMED static void Update(Class_0x6A1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6A1Settings, unk) == 0xE4, "Class_0x6A1Settings::unk");
 static_assert(sizeof(Class_0x6A1Settings) == 0x100, "Class_0x6A1Settings size");
@@ -21120,6 +24462,15 @@ struct DiceCrateSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DiceCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DiceCrateSettings> self);
+        LUNA_NAMED static void Update(DiceCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(DiceCrateSettings) == 0x5C, "DiceCrateSettings size");
 
@@ -21130,6 +24481,15 @@ struct CamoCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CamoCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CamoCrateSettings> self);
+        LUNA_NAMED static void Update(CamoCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(CamoCrateSettings) == 0x580, "CamoCrateSettings size");
 
@@ -21172,6 +24532,15 @@ struct Class_0x6A8Settings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x140.
     std::uint8_t unk[0x20];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6A8::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6A8Settings> self);
+        LUNA_NAMED static void Update(Class_0x6A8Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x6A8Settings, unk) == 0x120, "Class_0x6A8Settings::unk");
 static_assert(sizeof(Class_0x6A8Settings) == 0x140, "Class_0x6A8Settings size");
@@ -21183,6 +24552,15 @@ struct OrvusSettings : NPCBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 82;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Orvus::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<OrvusSettings> self);
+        LUNA_NAMED static void Update(OrvusSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(OrvusSettings) == 0xD2C, "OrvusSettings size");
 
@@ -21247,6 +24625,15 @@ struct GasRoomPadSettings : PadBaseSettings {
     /// Counts down to zero.
     /// Offset 0x124, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GasRoomPad::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GasRoomPadSettings> self);
+        LUNA_NAMED static void Update(GasRoomPadSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PadBaseSettings::Impl;
 };
 static_assert(offsetof(GasRoomPadSettings, unk_0x118) == 0x118, "GasRoomPadSettings::unk_0x118");
 static_assert(offsetof(GasRoomPadSettings, timer) == 0x124, "GasRoomPadSettings::timer");
@@ -21287,6 +24674,15 @@ struct TerachnoidSettings : NPCBaseSettings {
 
 
     // Omitted [0xD24, Area]: in the parent's bytes (inherited fields belong to the parent) (.fields line 2351).
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Terachnoid::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TerachnoidSettings> self);
+        LUNA_NAMED static void Update(TerachnoidSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(TerachnoidSettings) == 0xD2C, "TerachnoidSettings size");
 
@@ -21299,6 +24695,15 @@ struct Class_0x6B3Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x100.
     std::uint8_t unk[0xA4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6B3::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6B3Settings> self);
+        LUNA_NAMED static void Update(Class_0x6B3Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x6B3Settings, unk) == 0x5C, "Class_0x6B3Settings::unk");
 static_assert(sizeof(Class_0x6B3Settings) == 0x100, "Class_0x6B3Settings size");
@@ -21325,6 +24730,15 @@ struct Class_0x6B6Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6B6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6B6Settings> self);
+        LUNA_NAMED static void Update(Class_0x6B6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6B6Settings, unk) == 0xE4, "Class_0x6B6Settings::unk");
 static_assert(sizeof(Class_0x6B6Settings) == 0x100, "Class_0x6B6Settings size");
@@ -21410,6 +24824,15 @@ struct BlobSpawnerSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Pod> unk_0x50C;
     /// Offset 0x510, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x510;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BlobSpawner::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BlobSpawnerSettings> self);
+        LUNA_NAMED static void Update(BlobSpawnerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BlobSpawnerSettings, unk_0x50C) == 0x50C, "BlobSpawnerSettings::unk_0x50C");
 static_assert(offsetof(BlobSpawnerSettings, unk_0x510) == 0x510, "BlobSpawnerSettings::unk_0x510");
@@ -21453,6 +24876,15 @@ struct Class_0x6C0Settings : MobyBaseUpdateSettings {
     /// Damage it deals.
     /// Offset 0x94, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6C0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6C0Settings> self);
+        LUNA_NAMED static void Update(Class_0x6C0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x6C0Settings, vector) == 0x80, "Class_0x6C0Settings::vector");
 static_assert(offsetof(Class_0x6C0Settings, damage) == 0x94, "Class_0x6C0Settings::damage");
@@ -21540,6 +24972,15 @@ struct SubconMiniQwarkSettings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SubconMiniQwark::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SubconMiniQwarkSettings> self);
+        LUNA_NAMED static void Update(SubconMiniQwarkSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(SubconMiniQwarkSettings) == 0x920, "SubconMiniQwarkSettings size");
 
@@ -21565,6 +25006,15 @@ struct Class_0x6C9Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6C9::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6C9Settings> self);
+        LUNA_NAMED static void Update(Class_0x6C9Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6C9Settings, unk) == 0xE4, "Class_0x6C9Settings::unk");
 static_assert(sizeof(Class_0x6C9Settings) == 0x100, "Class_0x6C9Settings size");
@@ -21647,6 +25097,15 @@ struct NefariousLargeTrooperSettings : EnemyBaseSettings {
     /// Counts down to zero.
     /// Offset 0xC40, float "Timer 3"; written by the game (runtime).
     Luna::ReadOnly<float> timer3;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefariousLargeTrooper::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefariousLargeTrooperSettings> self);
+        LUNA_NAMED static void Update(NefariousLargeTrooperSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xBF4) == 0xBF4, "NefariousLargeTrooperSettings::unk_0xBF4");
 static_assert(offsetof(NefariousLargeTrooperSettings, unk_0xBF8) == 0xBF8, "NefariousLargeTrooperSettings::unk_0xBF8");
@@ -21667,6 +25126,15 @@ struct FongoidStaffPanelSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 60;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like FongoidStaffPanel::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<FongoidStaffPanelSettings> self);
+        LUNA_NAMED static void Update(FongoidStaffPanelSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(FongoidStaffPanelSettings) == 0x5C, "FongoidStaffPanelSettings size");
 
@@ -21696,6 +25164,15 @@ struct StellarLeviathanSettings : EnemyBaseSettings {
     std::uint8_t vector[0x10];
     /// Offset 0xA90, Path.
     Luna::Handle<Luna::Ref::Path> unk_0xA90;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like StellarLeviathan::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<StellarLeviathanSettings> self);
+        LUNA_NAMED static void Update(StellarLeviathanSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(StellarLeviathanSettings, vector) == 0xA80, "StellarLeviathanSettings::vector");
 static_assert(offsetof(StellarLeviathanSettings, unk_0xA90) == 0xA90, "StellarLeviathanSettings::unk_0xA90");
@@ -21742,6 +25219,15 @@ struct TimedFloatingPlatformSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, float "Per-instance time".
     float perInstanceTime;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TimedFloatingPlatform::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TimedFloatingPlatformSettings> self);
+        LUNA_NAMED static void Update(TimedFloatingPlatformSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(TimedFloatingPlatformSettings, perInstanceTime) == 0x6C, "TimedFloatingPlatformSettings::perInstanceTime");
 static_assert(sizeof(TimedFloatingPlatformSettings) == 0x70, "TimedFloatingPlatformSettings size");
@@ -21753,6 +25239,15 @@ struct SoakerRefillTankSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SoakerRefillTank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SoakerRefillTankSettings> self);
+        LUNA_NAMED static void Update(SoakerRefillTankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(SoakerRefillTankSettings) == 0x5C, "SoakerRefillTankSettings size");
 
@@ -21812,6 +25307,15 @@ struct VacuumPadTransportTubeSettings : MobyBaseUpdateSettings {
     /// The prompt shown near the object.
     /// Offset 0x68, component(0x98) "Prompt".
     Component_0x68 prompt;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VacuumPadTransportTube::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VacuumPadTransportTubeSettings> self);
+        LUNA_NAMED static void Update(VacuumPadTransportTubeSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(VacuumPadTransportTubeSettings::Component_0x68) == 0x98, "VacuumPadTransportTubeSettings::Component_0x68 size");
 static_assert(offsetof(VacuumPadTransportTubeSettings::Component_0x68, promptText) == 0x58, "VacuumPadTransportTubeSettings::Component_0x68::promptText");
@@ -21837,6 +25341,15 @@ struct Class_0x6D8Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6D8::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6D8Settings> self);
+        LUNA_NAMED static void Update(Class_0x6D8Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6D8Settings, unk) == 0xE4, "Class_0x6D8Settings::unk");
 static_assert(sizeof(Class_0x6D8Settings) == 0x100, "Class_0x6D8Settings size");
@@ -21874,6 +25387,15 @@ struct ZolarBridgeChunksSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ZolarBridgeChunks::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ZolarBridgeChunksSettings> self);
+        LUNA_NAMED static void Update(ZolarBridgeChunksSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(ZolarBridgeChunksSettings) == 0x5C, "ZolarBridgeChunksSettings size");
 
@@ -21899,6 +25421,15 @@ struct Class_0x6DFSettings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xE0.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6DF::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6DFSettings> self);
+        LUNA_NAMED static void Update(Class_0x6DFSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x6DFSettings, unk) == 0xC4, "Class_0x6DFSettings::unk");
 static_assert(sizeof(Class_0x6DFSettings) == 0xE0, "Class_0x6DFSettings size");
@@ -21918,6 +25449,15 @@ struct NefariousDropshipSettings : EnemyBaseSettings {
     Luna::ReadOnly<std::uint32_t> actionCount;
     /// Offset 0x1220, u32 "Action list"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> actionList;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefariousDropship::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefariousDropshipSettings> self);
+        LUNA_NAMED static void Update(NefariousDropshipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(NefariousDropshipSettings, actions) == 0x1218, "NefariousDropshipSettings::actions");
 static_assert(offsetof(NefariousDropshipSettings, actionCount) == 0x121C, "NefariousDropshipSettings::actionCount");
@@ -21985,6 +25525,15 @@ struct SigmundSettings : NPCBaseSettings {
     /// Used by the script functions sigmund_holo_intro, sigmund_holo_outro.
     /// Offset 0x101F, bool.
     std::uint8_t unk_0x101F;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Sigmund::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SigmundSettings> self);
+        LUNA_NAMED static void Update(SigmundSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(offsetof(SigmundSettings, unk_0xD30) == 0xD30, "SigmundSettings::unk_0xD30");
 static_assert(offsetof(SigmundSettings, unk_0x1000) == 0x1000, "SigmundSettings::unk_0x1000");
@@ -22011,6 +25560,15 @@ struct HbsBossSettings : EnemyBaseSettings {
     Luna::Handle<Luna::Ref::Pod> unk_0xBF4;
     /// Offset 0xBF8, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0xBF8;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HbsBoss::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HbsBossSettings> self);
+        LUNA_NAMED static void Update(HbsBossSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(HbsBossSettings, unk_0xBF0) == 0xBF0, "HbsBossSettings::unk_0xBF0");
 static_assert(offsetof(HbsBossSettings, unk_0xBF4) == 0xBF4, "HbsBossSettings::unk_0xBF4");
@@ -22084,6 +25642,15 @@ struct GalactonFirstSettings : EnemyBaseSettings {
     /// Counts down to zero.
     /// Offset 0xD64, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GalactonFirst::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GalactonFirstSettings> self);
+        LUNA_NAMED static void Update(GalactonFirstSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(GalactonFirstSettings, vector) == 0x920, "GalactonFirstSettings::vector");
 static_assert(offsetof(GalactonFirstSettings, unk_0xD38) == 0xD38, "GalactonFirstSettings::unk_0xD38");
@@ -22126,6 +25693,15 @@ struct Class_0x6F0Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x110.
     std::uint8_t unk[0x74];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6F0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6F0Settings> self);
+        LUNA_NAMED static void Update(Class_0x6F0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x6F0Settings, unk) == 0x9C, "Class_0x6F0Settings::unk");
 static_assert(sizeof(Class_0x6F0Settings) == 0x110, "Class_0x6F0Settings size");
@@ -22139,6 +25715,15 @@ struct Class_0x6F1Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6F1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6F1Settings> self);
+        LUNA_NAMED static void Update(Class_0x6F1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6F1Settings, unk) == 0xE4, "Class_0x6F1Settings::unk");
 static_assert(sizeof(Class_0x6F1Settings) == 0x100, "Class_0x6F1Settings size");
@@ -22206,6 +25791,15 @@ struct Class_0x6F6Settings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0xC0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6F6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6F6Settings> self);
+        LUNA_NAMED static void Update(Class_0x6F6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x6F6Settings, vector) == 0xC0, "Class_0x6F6Settings::vector");
 static_assert(sizeof(Class_0x6F6Settings) == 0xD0, "Class_0x6F6Settings size");
@@ -22219,6 +25813,15 @@ struct Class_0x6F7Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x120.
     std::uint8_t unk[0x84];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6F7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6F7Settings> self);
+        LUNA_NAMED static void Update(Class_0x6F7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x6F7Settings, unk) == 0x9C, "Class_0x6F7Settings::unk");
 static_assert(sizeof(Class_0x6F7Settings) == 0x120, "Class_0x6F7Settings size");
@@ -22253,6 +25856,15 @@ struct VersaBoltSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VersaBolt::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VersaBoltSettings> self);
+        LUNA_NAMED static void Update(VersaBoltSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(VersaBoltSettings) == 0x5C, "VersaBoltSettings size");
 
@@ -22275,6 +25887,15 @@ struct Class_0x6FESettings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x6FE::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x6FESettings> self);
+        LUNA_NAMED static void Update(Class_0x6FESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x6FESettings, unk) == 0xE4, "Class_0x6FESettings::unk");
 static_assert(sizeof(Class_0x6FESettings) == 0x100, "Class_0x6FESettings size");
@@ -22352,6 +25973,15 @@ struct Class_0x705Settings : EnemyBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 99;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x705::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x705Settings> self);
+        LUNA_NAMED static void Update(Class_0x705Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(sizeof(Class_0x705Settings) == 0x920, "Class_0x705Settings size");
 
@@ -22362,6 +25992,15 @@ struct ArmorPadSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ArmorPad::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ArmorPadSettings> self);
+        LUNA_NAMED static void Update(ArmorPadSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(ArmorPadSettings) == 0x5C, "ArmorPadSettings size");
 
@@ -22374,6 +26013,15 @@ struct Class_0x707Settings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x707::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x707Settings> self);
+        LUNA_NAMED static void Update(Class_0x707Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x707Settings, unk) == 0xE8, "Class_0x707Settings::unk");
 static_assert(sizeof(Class_0x707Settings) == 0x100, "Class_0x707Settings size");
@@ -22385,6 +26033,15 @@ struct TbGCRingASettings : PlatformRotatingSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 61;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TbGCRingA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TbGCRingASettings> self);
+        LUNA_NAMED static void Update(TbGCRingASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformRotatingSettings::Impl;
 };
 static_assert(sizeof(TbGCRingASettings) == 0x128, "TbGCRingASettings size");
 
@@ -22397,6 +26054,15 @@ struct Class_0x709Settings : PlatformBaseSettings {
 
     /// Not understood yet: bytes 0x120 to 0x160.
     std::uint8_t unk[0x40];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x709::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x709Settings> self);
+        LUNA_NAMED static void Update(Class_0x709Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x709Settings, unk) == 0x120, "Class_0x709Settings::unk");
 static_assert(sizeof(Class_0x709Settings) == 0x160, "Class_0x709Settings size");
@@ -22410,6 +26076,15 @@ struct Class_0x70BSettings : Class_0x263Settings {
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x70B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x70BSettings> self);
+        LUNA_NAMED static void Update(Class_0x70BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x263Settings::Impl;
 };
 static_assert(offsetof(Class_0x70BSettings, unk) == 0x584, "Class_0x70BSettings::unk");
 static_assert(sizeof(Class_0x70BSettings) == 0x5C0, "Class_0x70BSettings size");
@@ -22426,6 +26101,15 @@ struct AxiomCargoSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Moby> unk_0x60;
     /// Offset 0x64, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x64;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AxiomCargo::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AxiomCargoSettings> self);
+        LUNA_NAMED static void Update(AxiomCargoSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(AxiomCargoSettings, unk_0x60) == 0x60, "AxiomCargoSettings::unk_0x60");
 static_assert(offsetof(AxiomCargoSettings, unk_0x64) == 0x64, "AxiomCargoSettings::unk_0x64");
@@ -22440,6 +26124,15 @@ struct Class_0x70ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x70E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x70ESettings> self);
+        LUNA_NAMED static void Update(Class_0x70ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x70ESettings, unk) == 0x5C, "Class_0x70ESettings::unk");
 static_assert(sizeof(Class_0x70ESettings) == 0x60, "Class_0x70ESettings size");
@@ -22455,6 +26148,15 @@ struct Class_0x70FSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x120, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x70F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x70FSettings> self);
+        LUNA_NAMED static void Update(Class_0x70FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x70FSettings, timer) == 0x120, "Class_0x70FSettings::timer");
 static_assert(sizeof(Class_0x70FSettings) == 0x124, "Class_0x70FSettings size");
@@ -22572,6 +26274,15 @@ struct CustomWeaponPartPickupSettings : PickupSpecialBaseSettings {
     /// Different on each of the 17 instances.
     /// Offset 0xEC, ConstructoParts "Constructo Part".
     ConstructoParts constructoPart;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CustomWeaponPartPickup::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CustomWeaponPartPickupSettings> self);
+        LUNA_NAMED static void Update(CustomWeaponPartPickupSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(offsetof(CustomWeaponPartPickupSettings, constructoPart) == 0xEC, "CustomWeaponPartPickupSettings::constructoPart");
 static_assert(sizeof(CustomWeaponPartPickupSettings) == 0xF0, "CustomWeaponPartPickupSettings size");
@@ -22586,6 +26297,15 @@ struct RotatingMagbootLaserEmittersSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x4];
     /// Offset 0x60, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x60;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like RotatingMagbootLaserEmitters::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RotatingMagbootLaserEmittersSettings> self);
+        LUNA_NAMED static void Update(RotatingMagbootLaserEmittersSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(RotatingMagbootLaserEmittersSettings, unk_0x60) == 0x60, "RotatingMagbootLaserEmittersSettings::unk_0x60");
 static_assert(sizeof(RotatingMagbootLaserEmittersSettings) == 0x64, "RotatingMagbootLaserEmittersSettings size");
@@ -22597,6 +26317,15 @@ struct Class_0x71ESettings : Class_0x70BSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x71E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x71ESettings> self);
+        LUNA_NAMED static void Update(Class_0x71ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x70BSettings::Impl;
 };
 static_assert(sizeof(Class_0x71ESettings) == 0x5C0, "Class_0x71ESettings size");
 
@@ -22609,6 +26338,15 @@ struct Class_0x71FSettings : WinchCrankSettings {
 
     /// Not understood yet: bytes 0x3CC to 0x410.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x71F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x71FSettings> self);
+        LUNA_NAMED static void Update(Class_0x71FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = WinchCrankSettings::Impl;
 };
 static_assert(offsetof(Class_0x71FSettings, unk) == 0x3CC, "Class_0x71FSettings::unk");
 static_assert(sizeof(Class_0x71FSettings) == 0x410, "Class_0x71FSettings size");
@@ -22623,6 +26361,15 @@ struct SrGreatClockElevatorStandardSettings : SimpleElevatorSettings {
     std::uint8_t _pad_0x180[0x4];
     /// Offset 0x184, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x184;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SrGreatClockElevatorStandard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SrGreatClockElevatorStandardSettings> self);
+        LUNA_NAMED static void Update(SrGreatClockElevatorStandardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SimpleElevatorSettings::Impl;
 };
 static_assert(offsetof(SrGreatClockElevatorStandardSettings, unk_0x184) == 0x184, "SrGreatClockElevatorStandardSettings::unk_0x184");
 static_assert(sizeof(SrGreatClockElevatorStandardSettings) == 0x188, "SrGreatClockElevatorStandardSettings size");
@@ -22662,6 +26409,15 @@ struct Class_0x723Settings : Class_0x70BSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x723::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x723Settings> self);
+        LUNA_NAMED static void Update(Class_0x723Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x70BSettings::Impl;
 };
 static_assert(sizeof(Class_0x723Settings) == 0x5C0, "Class_0x723Settings size");
 
@@ -22718,6 +26474,15 @@ struct Class_0x728Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x728::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x728Settings> self);
+        LUNA_NAMED static void Update(Class_0x728Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x728Settings, unk) == 0x5C, "Class_0x728Settings::unk");
 static_assert(sizeof(Class_0x728Settings) == 0x60, "Class_0x728Settings size");
@@ -22758,6 +26523,15 @@ struct LandingPadBeamSettings : MobyBaseUpdateSettings {
     /// Checkpoint used on the junk trader stations.
     /// Offset 0x84, Volume "Respawn volume".
     Luna::Handle<Luna::Ref::Volume> respawnVolume;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LandingPadBeam::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LandingPadBeamSettings> self);
+        LUNA_NAMED static void Update(LandingPadBeamSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(LandingPadBeamSettings, reward) == 0x5C, "LandingPadBeamSettings::reward");
 static_assert(offsetof(LandingPadBeamSettings, takeOffVolume) == 0x80, "LandingPadBeamSettings::takeOffVolume");
@@ -22893,6 +26667,15 @@ struct OccularScannerSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like OccularScanner::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<OccularScannerSettings> self);
+        LUNA_NAMED static void Update(OccularScannerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(OccularScannerSettings) == 0x5C, "OccularScannerSettings size");
 
@@ -22959,6 +26742,15 @@ struct WaterTowerASettings : BreakableSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like WaterTowerA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<WaterTowerASettings> self);
+        LUNA_NAMED static void Update(WaterTowerASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(sizeof(WaterTowerASettings) == 0x238, "WaterTowerASettings size");
 
@@ -22986,6 +26778,15 @@ struct Class_0x73FSettings : Class_0x74BSettings {
     /// Counts down to zero.
     /// Offset 0x1B4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x73F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x73FSettings> self);
+        LUNA_NAMED static void Update(Class_0x73FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x74BSettings::Impl;
 };
 static_assert(offsetof(Class_0x73FSettings, timer) == 0x1B4, "Class_0x73FSettings::timer");
 static_assert(sizeof(Class_0x73FSettings) == 0x1B8, "Class_0x73FSettings size");
@@ -23009,6 +26810,15 @@ struct KbGcPowerCordStraightMSettings : MobyBaseUpdateSettings {
 
     /// Offset 0x5C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x5C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGcPowerCordStraightM::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGcPowerCordStraightMSettings> self);
+        LUNA_NAMED static void Update(KbGcPowerCordStraightMSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(KbGcPowerCordStraightMSettings, unk_0x5C) == 0x5C, "KbGcPowerCordStraightMSettings::unk_0x5C");
 static_assert(sizeof(KbGcPowerCordStraightMSettings) == 0x60, "KbGcPowerCordStraightMSettings size");
@@ -23040,6 +26850,15 @@ struct PuzzleFancyDoorSettings : DoorAnimatedSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PuzzleFancyDoor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PuzzleFancyDoorSettings> self);
+        LUNA_NAMED static void Update(PuzzleFancyDoorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorAnimatedSettings::Impl;
 };
 static_assert(sizeof(PuzzleFancyDoorSettings) == 0x10C, "PuzzleFancyDoorSettings size");
 
@@ -23050,6 +26869,15 @@ struct LawrenceHoloSettings : NPCBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 82;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LawrenceHolo::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LawrenceHoloSettings> self);
+        LUNA_NAMED static void Update(LawrenceHoloSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(LawrenceHoloSettings) == 0xD2C, "LawrenceHoloSettings size");
 
@@ -23070,6 +26898,15 @@ struct Class_0x746Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x130, component(0x10) "Vector 3".
     std::uint8_t vector3[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x746::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x746Settings> self);
+        LUNA_NAMED static void Update(Class_0x746Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x746Settings, vector1) == 0x110, "Class_0x746Settings::vector1");
 static_assert(offsetof(Class_0x746Settings, vector2) == 0x120, "Class_0x746Settings::vector2");
@@ -23087,6 +26924,15 @@ struct Class_0x747Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x970, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x747::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x747Settings> self);
+        LUNA_NAMED static void Update(Class_0x747Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x747Settings, vector) == 0x970, "Class_0x747Settings::vector");
 static_assert(sizeof(Class_0x747Settings) == 0x980, "Class_0x747Settings size");
@@ -23114,6 +26960,15 @@ struct BossTrooperSettings : EnemyBaseSettings {
     std::uint8_t _pad_0xBEC[0x4];
     /// Offset 0xBF0, ref.
     Luna::Handle<Luna::Ref::Any> unk_0xBF0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossTrooper::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossTrooperSettings> self);
+        LUNA_NAMED static void Update(BossTrooperSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BossTrooperSettings, unk_0xBE8) == 0xBE8, "BossTrooperSettings::unk_0xBE8");
 static_assert(offsetof(BossTrooperSettings, unk_0xBF0) == 0xBF0, "BossTrooperSettings::unk_0xBF0");
@@ -23143,6 +26998,15 @@ struct TumblerPuzzleSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x3E4[0x4C];
     /// Offset 0x430, ref.
     Luna::Handle<Luna::Ref::Any> unk_0x430;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TumblerPuzzle::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TumblerPuzzleSettings> self);
+        LUNA_NAMED static void Update(TumblerPuzzleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(TumblerPuzzleSettings, timer) == 0x3E0, "TumblerPuzzleSettings::timer");
 static_assert(offsetof(TumblerPuzzleSettings, unk_0x430) == 0x430, "TumblerPuzzleSettings::unk_0x430");
@@ -23159,6 +27023,15 @@ struct SwarmBlockSettings : MobyBaseUpdateSettings {
     /// A scale it moves or sizes something by.
     /// Offset 0x68, float "Factor".
     float factor;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SwarmBlock::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SwarmBlockSettings> self);
+        LUNA_NAMED static void Update(SwarmBlockSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SwarmBlockSettings, factor) == 0x68, "SwarmBlockSettings::factor");
 static_assert(sizeof(SwarmBlockSettings) == 0x6C, "SwarmBlockSettings size");
@@ -23182,6 +27055,15 @@ struct Class_0x74FSettings : MonitorBaseSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x74F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x74FSettings> self);
+        LUNA_NAMED static void Update(Class_0x74FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MonitorBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x74FSettings, unk) == 0x5C, "Class_0x74FSettings::unk");
 static_assert(sizeof(Class_0x74FSettings) == 0x60, "Class_0x74FSettings size");
@@ -23215,6 +27097,15 @@ struct Class_0x751Settings : MobyBaseUpdateSettings {
     /// Damage it deals.
     /// Offset 0x110, float "Damage".
     float damage;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x751::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x751Settings> self);
+        LUNA_NAMED static void Update(Class_0x751Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x751Settings, vector1) == 0x60, "Class_0x751Settings::vector1");
 static_assert(offsetof(Class_0x751Settings, vector2) == 0xA0, "Class_0x751Settings::vector2");
@@ -23242,6 +27133,15 @@ struct Class_0x753Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x84, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x753::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x753Settings> self);
+        LUNA_NAMED static void Update(Class_0x753Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x753Settings, timer) == 0x84, "Class_0x753Settings::timer");
 static_assert(sizeof(Class_0x753Settings) == 0x88, "Class_0x753Settings size");
@@ -23255,6 +27155,15 @@ struct Class_0x754Settings : Class_0x263Settings {
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x754::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x754Settings> self);
+        LUNA_NAMED static void Update(Class_0x754Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x263Settings::Impl;
 };
 static_assert(offsetof(Class_0x754Settings, unk) == 0x584, "Class_0x754Settings::unk");
 static_assert(sizeof(Class_0x754Settings) == 0x5C0, "Class_0x754Settings size");
@@ -23266,6 +27175,15 @@ struct Class_0x755Settings : Class_0x754Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x755::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x755Settings> self);
+        LUNA_NAMED static void Update(Class_0x755Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x754Settings::Impl;
 };
 static_assert(sizeof(Class_0x755Settings) == 0x5C0, "Class_0x755Settings size");
 
@@ -23276,6 +27194,15 @@ struct Class_0x756Settings : Class_0x754Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x756::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x756Settings> self);
+        LUNA_NAMED static void Update(Class_0x756Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x754Settings::Impl;
 };
 static_assert(sizeof(Class_0x756Settings) == 0x5C0, "Class_0x756Settings size");
 
@@ -23286,6 +27213,15 @@ struct DerelictShipSettings : SpaceObjectBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DerelictShip::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DerelictShipSettings> self);
+        LUNA_NAMED static void Update(DerelictShipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(sizeof(DerelictShipSettings) == 0x4B0, "DerelictShipSettings size");
 
@@ -23308,6 +27244,15 @@ struct Class_0x759Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x759::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x759Settings> self);
+        LUNA_NAMED static void Update(Class_0x759Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x759Settings, unk) == 0x5C, "Class_0x759Settings::unk");
 static_assert(sizeof(Class_0x759Settings) == 0x68, "Class_0x759Settings size");
@@ -23408,6 +27353,15 @@ struct SpaceDefenseSatelliteSettings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x4E4, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceDefenseSatellite::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceDefenseSatelliteSettings> self);
+        LUNA_NAMED static void Update(SpaceDefenseSatelliteSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceDefenseSatelliteSettings, attackController) == 0x4D0, "SpaceDefenseSatelliteSettings::attackController");
 static_assert(offsetof(SpaceDefenseSatelliteSettings, detectionVolume) == 0x4D4, "SpaceDefenseSatelliteSettings::detectionVolume");
@@ -23428,6 +27382,15 @@ struct Class_0x760Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0xD8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x760::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x760Settings> self);
+        LUNA_NAMED static void Update(Class_0x760Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x760Settings, timer) == 0xD8, "Class_0x760Settings::timer");
 static_assert(sizeof(Class_0x760Settings) == 0xDC, "Class_0x760Settings size");
@@ -23449,6 +27412,15 @@ struct JnAxmPlanterBreakableSettings : DamageableSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 64;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like JnAxmPlanterBreakable::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<JnAxmPlanterBreakableSettings> self);
+        LUNA_NAMED static void Update(JnAxmPlanterBreakableSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DamageableSettings::Impl;
 };
 static_assert(sizeof(JnAxmPlanterBreakableSettings) == 0x200, "JnAxmPlanterBreakableSettings size");
 
@@ -23490,6 +27462,15 @@ struct VorselonsShipSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Volume> innerVolume;
     /// Offset 0xD8, Volume "Outer volume".
     Luna::Handle<Luna::Ref::Volume> outerVolume;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like VorselonsShip::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<VorselonsShipSettings> self);
+        LUNA_NAMED static void Update(VorselonsShipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(VorselonsShipSettings, unk_0x80) == 0x80, "VorselonsShipSettings::unk_0x80");
 static_assert(offsetof(VorselonsShipSettings, innerVolume) == 0xD4, "VorselonsShipSettings::innerVolume");
@@ -23525,6 +27506,15 @@ struct Class_0x768Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x768::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x768Settings> self);
+        LUNA_NAMED static void Update(Class_0x768Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x768Settings, unk) == 0xE4, "Class_0x768Settings::unk");
 static_assert(sizeof(Class_0x768Settings) == 0x100, "Class_0x768Settings size");
@@ -23594,6 +27584,15 @@ struct SpaceShockwaveMineSettings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x4EC, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceShockwaveMine::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceShockwaveMineSettings> self);
+        LUNA_NAMED static void Update(SpaceShockwaveMineSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceShockwaveMineSettings, vector) == 0x4C0, "SpaceShockwaveMineSettings::vector");
 static_assert(offsetof(SpaceShockwaveMineSettings, timer1) == 0x4E4, "SpaceShockwaveMineSettings::timer1");
@@ -23616,6 +27615,15 @@ struct Class_0x76ESettings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x4E4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x76E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x76ESettings> self);
+        LUNA_NAMED static void Update(Class_0x76ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x76ESettings, vector) == 0x4C0, "Class_0x76ESettings::vector");
 static_assert(offsetof(Class_0x76ESettings, timer) == 0x4E4, "Class_0x76ESettings::timer");
@@ -23630,6 +27638,15 @@ struct Class_0x772Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x772::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x772Settings> self);
+        LUNA_NAMED static void Update(Class_0x772Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x772Settings, unk) == 0xC4, "Class_0x772Settings::unk");
 static_assert(sizeof(Class_0x772Settings) == 0xD0, "Class_0x772Settings size");
@@ -23666,6 +27683,15 @@ struct HsbAmbientSettings : EnemyBaseSettings {
     Luna::Handle<Luna::Ref::Scent> unk_0xBE0;
     /// Offset 0xBE4, Path.
     Luna::Handle<Luna::Ref::Path> unk_0xBE4;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like HsbAmbient::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<HsbAmbientSettings> self);
+        LUNA_NAMED static void Update(HsbAmbientSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(HsbAmbientSettings, unk_0xBE0) == 0xBE0, "HsbAmbientSettings::unk_0xBE0");
 static_assert(offsetof(HsbAmbientSettings, unk_0xBE4) == 0xBE4, "HsbAmbientSettings::unk_0xBE4");
@@ -23743,6 +27769,15 @@ struct BossAzimuthSettings : EnemyBaseSettings {
     std::uint8_t _pad_0x920[0x80];
     /// Offset 0x9A0, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x9A0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossAzimuth::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossAzimuthSettings> self);
+        LUNA_NAMED static void Update(BossAzimuthSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BossAzimuthSettings, unk_0x9A0) == 0x9A0, "BossAzimuthSettings::unk_0x9A0");
 static_assert(sizeof(BossAzimuthSettings) == 0x9A4, "BossAzimuthSettings size");
@@ -23881,6 +27916,15 @@ struct BossCassySettings : EnemyBaseSettings {
     /// Offset 0xA3D, bool.
     std::uint8_t unk_0xA3D;
     std::uint8_t _pad_0xA3E[0x2];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossCassy::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossCassySettings> self);
+        LUNA_NAMED static void Update(BossCassySettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BossCassySettings, unk_0x93C) == 0x93C, "BossCassySettings::unk_0x93C");
 static_assert(offsetof(BossCassySettings, unk_0x940) == 0x940, "BossCassySettings::unk_0x940");
@@ -23911,6 +27955,15 @@ struct Class_0x78BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x1A0.
     std::uint8_t unk[0x144];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x78B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x78BSettings> self);
+        LUNA_NAMED static void Update(Class_0x78BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x78BSettings, unk) == 0x5C, "Class_0x78BSettings::unk");
 static_assert(sizeof(Class_0x78BSettings) == 0x1A0, "Class_0x78BSettings size");
@@ -23969,6 +28022,15 @@ struct TbGcClankSubZoniScreenSettings : MonitorBaseSettings {
     float renderCameraFoV;
     /// Offset 0x78, float "Render Distance?".
     float renderDistance;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TbGcClankSubZoniScreen::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TbGcClankSubZoniScreenSettings> self);
+        LUNA_NAMED static void Update(TbGcClankSubZoniScreenSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MonitorBaseSettings::Impl;
 };
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby1) == 0x60, "TbGcClankSubZoniScreenSettings::moby1");
 static_assert(offsetof(TbGcClankSubZoniScreenSettings, moby2) == 0x64, "TbGcClankSubZoniScreenSettings::moby2");
@@ -24001,6 +28063,15 @@ struct GcbSubconTubeSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Moby> unk_0x11C;
     /// Offset 0x120, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x120;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GcbSubconTube::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GcbSubconTubeSettings> self);
+        LUNA_NAMED static void Update(GcbSubconTubeSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x108) == 0x108, "GcbSubconTubeSettings::unk_0x108");
 static_assert(offsetof(GcbSubconTubeSettings, unk_0x10C) == 0x10C, "GcbSubconTubeSettings::unk_0x10C");
@@ -24063,6 +28134,15 @@ struct Class_0x795Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x100.
     std::uint8_t unk[0x64];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x795::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x795Settings> self);
+        LUNA_NAMED static void Update(Class_0x795Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x795Settings, unk) == 0x9C, "Class_0x795Settings::unk");
 static_assert(sizeof(Class_0x795Settings) == 0x100, "Class_0x795Settings size");
@@ -24087,6 +28167,15 @@ struct SpaceMissionShipSettings : SpaceDriftingObjectBaseSettings {
     /// Offset 0x51C, bool.
     std::uint8_t unk_0x51C;
     std::uint8_t _pad_0x51D[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceMissionShip::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceMissionShipSettings> self);
+        LUNA_NAMED static void Update(SpaceMissionShipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceDriftingObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceMissionShipSettings, unk_0x510) == 0x510, "SpaceMissionShipSettings::unk_0x510");
 static_assert(offsetof(SpaceMissionShipSettings, attackController) == 0x514, "SpaceMissionShipSettings::attackController");
@@ -24129,6 +28218,15 @@ struct Class_0x799Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xE0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x799::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x799Settings> self);
+        LUNA_NAMED static void Update(Class_0x799Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x799Settings, unk) == 0x9C, "Class_0x799Settings::unk");
 static_assert(sizeof(Class_0x799Settings) == 0xE0, "Class_0x799Settings size");
@@ -24157,6 +28255,15 @@ struct KbGcFixableSconceBSettings : DamageableSettings {
     /// Used by the script functions fixable_fix, fixable_break.
     /// Offset 0x218, u32.
     std::uint32_t unk_0x218;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGcFixableSconceB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGcFixableSconceBSettings> self);
+        LUNA_NAMED static void Update(KbGcFixableSconceBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DamageableSettings::Impl;
 };
 static_assert(offsetof(KbGcFixableSconceBSettings, unk_0x218) == 0x218, "KbGcFixableSconceBSettings::unk_0x218");
 static_assert(sizeof(KbGcFixableSconceBSettings) == 0x21C, "KbGcFixableSconceBSettings size");
@@ -24172,6 +28279,15 @@ struct SigmundSquawkBoxSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x6C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SigmundSquawkBox::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SigmundSquawkBoxSettings> self);
+        LUNA_NAMED static void Update(SigmundSquawkBoxSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SigmundSquawkBoxSettings, timer) == 0x6C, "SigmundSquawkBoxSettings::timer");
 static_assert(sizeof(SigmundSquawkBoxSettings) == 0x70, "SigmundSquawkBoxSettings size");
@@ -24191,6 +28307,15 @@ struct Class_0x79DSettings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x510, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x79D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x79DSettings> self);
+        LUNA_NAMED static void Update(Class_0x79DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x79DSettings, vector) == 0xD0, "Class_0x79DSettings::vector");
 static_assert(offsetof(Class_0x79DSettings, timer) == 0x510, "Class_0x79DSettings::timer");
@@ -24292,6 +28417,15 @@ struct SpaceJumpingFireballSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0xA4, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceJumpingFireball::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceJumpingFireballSettings> self);
+        LUNA_NAMED static void Update(SpaceJumpingFireballSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x84) == 0x84, "SpaceJumpingFireballSettings::unk_0x84");
 static_assert(offsetof(SpaceJumpingFireballSettings, unk_0x88) == 0x88, "SpaceJumpingFireballSettings::unk_0x88");
@@ -24320,6 +28454,15 @@ struct Class_0x7A7Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xE0.
     std::uint8_t unk[0x84];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7A7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7A7Settings> self);
+        LUNA_NAMED static void Update(Class_0x7A7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7A7Settings, unk) == 0x5C, "Class_0x7A7Settings::unk");
 static_assert(sizeof(Class_0x7A7Settings) == 0xE0, "Class_0x7A7Settings size");
@@ -24359,6 +28502,15 @@ struct Class_0x7AASettings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7AA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7AASettings> self);
+        LUNA_NAMED static void Update(Class_0x7AASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x7AASettings, unk) == 0xE4, "Class_0x7AASettings::unk");
 static_assert(sizeof(Class_0x7AASettings) == 0x100, "Class_0x7AASettings size");
@@ -24378,6 +28530,15 @@ struct Class_0x7ABSettings : Class_0x521Settings {
     /// Counts down to zero.
     /// Offset 0x108, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7AB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7ABSettings> self);
+        LUNA_NAMED static void Update(Class_0x7ABSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x7ABSettings, vector) == 0xE0, "Class_0x7ABSettings::vector");
 static_assert(offsetof(Class_0x7ABSettings, timer) == 0x108, "Class_0x7ABSettings::timer");
@@ -24445,6 +28606,15 @@ struct KbGcPlatformGunHazardSettings : PlatformMovingSettings {
     std::uint8_t _pad_0x1A0[0x20];
     /// Offset 0x1C0, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x1C0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGcPlatformGunHazard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGcPlatformGunHazardSettings> self);
+        LUNA_NAMED static void Update(KbGcPlatformGunHazardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformMovingSettings::Impl;
 };
 static_assert(offsetof(KbGcPlatformGunHazardSettings, unk_0x1C0) == 0x1C0, "KbGcPlatformGunHazardSettings::unk_0x1C0");
 static_assert(sizeof(KbGcPlatformGunHazardSettings) == 0x1C4, "KbGcPlatformGunHazardSettings size");
@@ -24458,6 +28628,15 @@ struct Class_0x7B1Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7B1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7B1Settings> self);
+        LUNA_NAMED static void Update(Class_0x7B1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x7B1Settings, unk) == 0xE4, "Class_0x7B1Settings::unk");
 static_assert(sizeof(Class_0x7B1Settings) == 0x100, "Class_0x7B1Settings size");
@@ -24567,6 +28746,15 @@ struct SpaceCometSettings : MobyBaseUpdateSettings {
     /// The path the comet flies.
     /// Offset 0x5C, Path "Path".
     Luna::Handle<Luna::Ref::Path> path;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceComet::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceCometSettings> self);
+        LUNA_NAMED static void Update(SpaceCometSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SpaceCometSettings, path) == 0x5C, "SpaceCometSettings::path");
 static_assert(sizeof(SpaceCometSettings) == 0x60, "SpaceCometSettings size");
@@ -24581,6 +28769,15 @@ struct Class_0x7BCSettings : SpaceDriftingObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x510, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7BC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7BCSettings> self);
+        LUNA_NAMED static void Update(Class_0x7BCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceDriftingObjectBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x7BCSettings, timer) == 0x510, "Class_0x7BCSettings::timer");
 static_assert(sizeof(Class_0x7BCSettings) == 0x514, "Class_0x7BCSettings size");
@@ -24604,6 +28801,15 @@ struct Class_0x7BDSettings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0xD0, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7BD::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7BDSettings> self);
+        LUNA_NAMED static void Update(Class_0x7BDSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7BDSettings, joint) == 0xA8, "Class_0x7BDSettings::joint");
 static_assert(offsetof(Class_0x7BDSettings, timer) == 0xC4, "Class_0x7BDSettings::timer");
@@ -24625,6 +28831,15 @@ struct BossRingSegCSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0xC4[0x8];
     /// Offset 0xCC, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0xCC;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossRingSegC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossRingSegCSettings> self);
+        LUNA_NAMED static void Update(BossRingSegCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BossRingSegCSettings, unk_0xBC) == 0xBC, "BossRingSegCSettings::unk_0xBC");
 static_assert(offsetof(BossRingSegCSettings, unk_0xC0) == 0xC0, "BossRingSegCSettings::unk_0xC0");
@@ -24687,6 +28902,15 @@ struct BossNefariousSettings : EnemyBaseSettings {
     /// Offset 0xA45, bool.
     std::uint8_t unk_0xA45;
     std::uint8_t _pad_0xA46[0x2];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossNefarious::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossNefariousSettings> self);
+        LUNA_NAMED static void Update(BossNefariousSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(BossNefariousSettings, unk_0x958) == 0x958, "BossNefariousSettings::unk_0x958");
 static_assert(offsetof(BossNefariousSettings, unk_0x95C) == 0x95C, "BossNefariousSettings::unk_0x95C");
@@ -24729,6 +28953,15 @@ struct BossShipInSpaceSettings : MobyBaseUpdateSettings {
     /// Used by the script function lawrence_set_speed.
     /// Offset 0x1B4, float "Speed".
     float speed_0x1B4;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BossShipInSpace::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BossShipInSpaceSettings> self);
+        LUNA_NAMED static void Update(BossShipInSpaceSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BossShipInSpaceSettings, factor) == 0x1A0, "BossShipInSpaceSettings::factor");
 static_assert(offsetof(BossShipInSpaceSettings, unk_0x1A8) == 0x1A8, "BossShipInSpaceSettings::unk_0x1A8");
@@ -24770,6 +29003,15 @@ struct Class_0x7C1Settings : MobyBaseUpdateSettings {
     /// A vector it works with.
     /// Offset 0x100, component(0x10) "Vector 8".
     std::uint8_t vector8[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7C1::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7C1Settings> self);
+        LUNA_NAMED static void Update(Class_0x7C1Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7C1Settings, vector1) == 0x80, "Class_0x7C1Settings::vector1");
 static_assert(offsetof(Class_0x7C1Settings, vector2) == 0x90, "Class_0x7C1Settings::vector2");
@@ -24800,6 +29042,15 @@ struct Class_0x7C3Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xF0.
     std::uint8_t unk[0x2C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7C3::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7C3Settings> self);
+        LUNA_NAMED static void Update(Class_0x7C3Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x7C3Settings, unk) == 0xC4, "Class_0x7C3Settings::unk");
 static_assert(sizeof(Class_0x7C3Settings) == 0xF0, "Class_0x7C3Settings size");
@@ -25114,6 +29365,15 @@ struct Class_0x7E0Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x100.
     std::uint8_t unk[0x64];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E0::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E0Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E0Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x7E0Settings, unk) == 0x9C, "Class_0x7E0Settings::unk");
 static_assert(sizeof(Class_0x7E0Settings) == 0x100, "Class_0x7E0Settings size");
@@ -25142,6 +29402,15 @@ struct Class_0x7E2Settings : Class_0x18ESettings {
     /// A vector it works with.
     /// Offset 0x110, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E2::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E2Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E2Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x7E2Settings, vector) == 0x110, "Class_0x7E2Settings::vector");
 static_assert(sizeof(Class_0x7E2Settings) == 0x120, "Class_0x7E2Settings size");
@@ -25165,6 +29434,15 @@ struct TimePortalSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x90, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TimePortal::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TimePortalSettings> self);
+        LUNA_NAMED static void Update(TimePortalSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(TimePortalSettings, id) == 0x84, "TimePortalSettings::id");
 static_assert(offsetof(TimePortalSettings, unk_0x88) == 0x88, "TimePortalSettings::unk_0x88");
@@ -25181,6 +29459,15 @@ struct Class_0x7E4Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0x110.
     std::uint8_t unk[0x74];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E4::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E4Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E4Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x7E4Settings, unk) == 0x9C, "Class_0x7E4Settings::unk");
 static_assert(sizeof(Class_0x7E4Settings) == 0x110, "Class_0x7E4Settings size");
@@ -25196,6 +29483,15 @@ struct Class_0x7E5Settings : Class_0x148Settings {
     /// A vector it works with.
     /// Offset 0x100, component(0x10) "Vector".
     std::uint8_t vector[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E5Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x7E5Settings, vector) == 0x100, "Class_0x7E5Settings::vector");
 static_assert(sizeof(Class_0x7E5Settings) == 0x110, "Class_0x7E5Settings size");
@@ -25209,6 +29505,15 @@ struct Class_0x7E6Settings : Class_0x148Settings {
 
     /// Not understood yet: bytes 0x9C to 0xB0.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E6::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E6Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E6Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x7E6Settings, unk) == 0x9C, "Class_0x7E6Settings::unk");
 static_assert(sizeof(Class_0x7E6Settings) == 0xB0, "Class_0x7E6Settings size");
@@ -25222,6 +29527,15 @@ struct Class_0x7E7Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E7Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7E7Settings, unk) == 0x5C, "Class_0x7E7Settings::unk");
 static_assert(sizeof(Class_0x7E7Settings) == 0x60, "Class_0x7E7Settings size");
@@ -25235,6 +29549,15 @@ struct Class_0x7E8Settings : Class_0x571Settings {
 
     /// Not understood yet: bytes 0x108 to 0x540.
     std::uint8_t unk[0x438];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7E8::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7E8Settings> self);
+        LUNA_NAMED static void Update(Class_0x7E8Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x571Settings::Impl;
 };
 static_assert(offsetof(Class_0x7E8Settings, unk) == 0x108, "Class_0x7E8Settings::unk");
 static_assert(sizeof(Class_0x7E8Settings) == 0x540, "Class_0x7E8Settings size");
@@ -25254,6 +29577,15 @@ struct BombEmitterSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x70, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BombEmitter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BombEmitterSettings> self);
+        LUNA_NAMED static void Update(BombEmitterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BombEmitterSettings, timer1) == 0x60, "BombEmitterSettings::timer1");
 static_assert(offsetof(BombEmitterSettings, timer2) == 0x70, "BombEmitterSettings::timer2");
@@ -25268,6 +29600,15 @@ struct Class_0x7EASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7EA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7EASettings> self);
+        LUNA_NAMED static void Update(Class_0x7EASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7EASettings, unk) == 0x5C, "Class_0x7EASettings::unk");
 static_assert(sizeof(Class_0x7EASettings) == 0x60, "Class_0x7EASettings size");
@@ -25279,6 +29620,15 @@ struct TjValBombPlateCSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TjValBombPlateC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TjValBombPlateCSettings> self);
+        LUNA_NAMED static void Update(TjValBombPlateCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(TjValBombPlateCSettings) == 0x5C, "TjValBombPlateCSettings size");
 
@@ -25289,6 +29639,15 @@ struct MlTombliForceFieldEmitterSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MlTombliForceFieldEmitter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MlTombliForceFieldEmitterSettings> self);
+        LUNA_NAMED static void Update(MlTombliForceFieldEmitterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(MlTombliForceFieldEmitterSettings) == 0x5C, "MlTombliForceFieldEmitterSettings size");
 
@@ -25367,6 +29726,15 @@ struct TjValFloorRingCSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Moby> unk_0x74;
     /// Offset 0x78, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x78;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TjValFloorRingC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TjValFloorRingCSettings> self);
+        LUNA_NAMED static void Update(TjValFloorRingCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(TjValFloorRingCSettings, gasSpeed) == 0x5C, "TjValFloorRingCSettings::gasSpeed");
 static_assert(offsetof(TjValFloorRingCSettings, unk_0x74) == 0x74, "TjValFloorRingCSettings::unk_0x74");
@@ -25387,6 +29755,15 @@ struct BreakingFloorSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x74, float "Timer 2"; written by the game (runtime).
     Luna::ReadOnly<float> timer2;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BreakingFloor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BreakingFloorSettings> self);
+        LUNA_NAMED static void Update(BreakingFloorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BreakingFloorSettings, timer1) == 0x70, "BreakingFloorSettings::timer1");
 static_assert(offsetof(BreakingFloorSettings, timer2) == 0x74, "BreakingFloorSettings::timer2");
@@ -25401,6 +29778,15 @@ struct Class_0x7F5Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x78.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7F5::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7F5Settings> self);
+        LUNA_NAMED static void Update(Class_0x7F5Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x7F5Settings, unk) == 0x5C, "Class_0x7F5Settings::unk");
 static_assert(sizeof(Class_0x7F5Settings) == 0x78, "Class_0x7F5Settings size");
@@ -25424,6 +29810,15 @@ struct Class_0x7F7Settings : EnemyBaseSettings {
 
     /// Not understood yet: bytes 0x920 to 0xC10.
     std::uint8_t unk[0x2F0];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7F7::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7F7Settings> self);
+        LUNA_NAMED static void Update(Class_0x7F7Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = EnemyBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x7F7Settings, unk) == 0x920, "Class_0x7F7Settings::unk");
 static_assert(sizeof(Class_0x7F7Settings) == 0xC10, "Class_0x7F7Settings size");
@@ -25482,6 +29877,15 @@ struct Class_0x7F9Settings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x100.
     std::uint8_t unk[0x1C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7F9::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7F9Settings> self);
+        LUNA_NAMED static void Update(Class_0x7F9Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x7F9Settings, unk) == 0xE4, "Class_0x7F9Settings::unk");
 static_assert(sizeof(Class_0x7F9Settings) == 0x100, "Class_0x7F9Settings size");
@@ -25508,6 +29912,15 @@ struct Class_0x7FBSettings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7FB::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7FBSettings> self);
+        LUNA_NAMED static void Update(Class_0x7FBSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x7FBSettings, unk) == 0xE8, "Class_0x7FBSettings::unk");
 static_assert(sizeof(Class_0x7FBSettings) == 0x100, "Class_0x7FBSettings size");
@@ -25523,6 +29936,15 @@ struct Class_0x7FCSettings : Class_0x521Settings {
     /// Counts down to zero.
     /// Offset 0xDC, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x7FC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x7FCSettings> self);
+        LUNA_NAMED static void Update(Class_0x7FCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x7FCSettings, timer) == 0xDC, "Class_0x7FCSettings::timer");
 static_assert(sizeof(Class_0x7FCSettings) == 0xE0, "Class_0x7FCSettings size");
@@ -25611,6 +30033,15 @@ struct SecurityModuleSettings : MobyBaseUpdateSettings {
     /// Where to return the player when getting caught by security
     /// Offset 0x574, Volume "Dropoff Volume".
     Luna::Handle<Luna::Ref::Volume> dropoffVolume;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SecurityModule::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SecurityModuleSettings> self);
+        LUNA_NAMED static void Update(SecurityModuleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SecurityModuleSettings, timer) == 0x540, "SecurityModuleSettings::timer");
 static_assert(offsetof(SecurityModuleSettings, unk_0x544) == 0x544, "SecurityModuleSettings::unk_0x544");
@@ -25651,6 +30082,15 @@ struct Class_0x802Settings : Class_0x148Settings {
     /// Counts down to zero.
     /// Offset 0x130, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x802::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x802Settings> self);
+        LUNA_NAMED static void Update(Class_0x802Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x148Settings::Impl;
 };
 static_assert(offsetof(Class_0x802Settings, vector) == 0x110, "Class_0x802Settings::vector");
 static_assert(offsetof(Class_0x802Settings, timer) == 0x130, "Class_0x802Settings::timer");
@@ -25665,6 +30105,15 @@ struct Class_0x803Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x803::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x803Settings> self);
+        LUNA_NAMED static void Update(Class_0x803Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x803Settings, unk) == 0x5C, "Class_0x803Settings::unk");
 static_assert(sizeof(Class_0x803Settings) == 0xA0, "Class_0x803Settings size");
@@ -25676,6 +30125,15 @@ struct OrvusStaffChamberSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like OrvusStaffChamber::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<OrvusStaffChamberSettings> self);
+        LUNA_NAMED static void Update(OrvusStaffChamberSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(OrvusStaffChamberSettings) == 0x5C, "OrvusStaffChamberSettings size");
 
@@ -25704,6 +30162,15 @@ struct OrvusStaffPickupSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Controller> unk_0xC0;
     /// Offset 0xC4, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0xC4;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like OrvusStaffPickup::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<OrvusStaffPickupSettings> self);
+        LUNA_NAMED static void Update(OrvusStaffPickupSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC0) == 0xC0, "OrvusStaffPickupSettings::unk_0xC0");
 static_assert(offsetof(OrvusStaffPickupSettings, unk_0xC4) == 0xC4, "OrvusStaffPickupSettings::unk_0xC4");
@@ -25744,6 +30211,15 @@ struct Class_0x809Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x809::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x809Settings> self);
+        LUNA_NAMED static void Update(Class_0x809Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x809Settings, unk) == 0x5C, "Class_0x809Settings::unk");
 static_assert(sizeof(Class_0x809Settings) == 0x60, "Class_0x809Settings size");
@@ -25757,6 +30233,15 @@ struct Class_0x80ASettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x80A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x80ASettings> self);
+        LUNA_NAMED static void Update(Class_0x80ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x80ASettings, unk) == 0x5C, "Class_0x80ASettings::unk");
 static_assert(sizeof(Class_0x80ASettings) == 0x68, "Class_0x80ASettings size");
@@ -25768,6 +30253,15 @@ struct TbGimlickGrindvineSpikeMobySettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TbGimlickGrindvineSpikeMoby::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TbGimlickGrindvineSpikeMobySettings> self);
+        LUNA_NAMED static void Update(TbGimlickGrindvineSpikeMobySettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(TbGimlickGrindvineSpikeMobySettings) == 0x5C, "TbGimlickGrindvineSpikeMobySettings size");
 
@@ -25780,6 +30274,15 @@ struct Class_0x80CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xB0.
     std::uint8_t unk[0x54];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x80C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x80CSettings> self);
+        LUNA_NAMED static void Update(Class_0x80CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x80CSettings, unk) == 0x5C, "Class_0x80CSettings::unk");
 static_assert(sizeof(Class_0x80CSettings) == 0xB0, "Class_0x80CSettings size");
@@ -25806,6 +30309,15 @@ struct Class_0x80ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x80E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x80ESettings> self);
+        LUNA_NAMED static void Update(Class_0x80ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x80ESettings, unk) == 0x5C, "Class_0x80ESettings::unk");
 static_assert(sizeof(Class_0x80ESettings) == 0xA0, "Class_0x80ESettings size");
@@ -25830,6 +30342,15 @@ struct LargeBreakableCrateSettings : BreakableCrateBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LargeBreakableCrate::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LargeBreakableCrateSettings> self);
+        LUNA_NAMED static void Update(LargeBreakableCrateSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableCrateBaseSettings::Impl;
 };
 static_assert(sizeof(LargeBreakableCrateSettings) == 0x580, "LargeBreakableCrateSettings size");
 
@@ -25844,6 +30365,15 @@ struct PollenPlantSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x394, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PollenPlant::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PollenPlantSettings> self);
+        LUNA_NAMED static void Update(PollenPlantSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(PollenPlantSettings, timer) == 0x394, "PollenPlantSettings::timer");
 static_assert(sizeof(PollenPlantSettings) == 0x398, "PollenPlantSettings size");
@@ -25857,6 +30387,15 @@ struct Class_0x812Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x812::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x812Settings> self);
+        LUNA_NAMED static void Update(Class_0x812Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x812Settings, unk) == 0xC4, "Class_0x812Settings::unk");
 static_assert(sizeof(Class_0x812Settings) == 0xD0, "Class_0x812Settings size");
@@ -25868,6 +30407,15 @@ struct CombatModifierExplodingBarrelSettings : BreakableSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 75;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CombatModifierExplodingBarrel::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CombatModifierExplodingBarrelSettings> self);
+        LUNA_NAMED static void Update(CombatModifierExplodingBarrelSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(sizeof(CombatModifierExplodingBarrelSettings) == 0x238, "CombatModifierExplodingBarrelSettings size");
 
@@ -25878,6 +30426,15 @@ struct RedMistTankSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like RedMistTank::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RedMistTankSettings> self);
+        LUNA_NAMED static void Update(RedMistTankSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(RedMistTankSettings) == 0x5C, "RedMistTankSettings size");
 
@@ -25899,6 +30456,15 @@ struct DeathBeamTurretSettings : TurretBaseSettings {
     /// Used by the script functions turret_lock, turret_unlock.
     /// Offset 0x59C, u32.
     std::uint32_t unk_0x59C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DeathBeamTurret::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DeathBeamTurretSettings> self);
+        LUNA_NAMED static void Update(DeathBeamTurretSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = TurretBaseSettings::Impl;
 };
 static_assert(offsetof(DeathBeamTurretSettings, vector) == 0x560, "DeathBeamTurretSettings::vector");
 static_assert(offsetof(DeathBeamTurretSettings, unk_0x58C) == 0x58C, "DeathBeamTurretSettings::unk_0x58C");
@@ -25912,6 +30478,15 @@ struct BlueprintSettings : PickupSpecialBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Blueprint::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BlueprintSettings> self);
+        LUNA_NAMED static void Update(BlueprintSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(sizeof(BlueprintSettings) == 0xE8, "BlueprintSettings size");
 
@@ -25940,6 +30515,15 @@ struct LagoonBirdSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Path> unk_0x7C;
     /// Offset 0x80, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x80;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LagoonBird::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LagoonBirdSettings> self);
+        LUNA_NAMED static void Update(LagoonBirdSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(LagoonBirdSettings, unk_0x7C) == 0x7C, "LagoonBirdSettings::unk_0x7C");
 static_assert(offsetof(LagoonBirdSettings, unk_0x80) == 0x80, "LagoonBirdSettings::unk_0x80");
@@ -25952,6 +30536,15 @@ struct Class_0x81ASettings : SpaceDriftingObjectBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 71;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x81A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x81ASettings> self);
+        LUNA_NAMED static void Update(Class_0x81ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceDriftingObjectBaseSettings::Impl;
 };
 static_assert(sizeof(Class_0x81ASettings) == 0x510, "Class_0x81ASettings size");
 
@@ -25977,6 +30570,15 @@ struct Class_0x81CSettings : Class_0x263Settings {
 
     /// Not understood yet: bytes 0x584 to 0x5C0.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x81C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x81CSettings> self);
+        LUNA_NAMED static void Update(Class_0x81CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x263Settings::Impl;
 };
 static_assert(offsetof(Class_0x81CSettings, unk) == 0x584, "Class_0x81CSettings::unk");
 static_assert(sizeof(Class_0x81CSettings) == 0x5C0, "Class_0x81CSettings size");
@@ -26069,6 +30671,15 @@ struct OrvusDoorSettings : DoorAnimatedSettings {
     std::uint8_t _pad_0x10C[0x188];
     /// Offset 0x294, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x294;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like OrvusDoor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<OrvusDoorSettings> self);
+        LUNA_NAMED static void Update(OrvusDoorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorAnimatedSettings::Impl;
 };
 static_assert(offsetof(OrvusDoorSettings, unk_0x294) == 0x294, "OrvusDoorSettings::unk_0x294");
 static_assert(sizeof(OrvusDoorSettings) == 0x298, "OrvusDoorSettings size");
@@ -26082,6 +30693,15 @@ struct Class_0x825Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x825::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x825Settings> self);
+        LUNA_NAMED static void Update(Class_0x825Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x825Settings, unk) == 0xC4, "Class_0x825Settings::unk");
 static_assert(sizeof(Class_0x825Settings) == 0xD0, "Class_0x825Settings size");
@@ -26095,6 +30715,15 @@ struct Class_0x826Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x826::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x826Settings> self);
+        LUNA_NAMED static void Update(Class_0x826Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x826Settings, unk) == 0xC4, "Class_0x826Settings::unk");
 static_assert(sizeof(Class_0x826Settings) == 0xD0, "Class_0x826Settings size");
@@ -26108,6 +30737,15 @@ struct Class_0x827Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x827::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x827Settings> self);
+        LUNA_NAMED static void Update(Class_0x827Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x827Settings, unk) == 0xC4, "Class_0x827Settings::unk");
 static_assert(sizeof(Class_0x827Settings) == 0xD0, "Class_0x827Settings size");
@@ -26136,6 +30774,15 @@ struct ZfGearHazardSettings : PlatformRotatingSettings {
     /// Used by the script function gear_hazard_set_speed.
     /// Offset 0x160, float "Speed".
     float speed;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ZfGearHazard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ZfGearHazardSettings> self);
+        LUNA_NAMED static void Update(ZfGearHazardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PlatformRotatingSettings::Impl;
 };
 static_assert(offsetof(ZfGearHazardSettings, speed) == 0x160, "ZfGearHazardSettings::speed");
 static_assert(sizeof(ZfGearHazardSettings) == 0x164, "ZfGearHazardSettings size");
@@ -26159,6 +30806,15 @@ struct Class_0x82BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0xA0.
     std::uint8_t unk[0x44];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x82B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x82BSettings> self);
+        LUNA_NAMED static void Update(Class_0x82BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x82BSettings, unk) == 0x5C, "Class_0x82BSettings::unk");
 static_assert(sizeof(Class_0x82BSettings) == 0xA0, "Class_0x82BSettings size");
@@ -26170,6 +30826,15 @@ struct Class_0x82CSettings : Class_0x754Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x82C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x82CSettings> self);
+        LUNA_NAMED static void Update(Class_0x82CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x754Settings::Impl;
 };
 static_assert(sizeof(Class_0x82CSettings) == 0x5C0, "Class_0x82CSettings size");
 
@@ -26182,6 +30847,15 @@ struct Class_0x82FSettings : Class_0x71ESettings {
 
     /// Not understood yet: bytes 0x5C0 to 0x5D0.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x82F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x82FSettings> self);
+        LUNA_NAMED static void Update(Class_0x82FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x71ESettings::Impl;
 };
 static_assert(offsetof(Class_0x82FSettings, unk) == 0x5C0, "Class_0x82FSettings::unk");
 static_assert(sizeof(Class_0x82FSettings) == 0x5D0, "Class_0x82FSettings size");
@@ -26197,6 +30871,15 @@ struct Class_0x830Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x374, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x830::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x830Settings> self);
+        LUNA_NAMED static void Update(Class_0x830Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x830Settings, timer) == 0x374, "Class_0x830Settings::timer");
 static_assert(sizeof(Class_0x830Settings) == 0x378, "Class_0x830Settings size");
@@ -26236,6 +30919,15 @@ struct Class_0x833Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x833::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x833Settings> self);
+        LUNA_NAMED static void Update(Class_0x833Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x833Settings, unk) == 0x5C, "Class_0x833Settings::unk");
 static_assert(sizeof(Class_0x833Settings) == 0x60, "Class_0x833Settings size");
@@ -26251,6 +30943,15 @@ struct LawrenceSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x64, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Lawrence::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LawrenceSettings> self);
+        LUNA_NAMED static void Update(LawrenceSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(LawrenceSettings, timer) == 0x64, "LawrenceSettings::timer");
 static_assert(sizeof(LawrenceSettings) == 0x68, "LawrenceSettings size");
@@ -26276,6 +30977,15 @@ struct GccClankBoothSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x5C];
     /// Offset 0xB8, text "Prompt Text".
     Luna::TextId promptText;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GccClankBooth::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GccClankBoothSettings> self);
+        LUNA_NAMED static void Update(GccClankBoothSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(GccClankBoothSettings, promptText) == 0xB8, "GccClankBoothSettings::promptText");
 static_assert(sizeof(GccClankBoothSettings) == 0xBC, "GccClankBoothSettings size");
@@ -26290,6 +31000,15 @@ struct EmitterSettings : MobyBaseUpdateSettings {
     std::uint8_t _pad_0x5C[0x10];
     /// Offset 0x6C, Moby.
     Luna::Handle<Luna::Ref::Moby> unk_0x6C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Emitter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<EmitterSettings> self);
+        LUNA_NAMED static void Update(EmitterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(EmitterSettings, unk_0x6C) == 0x6C, "EmitterSettings::unk_0x6C");
 static_assert(sizeof(EmitterSettings) == 0x70, "EmitterSettings size");
@@ -26303,6 +31022,15 @@ struct Class_0x838Settings : Class_0x723Settings {
 
     /// Not understood yet: bytes 0x5C0 to 0x5D0.
     std::uint8_t unk[0x10];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x838::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x838Settings> self);
+        LUNA_NAMED static void Update(Class_0x838Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x723Settings::Impl;
 };
 static_assert(offsetof(Class_0x838Settings, unk) == 0x5C0, "Class_0x838Settings::unk");
 static_assert(sizeof(Class_0x838Settings) == 0x5D0, "Class_0x838Settings size");
@@ -26314,6 +31042,15 @@ struct Class_0x839Settings : Class_0x755Settings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x839::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x839Settings> self);
+        LUNA_NAMED static void Update(Class_0x839Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x755Settings::Impl;
 };
 static_assert(sizeof(Class_0x839Settings) == 0x5C0, "Class_0x839Settings size");
 
@@ -26324,6 +31061,15 @@ struct Class_0x83ASettings : Class_0x81CSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x83A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x83ASettings> self);
+        LUNA_NAMED static void Update(Class_0x83ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x81CSettings::Impl;
 };
 static_assert(sizeof(Class_0x83ASettings) == 0x5C0, "Class_0x83ASettings size");
 
@@ -26336,6 +31082,15 @@ struct Class_0x83BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x83B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x83BSettings> self);
+        LUNA_NAMED static void Update(Class_0x83BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x83BSettings, unk) == 0x5C, "Class_0x83BSettings::unk");
 static_assert(sizeof(Class_0x83BSettings) == 0x90, "Class_0x83BSettings size");
@@ -26359,6 +31114,15 @@ struct Class_0x83DSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x70.
     std::uint8_t unk[0x14];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x83D::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x83DSettings> self);
+        LUNA_NAMED static void Update(Class_0x83DSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x83DSettings, unk) == 0x5C, "Class_0x83DSettings::unk");
 static_assert(sizeof(Class_0x83DSettings) == 0x70, "Class_0x83DSettings size");
@@ -26372,6 +31136,15 @@ struct Class_0x83ESettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x90.
     std::uint8_t unk[0x34];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x83E::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x83ESettings> self);
+        LUNA_NAMED static void Update(Class_0x83ESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x83ESettings, unk) == 0x5C, "Class_0x83ESettings::unk");
 static_assert(sizeof(Class_0x83ESettings) == 0x90, "Class_0x83ESettings size");
@@ -26383,6 +31156,15 @@ struct GrindvineTreeSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like GrindvineTree::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<GrindvineTreeSettings> self);
+        LUNA_NAMED static void Update(GrindvineTreeSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(GrindvineTreeSettings) == 0x5C, "GrindvineTreeSettings size");
 
@@ -26419,6 +31201,15 @@ struct SpaceFlotsamSettings : SpaceAsteroidSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 71;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceFlotsam::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceFlotsamSettings> self);
+        LUNA_NAMED static void Update(SpaceFlotsamSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceAsteroidSettings::Impl;
 };
 static_assert(sizeof(SpaceFlotsamSettings) == 0x52C, "SpaceFlotsamSettings size");
 
@@ -26455,6 +31246,15 @@ struct SrGcBossGlassOuterSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SrGcBossGlassOuter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SrGcBossGlassOuterSettings> self);
+        LUNA_NAMED static void Update(SrGcBossGlassOuterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(SrGcBossGlassOuterSettings) == 0x5C, "SrGcBossGlassOuterSettings size");
 
@@ -26525,6 +31325,15 @@ struct TestAzMonitorSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x7C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like TestAzMonitor::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<TestAzMonitorSettings> self);
+        LUNA_NAMED static void Update(TestAzMonitorSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(TestAzMonitorSettings, timer) == 0x7C, "TestAzMonitorSettings::timer");
 static_assert(sizeof(TestAzMonitorSettings) == 0x80, "TestAzMonitorSettings size");
@@ -26538,6 +31347,15 @@ struct Class_0x84CSettings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x84C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x84CSettings> self);
+        LUNA_NAMED static void Update(Class_0x84CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x84CSettings, unk) == 0xE8, "Class_0x84CSettings::unk");
 static_assert(sizeof(Class_0x84CSettings) == 0x100, "Class_0x84CSettings size");
@@ -26668,6 +31486,15 @@ struct Class_0x857Settings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x4B8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x857::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x857Settings> self);
+        LUNA_NAMED static void Update(Class_0x857Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x857Settings, timer) == 0x4B8, "Class_0x857Settings::timer");
 static_assert(sizeof(Class_0x857Settings) == 0x4BC, "Class_0x857Settings size");
@@ -26715,6 +31542,15 @@ struct Class_0x85ASettings : SpaceObjectBaseSettings {
     /// A scale it moves or sizes something by.
     /// Offset 0x510, float "Factor"; written by the game (runtime).
     Luna::ReadOnly<float> factor;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x85A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x85ASettings> self);
+        LUNA_NAMED static void Update(Class_0x85ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x85ASettings, vector1) == 0x4E0, "Class_0x85ASettings::vector1");
 static_assert(offsetof(Class_0x85ASettings, vector2) == 0x4F0, "Class_0x85ASettings::vector2");
@@ -26740,6 +31576,15 @@ struct Class_0x85CSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x85C::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x85CSettings> self);
+        LUNA_NAMED static void Update(Class_0x85CSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x85CSettings, unk) == 0x5C, "Class_0x85CSettings::unk");
 static_assert(sizeof(Class_0x85CSettings) == 0x68, "Class_0x85CSettings size");
@@ -26751,6 +31596,15 @@ struct KbGcCPedestalASettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like KbGcCPedestalA::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<KbGcCPedestalASettings> self);
+        LUNA_NAMED static void Update(KbGcCPedestalASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(KbGcCPedestalASettings) == 0x5C, "KbGcCPedestalASettings size");
 
@@ -26764,6 +31618,15 @@ struct LowerTowerSettings : BreakableSettings {
     std::uint8_t _pad_0x238[0x10];
     /// Offset 0x248, Pod.
     Luna::Handle<Luna::Ref::Pod> unk_0x248;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LowerTower::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LowerTowerSettings> self);
+        LUNA_NAMED static void Update(LowerTowerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = BreakableSettings::Impl;
 };
 static_assert(offsetof(LowerTowerSettings, unk_0x248) == 0x248, "LowerTowerSettings::unk_0x248");
 static_assert(sizeof(LowerTowerSettings) == 0x24C, "LowerTowerSettings size");
@@ -26777,6 +31640,15 @@ struct Class_0x85FSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x85F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x85FSettings> self);
+        LUNA_NAMED static void Update(Class_0x85FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x85FSettings, unk) == 0x5C, "Class_0x85FSettings::unk");
 static_assert(sizeof(Class_0x85FSettings) == 0x60, "Class_0x85FSettings size");
@@ -26815,6 +31687,15 @@ struct BurnerPlatformSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x7C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BurnerPlatform::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BurnerPlatformSettings> self);
+        LUNA_NAMED static void Update(BurnerPlatformSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BurnerPlatformSettings, timing) == 0x70, "BurnerPlatformSettings::timing");
 static_assert(offsetof(BurnerPlatformSettings, timer) == 0x7C, "BurnerPlatformSettings::timer");
@@ -26829,6 +31710,15 @@ struct Class_0x864Settings : Class_0x521Settings {
 
     /// Not understood yet: bytes 0xC4 to 0xD0.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x864::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x864Settings> self);
+        LUNA_NAMED static void Update(Class_0x864Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x521Settings::Impl;
 };
 static_assert(offsetof(Class_0x864Settings, unk) == 0xC4, "Class_0x864Settings::unk");
 static_assert(sizeof(Class_0x864Settings) == 0xD0, "Class_0x864Settings size");
@@ -26892,6 +31782,15 @@ struct RatchetRcfSimpleSettings : HEROHeroCharacterSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 80;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like RatchetRcfSimple::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<RatchetRcfSimpleSettings> self);
+        LUNA_NAMED static void Update(RatchetRcfSimpleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = HEROHeroCharacterSettings::Impl;
 };
 static_assert(sizeof(RatchetRcfSimpleSettings) == 0x190C, "RatchetRcfSimpleSettings size");
 
@@ -26915,6 +31814,15 @@ struct DcsGalactonTeaseGalactonSettings : NPCBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 82;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like DcsGalactonTeaseGalacton::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<DcsGalactonTeaseGalactonSettings> self);
+        LUNA_NAMED static void Update(DcsGalactonTeaseGalactonSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(DcsGalactonTeaseGalactonSettings) == 0xD2C, "DcsGalactonTeaseGalactonSettings size");
 
@@ -26951,6 +31859,15 @@ struct SrGcMnemonicChamberLowerArmBrokenSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SrGcMnemonicChamberLowerArmBroken::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SrGcMnemonicChamberLowerArmBrokenSettings> self);
+        LUNA_NAMED static void Update(SrGcMnemonicChamberLowerArmBrokenSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(SrGcMnemonicChamberLowerArmBrokenSettings) == 0x5C, "SrGcMnemonicChamberLowerArmBrokenSettings size");
 
@@ -26961,6 +31878,15 @@ struct NefariousSecurityCardSettings : PickupSpecialBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefariousSecurityCard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefariousSecurityCardSettings> self);
+        LUNA_NAMED static void Update(NefariousSecurityCardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = PickupSpecialBaseSettings::Impl;
 };
 static_assert(sizeof(NefariousSecurityCardSettings) == 0xE8, "NefariousSecurityCardSettings size");
 
@@ -26983,6 +31909,15 @@ struct Class_0x872Settings : NPCBaseSettings {
 
     /// Not understood yet: bytes 0xD2C to 0xD30.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x872::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x872Settings> self);
+        LUNA_NAMED static void Update(Class_0x872Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(offsetof(Class_0x872Settings, unk) == 0xD2C, "Class_0x872Settings::unk");
 static_assert(sizeof(Class_0x872Settings) == 0xD30, "Class_0x872Settings size");
@@ -27007,6 +31942,15 @@ struct CassyNpcTrapSettings : NPCBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 82;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like CassyNpcTrap::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<CassyNpcTrapSettings> self);
+        LUNA_NAMED static void Update(CassyNpcTrapSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = NPCBaseSettings::Impl;
 };
 static_assert(sizeof(CassyNpcTrapSettings) == 0xD2C, "CassyNpcTrapSettings size");
 
@@ -27081,6 +32025,15 @@ struct Class_0x87ASettings : Class_0x18ESettings {
 
     /// Not understood yet: bytes 0xE4 to 0x120.
     std::uint8_t unk[0x3C];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x87A::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x87ASettings> self);
+        LUNA_NAMED static void Update(Class_0x87ASettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x18ESettings::Impl;
 };
 static_assert(offsetof(Class_0x87ASettings, unk) == 0xE4, "Class_0x87ASettings::unk");
 static_assert(sizeof(Class_0x87ASettings) == 0x120, "Class_0x87ASettings size");
@@ -27103,6 +32056,15 @@ struct NefTrooperPingpongSettings : MobyBaseUpdateSettings {
     Luna::Handle<Luna::Ref::Volume> unk_0x78;
     /// Offset 0x7C, Volume.
     Luna::Handle<Luna::Ref::Volume> unk_0x7C;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like NefTrooperPingpong::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<NefTrooperPingpongSettings> self);
+        LUNA_NAMED static void Update(NefTrooperPingpongSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(NefTrooperPingpongSettings, vector) == 0x60, "NefTrooperPingpongSettings::vector");
 static_assert(offsetof(NefTrooperPingpongSettings, unk_0x74) == 0x74, "NefTrooperPingpongSettings::unk_0x74");
@@ -27181,6 +32143,15 @@ struct MoonHillCraterSettings : MobyBaseUpdateSettings {
     std::uint32_t rampLayout;
     /// Offset 0x60, u32 "Spawned ramps"; written by the game (runtime).
     Luna::ReadOnly<std::uint32_t> spawnedRamps;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like MoonHillCrater::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<MoonHillCraterSettings> self);
+        LUNA_NAMED static void Update(MoonHillCraterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(MoonHillCraterSettings, rampLayout) == 0x5C, "MoonHillCraterSettings::rampLayout");
 static_assert(offsetof(MoonHillCraterSettings, spawnedRamps) == 0x60, "MoonHillCraterSettings::spawnedRamps");
@@ -27193,6 +32164,15 @@ struct PlanterSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Planter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PlanterSettings> self);
+        LUNA_NAMED static void Update(PlanterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PlanterSettings) == 0x5C, "PlanterSettings size");
 
@@ -27216,6 +32196,15 @@ struct FishnetSettings : DoorAnimatedSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Fishnet::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<FishnetSettings> self);
+        LUNA_NAMED static void Update(FishnetSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorAnimatedSettings::Impl;
 };
 static_assert(sizeof(FishnetSettings) == 0x10C, "FishnetSettings size");
 
@@ -27272,6 +32261,15 @@ struct ForcefieldDoorsSettings : DoorSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 72;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like ForcefieldDoors::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<ForcefieldDoorsSettings> self);
+        LUNA_NAMED static void Update(ForcefieldDoorsSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = DoorSettings::Impl;
 };
 static_assert(sizeof(ForcefieldDoorsSettings) == 0x10C, "ForcefieldDoorsSettings size");
 
@@ -27284,6 +32282,15 @@ struct Class_0x88BSettings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x88B::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x88BSettings> self);
+        LUNA_NAMED static void Update(Class_0x88BSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x88BSettings, unk) == 0x5C, "Class_0x88BSettings::unk");
 static_assert(sizeof(Class_0x88BSettings) == 0x60, "Class_0x88BSettings size");
@@ -27368,6 +32375,15 @@ struct SecurityPlatformSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SecurityPlatform::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SecurityPlatformSettings> self);
+        LUNA_NAMED static void Update(SecurityPlatformSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(SecurityPlatformSettings) == 0x5C, "SecurityPlatformSettings size");
 
@@ -27400,6 +32416,15 @@ struct Class_0x896Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x60.
     std::uint8_t unk[0x4];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x896::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x896Settings> self);
+        LUNA_NAMED static void Update(Class_0x896Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x896Settings, unk) == 0x5C, "Class_0x896Settings::unk");
 static_assert(sizeof(Class_0x896Settings) == 0x60, "Class_0x896Settings size");
@@ -27415,6 +32440,15 @@ struct SimpleIdleCharacterSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x6C, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SimpleIdleCharacter::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SimpleIdleCharacterSettings> self);
+        LUNA_NAMED static void Update(SimpleIdleCharacterSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(SimpleIdleCharacterSettings, timer) == 0x6C, "SimpleIdleCharacterSettings::timer");
 static_assert(sizeof(SimpleIdleCharacterSettings) == 0x70, "SimpleIdleCharacterSettings size");
@@ -27428,6 +32462,15 @@ struct Class_0x898Settings : MobyBaseUpdateSettings {
 
     /// Not understood yet: bytes 0x5C to 0x68.
     std::uint8_t unk[0xC];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x898::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x898Settings> self);
+        LUNA_NAMED static void Update(Class_0x898Settings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x898Settings, unk) == 0x5C, "Class_0x898Settings::unk");
 static_assert(sizeof(Class_0x898Settings) == 0x68, "Class_0x898Settings size");
@@ -27455,6 +32498,15 @@ struct AgorianSatelliteChampionShipSettings : SpaceObjectBaseSettings {
     /// Counts down to zero.
     /// Offset 0x4F8, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like AgorianSatelliteChampionShip::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<AgorianSatelliteChampionShipSettings> self);
+        LUNA_NAMED static void Update(AgorianSatelliteChampionShipSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, attackController) == 0x4E0, "AgorianSatelliteChampionShipSettings::attackController");
 static_assert(offsetof(AgorianSatelliteChampionShipSettings, detectionVolume) == 0x4E4, "AgorianSatelliteChampionShipSettings::detectionVolume");
@@ -27473,6 +32525,15 @@ struct SpaceValkyrieBossLibraSettings : SpaceObjectBaseSettings {
     std::uint8_t _pad_0x4B0[0x1C];
     /// Offset 0x4CC, Controller "Attack controller".
     Luna::Handle<Luna::Ref::Controller> attackController;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceValkyrieBossLibra::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceValkyrieBossLibraSettings> self);
+        LUNA_NAMED static void Update(SpaceValkyrieBossLibraSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceValkyrieBossLibraSettings, attackController) == 0x4CC, "SpaceValkyrieBossLibraSettings::attackController");
 static_assert(sizeof(SpaceValkyrieBossLibraSettings) == 0x4D0, "SpaceValkyrieBossLibraSettings size");
@@ -27496,6 +32557,15 @@ struct SpaceValkyrieBossCarinaSettings : SpaceObjectBaseSettings {
     /// Offset 0x530, bool.
     std::uint8_t unk_0x530;
     std::uint8_t _pad_0x531[0x3];  // explicit tail padding
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceValkyrieBossCarina::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceValkyrieBossCarinaSettings> self);
+        LUNA_NAMED static void Update(SpaceValkyrieBossCarinaSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, attackController) == 0x4CC, "SpaceValkyrieBossCarinaSettings::attackController");
 static_assert(offsetof(SpaceValkyrieBossCarinaSettings, unk_0x51C) == 0x51C, "SpaceValkyrieBossCarinaSettings::unk_0x51C");
@@ -27549,6 +32619,15 @@ struct Class_0x89FSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x84, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x89F::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x89FSettings> self);
+        LUNA_NAMED static void Update(Class_0x89FSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(Class_0x89FSettings, timer) == 0x84, "Class_0x89FSettings::timer");
 static_assert(sizeof(Class_0x89FSettings) == 0x88, "Class_0x89FSettings size");
@@ -27586,6 +32665,15 @@ struct PaSpeakerSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like PaSpeaker::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<PaSpeakerSettings> self);
+        LUNA_NAMED static void Update(PaSpeakerSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(PaSpeakerSettings) == 0x5C, "PaSpeakerSettings size");
 
@@ -27623,6 +32711,15 @@ struct BucketOfWinTimePuzzleSettings : MobyBaseUpdateSettings {
     /// Counts down to zero.
     /// Offset 0x80, float "Timer"; written by the game (runtime).
     Luna::ReadOnly<float> timer;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like BucketOfWinTimePuzzle::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<BucketOfWinTimePuzzleSettings> self);
+        LUNA_NAMED static void Update(BucketOfWinTimePuzzleSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(offsetof(BucketOfWinTimePuzzleSettings, timer) == 0x80, "BucketOfWinTimePuzzleSettings::timer");
 static_assert(sizeof(BucketOfWinTimePuzzleSettings) == 0x84, "BucketOfWinTimePuzzleSettings size");
@@ -27660,6 +32757,15 @@ struct SpaceBillboardSettings : SpaceObjectBaseSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 66;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceBillboard::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceBillboardSettings> self);
+        LUNA_NAMED static void Update(SpaceBillboardSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceObjectBaseSettings::Impl;
 };
 static_assert(sizeof(SpaceBillboardSettings) == 0x4B0, "SpaceBillboardSettings size");
 
@@ -27783,6 +32889,15 @@ struct Class_0x8AESettings : Class_0x5E5Settings {
 
     /// Not understood yet: bytes 0xE8 to 0x100.
     std::uint8_t unk[0x18];
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like Class_0x8AE::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<Class_0x8AESettings> self);
+        LUNA_NAMED static void Update(Class_0x8AESettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = Class_0x5E5Settings::Impl;
 };
 static_assert(offsetof(Class_0x8AESettings, unk) == 0xE8, "Class_0x8AESettings::unk");
 static_assert(sizeof(Class_0x8AESettings) == 0x100, "Class_0x8AESettings size");
@@ -27900,6 +33015,15 @@ struct LightningPillarSettings : MobyBaseUpdateSettings {
     /// Entries in this class's game vtable (decls/types.yaml, status named).
     static constexpr std::uint32_t kVtableSlots = 58;
 
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like LightningPillar::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<LightningPillarSettings> self);
+        LUNA_NAMED static void Update(LightningPillarSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = MobyBaseUpdateSettings::Impl;
 };
 static_assert(sizeof(LightningPillarSettings) == 0x5C, "LightningPillarSettings size");
 
@@ -27963,6 +33087,15 @@ struct SpaceMissionNPCSettings : SpaceNPCSettings {
     /// Used by the script function space_grab_junk.
     /// Offset 0x1E0, u32.
     std::uint32_t unk_0x1E0;
+
+    /// This class's own implementations of its virtual functions (its game vtable,
+    /// from the class table), like SpaceMissionNPC::F() in C++.
+    struct Impl {
+        LUNA_NAMED static void Update(Luna::Ptr32<SpaceMissionNPCSettings> self);
+        LUNA_NAMED static void Update(SpaceMissionNPCSettings* self);
+    };
+    /// The parent's implementations: Super::F(this) runs the parent's version of F.
+    using Super = SpaceNPCSettings::Impl;
 };
 static_assert(offsetof(SpaceMissionNPCSettings, unk_0x1E0) == 0x1E0, "SpaceMissionNPCSettings::unk_0x1E0");
 static_assert(sizeof(SpaceMissionNPCSettings) == 0x1E4, "SpaceMissionNPCSettings size");

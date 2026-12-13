@@ -178,6 +178,9 @@ class Vtable:
     names: dict[int, str]
     doc: str
     evidence: str
+    # Signatures of named slots (the object first, as `self`): these slots
+    # become member functions of the class (docs/decls-format.md, Vtables).
+    signatures: dict[int, Signature] = dataclasses.field(default_factory=dict)
 
 
 @dataclasses.dataclass
@@ -483,7 +486,7 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
         e = dict(e)
         e["name"] = "vtable"    # for common(): no name of its own
         e.setdefault("doc", f"Vtable of class {number:#x}.")   # nothing more to say unless given
-        _, status, doc, evidence = r.common(where, e, {"class", "name", "status", "slots", "names", "doc", "evidence"},
+        _, status, doc, evidence = r.common(where, e, {"class", "name", "status", "slots", "names", "signatures", "doc", "evidence"},
                                             {"class", "status", "slots"})
         slots = _int(e.get("slots"))
         if slots is None or slots <= 0:
@@ -502,7 +505,24 @@ def load(directory: str, rel: str | None = None) -> tuple[Decls, list[Issue]]:
                 r.issue(where, f"slot name {v!r} is not a valid identifier", "name")
             else:
                 names[n] = v
-        vtables.append(Vtable(number, status, slots, names, doc, evidence))
+        sigs = {}
+        raw = e.get("signatures") or {}
+        if not isinstance(raw, dict):
+            r.issue(where, "'signatures' must be a mapping slot: \"RET (TYPE self, ...)\"", "syntax")
+            raw = {}
+        for k, v in raw.items():
+            n = _int(k)
+            sig = parse_signature(v) if isinstance(v, str) else None
+            if n is None or n not in names:
+                r.issue(where, f"signature of slot {k!r}: the slot has no name here ('names')", "slot")
+            elif sig is None:
+                r.issue(where, f"signature of slot {n} does not parse: {v!r}", "signature")
+            elif not sig.params or sig.params[0].name != "self" or sig.params[0].type.pointers != 1 \
+                    or sig.params[0].type.array is not None:
+                r.issue(where, f"signature of slot {n}: the object comes first, as a pointer named 'self'", "self")
+            else:
+                sigs[n] = sig
+        vtables.append(Vtable(number, status, slots, names, doc, evidence, sigs))
 
     return (Decls(os.path.basename(directory), rel, functions, globals_, enums, structs, classes, vtables),
             r.issues)
@@ -687,6 +707,14 @@ class Checker:
             elif self.known.class_numbers and v.cls not in self.known.class_numbers and v.cls not in numbers:
                 self.issue(where, "class is neither a .fields class nor a skeleton", "slot")
             vt[v.cls] = v
+            for n, sig in sorted(v.signatures.items()):
+                self.resolve(sig.ret, f"{where} slot {n}", "return")
+                seen = set()
+                for p in sig.params:
+                    if p.name in seen or p.name in CPP_KEYWORDS:
+                        self.issue(where, f"slot {n}: parameter name '{p.name}' is repeated or a keyword", "name")
+                    seen.add(p.name)
+                    self.resolve(p.type, f"{where} slot {n}({p.name})", "param")
         for f in d.functions:
             if f.slot is None:
                 continue

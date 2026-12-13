@@ -198,6 +198,39 @@ Limits:
 The generic part (`<luna/reflect.h>`, `sdk/src/reflect.cpp`: field formatting,
 dumps, watches on plain pointers) is game-independent and host-tested.
 
+## Member functions
+
+Game classes have member functions, generated from `decls/` (vtable slots
+with a signature, functions declared with `class`):
+
+```cpp
+Luna::Ptr32<RatchetSettings> ratchet = ...;
+ratchet->Update();                              // virtual: runs Ratchet's own slot 6
+Luna::Ptr32<MobyBaseUpdateSettings> base = ratchet;
+base->Update();                                 // still Ratchet's, as in C++
+RatchetSettings::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
+RatchetSettings::Super::Update(ratchet.get());  // the parent's implementation
+```
+
+- **Virtual members** read the object's own game vtable (its first word)
+  and call the entry for their slot, as the game does. C++ `virtual` cannot
+  be used: the game's vtables hold 4-byte pointers to `.opd` descriptors.
+  A qualified call (`obj->MobyBaseUpdateSettings::Update()`) is still
+  virtual for the same reason; use `Impl` for one class's version.
+- **`Impl`** holds a class's own implementations: its vtable from the class
+  table (`ClassTable_Vtables`), whatever the object is. `Super` is the
+  parent's `Impl` (the `Base::F()` of C++). Both take the object as
+  `Ptr32<T>` or as a `T*` (`this` in a mod's subclass, phase 10).
+- **Functions of a class** (`class` in `decls/`) are members when their
+  `self` is that class's struct: `obj->F(args)` calls
+  `Functions::<Class>::F(obj, args)`, so hooks on it run.
+- Members of `named` declarations warn like their descriptors
+  (`LUNA_NAMED`). The definitions are in `members.h`, which `functions.h`
+  (and so `game.h`) includes: including `classes.h` alone declares them but
+  cannot call them.
+- Declared so far (ACIT): `Update` (slot 6, `MobyBaseUpdate` and all its
+  children). Overriding a slot from a mod is phase 10 (`LUNA_OVERRIDE`).
+
 ## Lua functions (ACIT)
 
 `<luna/games/acit/lua.h>` (generated from the decls `lua` key) calls the

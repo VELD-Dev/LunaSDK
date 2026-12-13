@@ -225,6 +225,9 @@ class DeclsGenerator:
                     out += self.function(f, self.local, "") + [""]
             out += [f"}}  // namespace {c}", ""]
         out.append(f"}}  // namespace Luna::Games::{self.ns}::Functions")
+        out += ["", "// Member functions of the classes (declared in classes.h, defined from these",
+                "// descriptors): ratchet->Update(), Impl, Super (docs/sdk.md, \"Member functions\").",
+                f"#include <luna/games/{self.d.game}/members.h>"]
         return self.tail("functions", out)
 
     def globals_h(self) -> str:

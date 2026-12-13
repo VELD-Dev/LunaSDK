@@ -83,6 +83,16 @@ std::int32_t smoke_lua() {
 
 // RE helpers (never run).
 Re::Watch g_watch;
+// Member functions (classes.h / members.h): a virtual call through the
+// object's game vtable, one class's implementation, the parent's (never run).
+void smoke_members(Luna::Ptr32<RatchetSettings> ratchet) {
+    ratchet->Update();                              // Ratchet's own slot 6
+    RatchetSettings::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
+    RatchetSettings::Super::Update(ratchet.get());  // the parent's (HEROHeroCharacter)
+    Luna::Ptr32<MobyBaseUpdateSettings> base = ratchet;
+    base->Update();                                 // still Ratchet's: virtual
+}
+
 int smoke_re() {
     Re::Describe(0x337);
     int n = Re::ForEach<SimplePathFollowerSettings>([](Luna::Ptr32<SimplePathFollowerSettings> o,
