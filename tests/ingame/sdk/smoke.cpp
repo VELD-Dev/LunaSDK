@@ -35,6 +35,7 @@ float smoke_float(Luna::Ptr32<void> L) { return Luna::Call<tolua_tonumber>(L, 1,
 LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", static_cast<int>(Game::CurrentLevel())); }
 LUNA_ON_FRAME() {
     if (auto hero = Game::GetHero()) Luna::Log("hero %x", hero.address());
+    Luna::Log("dt %f unscaled %f", double(Game::DeltaTime()), double(Game::UnscaledDeltaTime()));
 }
 LUNA_ON_FRAME() {}   // a second one is a distinct hook
 

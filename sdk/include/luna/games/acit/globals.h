@@ -81,6 +81,19 @@ struct Level_Current {
     using Type = Level;
 };
 
+/// The frame clocks: Game_Clocks.game.dt is the scaled game step, Game_Clocks.frame.dt the
+/// unscaled frame step.
+/// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the
+/// timebase (79.8 MHz) once per frame and advances the four clocks through Clock_Advance
+/// (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The manager address is the TOC slot
+/// both use (0xF70E00). Readers: 667 of clock3.dt, 3202 of clock3.time, 11 of clock1.dt
+/// (GameStates_Update adds it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
+struct LUNA_NAMED Game_Clocks {
+    static constexpr const char* kName = "Game_Clocks";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = GameClocks;
+};
+
 }  // namespace Luna::Games::ACIT::Globals
 
 #endif  // LUNA_GAMES_ACIT_GLOBALS_H

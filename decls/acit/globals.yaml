@@ -48,3 +48,15 @@ globals:
     evidence: >-
       Static analysis: returned by Level_GetCurrent, read 86 times, written by the level loader.
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
+
+  - name: Game_Clocks
+    status: named
+    type: "GameClocks"
+    doc: "The frame clocks: Game_Clocks.game.dt is the scaled game step, Game_Clocks.frame.dt the unscaled frame step."
+    evidence: >-
+      Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the timebase
+      (79.8 MHz) once per frame and advances the four clocks through
+      Clock_Advance (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The
+      manager address is the TOC slot both use (0xF70E00). Readers: 667 of
+      clock3.dt, 3202 of clock3.time, 11 of clock1.dt (GameStates_Update adds
+      it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).

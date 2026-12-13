@@ -17,6 +17,8 @@
 
 namespace Luna::Games::ACIT {
 
+struct GameClock;
+struct GameClocks;
 struct MobyInstance;
 struct MobyTable;
 struct area_handle;
@@ -33,6 +35,96 @@ struct scent_handle;
 struct snd_handle;
 struct vo_handle;
 struct volume_handle;
+
+/// One clock of GameClocks: a time scale, the step of this frame and a total.
+/// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the
+/// timebase (79.8 MHz) once per frame and advances the four clocks through Clock_Advance
+/// (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The manager address is the TOC slot
+/// both use (0xF70E00). Readers: 667 of clock3.dt, 3202 of clock3.time, 11 of clock1.dt
+/// (GameStates_Update adds it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
+struct GameClock {
+    /// Multiplies the ticks this clock receives (1.0 = normal speed).
+    /// Offset 0x0, float.
+    float scale;
+    /// Seconds this clock advanced this frame (ticks x scale / 79.8 MHz).
+    /// Offset 0x4, float.
+    float dt;
+    /// 1 / dt; 1e6 when dt is 0.
+    /// Offset 0x8, float.
+    float invDt;
+    /// dt of the previous frame.
+    /// Offset 0xC, float.
+    float prevDt;
+    /// invDt of the previous frame.
+    /// Offset 0x10, float.
+    float prevInvDt;
+    /// Total seconds on this clock.
+    /// Offset 0x14, float.
+    float time;
+    /// Total timebase ticks on this clock (scaled).
+    /// Offset 0x18, u64.
+    std::uint64_t ticks;
+    std::uint8_t _pad_0x20[0x10];
+};
+static_assert(offsetof(GameClock, scale) == 0x0, "GameClock::scale");
+static_assert(offsetof(GameClock, dt) == 0x4, "GameClock::dt");
+static_assert(offsetof(GameClock, invDt) == 0x8, "GameClock::invDt");
+static_assert(offsetof(GameClock, prevDt) == 0xC, "GameClock::prevDt");
+static_assert(offsetof(GameClock, prevInvDt) == 0x10, "GameClock::prevInvDt");
+static_assert(offsetof(GameClock, time) == 0x14, "GameClock::time");
+static_assert(offsetof(GameClock, ticks) == 0x18, "GameClock::ticks");
+static_assert(sizeof(GameClock) == 0x30, "GameClock size");
+static_assert(std::is_standard_layout<GameClock>::value, "GameClock standard layout");
+
+/// The game's frame clocks (global Game_Clocks), advanced once per frame by GameClocks_Tick.
+/// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the
+/// timebase (79.8 MHz) once per frame and advances the four clocks through Clock_Advance
+/// (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The manager address is the TOC slot
+/// both use (0xF70E00). Readers: 667 of clock3.dt, 3202 of clock3.time, 11 of clock1.dt
+/// (GameStates_Update adds it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
+struct GameClocks {
+    /// 2: game clocks stopped (pause); 1: stopped under two pause flags; 4: game clocks slowed
+    /// by slowDown.
+    /// Offset 0x0, u32.
+    std::uint32_t mode;
+    /// Lower bound of the frame step (at least 1/75 s).
+    /// Offset 0x4, float.
+    float minDt;
+    /// Upper bound of the frame step (at most 0.08 s).
+    /// Offset 0x8, float.
+    float maxDt;
+    std::uint8_t _pad_0xC[0x4];
+    /// Real time, not clamped.
+    /// Offset 0x10, GameClock.
+    GameClock real;
+    /// Real frame step, clamped to [minDt, maxDt]; ignores pause and time scale.
+    /// Offset 0x40, GameClock.
+    GameClock frame;
+    /// A second game clock; no reader found.
+    /// Offset 0x70, GameClock.
+    GameClock game2;
+    /// The game clock: stops in pause, slows with its scale (Lua set_time_scale) and in mode 4.
+    /// Almost all gameplay reads it.
+    /// Offset 0xA0, GameClock.
+    GameClock game;
+    /// Frames in which the game clock advanced.
+    /// Offset 0xD0, u32.
+    std::uint32_t frameCount;
+    /// In mode 4, the game step is multiplied by 1 - 0.6667 x slowDown.
+    /// Offset 0xD4, float.
+    float slowDown;
+};
+static_assert(offsetof(GameClocks, mode) == 0x0, "GameClocks::mode");
+static_assert(offsetof(GameClocks, minDt) == 0x4, "GameClocks::minDt");
+static_assert(offsetof(GameClocks, maxDt) == 0x8, "GameClocks::maxDt");
+static_assert(offsetof(GameClocks, real) == 0x10, "GameClocks::real");
+static_assert(offsetof(GameClocks, frame) == 0x40, "GameClocks::frame");
+static_assert(offsetof(GameClocks, game2) == 0x70, "GameClocks::game2");
+static_assert(offsetof(GameClocks, game) == 0xA0, "GameClocks::game");
+static_assert(offsetof(GameClocks, frameCount) == 0xD0, "GameClocks::frameCount");
+static_assert(offsetof(GameClocks, slowDown) == 0xD4, "GameClocks::slowDown");
+static_assert(sizeof(GameClocks) == 0xD8, "GameClocks size");
+static_assert(std::is_standard_layout<GameClocks>::value, "GameClocks standard layout");
 
 /// A moby: an object placed in the level. Only the link to its update object and its handle are
 /// declared so far.

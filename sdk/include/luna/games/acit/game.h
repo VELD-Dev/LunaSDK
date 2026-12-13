@@ -7,6 +7,7 @@
 //   auto hero = Game::GetHero();                // the hero's update object, or null
 //   Level level = Game::CurrentLevel();
 //   Luna::Ptr32<MobyInstance> m = Game::Resolve(handle);   // null once the moby is gone
+//   float dt = Game::DeltaTime();               // game seconds this frame (scaled)
 //
 //   LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
 //   LUNA_ON_FRAME() { ... }
@@ -34,6 +35,26 @@ inline Level CurrentLevel() { return Luna::Call<Functions::Level_GetCurrent>(); 
 /// keeping the pointer across frames.
 inline Luna::Ptr32<MobyInstance> Resolve(std::uint32_t handle) {
     return Luna::Call<Functions::Moby_FromHandle>(Luna::AddressOf(handle));
+}
+
+/// Seconds of game time this frame: the step most of the game moves by. 0
+/// while paused; smaller under the time scale (Lua set_time_scale) and the
+/// global slow-down. Per-object effects (the Time Bomb's field) are not in it.
+/// Game_Clocks is *named*: docs/procedures/acit-frame-time.md checks it.
+inline float DeltaTime() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    return Global<Globals::Game_Clocks>().game.dt;
+#pragma GCC diagnostic pop
+}
+
+/// Seconds of real time this frame, clamped to [1/75, 0.08]: not affected by
+/// pause, the time scale or the slow-down (1/60 at 60 fps).
+inline float UnscaledDeltaTime() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    return Global<Globals::Game_Clocks>().frame.dt;
+#pragma GCC diagnostic pop
 }
 
 }  // namespace Luna::Games::ACIT::Game

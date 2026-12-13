@@ -146,6 +146,11 @@ symbols:
     status: verified
     evidence: "Static analysis: returned by Level_GetCurrent"
     verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
+  - name: Game_Clocks
+    kind: global
+    address: 0x00F70E00
+    status: named
+    evidence: "Static analysis: TOC slot passed to GameClocks_Tick (0x66A524) and GameClocks_Init (0x66A474)"
 
   # tolua++ runtime (decls/acit/functions.yaml). Descriptors in .opd, one each.
   - name: tolua_function

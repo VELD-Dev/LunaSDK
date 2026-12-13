@@ -5,6 +5,48 @@ game: acit
 enums: []
 
 structs:
+  - name: GameClock
+    status: named
+    size: 0x30
+    fields:
+      - { offset: 0x0, type: float, name: scale, doc: "Multiplies the ticks this clock receives (1.0 = normal speed)." }
+      - { offset: 0x4, type: float, name: dt, doc: "Seconds this clock advanced this frame (ticks x scale / 79.8 MHz)." }
+      - { offset: 0x8, type: float, name: invDt, doc: "1 / dt; 1e6 when dt is 0." }
+      - { offset: 0xC, type: float, name: prevDt, doc: "dt of the previous frame." }
+      - { offset: 0x10, type: float, name: prevInvDt, doc: "invDt of the previous frame." }
+      - { offset: 0x14, type: float, name: time, doc: "Total seconds on this clock." }
+      - { offset: 0x18, type: u64, name: ticks, doc: "Total timebase ticks on this clock (scaled)." }
+    doc: "One clock of GameClocks: a time scale, the step of this frame and a total."
+    evidence: >-
+      Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the timebase
+      (79.8 MHz) once per frame and advances the four clocks through
+      Clock_Advance (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The
+      manager address is the TOC slot both use (0xF70E00). Readers: 667 of
+      clock3.dt, 3202 of clock3.time, 11 of clock1.dt (GameStates_Update adds
+      it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
+
+  - name: GameClocks
+    status: named
+    size: 0xD8
+    fields:
+      - { offset: 0x0, type: u32, name: mode, doc: "2: game clocks stopped (pause); 1: stopped under two pause flags; 4: game clocks slowed by slowDown." }
+      - { offset: 0x4, type: float, name: minDt, doc: "Lower bound of the frame step (at least 1/75 s)." }
+      - { offset: 0x8, type: float, name: maxDt, doc: "Upper bound of the frame step (at most 0.08 s)." }
+      - { offset: 0x10, type: GameClock, name: real, doc: "Real time, not clamped." }
+      - { offset: 0x40, type: GameClock, name: frame, doc: "Real frame step, clamped to [minDt, maxDt]; ignores pause and time scale." }
+      - { offset: 0x70, type: GameClock, name: game2, doc: "A second game clock; no reader found." }
+      - { offset: 0xA0, type: GameClock, name: game, doc: "The game clock: stops in pause, slows with its scale (Lua set_time_scale) and in mode 4. Almost all gameplay reads it." }
+      - { offset: 0xD0, type: u32, name: frameCount, doc: "Frames in which the game clock advanced." }
+      - { offset: 0xD4, type: float, name: slowDown, doc: "In mode 4, the game step is multiplied by 1 - 0.6667 x slowDown." }
+    doc: "The game's frame clocks (global Game_Clocks), advanced once per frame by GameClocks_Tick."
+    evidence: >-
+      Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the timebase
+      (79.8 MHz) once per frame and advances the four clocks through
+      Clock_Advance (0x6DB16C); GameClocks_Init (0x66A474) sets them up. The
+      manager address is the TOC slot both use (0xF70E00). Readers: 667 of
+      clock3.dt, 3202 of clock3.time, 11 of clock1.dt (GameStates_Update adds
+      it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
+
   - name: MobyInstance
     status: verified
     size: 0x180
