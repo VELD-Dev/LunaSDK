@@ -49,6 +49,16 @@ globals:
       Static analysis: returned by Level_GetCurrent, read 86 times, written by the level loader.
       2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3): no hit during play, one hit while loading Zolar Forest; Level_Current (0xEF7D90) = 2 (ZolarForest in the .fields Level enum); Level_GetCurrent returned 2 at its blr (0x299ECC).
 
+  - name: Pad_Slots
+    status: named
+    type: "PadSlot[4]"
+    doc: "The 4 controller slots, updated once per frame. Slot 0 is most likely player 1 (not checked)."
+    evidence: >-
+      Static analysis 2026-12-14: written by Pad_Update (0x65D1E0) in a loop of 4
+      slots of 0x64 bytes from 0xF6AA24; Pad_Init (0x65DD0C) clears them;
+      Pad_AllocSlot (0x4F4F18) returns 0xF6AA24 + 0x64 * i. Slot 0 is also read
+      directly (0x66A320, 0x68BD1C, GameClocks_Tick).
+
   - name: Players_Instance
     status: named
     type: "void*"

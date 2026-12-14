@@ -273,6 +273,43 @@ frame step (`Game_Clocks.frame.dt`), not affected by any of those.
 - `Game_Clocks` is `named` (static analysis):
   `docs/procedures/acit-frame-time.md` checks it in RPCS3.
 
+### Controllers
+
+The game rebuilds 4 controller slots every frame (`Pad_Slots`, *named*:
+`docs/procedures/acit-pads.md` checks it). Slot 0 is most likely player 1.
+`Game::Controllers[i]` is the slot's `Game::Controller`, or null for `i >= 4`:
+
+```cpp
+const Game::Controller* pad = Game::Controllers[0];
+if (pad->IsPressed(PadButton::Cross)) { ... }                    // went down this frame
+if (pad->IsHeld(PadButton::L1 | PadButton::R1)) { ... }          // both down now
+float r2   = pad->ReadValue<float>(PadButton::R2);                // pressure, 0..1
+Luna::Vec2 left  = pad->ReadValue<Luna::Vec2>(PadButton::L3);     // left stick, -1..1
+Luna::Vec2 right = pad->ReadValue<Luna::Vec2>(Game::PadAxis::RightStick);
+Luna::Vec4 tilt  = pad->ReadValue<Luna::Vec4>(Game::PadAxis::Motion);   // Sixaxis x, y, z, G
+```
+
+| Call | True when |
+| --- | --- |
+| `IsHeld(b)` | every button of `b` is down |
+| `IsPressed(b)` | every button of `b` is down and one of them went down this frame (one frame only; for `L1 \| R1`, the frame the second goes down) |
+| `IsReleased(b)` | every button of `b` was down last frame and one went up this frame |
+
+`ReadValue<T>` takes `float`, `Luna::Vec2` or `Luna::Vec4` (anything else does
+not compile). A pairing that has no value returns `T{}` (zeros):
+
+| Argument | `float` | `Luna::Vec2` | `Luna::Vec4` |
+| --- | --- | --- | --- |
+| d-pad, face buttons, L1, R1, L2, R2 | pressure 0..1 (0 or 1 if the game did not turn pressure on) | zeros | zeros |
+| `L3`, `R3` | 0 or 1 | that stick | zeros |
+| `Select`, `Start` | 0 or 1 | zeros | zeros |
+| `PadAxis::LeftStick` / `RightStick` | zeros | the stick | zeros |
+| `PadAxis::Motion` | zeros | zeros | Sixaxis (zeros unless the game turned sensors on) |
+
+Sticks go from -1 (left, up) to 1 (right, down). The same reads on a
+`PadSlot` you hold are in `Game::Pad::` (`Pad::IsHeld(slot, b)`, ...), and
+`pad->Slot()` gives the raw `PadSlot` (`types.h`).
+
 ## Reverse-engineering helpers (ACIT)
 
 `<luna/games/acit/re.h>`, read-only (it never writes game memory), for every

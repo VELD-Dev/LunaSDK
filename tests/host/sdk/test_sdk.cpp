@@ -10,6 +10,7 @@
 
 #include <luna/luna.h>
 #include <luna/reflect.h>
+#include <luna/games/acit/game.h>
 
 #include "internal.h"
 #include "json.h"   // loader/core: the parser behind json_parse
@@ -298,7 +299,54 @@ static void test_reflect() {
     CHECK(Luna::Reflect::Watch(obj, 0, 1000, nullptr).size() == Luna::Reflect::Watch::kMaxBytes);
 }
 
+// ---- controllers (game.h, Pad::) ---------------------------------------------
+
+static void test_pad() {
+    using namespace Luna::Games::ACIT;
+    namespace Pad = Game::Pad;
+    PadSlot s{};
+    s.leftX = -0.5f; s.leftY = 0.25f; s.rightX = 1.0f; s.rightY = -1.0f;
+    s.motion[0] = 0.1f; s.motion[3] = 0.4f;
+    s.pressure[8] = 0.75f;    // L1
+    s.pressure[11] = 0.5f;    // R2
+    s.heldBefore = PadButton::L1;
+    s.held = PadButton::L1 | PadButton::R1 | PadButton::L3;
+    s.pressed = PadButton::R1 | PadButton::L3;
+    s.released = PadButton::Cross;
+
+    CHECK(Pad::IsHeld(s, PadButton::L1));
+    CHECK(Pad::IsHeld(s, PadButton::L1 | PadButton::R1));
+    CHECK(!Pad::IsHeld(s, PadButton::L1 | PadButton::Cross));
+    CHECK(!Pad::IsHeld(s, static_cast<PadButton>(0)));
+    CHECK(Pad::IsPressed(s, PadButton::R1));
+    CHECK(!Pad::IsPressed(s, PadButton::L1));                   // held since last frame
+    CHECK(Pad::IsPressed(s, PadButton::L1 | PadButton::R1));    // combo completes now
+    CHECK(!Pad::IsReleased(s, PadButton::Cross));               // was not held before
+    s.heldBefore = s.heldBefore | PadButton::Cross;
+    CHECK(Pad::IsReleased(s, PadButton::Cross));
+
+    CHECK(Pad::ReadValue<float>(s, PadButton::L1) == 0.75f);
+    CHECK(Pad::ReadValue<float>(s, PadButton::R2) == 0.5f);
+    CHECK(Pad::ReadValue<float>(s, PadButton::L3) == 1.0f);     // no pressure: held as 0/1
+    CHECK(Pad::ReadValue<float>(s, PadButton::Start) == 0.0f);
+    CHECK(Pad::ReadValue<float>(s, PadButton::L1 | PadButton::R1) == 0.0f);   // not one button
+    Luna::Vec2 l = Pad::ReadValue<Luna::Vec2>(s, PadButton::L3);
+    CHECK(l.x == -0.5f && l.y == 0.25f);
+    Luna::Vec2 r = Pad::ReadValue<Luna::Vec2>(s, Game::PadAxis::RightStick);
+    CHECK(r.x == 1.0f && r.y == -1.0f);
+    Luna::Vec2 none = Pad::ReadValue<Luna::Vec2>(s, PadButton::Cross);
+    CHECK(none.x == 0.0f && none.y == 0.0f);
+    Luna::Vec4 m = Pad::ReadValue<Luna::Vec4>(s, Game::PadAxis::Motion);
+    CHECK(m.x == 0.1f && m.w == 0.4f);
+    CHECK(Pad::ReadValue<Luna::Vec4>(s, PadButton::L3).x == 0.0f);
+
+    CHECK(Game::Controllers[3] && Game::Controllers[3]->Index() == 3);
+    CHECK(Game::Controllers[4] == nullptr);
+    static_assert(Game::Pad::PressureIndex(PadButton::R2) == 11, "pressure order");
+}
+
 int main() {
+    test_pad();
     test_reflect();
     test_json_values();
     test_json_writer();

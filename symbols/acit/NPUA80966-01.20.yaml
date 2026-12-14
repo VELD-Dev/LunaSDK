@@ -146,6 +146,11 @@ symbols:
     status: verified
     evidence: "Static analysis: returned by Level_GetCurrent"
     verified: "2026-12-11, RPCS3 debugger (docs/procedures/acit-phase3-symbols.md, step 3)"
+  - name: Pad_Slots
+    kind: global
+    address: 0x00F6AA24
+    status: named
+    evidence: "Static analysis: written by Pad_Update (0x65D1E0), 4 slots of 0x64 bytes; returned by Pad_AllocSlot (0x4F4F18)"
   - name: Players_Instance
     kind: global
     address: 0x00EE7600

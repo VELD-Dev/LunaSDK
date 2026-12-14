@@ -125,3 +125,13 @@ Luna::Ptr32<HEROHeroCharacterSettings> smoke_as() {
     Luna::Ptr32<HEROHeroCharacterSettings> up = r;
     return up ? up : Game::As<HEROHeroCharacterSettings>(Game::GetHero());
 }
+
+// Game::Controllers: buttons, pressure, sticks, Sixaxis.
+float smoke_pad() {
+    const Game::Controller* pad = Game::Controllers[0];
+    if (!pad->IsConnected()) return 0.0f;
+    if (pad->IsPressed(PadButton::L1 | PadButton::R1)) Luna::Log("L1+R1");
+    Luna::Vec2 left = pad->ReadValue<Luna::Vec2>(PadButton::L3);
+    Luna::Vec4 tilt = pad->ReadValue<Luna::Vec4>(Game::PadAxis::Motion);
+    return pad->ReadValue<float>(PadButton::R2) + left.x + tilt.w;
+}

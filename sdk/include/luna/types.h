@@ -126,6 +126,16 @@ static_assert(sizeof(ReadOnly<std::uint8_t>) == 1 && alignof(ReadOnly<std::uint8
 static_assert(sizeof(ReadOnly<float>) == 4 && alignof(ReadOnly<float>) == 4, "ReadOnly layout");
 static_assert(sizeof(Handle<Ref::Any>) == 4 && alignof(Handle<Ref::Any>) == 4, "Handle layout");
 static_assert(sizeof(RefList<Ref::Any>) == 4 && alignof(RefList<Ref::Any>) == 4, "RefList layout");
+/// Plain float vectors, laid out as the game stores consecutive floats
+/// (a stick's X then Y; a Sixaxis X, Y, Z, G).
+struct Vec2 {
+    float x, y;
+};
+struct Vec4 {
+    float x, y, z, w;
+};
+
+static_assert(sizeof(Vec2) == 8 && sizeof(Vec4) == 16, "Vec layout");
 static_assert(sizeof(Ptr32<void>) == 4 && alignof(Ptr32<void>) == 4, "Ptr32 layout");
 static_assert(std::is_trivially_copyable<Ptr32<void>>::value, "Ptr32 copies as 4 bytes");
 static_assert(sizeof(TextId) == 4 && alignof(TextId) == 4, "Id layout");

@@ -17,6 +17,37 @@
 
 namespace Luna::Games::ACIT {
 
+/// Button bits of a PadSlot's masks (the game's own order, not cellPad's).
+/// Status: named. Evidence: Static analysis 2026-12-14: Pad_Update (0x65D1E0, once per frame)
+/// reads up to 7 ports with cellPadGetData (import stub 0xA49144, NID 0x8B72CDA1) and converts
+/// CellPadData of the port that Pad_SlotToPort (0xF6ABB4) names into each of the 4 slots of
+/// Pad_Slots (0xF6AA24). Each bit is set from one cellPad digital bit: DIGITAL2 triangle 0x10
+/// -> 0x1, circle 0x20 -> 0x2, cross 0x40 -> 0x4, square 0x80 -> 0x8, L2 0x1 -> 0x10, R2 0x2 ->
+/// 0x20, L1 0x4 -> 0x40, R1 0x8 -> 0x80; DIGITAL1 select 0x1 -> 0x100, start 0x8 -> 0x200, L3
+/// 0x2 -> 0x400, R3 0x4 -> 0x800, up 0x10 -> 0x1000, right 0x20 -> 0x2000, down 0x40 -> 0x4000,
+/// left 0x80 -> 0x8000. A stick past 0.75 also sets the d-pad bits when Pad_Update's arguments
+/// ask for it. 0x66A320 tests R3 held (0x800) and L3 pressed (0x400) on slot 0.
+enum class PadButton : std::uint32_t {
+    Triangle = 0x1,
+    Circle = 0x2,
+    Cross = 0x4,
+    Square = 0x8,
+    L2 = 0x10,
+    R2 = 0x20,
+    L1 = 0x40,
+    R1 = 0x80,
+    Select = 0x100,
+    Start = 0x200,
+    L3 = 0x400,
+    R3 = 0x800,
+    Up = 0x1000,
+    Right = 0x2000,
+    Down = 0x4000,
+    Left = 0x8000,
+};
+LUNA_FLAGS(PadButton)
+
+struct PadSlot;
 struct GameClock;
 struct GameClocks;
 struct MobyInstance;
@@ -51,6 +82,69 @@ struct SpaceShockwaveMineConfig;
 struct SpaceValkyrieBossCarinaConfig;
 struct SpaceValkyrieBossLibraConfig;
 struct SpaceVorselonShipConfig;
+
+/// One controller as the game sees it, rebuilt every frame by Pad_Update (global Pad_Slots).
+/// Status: named. Evidence: Static analysis 2026-12-14: Pad_Update (0x65D1E0, once per frame)
+/// reads up to 7 ports with cellPadGetData (import stub 0xA49144, NID 0x8B72CDA1) and converts
+/// CellPadData of the port that Pad_SlotToPort (0xF6ABB4) names into each of the 4 slots of
+/// Pad_Slots (0xF6AA24). Stick bytes button[4..7] -> +0x8 +0xC +0x0 +0x4; pressure
+/// button[8..19] / 255 -> +0x20..+0x4C; sensors button[20..23] -> +0x10..+0x1C; then pressed =
+/// (held ^ before) & held, released = (held ^ before) & ~held. Pad_AllocSlot (0x4F4F18) hands
+/// slots out: player entries (players + 0x20 + 0x50 * i) and a shared one (0xEF7D50).
+struct PadSlot {
+    /// Left stick X, -1 (left) to 1 ((raw - 128) / 128).
+    /// Offset 0x0, float.
+    float leftX;
+    /// Left stick Y, -1 (up) to 1 (down).
+    /// Offset 0x4, float.
+    float leftY;
+    /// Right stick X, -1 to 1.
+    /// Offset 0x8, float.
+    float rightX;
+    /// Right stick Y, -1 (up) to 1 (down).
+    /// Offset 0xC, float.
+    float rightY;
+    /// Sixaxis X, Y, Z, G ((raw - 512) / 512); 0 unless the port is in sensor mode.
+    /// Offset 0x10, float[0x4].
+    float motion[0x4];
+    /// Pressure 0..1 of right, left, up, down, triangle, circle, cross, square, L1, R1, L2, R2
+    /// (cellPad order); 0 or 1 when the port is not in press mode.
+    /// Offset 0x20, float[0xc].
+    float pressure[0xC];
+    /// Buttons that went down this frame.
+    /// Offset 0x50, PadButton.
+    PadButton pressed;
+    /// Buttons that went up this frame.
+    /// Offset 0x54, PadButton.
+    PadButton released;
+    /// Buttons down now.
+    /// Offset 0x58, PadButton.
+    PadButton held;
+    /// Buttons down the frame before.
+    /// Offset 0x5C, PadButton.
+    PadButton heldBefore;
+    /// Flags of the port read into this slot (bit 0: active).
+    /// Offset 0x60, u8.
+    std::uint8_t portFlags;
+    /// A controller is connected to that port.
+    /// Offset 0x61, bool8.
+    std::uint8_t connected;
+    std::uint8_t _pad_0x62[0x2];
+};
+static_assert(offsetof(PadSlot, leftX) == 0x0, "PadSlot::leftX");
+static_assert(offsetof(PadSlot, leftY) == 0x4, "PadSlot::leftY");
+static_assert(offsetof(PadSlot, rightX) == 0x8, "PadSlot::rightX");
+static_assert(offsetof(PadSlot, rightY) == 0xC, "PadSlot::rightY");
+static_assert(offsetof(PadSlot, motion) == 0x10, "PadSlot::motion");
+static_assert(offsetof(PadSlot, pressure) == 0x20, "PadSlot::pressure");
+static_assert(offsetof(PadSlot, pressed) == 0x50, "PadSlot::pressed");
+static_assert(offsetof(PadSlot, released) == 0x54, "PadSlot::released");
+static_assert(offsetof(PadSlot, held) == 0x58, "PadSlot::held");
+static_assert(offsetof(PadSlot, heldBefore) == 0x5C, "PadSlot::heldBefore");
+static_assert(offsetof(PadSlot, portFlags) == 0x60, "PadSlot::portFlags");
+static_assert(offsetof(PadSlot, connected) == 0x61, "PadSlot::connected");
+static_assert(sizeof(PadSlot) == 0x64, "PadSlot size");
+static_assert(std::is_standard_layout<PadSlot>::value, "PadSlot standard layout");
 
 /// One clock of GameClocks: a time scale, the step of this frame and a total.
 /// Status: named. Evidence: Static analysis 2026-12-13: GameClocks_Tick (0x66A524) reads the

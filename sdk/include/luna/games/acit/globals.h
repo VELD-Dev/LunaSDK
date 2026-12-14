@@ -81,6 +81,18 @@ struct Level_Current {
     using Type = Level;
 };
 
+/// The 4 controller slots, updated once per frame. Slot 0 is most likely player 1 (not
+/// checked).
+/// Status: named. Evidence: Static analysis 2026-12-14: written by Pad_Update (0x65D1E0) in a
+/// loop of 4 slots of 0x64 bytes from 0xF6AA24; Pad_Init (0x65DD0C) clears them; Pad_AllocSlot
+/// (0x4F4F18) returns 0xF6AA24 + 0x64 * i. Slot 0 is also read directly (0x66A320, 0x68BD1C,
+/// GameClocks_Tick).
+struct LUNA_NAMED Pad_Slots {
+    static constexpr const char* kName = "Pad_Slots";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = PadSlot[0x4];
+};
+
 /// The players singleton (one 0x50-byte entry per player, read by Hero_Get), or null before the
 /// game creates it: Hero_Get reads through it without a check, so test this first.
 /// Status: named. Evidence: Static analysis 2026-12-13: Hero_Get (0x16ACA8) calls 0x49E83C,
