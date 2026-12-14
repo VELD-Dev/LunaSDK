@@ -7,4 +7,6 @@ using namespace Luna::Games::ACIT;
 
 void Luna::OnLoad() {
     Luna::Log("loaded");
+    ConfigFile config = ConfigManager::InitConfig();
+    ConfigEntry<int> entry = config.Bind<int>("value_a", 10, "A value stored in a config file that can be used anywhere.");
 }
