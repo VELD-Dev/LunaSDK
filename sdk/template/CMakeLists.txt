@@ -45,5 +45,6 @@ luna_add_mod(my_mod
     VERSION 1.0.0
     NAME "My mod"
     DESCRIPTION "What it does."
+    AUTHOR "Your name"
     GAMES "NPUA80966:[01.20,01.20]"     # A Crack in Time 01.20
     SOURCES src/main.cpp)

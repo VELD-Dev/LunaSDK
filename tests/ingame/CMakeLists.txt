@@ -74,10 +74,10 @@ luna_add_mod(luna_test_lua_check GUID lua-check VERSION 1.0.0 GAMES ${_game} SOU
 
 # Luna::Unsafe build check: raw hooks by unknown descriptor and by address,
 # traces; the manifest is unsafe with the EBOOT hash.
-luna_add_mod(luna_sdk_smoke_unsafe GUID sdk-smoke-unsafe VERSION 1.0.0 GAMES NPXX00000 UNSAFE
+luna_add_mod(luna_sdk_smoke_unsafe GUID sdk-smoke-unsafe VERSION 1.0.0 GAMES NPXX00000 UNSAFE AUTHOR "Luna, Tests"
              EBOOT_SHA1 4bd056916d41d060ea784c9bfd6790af56c71ed3 SOURCES sdk/smoke_unsafe.cpp)
 add_test(NAME ppu.sdk_smoke_unsafe_manifest
-         COMMAND ${LUNA_PYTHON} -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(not (m['unsafe'] and m['eboot_sha1'] == '4bd056916d41d060ea784c9bfd6790af56c71ed3' and m['hooks'] == ['0x0021703C','0x00669840','sub_21D5DC','sub_4FB5C']))"
+         COMMAND ${LUNA_PYTHON} -c "import json,sys; m=json.load(open(sys.argv[1])); sys.exit(not (m['author'] == 'Luna, Tests' and m['unsafe'] and m['eboot_sha1'] == '4bd056916d41d060ea784c9bfd6790af56c71ed3' and m['hooks'] == ['0x0021703C','0x00669840','sub_21D5DC','sub_4FB5C']))"
                  "${LUNA_STAGE_DIR}/mods/sdk-smoke-unsafe/mod.json")
 
 # The mod template builds as an outside project (sdk/template).

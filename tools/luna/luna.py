@@ -377,6 +377,7 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     hooks = data.get("hooks") or []
                     print(f"{folder.name}: {data.get('guid')} {data.get('version')}"
+                          + (f" by {data['author']}" if data.get("author") else "")
                           + (f", hooks {', '.join(hooks)}" if hooks else ""))
         elif args.cmd == "sync":
             sync(game)

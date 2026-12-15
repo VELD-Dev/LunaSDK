@@ -126,6 +126,10 @@ bool parse_manifest(char* text, std::size_t size, Manifest& m, Buf& error) {
         if (!r.text("name", m.name, sizeof m.name, n->text)) return false;
     }
     if (!ok) return false;
+    if (auto n = r.field("author", json::Type::String, false, ok)) {
+        if (!r.text("author", m.author, sizeof m.author, n->text)) return false;
+    }
+    if (!ok) return false;
     r.field("description", json::Type::String, false, ok);   // for mod managers; not kept
     if (!ok) return false;
     if (auto n = r.field("version", json::Type::String, true, ok)) {

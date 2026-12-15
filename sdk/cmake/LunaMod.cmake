@@ -14,6 +14,7 @@
 #              SOURCES <sources...>
 #              [NAME <display name>]          default: the guid
 #              [DESCRIPTION <text>]
+#              [AUTHOR <text>]                 several authors as "A, B"
 #              [API <minimum loader API>]     default: LUNA_API_VERSION
 #              [PRIORITY <integer>]           lower loads first; default 0
 #              [UNSAFE]                       the mod uses Luna::Unsafe (luna/unsafe.h)
@@ -100,7 +101,7 @@ endfunction()
 function(luna_add_mod target)
     # PARSE_ARGV, not ${ARGN}: an unbalanced '[' in a range would swallow the
     # following keywords.
-    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;API;PRIORITY;ICON;EBOOT_SHA1"
+    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;AUTHOR;API;PRIORITY;ICON;EBOOT_SHA1"
                           "SOURCES;GAMES;DEPENDS;FILES")
     foreach(_required GUID VERSION GAMES SOURCES)
         if(NOT MOD_${_required})
@@ -148,7 +149,7 @@ function(luna_add_mod target)
 
     # mod.json
     set(_json "{}")
-    foreach(_key NAME DESCRIPTION GUID VERSION)
+    foreach(_key NAME DESCRIPTION AUTHOR GUID VERSION)
         if(DEFINED MOD_${_key})
             string(TOLOWER ${_key} _k)
             _luna_json_string(_v "${MOD_${_key}}")

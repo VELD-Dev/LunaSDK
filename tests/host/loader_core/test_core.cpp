@@ -359,6 +359,12 @@ static void test_manifest() {
     CHECK(!manifest(with(R"(, "unsafe": 1)").c_str(), m, err));
     CHECK_STR(err, "'unsafe': must be true or false");
     CHECK(!manifest(with(R"(, "description": 3)").c_str(), m, err));
+    CHECK(manifest(with("").c_str(), m, err) && m.author[0] == '\0');   // optional
+    CHECK(manifest(with(R"(, "author": "Veld, Clank")").c_str(), m, err));
+    CHECK_STR(m.author, "Veld, Clank");
+    CHECK(!manifest(with(R"(, "author": ["Veld"])").c_str(), m, err));
+    CHECK_STR(err, "'author': must be a string");
+    CHECK(!manifest(with(R"(, "author": ")" + std::string(200, 'a') + R"(")").c_str(), m, err));   // too long
 
     std::string g = std::string("{") + base + R"(, "games": ["acit"]})";
     CHECK(!manifest(g.c_str(), m, err));

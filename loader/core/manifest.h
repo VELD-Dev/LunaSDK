@@ -32,6 +32,7 @@ struct Dependency {
 struct Manifest {
     char guid[kGuidMax] = {};    // unique; what dependencies name
     char name[kNameMax] = {};    // display name
+    char author[kNameMax] = {};  // optional, free text ("A, B" for several)
     SemVer version;
     char version_text[64] = {};
     std::int32_t api = 0;        // minimum loader API version

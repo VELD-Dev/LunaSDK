@@ -27,6 +27,7 @@ object.
 {
   "name": "Mod Name",
   "description": "Description of my mod",
+  "author": "Me, My Friend",       // free text; several authors in one string
   "guid": "me.mymod",
   "version": "1.4.2",
   "api": 1,
@@ -53,6 +54,7 @@ object.
 | Key | Required | Meaning |
 |---|---|---|
 | `name` | yes | Display name. |
+| `author` | no | Who made the mod: one string, at most 95 bytes; several authors as `"A, B"`. Kept by the loader for mod managers (`luna list`, the planned in-game mod list). |
 | `description` | no | For mod managers. The loader checks that it is a string and does nothing else with it. |
 | `guid` | yes | Unique id: letters, digits, `_`, `.`, `-`, at most 63 characters, e.g. reverse-DNS `me.mymod`. Dependencies name mods by guid. |
 | `version` | yes | [Semver 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally `-prerelease` and `+build` (`2.0.0-beta.1`). Compared by semver precedence: `1.0.0-beta` < `1.0.0`, and build metadata is ignored. |
