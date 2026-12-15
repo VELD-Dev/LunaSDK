@@ -30,3452 +30,3452 @@ inline std::uint32_t class_vtable(std::uint32_t number) {
 }
 }  // namespace detail
 
-inline void MobyBaseUpdateSettings::Update() {
+inline void MobyBaseUpdate::Update() {
     auto self = ::Luna::AddressOf(*this);
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MobyBaseUpdateSettings>)>::at(::Luna::detail::read_word(self.address()), 6, self);
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MobyBaseUpdate>)>::at(::Luna::detail::read_word(self.address()), 6, self);
 }
-inline void MobyBaseUpdateSettings::Impl::Update(Luna::Ptr32<MobyBaseUpdateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MobyBaseUpdateSettings>)>::at(detail::class_vtable(0x47), 6, self);
+inline void MobyBaseUpdate::Impl::Update(Luna::Ptr32<MobyBaseUpdate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MobyBaseUpdate>)>::at(detail::class_vtable(0x47), 6, self);
 }
-inline void MobyBaseUpdateSettings::Impl::Update(MobyBaseUpdateSettings* self) {
+inline void MobyBaseUpdate::Impl::Update(MobyBaseUpdate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleBaseSettings::Impl::Update(Luna::Ptr32<PlatformGrappleBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleBaseSettings>)>::at(detail::class_vtable(0x4D), 6, self);
+inline void PlatformGrappleBase::Impl::Update(Luna::Ptr32<PlatformGrappleBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleBase>)>::at(detail::class_vtable(0x4D), 6, self);
 }
-inline void PlatformGrappleBaseSettings::Impl::Update(PlatformGrappleBaseSettings* self) {
+inline void PlatformGrappleBase::Impl::Update(PlatformGrappleBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleCatapultSettings::Impl::Update(Luna::Ptr32<PlatformGrappleCatapultSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleCatapultSettings>)>::at(detail::class_vtable(0x4F), 6, self);
+inline void PlatformGrappleCatapult::Impl::Update(Luna::Ptr32<PlatformGrappleCatapult> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleCatapult>)>::at(detail::class_vtable(0x4F), 6, self);
 }
-inline void PlatformGrappleCatapultSettings::Impl::Update(PlatformGrappleCatapultSettings* self) {
+inline void PlatformGrappleCatapult::Impl::Update(PlatformGrappleCatapult* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x52Settings::Impl::Update(Luna::Ptr32<Class_0x52Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x52Settings>)>::at(detail::class_vtable(0x52), 6, self);
+inline void Class_0x52::Impl::Update(Luna::Ptr32<Class_0x52> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x52>)>::at(detail::class_vtable(0x52), 6, self);
 }
-inline void Class_0x52Settings::Impl::Update(Class_0x52Settings* self) {
+inline void Class_0x52::Impl::Update(Class_0x52* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0xD5Settings::Impl::Update(Luna::Ptr32<Class_0xD5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0xD5Settings>)>::at(detail::class_vtable(0xD5), 6, self);
+inline void Class_0xD5::Impl::Update(Luna::Ptr32<Class_0xD5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0xD5>)>::at(detail::class_vtable(0xD5), 6, self);
 }
-inline void Class_0xD5Settings::Impl::Update(Class_0xD5Settings* self) {
+inline void Class_0xD5::Impl::Update(Class_0xD5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0xD6Settings::Impl::Update(Luna::Ptr32<Class_0xD6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0xD6Settings>)>::at(detail::class_vtable(0xD6), 6, self);
+inline void Class_0xD6::Impl::Update(Luna::Ptr32<Class_0xD6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0xD6>)>::at(detail::class_vtable(0xD6), 6, self);
 }
-inline void Class_0xD6Settings::Impl::Update(Class_0xD6Settings* self) {
+inline void Class_0xD6::Impl::Update(Class_0xD6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PickupBaseSettings::Impl::Update(Luna::Ptr32<PickupBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupBaseSettings>)>::at(detail::class_vtable(0xD7), 6, self);
+inline void PickupBase::Impl::Update(Luna::Ptr32<PickupBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupBase>)>::at(detail::class_vtable(0xD7), 6, self);
 }
-inline void PickupBaseSettings::Impl::Update(PickupBaseSettings* self) {
+inline void PickupBase::Impl::Update(PickupBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PickupSpecialBaseSettings::Impl::Update(Luna::Ptr32<PickupSpecialBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupSpecialBaseSettings>)>::at(detail::class_vtable(0xD8), 6, self);
+inline void PickupSpecialBase::Impl::Update(Luna::Ptr32<PickupSpecialBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupSpecialBase>)>::at(detail::class_vtable(0xD8), 6, self);
 }
-inline void PickupSpecialBaseSettings::Impl::Update(PickupSpecialBaseSettings* self) {
+inline void PickupSpecialBase::Impl::Update(PickupSpecialBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HeroHeroBaseSettings::Impl::Update(Luna::Ptr32<HeroHeroBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroBaseSettings>)>::at(detail::class_vtable(0xE5), 6, self);
+inline void HeroHeroBase::Impl::Update(Luna::Ptr32<HeroHeroBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroBase>)>::at(detail::class_vtable(0xE5), 6, self);
 }
-inline void HeroHeroBaseSettings::Impl::Update(HeroHeroBaseSettings* self) {
+inline void HeroHeroBase::Impl::Update(HeroHeroBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HeroHeroCharacterSettings::Impl::Update(Luna::Ptr32<HeroHeroCharacterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroCharacterSettings>)>::at(detail::class_vtable(0xF6), 6, self);
+inline void HeroHeroCharacter::Impl::Update(Luna::Ptr32<HeroHeroCharacter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroCharacter>)>::at(detail::class_vtable(0xF6), 6, self);
 }
-inline void HeroHeroCharacterSettings::Impl::Update(HeroHeroCharacterSettings* self) {
+inline void HeroHeroCharacter::Impl::Update(HeroHeroCharacter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RatchetSettings::Impl::Update(Luna::Ptr32<RatchetSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RatchetSettings>)>::at(detail::class_vtable(0xF7), 6, self);
+inline void Ratchet::Impl::Update(Luna::Ptr32<Ratchet> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Ratchet>)>::at(detail::class_vtable(0xF7), 6, self);
 }
-inline void RatchetSettings::Impl::Update(RatchetSettings* self) {
+inline void Ratchet::Impl::Update(Ratchet* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x138Settings::Impl::Update(Luna::Ptr32<Class_0x138Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x138Settings>)>::at(detail::class_vtable(0x138), 6, self);
+inline void Class_0x138::Impl::Update(Luna::Ptr32<Class_0x138> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x138>)>::at(detail::class_vtable(0x138), 6, self);
 }
-inline void Class_0x138Settings::Impl::Update(Class_0x138Settings* self) {
+inline void Class_0x138::Impl::Update(Class_0x138* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x141Settings::Impl::Update(Luna::Ptr32<Class_0x141Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x141Settings>)>::at(detail::class_vtable(0x141), 6, self);
+inline void Class_0x141::Impl::Update(Luna::Ptr32<Class_0x141> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x141>)>::at(detail::class_vtable(0x141), 6, self);
 }
-inline void Class_0x141Settings::Impl::Update(Class_0x141Settings* self) {
+inline void Class_0x141::Impl::Update(Class_0x141* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x148Settings::Impl::Update(Luna::Ptr32<Class_0x148Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x148Settings>)>::at(detail::class_vtable(0x148), 6, self);
+inline void Class_0x148::Impl::Update(Luna::Ptr32<Class_0x148> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x148>)>::at(detail::class_vtable(0x148), 6, self);
 }
-inline void Class_0x148Settings::Impl::Update(Class_0x148Settings* self) {
+inline void Class_0x148::Impl::Update(Class_0x148* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x149Settings::Impl::Update(Luna::Ptr32<Class_0x149Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x149Settings>)>::at(detail::class_vtable(0x149), 6, self);
+inline void Class_0x149::Impl::Update(Luna::Ptr32<Class_0x149> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x149>)>::at(detail::class_vtable(0x149), 6, self);
 }
-inline void Class_0x149Settings::Impl::Update(Class_0x149Settings* self) {
+inline void Class_0x149::Impl::Update(Class_0x149* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x14ASettings::Impl::Update(Luna::Ptr32<Class_0x14ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x14ASettings>)>::at(detail::class_vtable(0x14A), 6, self);
+inline void Class_0x14A::Impl::Update(Luna::Ptr32<Class_0x14A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x14A>)>::at(detail::class_vtable(0x14A), 6, self);
 }
-inline void Class_0x14ASettings::Impl::Update(Class_0x14ASettings* self) {
+inline void Class_0x14A::Impl::Update(Class_0x14A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void WeaponBaseSettings::Impl::Update(Luna::Ptr32<WeaponBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WeaponBaseSettings>)>::at(detail::class_vtable(0x154), 6, self);
+inline void WeaponBase::Impl::Update(Luna::Ptr32<WeaponBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WeaponBase>)>::at(detail::class_vtable(0x154), 6, self);
 }
-inline void WeaponBaseSettings::Impl::Update(WeaponBaseSettings* self) {
+inline void WeaponBase::Impl::Update(WeaponBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimpleAnimatedSettings::Impl::Update(Luna::Ptr32<SimpleAnimatedSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleAnimatedSettings>)>::at(detail::class_vtable(0x15C), 6, self);
+inline void SimpleAnimated::Impl::Update(Luna::Ptr32<SimpleAnimated> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleAnimated>)>::at(detail::class_vtable(0x15C), 6, self);
 }
-inline void SimpleAnimatedSettings::Impl::Update(SimpleAnimatedSettings* self) {
+inline void SimpleAnimated::Impl::Update(SimpleAnimated* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CharacterBaseSettings::Impl::Update(Luna::Ptr32<CharacterBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CharacterBaseSettings>)>::at(detail::class_vtable(0x160), 6, self);
+inline void CharacterBase::Impl::Update(Luna::Ptr32<CharacterBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CharacterBase>)>::at(detail::class_vtable(0x160), 6, self);
 }
-inline void CharacterBaseSettings::Impl::Update(CharacterBaseSettings* self) {
+inline void CharacterBase::Impl::Update(CharacterBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void EnemyBaseSettings::Impl::Update(Luna::Ptr32<EnemyBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyBaseSettings>)>::at(detail::class_vtable(0x181), 6, self);
+inline void EnemyBase::Impl::Update(Luna::Ptr32<EnemyBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyBase>)>::at(detail::class_vtable(0x181), 6, self);
 }
-inline void EnemyBaseSettings::Impl::Update(EnemyBaseSettings* self) {
+inline void EnemyBase::Impl::Update(EnemyBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void EnemyBurrowerBeetleSettings::Impl::Update(Luna::Ptr32<EnemyBurrowerBeetleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyBurrowerBeetleSettings>)>::at(detail::class_vtable(0x182), 6, self);
+inline void EnemyBurrowerBeetle::Impl::Update(Luna::Ptr32<EnemyBurrowerBeetle> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyBurrowerBeetle>)>::at(detail::class_vtable(0x182), 6, self);
 }
-inline void EnemyBurrowerBeetleSettings::Impl::Update(EnemyBurrowerBeetleSettings* self) {
+inline void EnemyBurrowerBeetle::Impl::Update(EnemyBurrowerBeetle* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RotaterBaseSettings::Impl::Update(Luna::Ptr32<RotaterBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotaterBaseSettings>)>::at(detail::class_vtable(0x185), 6, self);
+inline void RotaterBase::Impl::Update(Luna::Ptr32<RotaterBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotaterBase>)>::at(detail::class_vtable(0x185), 6, self);
 }
-inline void RotaterBaseSettings::Impl::Update(RotaterBaseSettings* self) {
+inline void RotaterBase::Impl::Update(RotaterBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NPCBaseSettings::Impl::Update(Luna::Ptr32<NPCBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NPCBaseSettings>)>::at(detail::class_vtable(0x187), 6, self);
+inline void NPCBase::Impl::Update(Luna::Ptr32<NPCBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NPCBase>)>::at(detail::class_vtable(0x187), 6, self);
 }
-inline void NPCBaseSettings::Impl::Update(NPCBaseSettings* self) {
+inline void NPCBase::Impl::Update(NPCBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x18ESettings::Impl::Update(Luna::Ptr32<Class_0x18ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x18ESettings>)>::at(detail::class_vtable(0x18E), 6, self);
+inline void Class_0x18E::Impl::Update(Luna::Ptr32<Class_0x18E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x18E>)>::at(detail::class_vtable(0x18E), 6, self);
 }
-inline void Class_0x18ESettings::Impl::Update(Class_0x18ESettings* self) {
+inline void Class_0x18E::Impl::Update(Class_0x18E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ClankSettings::Impl::Update(Luna::Ptr32<ClankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ClankSettings>)>::at(detail::class_vtable(0x192), 6, self);
+inline void Clank::Impl::Update(Luna::Ptr32<Clank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Clank>)>::at(detail::class_vtable(0x192), 6, self);
 }
-inline void ClankSettings::Impl::Update(ClankSettings* self) {
+inline void Clank::Impl::Update(Clank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x196Settings::Impl::Update(Luna::Ptr32<Class_0x196Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x196Settings>)>::at(detail::class_vtable(0x196), 6, self);
+inline void Class_0x196::Impl::Update(Luna::Ptr32<Class_0x196> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x196>)>::at(detail::class_vtable(0x196), 6, self);
 }
-inline void Class_0x196Settings::Impl::Update(Class_0x196Settings* self) {
+inline void Class_0x196::Impl::Update(Class_0x196* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x197Settings::Impl::Update(Luna::Ptr32<Class_0x197Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x197Settings>)>::at(detail::class_vtable(0x197), 6, self);
+inline void Class_0x197::Impl::Update(Luna::Ptr32<Class_0x197> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x197>)>::at(detail::class_vtable(0x197), 6, self);
 }
-inline void Class_0x197Settings::Impl::Update(Class_0x197Settings* self) {
+inline void Class_0x197::Impl::Update(Class_0x197* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SmugglerSettings::Impl::Update(Luna::Ptr32<SmugglerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SmugglerSettings>)>::at(detail::class_vtable(0x198), 6, self);
+inline void Smuggler::Impl::Update(Luna::Ptr32<Smuggler> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Smuggler>)>::at(detail::class_vtable(0x198), 6, self);
 }
-inline void SmugglerSettings::Impl::Update(SmugglerSettings* self) {
+inline void Smuggler::Impl::Update(Smuggler* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SwampFlyerWaspSettings::Impl::Update(Luna::Ptr32<SwampFlyerWaspSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SwampFlyerWaspSettings>)>::at(detail::class_vtable(0x19A), 6, self);
+inline void SwampFlyerWasp::Impl::Update(Luna::Ptr32<SwampFlyerWasp> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SwampFlyerWasp>)>::at(detail::class_vtable(0x19A), 6, self);
 }
-inline void SwampFlyerWaspSettings::Impl::Update(SwampFlyerWaspSettings* self) {
+inline void SwampFlyerWasp::Impl::Update(SwampFlyerWasp* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void MonitorBaseSettings::Impl::Update(Luna::Ptr32<MonitorBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MonitorBaseSettings>)>::at(detail::class_vtable(0x19F), 6, self);
+inline void MonitorBase::Impl::Update(Luna::Ptr32<MonitorBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MonitorBase>)>::at(detail::class_vtable(0x19F), 6, self);
 }
-inline void MonitorBaseSettings::Impl::Update(MonitorBaseSettings* self) {
+inline void MonitorBase::Impl::Update(MonitorBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x1A0Settings::Impl::Update(Luna::Ptr32<Class_0x1A0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x1A0Settings>)>::at(detail::class_vtable(0x1A0), 6, self);
+inline void Class_0x1A0::Impl::Update(Luna::Ptr32<Class_0x1A0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x1A0>)>::at(detail::class_vtable(0x1A0), 6, self);
 }
-inline void Class_0x1A0Settings::Impl::Update(Class_0x1A0Settings* self) {
+inline void Class_0x1A0::Impl::Update(Class_0x1A0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x1FDSettings::Impl::Update(Luna::Ptr32<Class_0x1FDSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x1FDSettings>)>::at(detail::class_vtable(0x1FD), 6, self);
+inline void Class_0x1FD::Impl::Update(Luna::Ptr32<Class_0x1FD> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x1FD>)>::at(detail::class_vtable(0x1FD), 6, self);
 }
-inline void Class_0x1FDSettings::Impl::Update(Class_0x1FDSettings* self) {
+inline void Class_0x1FD::Impl::Update(Class_0x1FD* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformBaseSettings::Impl::Update(Luna::Ptr32<PlatformBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBaseSettings>)>::at(detail::class_vtable(0x201), 6, self);
+inline void PlatformBase::Impl::Update(Luna::Ptr32<PlatformBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBase>)>::at(detail::class_vtable(0x201), 6, self);
 }
-inline void PlatformBaseSettings::Impl::Update(PlatformBaseSettings* self) {
+inline void PlatformBase::Impl::Update(PlatformBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x20CSettings::Impl::Update(Luna::Ptr32<Class_0x20CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x20CSettings>)>::at(detail::class_vtable(0x20C), 6, self);
+inline void Class_0x20C::Impl::Update(Luna::Ptr32<Class_0x20C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x20C>)>::at(detail::class_vtable(0x20C), 6, self);
 }
-inline void Class_0x20CSettings::Impl::Update(Class_0x20CSettings* self) {
+inline void Class_0x20C::Impl::Update(Class_0x20C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PickupGoldBoltSettings::Impl::Update(Luna::Ptr32<PickupGoldBoltSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupGoldBoltSettings>)>::at(detail::class_vtable(0x210), 6, self);
+inline void PickupGoldBolt::Impl::Update(Luna::Ptr32<PickupGoldBolt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupGoldBolt>)>::at(detail::class_vtable(0x210), 6, self);
 }
-inline void PickupGoldBoltSettings::Impl::Update(PickupGoldBoltSettings* self) {
+inline void PickupGoldBolt::Impl::Update(PickupGoldBolt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ButtonPressureSettings::Impl::Update(Luna::Ptr32<ButtonPressureSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ButtonPressureSettings>)>::at(detail::class_vtable(0x213), 6, self);
+inline void ButtonPressure::Impl::Update(Luna::Ptr32<ButtonPressure> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ButtonPressure>)>::at(detail::class_vtable(0x213), 6, self);
 }
-inline void ButtonPressureSettings::Impl::Update(ButtonPressureSettings* self) {
+inline void ButtonPressure::Impl::Update(ButtonPressure* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PickupBoltSettings::Impl::Update(Luna::Ptr32<PickupBoltSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupBoltSettings>)>::at(detail::class_vtable(0x21B), 6, self);
+inline void PickupBolt::Impl::Update(Luna::Ptr32<PickupBolt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PickupBolt>)>::at(detail::class_vtable(0x21B), 6, self);
 }
-inline void PickupBoltSettings::Impl::Update(PickupBoltSettings* self) {
+inline void PickupBolt::Impl::Update(PickupBolt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformBuoyantSettings::Impl::Update(Luna::Ptr32<PlatformBuoyantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBuoyantSettings>)>::at(detail::class_vtable(0x21D), 6, self);
+inline void PlatformBuoyant::Impl::Update(Luna::Ptr32<PlatformBuoyant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBuoyant>)>::at(detail::class_vtable(0x21D), 6, self);
 }
-inline void PlatformBuoyantSettings::Impl::Update(PlatformBuoyantSettings* self) {
+inline void PlatformBuoyant::Impl::Update(PlatformBuoyant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VendorBaseSettings::Impl::Update(Luna::Ptr32<VendorBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorBaseSettings>)>::at(detail::class_vtable(0x220), 6, self);
+inline void VendorBase::Impl::Update(Luna::Ptr32<VendorBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorBase>)>::at(detail::class_vtable(0x220), 6, self);
 }
-inline void VendorBaseSettings::Impl::Update(VendorBaseSettings* self) {
+inline void VendorBase::Impl::Update(VendorBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VendorArmorSettings::Impl::Update(Luna::Ptr32<VendorArmorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorArmorSettings>)>::at(detail::class_vtable(0x221), 6, self);
+inline void VendorArmor::Impl::Update(Luna::Ptr32<VendorArmor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorArmor>)>::at(detail::class_vtable(0x221), 6, self);
 }
-inline void VendorArmorSettings::Impl::Update(VendorArmorSettings* self) {
+inline void VendorArmor::Impl::Update(VendorArmor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BridgeBaseSettings::Impl::Update(Luna::Ptr32<BridgeBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BridgeBaseSettings>)>::at(detail::class_vtable(0x225), 6, self);
+inline void BridgeBase::Impl::Update(Luna::Ptr32<BridgeBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BridgeBase>)>::at(detail::class_vtable(0x225), 6, self);
 }
-inline void BridgeBaseSettings::Impl::Update(BridgeBaseSettings* self) {
+inline void BridgeBase::Impl::Update(BridgeBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x226Settings::Impl::Update(Luna::Ptr32<Class_0x226Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x226Settings>)>::at(detail::class_vtable(0x226), 6, self);
+inline void Class_0x226::Impl::Update(Luna::Ptr32<Class_0x226> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x226>)>::at(detail::class_vtable(0x226), 6, self);
 }
-inline void Class_0x226Settings::Impl::Update(Class_0x226Settings* self) {
+inline void Class_0x226::Impl::Update(Class_0x226* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceObjectBaseSettings::Impl::Update(Luna::Ptr32<SpaceObjectBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceObjectBaseSettings>)>::at(detail::class_vtable(0x238), 6, self);
+inline void SpaceObjectBase::Impl::Update(Luna::Ptr32<SpaceObjectBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceObjectBase>)>::at(detail::class_vtable(0x238), 6, self);
 }
-inline void SpaceObjectBaseSettings::Impl::Update(SpaceObjectBaseSettings* self) {
+inline void SpaceObjectBase::Impl::Update(SpaceObjectBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x240Settings::Impl::Update(Luna::Ptr32<Class_0x240Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x240Settings>)>::at(detail::class_vtable(0x240), 6, self);
+inline void Class_0x240::Impl::Update(Luna::Ptr32<Class_0x240> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x240>)>::at(detail::class_vtable(0x240), 6, self);
 }
-inline void Class_0x240Settings::Impl::Update(Class_0x240Settings* self) {
+inline void Class_0x240::Impl::Update(Class_0x240* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ShotTargetBaseSettings::Impl::Update(Luna::Ptr32<ShotTargetBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetBaseSettings>)>::at(detail::class_vtable(0x245), 6, self);
+inline void ShotTargetBase::Impl::Update(Luna::Ptr32<ShotTargetBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetBase>)>::at(detail::class_vtable(0x245), 6, self);
 }
-inline void ShotTargetBaseSettings::Impl::Update(ShotTargetBaseSettings* self) {
+inline void ShotTargetBase::Impl::Update(ShotTargetBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ShotTargetSwingSettings::Impl::Update(Luna::Ptr32<ShotTargetSwingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetSwingSettings>)>::at(detail::class_vtable(0x246), 6, self);
+inline void ShotTargetSwing::Impl::Update(Luna::Ptr32<ShotTargetSwing> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetSwing>)>::at(detail::class_vtable(0x246), 6, self);
 }
-inline void ShotTargetSwingSettings::Impl::Update(ShotTargetSwingSettings* self) {
+inline void ShotTargetSwing::Impl::Update(ShotTargetSwing* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PathFollowerSettings::Impl::Update(Luna::Ptr32<PathFollowerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PathFollowerSettings>)>::at(detail::class_vtable(0x24C), 6, self);
+inline void PathFollower::Impl::Update(Luna::Ptr32<PathFollower> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PathFollower>)>::at(detail::class_vtable(0x24C), 6, self);
 }
-inline void PathFollowerSettings::Impl::Update(PathFollowerSettings* self) {
+inline void PathFollower::Impl::Update(PathFollower* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TaxiSettings::Impl::Update(Luna::Ptr32<TaxiSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TaxiSettings>)>::at(detail::class_vtable(0x24D), 6, self);
+inline void Taxi::Impl::Update(Luna::Ptr32<Taxi> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Taxi>)>::at(detail::class_vtable(0x24D), 6, self);
 }
-inline void TaxiSettings::Impl::Update(TaxiSettings* self) {
+inline void Taxi::Impl::Update(Taxi* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x259Settings::Impl::Update(Luna::Ptr32<Class_0x259Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x259Settings>)>::at(detail::class_vtable(0x259), 6, self);
+inline void Class_0x259::Impl::Update(Luna::Ptr32<Class_0x259> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x259>)>::at(detail::class_vtable(0x259), 6, self);
 }
-inline void Class_0x259Settings::Impl::Update(Class_0x259Settings* self) {
+inline void Class_0x259::Impl::Update(Class_0x259* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x25ASettings::Impl::Update(Luna::Ptr32<Class_0x25ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x25ASettings>)>::at(detail::class_vtable(0x25A), 6, self);
+inline void Class_0x25A::Impl::Update(Luna::Ptr32<Class_0x25A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x25A>)>::at(detail::class_vtable(0x25A), 6, self);
 }
-inline void Class_0x25ASettings::Impl::Update(Class_0x25ASettings* self) {
+inline void Class_0x25A::Impl::Update(Class_0x25A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleExtendingSettings::Impl::Update(Luna::Ptr32<PlatformGrappleExtendingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleExtendingSettings>)>::at(detail::class_vtable(0x25B), 6, self);
+inline void PlatformGrappleExtending::Impl::Update(Luna::Ptr32<PlatformGrappleExtending> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleExtending>)>::at(detail::class_vtable(0x25B), 6, self);
 }
-inline void PlatformGrappleExtendingSettings::Impl::Update(PlatformGrappleExtendingSettings* self) {
+inline void PlatformGrappleExtending::Impl::Update(PlatformGrappleExtending* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x261Settings::Impl::Update(Luna::Ptr32<Class_0x261Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x261Settings>)>::at(detail::class_vtable(0x261), 6, self);
+inline void Class_0x261::Impl::Update(Luna::Ptr32<Class_0x261> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x261>)>::at(detail::class_vtable(0x261), 6, self);
 }
-inline void Class_0x261Settings::Impl::Update(Class_0x261Settings* self) {
+inline void Class_0x261::Impl::Update(Class_0x261* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x263Settings::Impl::Update(Luna::Ptr32<Class_0x263Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x263Settings>)>::at(detail::class_vtable(0x263), 6, self);
+inline void Class_0x263::Impl::Update(Luna::Ptr32<Class_0x263> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x263>)>::at(detail::class_vtable(0x263), 6, self);
 }
-inline void Class_0x263Settings::Impl::Update(Class_0x263Settings* self) {
+inline void Class_0x263::Impl::Update(Class_0x263* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x264Settings::Impl::Update(Luna::Ptr32<Class_0x264Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x264Settings>)>::at(detail::class_vtable(0x264), 6, self);
+inline void Class_0x264::Impl::Update(Luna::Ptr32<Class_0x264> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x264>)>::at(detail::class_vtable(0x264), 6, self);
 }
-inline void Class_0x264Settings::Impl::Update(Class_0x264Settings* self) {
+inline void Class_0x264::Impl::Update(Class_0x264* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ArenaCrateSpawnerSettings::Impl::Update(Luna::Ptr32<ArenaCrateSpawnerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ArenaCrateSpawnerSettings>)>::at(detail::class_vtable(0x269), 6, self);
+inline void ArenaCrateSpawner::Impl::Update(Luna::Ptr32<ArenaCrateSpawner> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ArenaCrateSpawner>)>::at(detail::class_vtable(0x269), 6, self);
 }
-inline void ArenaCrateSpawnerSettings::Impl::Update(ArenaCrateSpawnerSettings* self) {
+inline void ArenaCrateSpawner::Impl::Update(ArenaCrateSpawner* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x26BSettings::Impl::Update(Luna::Ptr32<Class_0x26BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x26BSettings>)>::at(detail::class_vtable(0x26B), 6, self);
+inline void Class_0x26B::Impl::Update(Luna::Ptr32<Class_0x26B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x26B>)>::at(detail::class_vtable(0x26B), 6, self);
 }
-inline void Class_0x26BSettings::Impl::Update(Class_0x26BSettings* self) {
+inline void Class_0x26B::Impl::Update(Class_0x26B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimpleElevatorSettings::Impl::Update(Luna::Ptr32<SimpleElevatorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleElevatorSettings>)>::at(detail::class_vtable(0x26E), 6, self);
+inline void SimpleElevator::Impl::Update(Luna::Ptr32<SimpleElevator> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleElevator>)>::at(detail::class_vtable(0x26E), 6, self);
 }
-inline void SimpleElevatorSettings::Impl::Update(SimpleElevatorSettings* self) {
+inline void SimpleElevator::Impl::Update(SimpleElevator* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x273Settings::Impl::Update(Luna::Ptr32<Class_0x273Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x273Settings>)>::at(detail::class_vtable(0x273), 6, self);
+inline void Class_0x273::Impl::Update(Luna::Ptr32<Class_0x273> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x273>)>::at(detail::class_vtable(0x273), 6, self);
 }
-inline void Class_0x273Settings::Impl::Update(Class_0x273Settings* self) {
+inline void Class_0x273::Impl::Update(Class_0x273* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x274Settings::Impl::Update(Luna::Ptr32<Class_0x274Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x274Settings>)>::at(detail::class_vtable(0x274), 6, self);
+inline void Class_0x274::Impl::Update(Luna::Ptr32<Class_0x274> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x274>)>::at(detail::class_vtable(0x274), 6, self);
 }
-inline void Class_0x274Settings::Impl::Update(Class_0x274Settings* self) {
+inline void Class_0x274::Impl::Update(Class_0x274* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x276Settings::Impl::Update(Luna::Ptr32<Class_0x276Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x276Settings>)>::at(detail::class_vtable(0x276), 6, self);
+inline void Class_0x276::Impl::Update(Luna::Ptr32<Class_0x276> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x276>)>::at(detail::class_vtable(0x276), 6, self);
 }
-inline void Class_0x276Settings::Impl::Update(Class_0x276Settings* self) {
+inline void Class_0x276::Impl::Update(Class_0x276* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x285Settings::Impl::Update(Luna::Ptr32<Class_0x285Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x285Settings>)>::at(detail::class_vtable(0x285), 6, self);
+inline void Class_0x285::Impl::Update(Luna::Ptr32<Class_0x285> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x285>)>::at(detail::class_vtable(0x285), 6, self);
 }
-inline void Class_0x285Settings::Impl::Update(Class_0x285Settings* self) {
+inline void Class_0x285::Impl::Update(Class_0x285* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x287Settings::Impl::Update(Luna::Ptr32<Class_0x287Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x287Settings>)>::at(detail::class_vtable(0x287), 6, self);
+inline void Class_0x287::Impl::Update(Luna::Ptr32<Class_0x287> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x287>)>::at(detail::class_vtable(0x287), 6, self);
 }
-inline void Class_0x287Settings::Impl::Update(Class_0x287Settings* self) {
+inline void Class_0x287::Impl::Update(Class_0x287* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x289Settings::Impl::Update(Luna::Ptr32<Class_0x289Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x289Settings>)>::at(detail::class_vtable(0x289), 6, self);
+inline void Class_0x289::Impl::Update(Luna::Ptr32<Class_0x289> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x289>)>::at(detail::class_vtable(0x289), 6, self);
 }
-inline void Class_0x289Settings::Impl::Update(Class_0x289Settings* self) {
+inline void Class_0x289::Impl::Update(Class_0x289* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x28ASettings::Impl::Update(Luna::Ptr32<Class_0x28ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x28ASettings>)>::at(detail::class_vtable(0x28A), 6, self);
+inline void Class_0x28A::Impl::Update(Luna::Ptr32<Class_0x28A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x28A>)>::at(detail::class_vtable(0x28A), 6, self);
 }
-inline void Class_0x28ASettings::Impl::Update(Class_0x28ASettings* self) {
+inline void Class_0x28A::Impl::Update(Class_0x28A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AphelionShipHeroSettings::Impl::Update(Luna::Ptr32<AphelionShipHeroSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AphelionShipHeroSettings>)>::at(detail::class_vtable(0x28F), 6, self);
+inline void AphelionShipHero::Impl::Update(Luna::Ptr32<AphelionShipHero> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AphelionShipHero>)>::at(detail::class_vtable(0x28F), 6, self);
 }
-inline void AphelionShipHeroSettings::Impl::Update(AphelionShipHeroSettings* self) {
+inline void AphelionShipHero::Impl::Update(AphelionShipHero* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void StationaryLaserSettings::Impl::Update(Luna::Ptr32<StationaryLaserSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<StationaryLaserSettings>)>::at(detail::class_vtable(0x290), 6, self);
+inline void StationaryLaser::Impl::Update(Luna::Ptr32<StationaryLaser> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<StationaryLaser>)>::at(detail::class_vtable(0x290), 6, self);
 }
-inline void StationaryLaserSettings::Impl::Update(StationaryLaserSettings* self) {
+inline void StationaryLaser::Impl::Update(StationaryLaser* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableCrateBaseSettings::Impl::Update(Luna::Ptr32<BreakableCrateBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableCrateBaseSettings>)>::at(detail::class_vtable(0x291), 6, self);
+inline void BreakableCrateBase::Impl::Update(Luna::Ptr32<BreakableCrateBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableCrateBase>)>::at(detail::class_vtable(0x291), 6, self);
 }
-inline void BreakableCrateBaseSettings::Impl::Update(BreakableCrateBaseSettings* self) {
+inline void BreakableCrateBase::Impl::Update(BreakableCrateBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableBombCrateSettings::Impl::Update(Luna::Ptr32<BreakableBombCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableBombCrateSettings>)>::at(detail::class_vtable(0x292), 6, self);
+inline void BreakableBombCrate::Impl::Update(Luna::Ptr32<BreakableBombCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableBombCrate>)>::at(detail::class_vtable(0x292), 6, self);
 }
-inline void BreakableBombCrateSettings::Impl::Update(BreakableBombCrateSettings* self) {
+inline void BreakableBombCrate::Impl::Update(BreakableBombCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ActorBaseSettings::Impl::Update(Luna::Ptr32<ActorBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ActorBaseSettings>)>::at(detail::class_vtable(0x296), 6, self);
+inline void ActorBase::Impl::Update(Luna::Ptr32<ActorBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ActorBase>)>::at(detail::class_vtable(0x296), 6, self);
 }
-inline void ActorBaseSettings::Impl::Update(ActorBaseSettings* self) {
+inline void ActorBase::Impl::Update(ActorBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2A1Settings::Impl::Update(Luna::Ptr32<Class_0x2A1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2A1Settings>)>::at(detail::class_vtable(0x2A1), 6, self);
+inline void Class_0x2A1::Impl::Update(Luna::Ptr32<Class_0x2A1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2A1>)>::at(detail::class_vtable(0x2A1), 6, self);
 }
-inline void Class_0x2A1Settings::Impl::Update(Class_0x2A1Settings* self) {
+inline void Class_0x2A1::Impl::Update(Class_0x2A1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PadBaseSettings::Impl::Update(Luna::Ptr32<PadBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PadBaseSettings>)>::at(detail::class_vtable(0x2B6), 6, self);
+inline void PadBase::Impl::Update(Luna::Ptr32<PadBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PadBase>)>::at(detail::class_vtable(0x2B6), 6, self);
 }
-inline void PadBaseSettings::Impl::Update(PadBaseSettings* self) {
+inline void PadBase::Impl::Update(PadBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ShotTargetHookSettings::Impl::Update(Luna::Ptr32<ShotTargetHookSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetHookSettings>)>::at(detail::class_vtable(0x2C5), 6, self);
+inline void ShotTargetHook::Impl::Update(Luna::Ptr32<ShotTargetHook> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetHook>)>::at(detail::class_vtable(0x2C5), 6, self);
 }
-inline void ShotTargetHookSettings::Impl::Update(ShotTargetHookSettings* self) {
+inline void ShotTargetHook::Impl::Update(ShotTargetHook* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AphelionZoniSettings::Impl::Update(Luna::Ptr32<AphelionZoniSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AphelionZoniSettings>)>::at(detail::class_vtable(0x2C9), 6, self);
+inline void AphelionZoni::Impl::Update(Luna::Ptr32<AphelionZoni> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AphelionZoni>)>::at(detail::class_vtable(0x2C9), 6, self);
 }
-inline void AphelionZoniSettings::Impl::Update(AphelionZoniSettings* self) {
+inline void AphelionZoni::Impl::Update(AphelionZoni* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformFloatingSettings::Impl::Update(Luna::Ptr32<PlatformFloatingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformFloatingSettings>)>::at(detail::class_vtable(0x2D3), 6, self);
+inline void PlatformFloating::Impl::Update(Luna::Ptr32<PlatformFloating> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformFloating>)>::at(detail::class_vtable(0x2D3), 6, self);
 }
-inline void PlatformFloatingSettings::Impl::Update(PlatformFloatingSettings* self) {
+inline void PlatformFloating::Impl::Update(PlatformFloating* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableMetalCrateSettings::Impl::Update(Luna::Ptr32<BreakableMetalCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableMetalCrateSettings>)>::at(detail::class_vtable(0x2D4), 6, self);
+inline void BreakableMetalCrate::Impl::Update(Luna::Ptr32<BreakableMetalCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableMetalCrate>)>::at(detail::class_vtable(0x2D4), 6, self);
 }
-inline void BreakableMetalCrateSettings::Impl::Update(BreakableMetalCrateSettings* self) {
+inline void BreakableMetalCrate::Impl::Update(BreakableMetalCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2E1Settings::Impl::Update(Luna::Ptr32<Class_0x2E1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2E1Settings>)>::at(detail::class_vtable(0x2E1), 6, self);
+inline void Class_0x2E1::Impl::Update(Luna::Ptr32<Class_0x2E1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2E1>)>::at(detail::class_vtable(0x2E1), 6, self);
 }
-inline void Class_0x2E1Settings::Impl::Update(Class_0x2E1Settings* self) {
+inline void Class_0x2E1::Impl::Update(Class_0x2E1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableAmmoCrateSettings::Impl::Update(Luna::Ptr32<BreakableAmmoCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableAmmoCrateSettings>)>::at(detail::class_vtable(0x2E7), 6, self);
+inline void BreakableAmmoCrate::Impl::Update(Luna::Ptr32<BreakableAmmoCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableAmmoCrate>)>::at(detail::class_vtable(0x2E7), 6, self);
 }
-inline void BreakableAmmoCrateSettings::Impl::Update(BreakableAmmoCrateSettings* self) {
+inline void BreakableAmmoCrate::Impl::Update(BreakableAmmoCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void MachineBurnerSettings::Impl::Update(Luna::Ptr32<MachineBurnerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MachineBurnerSettings>)>::at(detail::class_vtable(0x2EC), 6, self);
+inline void MachineBurner::Impl::Update(Luna::Ptr32<MachineBurner> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MachineBurner>)>::at(detail::class_vtable(0x2EC), 6, self);
 }
-inline void MachineBurnerSettings::Impl::Update(MachineBurnerSettings* self) {
+inline void MachineBurner::Impl::Update(MachineBurner* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2EDSettings::Impl::Update(Luna::Ptr32<Class_0x2EDSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2EDSettings>)>::at(detail::class_vtable(0x2ED), 6, self);
+inline void Class_0x2ED::Impl::Update(Luna::Ptr32<Class_0x2ED> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2ED>)>::at(detail::class_vtable(0x2ED), 6, self);
 }
-inline void Class_0x2EDSettings::Impl::Update(Class_0x2EDSettings* self) {
+inline void Class_0x2ED::Impl::Update(Class_0x2ED* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2EFSettings::Impl::Update(Luna::Ptr32<Class_0x2EFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2EFSettings>)>::at(detail::class_vtable(0x2EF), 6, self);
+inline void Class_0x2EF::Impl::Update(Luna::Ptr32<Class_0x2EF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2EF>)>::at(detail::class_vtable(0x2EF), 6, self);
 }
-inline void Class_0x2EFSettings::Impl::Update(Class_0x2EFSettings* self) {
+inline void Class_0x2EF::Impl::Update(Class_0x2EF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2F3Settings::Impl::Update(Luna::Ptr32<Class_0x2F3Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2F3Settings>)>::at(detail::class_vtable(0x2F3), 6, self);
+inline void Class_0x2F3::Impl::Update(Luna::Ptr32<Class_0x2F3> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2F3>)>::at(detail::class_vtable(0x2F3), 6, self);
 }
-inline void Class_0x2F3Settings::Impl::Update(Class_0x2F3Settings* self) {
+inline void Class_0x2F3::Impl::Update(Class_0x2F3* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2F5Settings::Impl::Update(Luna::Ptr32<Class_0x2F5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2F5Settings>)>::at(detail::class_vtable(0x2F5), 6, self);
+inline void Class_0x2F5::Impl::Update(Luna::Ptr32<Class_0x2F5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2F5>)>::at(detail::class_vtable(0x2F5), 6, self);
 }
-inline void Class_0x2F5Settings::Impl::Update(Class_0x2F5Settings* self) {
+inline void Class_0x2F5::Impl::Update(Class_0x2F5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x2FASettings::Impl::Update(Luna::Ptr32<Class_0x2FASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2FASettings>)>::at(detail::class_vtable(0x2FA), 6, self);
+inline void Class_0x2FA::Impl::Update(Luna::Ptr32<Class_0x2FA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x2FA>)>::at(detail::class_vtable(0x2FA), 6, self);
 }
-inline void Class_0x2FASettings::Impl::Update(Class_0x2FASettings* self) {
+inline void Class_0x2FA::Impl::Update(Class_0x2FA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x308Settings::Impl::Update(Luna::Ptr32<Class_0x308Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x308Settings>)>::at(detail::class_vtable(0x308), 6, self);
+inline void Class_0x308::Impl::Update(Luna::Ptr32<Class_0x308> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x308>)>::at(detail::class_vtable(0x308), 6, self);
 }
-inline void Class_0x308Settings::Impl::Update(Class_0x308Settings* self) {
+inline void Class_0x308::Impl::Update(Class_0x308* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x30CSettings::Impl::Update(Luna::Ptr32<Class_0x30CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x30CSettings>)>::at(detail::class_vtable(0x30C), 6, self);
+inline void Class_0x30C::Impl::Update(Luna::Ptr32<Class_0x30C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x30C>)>::at(detail::class_vtable(0x30C), 6, self);
 }
-inline void Class_0x30CSettings::Impl::Update(Class_0x30CSettings* self) {
+inline void Class_0x30C::Impl::Update(Class_0x30C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x30DSettings::Impl::Update(Luna::Ptr32<Class_0x30DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x30DSettings>)>::at(detail::class_vtable(0x30D), 6, self);
+inline void Class_0x30D::Impl::Update(Luna::Ptr32<Class_0x30D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x30D>)>::at(detail::class_vtable(0x30D), 6, self);
 }
-inline void Class_0x30DSettings::Impl::Update(Class_0x30DSettings* self) {
+inline void Class_0x30D::Impl::Update(Class_0x30D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x314Settings::Impl::Update(Luna::Ptr32<Class_0x314Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x314Settings>)>::at(detail::class_vtable(0x314), 6, self);
+inline void Class_0x314::Impl::Update(Luna::Ptr32<Class_0x314> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x314>)>::at(detail::class_vtable(0x314), 6, self);
 }
-inline void Class_0x314Settings::Impl::Update(Class_0x314Settings* self) {
+inline void Class_0x314::Impl::Update(Class_0x314* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x315Settings::Impl::Update(Luna::Ptr32<Class_0x315Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x315Settings>)>::at(detail::class_vtable(0x315), 6, self);
+inline void Class_0x315::Impl::Update(Luna::Ptr32<Class_0x315> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x315>)>::at(detail::class_vtable(0x315), 6, self);
 }
-inline void Class_0x315Settings::Impl::Update(Class_0x315Settings* self) {
+inline void Class_0x315::Impl::Update(Class_0x315* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HazardFlameColumnSettings::Impl::Update(Luna::Ptr32<HazardFlameColumnSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HazardFlameColumnSettings>)>::at(detail::class_vtable(0x316), 6, self);
+inline void HazardFlameColumn::Impl::Update(Luna::Ptr32<HazardFlameColumn> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HazardFlameColumn>)>::at(detail::class_vtable(0x316), 6, self);
 }
-inline void HazardFlameColumnSettings::Impl::Update(HazardFlameColumnSettings* self) {
+inline void HazardFlameColumn::Impl::Update(HazardFlameColumn* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x318Settings::Impl::Update(Luna::Ptr32<Class_0x318Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x318Settings>)>::at(detail::class_vtable(0x318), 6, self);
+inline void Class_0x318::Impl::Update(Luna::Ptr32<Class_0x318> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x318>)>::at(detail::class_vtable(0x318), 6, self);
 }
-inline void Class_0x318Settings::Impl::Update(Class_0x318Settings* self) {
+inline void Class_0x318::Impl::Update(Class_0x318* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GrindRailElectroRingSettings::Impl::Update(Luna::Ptr32<GrindRailElectroRingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindRailElectroRingSettings>)>::at(detail::class_vtable(0x319), 6, self);
+inline void GrindRailElectroRing::Impl::Update(Luna::Ptr32<GrindRailElectroRing> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindRailElectroRing>)>::at(detail::class_vtable(0x319), 6, self);
 }
-inline void GrindRailElectroRingSettings::Impl::Update(GrindRailElectroRingSettings* self) {
+inline void GrindRailElectroRing::Impl::Update(GrindRailElectroRing* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x31ASettings::Impl::Update(Luna::Ptr32<Class_0x31ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31ASettings>)>::at(detail::class_vtable(0x31A), 6, self);
+inline void Class_0x31A::Impl::Update(Luna::Ptr32<Class_0x31A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31A>)>::at(detail::class_vtable(0x31A), 6, self);
 }
-inline void Class_0x31ASettings::Impl::Update(Class_0x31ASettings* self) {
+inline void Class_0x31A::Impl::Update(Class_0x31A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x31CSettings::Impl::Update(Luna::Ptr32<Class_0x31CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31CSettings>)>::at(detail::class_vtable(0x31C), 6, self);
+inline void Class_0x31C::Impl::Update(Luna::Ptr32<Class_0x31C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31C>)>::at(detail::class_vtable(0x31C), 6, self);
 }
-inline void Class_0x31CSettings::Impl::Update(Class_0x31CSettings* self) {
+inline void Class_0x31C::Impl::Update(Class_0x31C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x31FSettings::Impl::Update(Luna::Ptr32<Class_0x31FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31FSettings>)>::at(detail::class_vtable(0x31F), 6, self);
+inline void Class_0x31F::Impl::Update(Luna::Ptr32<Class_0x31F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x31F>)>::at(detail::class_vtable(0x31F), 6, self);
 }
-inline void Class_0x31FSettings::Impl::Update(Class_0x31FSettings* self) {
+inline void Class_0x31F::Impl::Update(Class_0x31F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x326Settings::Impl::Update(Luna::Ptr32<Class_0x326Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x326Settings>)>::at(detail::class_vtable(0x326), 6, self);
+inline void Class_0x326::Impl::Update(Luna::Ptr32<Class_0x326> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x326>)>::at(detail::class_vtable(0x326), 6, self);
 }
-inline void Class_0x326Settings::Impl::Update(Class_0x326Settings* self) {
+inline void Class_0x326::Impl::Update(Class_0x326* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x327Settings::Impl::Update(Luna::Ptr32<Class_0x327Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x327Settings>)>::at(detail::class_vtable(0x327), 6, self);
+inline void Class_0x327::Impl::Update(Luna::Ptr32<Class_0x327> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x327>)>::at(detail::class_vtable(0x327), 6, self);
 }
-inline void Class_0x327Settings::Impl::Update(Class_0x327Settings* self) {
+inline void Class_0x327::Impl::Update(Class_0x327* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x332Settings::Impl::Update(Luna::Ptr32<Class_0x332Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x332Settings>)>::at(detail::class_vtable(0x332), 6, self);
+inline void Class_0x332::Impl::Update(Luna::Ptr32<Class_0x332> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x332>)>::at(detail::class_vtable(0x332), 6, self);
 }
-inline void Class_0x332Settings::Impl::Update(Class_0x332Settings* self) {
+inline void Class_0x332::Impl::Update(Class_0x332* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimplePathFollowerSettings::Impl::Update(Luna::Ptr32<SimplePathFollowerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimplePathFollowerSettings>)>::at(detail::class_vtable(0x337), 6, self);
+inline void SimplePathFollower::Impl::Update(Luna::Ptr32<SimplePathFollower> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimplePathFollower>)>::at(detail::class_vtable(0x337), 6, self);
 }
-inline void SimplePathFollowerSettings::Impl::Update(SimplePathFollowerSettings* self) {
+inline void SimplePathFollower::Impl::Update(SimplePathFollower* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x339Settings::Impl::Update(Luna::Ptr32<Class_0x339Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x339Settings>)>::at(detail::class_vtable(0x339), 6, self);
+inline void Class_0x339::Impl::Update(Luna::Ptr32<Class_0x339> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x339>)>::at(detail::class_vtable(0x339), 6, self);
 }
-inline void Class_0x339Settings::Impl::Update(Class_0x339Settings* self) {
+inline void Class_0x339::Impl::Update(Class_0x339* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x33ASettings::Impl::Update(Luna::Ptr32<Class_0x33ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x33ASettings>)>::at(detail::class_vtable(0x33A), 6, self);
+inline void Class_0x33A::Impl::Update(Luna::Ptr32<Class_0x33A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x33A>)>::at(detail::class_vtable(0x33A), 6, self);
 }
-inline void Class_0x33ASettings::Impl::Update(Class_0x33ASettings* self) {
+inline void Class_0x33A::Impl::Update(Class_0x33A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x33BSettings::Impl::Update(Luna::Ptr32<Class_0x33BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x33BSettings>)>::at(detail::class_vtable(0x33B), 6, self);
+inline void Class_0x33B::Impl::Update(Luna::Ptr32<Class_0x33B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x33B>)>::at(detail::class_vtable(0x33B), 6, self);
 }
-inline void Class_0x33BSettings::Impl::Update(Class_0x33BSettings* self) {
+inline void Class_0x33B::Impl::Update(Class_0x33B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x34ESettings::Impl::Update(Luna::Ptr32<Class_0x34ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x34ESettings>)>::at(detail::class_vtable(0x34E), 6, self);
+inline void Class_0x34E::Impl::Update(Luna::Ptr32<Class_0x34E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x34E>)>::at(detail::class_vtable(0x34E), 6, self);
 }
-inline void Class_0x34ESettings::Impl::Update(Class_0x34ESettings* self) {
+inline void Class_0x34E::Impl::Update(Class_0x34E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TjAgoArenaCrowdSettings::Impl::Update(Luna::Ptr32<TjAgoArenaCrowdSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjAgoArenaCrowdSettings>)>::at(detail::class_vtable(0x358), 6, self);
+inline void TjAgoArenaCrowd::Impl::Update(Luna::Ptr32<TjAgoArenaCrowd> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjAgoArenaCrowd>)>::at(detail::class_vtable(0x358), 6, self);
 }
-inline void TjAgoArenaCrowdSettings::Impl::Update(TjAgoArenaCrowdSettings* self) {
+inline void TjAgoArenaCrowd::Impl::Update(TjAgoArenaCrowd* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TurretBaseSettings::Impl::Update(Luna::Ptr32<TurretBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TurretBaseSettings>)>::at(detail::class_vtable(0x366), 6, self);
+inline void TurretBase::Impl::Update(Luna::Ptr32<TurretBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TurretBase>)>::at(detail::class_vtable(0x366), 6, self);
 }
-inline void TurretBaseSettings::Impl::Update(TurretBaseSettings* self) {
+inline void TurretBase::Impl::Update(TurretBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x368Settings::Impl::Update(Luna::Ptr32<Class_0x368Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x368Settings>)>::at(detail::class_vtable(0x368), 6, self);
+inline void Class_0x368::Impl::Update(Luna::Ptr32<Class_0x368> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x368>)>::at(detail::class_vtable(0x368), 6, self);
 }
-inline void Class_0x368Settings::Impl::Update(Class_0x368Settings* self) {
+inline void Class_0x368::Impl::Update(Class_0x368* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x36CSettings::Impl::Update(Luna::Ptr32<Class_0x36CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x36CSettings>)>::at(detail::class_vtable(0x36C), 6, self);
+inline void Class_0x36C::Impl::Update(Luna::Ptr32<Class_0x36C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x36C>)>::at(detail::class_vtable(0x36C), 6, self);
 }
-inline void Class_0x36CSettings::Impl::Update(Class_0x36CSettings* self) {
+inline void Class_0x36C::Impl::Update(Class_0x36C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x36DSettings::Impl::Update(Luna::Ptr32<Class_0x36DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x36DSettings>)>::at(detail::class_vtable(0x36D), 6, self);
+inline void Class_0x36D::Impl::Update(Luna::Ptr32<Class_0x36D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x36D>)>::at(detail::class_vtable(0x36D), 6, self);
 }
-inline void Class_0x36DSettings::Impl::Update(Class_0x36DSettings* self) {
+inline void Class_0x36D::Impl::Update(Class_0x36D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleTwoAxisSettings::Impl::Update(Luna::Ptr32<PlatformGrappleTwoAxisSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleTwoAxisSettings>)>::at(detail::class_vtable(0x36F), 6, self);
+inline void PlatformGrappleTwoAxis::Impl::Update(Luna::Ptr32<PlatformGrappleTwoAxis> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleTwoAxis>)>::at(detail::class_vtable(0x36F), 6, self);
 }
-inline void PlatformGrappleTwoAxisSettings::Impl::Update(PlatformGrappleTwoAxisSettings* self) {
+inline void PlatformGrappleTwoAxis::Impl::Update(PlatformGrappleTwoAxis* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TempCollisionDisableSettings::Impl::Update(Luna::Ptr32<TempCollisionDisableSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TempCollisionDisableSettings>)>::at(detail::class_vtable(0x373), 6, self);
+inline void TempCollisionDisable::Impl::Update(Luna::Ptr32<TempCollisionDisable> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TempCollisionDisable>)>::at(detail::class_vtable(0x373), 6, self);
 }
-inline void TempCollisionDisableSettings::Impl::Update(TempCollisionDisableSettings* self) {
+inline void TempCollisionDisable::Impl::Update(TempCollisionDisable* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x376Settings::Impl::Update(Luna::Ptr32<Class_0x376Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x376Settings>)>::at(detail::class_vtable(0x376), 6, self);
+inline void Class_0x376::Impl::Update(Luna::Ptr32<Class_0x376> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x376>)>::at(detail::class_vtable(0x376), 6, self);
 }
-inline void Class_0x376Settings::Impl::Update(Class_0x376Settings* self) {
+inline void Class_0x376::Impl::Update(Class_0x376* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x377Settings::Impl::Update(Luna::Ptr32<Class_0x377Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x377Settings>)>::at(detail::class_vtable(0x377), 6, self);
+inline void Class_0x377::Impl::Update(Luna::Ptr32<Class_0x377> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x377>)>::at(detail::class_vtable(0x377), 6, self);
 }
-inline void Class_0x377Settings::Impl::Update(Class_0x377Settings* self) {
+inline void Class_0x377::Impl::Update(Class_0x377* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x37BSettings::Impl::Update(Luna::Ptr32<Class_0x37BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x37BSettings>)>::at(detail::class_vtable(0x37B), 6, self);
+inline void Class_0x37B::Impl::Update(Luna::Ptr32<Class_0x37B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x37B>)>::at(detail::class_vtable(0x37B), 6, self);
 }
-inline void Class_0x37BSettings::Impl::Update(Class_0x37BSettings* self) {
+inline void Class_0x37B::Impl::Update(Class_0x37B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x37ESettings::Impl::Update(Luna::Ptr32<Class_0x37ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x37ESettings>)>::at(detail::class_vtable(0x37E), 6, self);
+inline void Class_0x37E::Impl::Update(Luna::Ptr32<Class_0x37E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x37E>)>::at(detail::class_vtable(0x37E), 6, self);
 }
-inline void Class_0x37ESettings::Impl::Update(Class_0x37ESettings* self) {
+inline void Class_0x37E::Impl::Update(Class_0x37E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformBoltCrankSettings::Impl::Update(Luna::Ptr32<PlatformBoltCrankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBoltCrankSettings>)>::at(detail::class_vtable(0x384), 6, self);
+inline void PlatformBoltCrank::Impl::Update(Luna::Ptr32<PlatformBoltCrank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformBoltCrank>)>::at(detail::class_vtable(0x384), 6, self);
 }
-inline void PlatformBoltCrankSettings::Impl::Update(PlatformBoltCrankSettings* self) {
+inline void PlatformBoltCrank::Impl::Update(PlatformBoltCrank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x386Settings::Impl::Update(Luna::Ptr32<Class_0x386Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x386Settings>)>::at(detail::class_vtable(0x386), 6, self);
+inline void Class_0x386::Impl::Update(Luna::Ptr32<Class_0x386> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x386>)>::at(detail::class_vtable(0x386), 6, self);
 }
-inline void Class_0x386Settings::Impl::Update(Class_0x386Settings* self) {
+inline void Class_0x386::Impl::Update(Class_0x386* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ShakingPlantSettings::Impl::Update(Luna::Ptr32<ShakingPlantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShakingPlantSettings>)>::at(detail::class_vtable(0x388), 6, self);
+inline void ShakingPlant::Impl::Update(Luna::Ptr32<ShakingPlant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShakingPlant>)>::at(detail::class_vtable(0x388), 6, self);
 }
-inline void ShakingPlantSettings::Impl::Update(ShakingPlantSettings* self) {
+inline void ShakingPlant::Impl::Update(ShakingPlant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x390Settings::Impl::Update(Luna::Ptr32<Class_0x390Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x390Settings>)>::at(detail::class_vtable(0x390), 6, self);
+inline void Class_0x390::Impl::Update(Luna::Ptr32<Class_0x390> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x390>)>::at(detail::class_vtable(0x390), 6, self);
 }
-inline void Class_0x390Settings::Impl::Update(Class_0x390Settings* self) {
+inline void Class_0x390::Impl::Update(Class_0x390* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimpleMotionSettings::Impl::Update(Luna::Ptr32<SimpleMotionSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleMotionSettings>)>::at(detail::class_vtable(0x391), 6, self);
+inline void SimpleMotion::Impl::Update(Luna::Ptr32<SimpleMotion> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleMotion>)>::at(detail::class_vtable(0x391), 6, self);
 }
-inline void SimpleMotionSettings::Impl::Update(SimpleMotionSettings* self) {
+inline void SimpleMotion::Impl::Update(SimpleMotion* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x392Settings::Impl::Update(Luna::Ptr32<Class_0x392Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x392Settings>)>::at(detail::class_vtable(0x392), 6, self);
+inline void Class_0x392::Impl::Update(Luna::Ptr32<Class_0x392> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x392>)>::at(detail::class_vtable(0x392), 6, self);
 }
-inline void Class_0x392Settings::Impl::Update(Class_0x392Settings* self) {
+inline void Class_0x392::Impl::Update(Class_0x392* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x39FSettings::Impl::Update(Luna::Ptr32<Class_0x39FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x39FSettings>)>::at(detail::class_vtable(0x39F), 6, self);
+inline void Class_0x39F::Impl::Update(Luna::Ptr32<Class_0x39F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x39F>)>::at(detail::class_vtable(0x39F), 6, self);
 }
-inline void Class_0x39FSettings::Impl::Update(Class_0x39FSettings* self) {
+inline void Class_0x39F::Impl::Update(Class_0x39F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3A5Settings::Impl::Update(Luna::Ptr32<Class_0x3A5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3A5Settings>)>::at(detail::class_vtable(0x3A5), 6, self);
+inline void Class_0x3A5::Impl::Update(Luna::Ptr32<Class_0x3A5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3A5>)>::at(detail::class_vtable(0x3A5), 6, self);
 }
-inline void Class_0x3A5Settings::Impl::Update(Class_0x3A5Settings* self) {
+inline void Class_0x3A5::Impl::Update(Class_0x3A5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PromptTeleporterSettings::Impl::Update(Luna::Ptr32<PromptTeleporterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PromptTeleporterSettings>)>::at(detail::class_vtable(0x3A7), 6, self);
+inline void PromptTeleporter::Impl::Update(Luna::Ptr32<PromptTeleporter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PromptTeleporter>)>::at(detail::class_vtable(0x3A7), 6, self);
 }
-inline void PromptTeleporterSettings::Impl::Update(PromptTeleporterSettings* self) {
+inline void PromptTeleporter::Impl::Update(PromptTeleporter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3A8Settings::Impl::Update(Luna::Ptr32<Class_0x3A8Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3A8Settings>)>::at(detail::class_vtable(0x3A8), 6, self);
+inline void Class_0x3A8::Impl::Update(Luna::Ptr32<Class_0x3A8> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3A8>)>::at(detail::class_vtable(0x3A8), 6, self);
 }
-inline void Class_0x3A8Settings::Impl::Update(Class_0x3A8Settings* self) {
+inline void Class_0x3A8::Impl::Update(Class_0x3A8* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3ABSettings::Impl::Update(Luna::Ptr32<Class_0x3ABSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3ABSettings>)>::at(detail::class_vtable(0x3AB), 6, self);
+inline void Class_0x3AB::Impl::Update(Luna::Ptr32<Class_0x3AB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3AB>)>::at(detail::class_vtable(0x3AB), 6, self);
 }
-inline void Class_0x3ABSettings::Impl::Update(Class_0x3ABSettings* self) {
+inline void Class_0x3AB::Impl::Update(Class_0x3AB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PadFlingSettings::Impl::Update(Luna::Ptr32<PadFlingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PadFlingSettings>)>::at(detail::class_vtable(0x3B0), 6, self);
+inline void PadFling::Impl::Update(Luna::Ptr32<PadFling> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PadFling>)>::at(detail::class_vtable(0x3B0), 6, self);
 }
-inline void PadFlingSettings::Impl::Update(PadFlingSettings* self) {
+inline void PadFling::Impl::Update(PadFling* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpawnerBaseSettings::Impl::Update(Luna::Ptr32<SpawnerBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpawnerBaseSettings>)>::at(detail::class_vtable(0x3B1), 6, self);
+inline void SpawnerBase::Impl::Update(Luna::Ptr32<SpawnerBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpawnerBase>)>::at(detail::class_vtable(0x3B1), 6, self);
 }
-inline void SpawnerBaseSettings::Impl::Update(SpawnerBaseSettings* self) {
+inline void SpawnerBase::Impl::Update(SpawnerBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VendorWeaponSettings::Impl::Update(Luna::Ptr32<VendorWeaponSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorWeaponSettings>)>::at(detail::class_vtable(0x3B2), 6, self);
+inline void VendorWeapon::Impl::Update(Luna::Ptr32<VendorWeapon> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VendorWeapon>)>::at(detail::class_vtable(0x3B2), 6, self);
 }
-inline void VendorWeaponSettings::Impl::Update(VendorWeaponSettings* self) {
+inline void VendorWeapon::Impl::Update(VendorWeapon* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3B8Settings::Impl::Update(Luna::Ptr32<Class_0x3B8Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3B8Settings>)>::at(detail::class_vtable(0x3B8), 6, self);
+inline void Class_0x3B8::Impl::Update(Luna::Ptr32<Class_0x3B8> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3B8>)>::at(detail::class_vtable(0x3B8), 6, self);
 }
-inline void Class_0x3B8Settings::Impl::Update(Class_0x3B8Settings* self) {
+inline void Class_0x3B8::Impl::Update(Class_0x3B8* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DoorSlideSettings::Impl::Update(Luna::Ptr32<DoorSlideSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DoorSlideSettings>)>::at(detail::class_vtable(0x3BB), 6, self);
+inline void DoorSlide::Impl::Update(Luna::Ptr32<DoorSlide> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DoorSlide>)>::at(detail::class_vtable(0x3BB), 6, self);
 }
-inline void DoorSlideSettings::Impl::Update(DoorSlideSettings* self) {
+inline void DoorSlide::Impl::Update(DoorSlide* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3C0Settings::Impl::Update(Luna::Ptr32<Class_0x3C0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C0Settings>)>::at(detail::class_vtable(0x3C0), 6, self);
+inline void Class_0x3C0::Impl::Update(Luna::Ptr32<Class_0x3C0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C0>)>::at(detail::class_vtable(0x3C0), 6, self);
 }
-inline void Class_0x3C0Settings::Impl::Update(Class_0x3C0Settings* self) {
+inline void Class_0x3C0::Impl::Update(Class_0x3C0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3C1Settings::Impl::Update(Luna::Ptr32<Class_0x3C1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C1Settings>)>::at(detail::class_vtable(0x3C1), 6, self);
+inline void Class_0x3C1::Impl::Update(Luna::Ptr32<Class_0x3C1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C1>)>::at(detail::class_vtable(0x3C1), 6, self);
 }
-inline void Class_0x3C1Settings::Impl::Update(Class_0x3C1Settings* self) {
+inline void Class_0x3C1::Impl::Update(Class_0x3C1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3C7Settings::Impl::Update(Luna::Ptr32<Class_0x3C7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C7Settings>)>::at(detail::class_vtable(0x3C7), 6, self);
+inline void Class_0x3C7::Impl::Update(Luna::Ptr32<Class_0x3C7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3C7>)>::at(detail::class_vtable(0x3C7), 6, self);
 }
-inline void Class_0x3C7Settings::Impl::Update(Class_0x3C7Settings* self) {
+inline void Class_0x3C7::Impl::Update(Class_0x3C7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DropShipBaseSettings::Impl::Update(Luna::Ptr32<DropShipBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DropShipBaseSettings>)>::at(detail::class_vtable(0x3C8), 6, self);
+inline void DropShipBase::Impl::Update(Luna::Ptr32<DropShipBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DropShipBase>)>::at(detail::class_vtable(0x3C8), 6, self);
 }
-inline void DropShipBaseSettings::Impl::Update(DropShipBaseSettings* self) {
+inline void DropShipBase::Impl::Update(DropShipBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ShotTargetHangSettings::Impl::Update(Luna::Ptr32<ShotTargetHangSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetHangSettings>)>::at(detail::class_vtable(0x3CD), 6, self);
+inline void ShotTargetHang::Impl::Update(Luna::Ptr32<ShotTargetHang> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ShotTargetHang>)>::at(detail::class_vtable(0x3CD), 6, self);
 }
-inline void ShotTargetHangSettings::Impl::Update(ShotTargetHangSettings* self) {
+inline void ShotTargetHang::Impl::Update(ShotTargetHang* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3CFSettings::Impl::Update(Luna::Ptr32<Class_0x3CFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3CFSettings>)>::at(detail::class_vtable(0x3CF), 6, self);
+inline void Class_0x3CF::Impl::Update(Luna::Ptr32<Class_0x3CF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3CF>)>::at(detail::class_vtable(0x3CF), 6, self);
 }
-inline void Class_0x3CFSettings::Impl::Update(Class_0x3CFSettings* self) {
+inline void Class_0x3CF::Impl::Update(Class_0x3CF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3DCSettings::Impl::Update(Luna::Ptr32<Class_0x3DCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3DCSettings>)>::at(detail::class_vtable(0x3DC), 6, self);
+inline void Class_0x3DC::Impl::Update(Luna::Ptr32<Class_0x3DC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3DC>)>::at(detail::class_vtable(0x3DC), 6, self);
 }
-inline void Class_0x3DCSettings::Impl::Update(Class_0x3DCSettings* self) {
+inline void Class_0x3DC::Impl::Update(Class_0x3DC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3E1Settings::Impl::Update(Luna::Ptr32<Class_0x3E1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3E1Settings>)>::at(detail::class_vtable(0x3E1), 6, self);
+inline void Class_0x3E1::Impl::Update(Luna::Ptr32<Class_0x3E1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3E1>)>::at(detail::class_vtable(0x3E1), 6, self);
 }
-inline void Class_0x3E1Settings::Impl::Update(Class_0x3E1Settings* self) {
+inline void Class_0x3E1::Impl::Update(Class_0x3E1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3E6Settings::Impl::Update(Luna::Ptr32<Class_0x3E6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3E6Settings>)>::at(detail::class_vtable(0x3E6), 6, self);
+inline void Class_0x3E6::Impl::Update(Luna::Ptr32<Class_0x3E6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3E6>)>::at(detail::class_vtable(0x3E6), 6, self);
 }
-inline void Class_0x3E6Settings::Impl::Update(Class_0x3E6Settings* self) {
+inline void Class_0x3E6::Impl::Update(Class_0x3E6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PhysicsObjectSettings::Impl::Update(Luna::Ptr32<PhysicsObjectSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PhysicsObjectSettings>)>::at(detail::class_vtable(0x3E7), 6, self);
+inline void PhysicsObject::Impl::Update(Luna::Ptr32<PhysicsObject> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PhysicsObject>)>::at(detail::class_vtable(0x3E7), 6, self);
 }
-inline void PhysicsObjectSettings::Impl::Update(PhysicsObjectSettings* self) {
+inline void PhysicsObject::Impl::Update(PhysicsObject* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3ECSettings::Impl::Update(Luna::Ptr32<Class_0x3ECSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3ECSettings>)>::at(detail::class_vtable(0x3EC), 6, self);
+inline void Class_0x3EC::Impl::Update(Luna::Ptr32<Class_0x3EC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3EC>)>::at(detail::class_vtable(0x3EC), 6, self);
 }
-inline void Class_0x3ECSettings::Impl::Update(Class_0x3ECSettings* self) {
+inline void Class_0x3EC::Impl::Update(Class_0x3EC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformMovingSettings::Impl::Update(Luna::Ptr32<PlatformMovingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformMovingSettings>)>::at(detail::class_vtable(0x3ED), 6, self);
+inline void PlatformMoving::Impl::Update(Luna::Ptr32<PlatformMoving> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformMoving>)>::at(detail::class_vtable(0x3ED), 6, self);
 }
-inline void PlatformMovingSettings::Impl::Update(PlatformMovingSettings* self) {
+inline void PlatformMoving::Impl::Update(PlatformMoving* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3F2Settings::Impl::Update(Luna::Ptr32<Class_0x3F2Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3F2Settings>)>::at(detail::class_vtable(0x3F2), 6, self);
+inline void Class_0x3F2::Impl::Update(Luna::Ptr32<Class_0x3F2> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3F2>)>::at(detail::class_vtable(0x3F2), 6, self);
 }
-inline void Class_0x3F2Settings::Impl::Update(Class_0x3F2Settings* self) {
+inline void Class_0x3F2::Impl::Update(Class_0x3F2* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x3F9Settings::Impl::Update(Luna::Ptr32<Class_0x3F9Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3F9Settings>)>::at(detail::class_vtable(0x3F9), 6, self);
+inline void Class_0x3F9::Impl::Update(Luna::Ptr32<Class_0x3F9> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x3F9>)>::at(detail::class_vtable(0x3F9), 6, self);
 }
-inline void Class_0x3F9Settings::Impl::Update(Class_0x3F9Settings* self) {
+inline void Class_0x3F9::Impl::Update(Class_0x3F9* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleSlidingSettings::Impl::Update(Luna::Ptr32<PlatformGrappleSlidingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleSlidingSettings>)>::at(detail::class_vtable(0x400), 6, self);
+inline void PlatformGrappleSliding::Impl::Update(Luna::Ptr32<PlatformGrappleSliding> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleSliding>)>::at(detail::class_vtable(0x400), 6, self);
 }
-inline void PlatformGrappleSlidingSettings::Impl::Update(PlatformGrappleSlidingSettings* self) {
+inline void PlatformGrappleSliding::Impl::Update(PlatformGrappleSliding* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x403Settings::Impl::Update(Luna::Ptr32<Class_0x403Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x403Settings>)>::at(detail::class_vtable(0x403), 6, self);
+inline void Class_0x403::Impl::Update(Luna::Ptr32<Class_0x403> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x403>)>::at(detail::class_vtable(0x403), 6, self);
 }
-inline void Class_0x403Settings::Impl::Update(Class_0x403Settings* self) {
+inline void Class_0x403::Impl::Update(Class_0x403* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimpleRotatedSettings::Impl::Update(Luna::Ptr32<SimpleRotatedSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleRotatedSettings>)>::at(detail::class_vtable(0x404), 6, self);
+inline void SimpleRotated::Impl::Update(Luna::Ptr32<SimpleRotated> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleRotated>)>::at(detail::class_vtable(0x404), 6, self);
 }
-inline void SimpleRotatedSettings::Impl::Update(SimpleRotatedSettings* self) {
+inline void SimpleRotated::Impl::Update(SimpleRotated* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x408Settings::Impl::Update(Luna::Ptr32<Class_0x408Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x408Settings>)>::at(detail::class_vtable(0x408), 6, self);
+inline void Class_0x408::Impl::Update(Luna::Ptr32<Class_0x408> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x408>)>::at(detail::class_vtable(0x408), 6, self);
 }
-inline void Class_0x408Settings::Impl::Update(Class_0x408Settings* self) {
+inline void Class_0x408::Impl::Update(Class_0x408* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x410Settings::Impl::Update(Luna::Ptr32<Class_0x410Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x410Settings>)>::at(detail::class_vtable(0x410), 6, self);
+inline void Class_0x410::Impl::Update(Luna::Ptr32<Class_0x410> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x410>)>::at(detail::class_vtable(0x410), 6, self);
 }
-inline void Class_0x410Settings::Impl::Update(Class_0x410Settings* self) {
+inline void Class_0x410::Impl::Update(Class_0x410* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x412Settings::Impl::Update(Luna::Ptr32<Class_0x412Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x412Settings>)>::at(detail::class_vtable(0x412), 6, self);
+inline void Class_0x412::Impl::Update(Luna::Ptr32<Class_0x412> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x412>)>::at(detail::class_vtable(0x412), 6, self);
 }
-inline void Class_0x412Settings::Impl::Update(Class_0x412Settings* self) {
+inline void Class_0x412::Impl::Update(Class_0x412* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BoltCrankBaseSettings::Impl::Update(Luna::Ptr32<BoltCrankBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BoltCrankBaseSettings>)>::at(detail::class_vtable(0x425), 6, self);
+inline void BoltCrankBase::Impl::Update(Luna::Ptr32<BoltCrankBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BoltCrankBase>)>::at(detail::class_vtable(0x425), 6, self);
 }
-inline void BoltCrankBaseSettings::Impl::Update(BoltCrankBaseSettings* self) {
+inline void BoltCrankBase::Impl::Update(BoltCrankBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x426Settings::Impl::Update(Luna::Ptr32<Class_0x426Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x426Settings>)>::at(detail::class_vtable(0x426), 6, self);
+inline void Class_0x426::Impl::Update(Luna::Ptr32<Class_0x426> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x426>)>::at(detail::class_vtable(0x426), 6, self);
 }
-inline void Class_0x426Settings::Impl::Update(Class_0x426Settings* self) {
+inline void Class_0x426::Impl::Update(Class_0x426* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x431Settings::Impl::Update(Luna::Ptr32<Class_0x431Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x431Settings>)>::at(detail::class_vtable(0x431), 6, self);
+inline void Class_0x431::Impl::Update(Luna::Ptr32<Class_0x431> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x431>)>::at(detail::class_vtable(0x431), 6, self);
 }
-inline void Class_0x431Settings::Impl::Update(Class_0x431Settings* self) {
+inline void Class_0x431::Impl::Update(Class_0x431* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x437Settings::Impl::Update(Luna::Ptr32<Class_0x437Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x437Settings>)>::at(detail::class_vtable(0x437), 6, self);
+inline void Class_0x437::Impl::Update(Luna::Ptr32<Class_0x437> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x437>)>::at(detail::class_vtable(0x437), 6, self);
 }
-inline void Class_0x437Settings::Impl::Update(Class_0x437Settings* self) {
+inline void Class_0x437::Impl::Update(Class_0x437* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x439Settings::Impl::Update(Luna::Ptr32<Class_0x439Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x439Settings>)>::at(detail::class_vtable(0x439), 6, self);
+inline void Class_0x439::Impl::Update(Luna::Ptr32<Class_0x439> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x439>)>::at(detail::class_vtable(0x439), 6, self);
 }
-inline void Class_0x439Settings::Impl::Update(Class_0x439Settings* self) {
+inline void Class_0x439::Impl::Update(Class_0x439* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableBoltCrateSettings::Impl::Update(Luna::Ptr32<BreakableBoltCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableBoltCrateSettings>)>::at(detail::class_vtable(0x43B), 6, self);
+inline void BreakableBoltCrate::Impl::Update(Luna::Ptr32<BreakableBoltCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableBoltCrate>)>::at(detail::class_vtable(0x43B), 6, self);
 }
-inline void BreakableBoltCrateSettings::Impl::Update(BreakableBoltCrateSettings* self) {
+inline void BreakableBoltCrate::Impl::Update(BreakableBoltCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x43CSettings::Impl::Update(Luna::Ptr32<Class_0x43CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x43CSettings>)>::at(detail::class_vtable(0x43C), 6, self);
+inline void Class_0x43C::Impl::Update(Luna::Ptr32<Class_0x43C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x43C>)>::at(detail::class_vtable(0x43C), 6, self);
 }
-inline void Class_0x43CSettings::Impl::Update(Class_0x43CSettings* self) {
+inline void Class_0x43C::Impl::Update(Class_0x43C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x445Settings::Impl::Update(Luna::Ptr32<Class_0x445Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x445Settings>)>::at(detail::class_vtable(0x445), 6, self);
+inline void Class_0x445::Impl::Update(Luna::Ptr32<Class_0x445> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x445>)>::at(detail::class_vtable(0x445), 6, self);
 }
-inline void Class_0x445Settings::Impl::Update(Class_0x445Settings* self) {
+inline void Class_0x445::Impl::Update(Class_0x445* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x448Settings::Impl::Update(Luna::Ptr32<Class_0x448Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x448Settings>)>::at(detail::class_vtable(0x448), 6, self);
+inline void Class_0x448::Impl::Update(Luna::Ptr32<Class_0x448> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x448>)>::at(detail::class_vtable(0x448), 6, self);
 }
-inline void Class_0x448Settings::Impl::Update(Class_0x448Settings* self) {
+inline void Class_0x448::Impl::Update(Class_0x448* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x44ASettings::Impl::Update(Luna::Ptr32<Class_0x44ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44ASettings>)>::at(detail::class_vtable(0x44A), 6, self);
+inline void Class_0x44A::Impl::Update(Luna::Ptr32<Class_0x44A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44A>)>::at(detail::class_vtable(0x44A), 6, self);
 }
-inline void Class_0x44ASettings::Impl::Update(Class_0x44ASettings* self) {
+inline void Class_0x44A::Impl::Update(Class_0x44A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x44BSettings::Impl::Update(Luna::Ptr32<Class_0x44BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44BSettings>)>::at(detail::class_vtable(0x44B), 6, self);
+inline void Class_0x44B::Impl::Update(Luna::Ptr32<Class_0x44B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44B>)>::at(detail::class_vtable(0x44B), 6, self);
 }
-inline void Class_0x44BSettings::Impl::Update(Class_0x44BSettings* self) {
+inline void Class_0x44B::Impl::Update(Class_0x44B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x44CSettings::Impl::Update(Luna::Ptr32<Class_0x44CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44CSettings>)>::at(detail::class_vtable(0x44C), 6, self);
+inline void Class_0x44C::Impl::Update(Luna::Ptr32<Class_0x44C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x44C>)>::at(detail::class_vtable(0x44C), 6, self);
 }
-inline void Class_0x44CSettings::Impl::Update(Class_0x44CSettings* self) {
+inline void Class_0x44C::Impl::Update(Class_0x44C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x454Settings::Impl::Update(Luna::Ptr32<Class_0x454Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x454Settings>)>::at(detail::class_vtable(0x454), 6, self);
+inline void Class_0x454::Impl::Update(Luna::Ptr32<Class_0x454> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x454>)>::at(detail::class_vtable(0x454), 6, self);
 }
-inline void Class_0x454Settings::Impl::Update(Class_0x454Settings* self) {
+inline void Class_0x454::Impl::Update(Class_0x454* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x459Settings::Impl::Update(Luna::Ptr32<Class_0x459Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x459Settings>)>::at(detail::class_vtable(0x459), 6, self);
+inline void Class_0x459::Impl::Update(Luna::Ptr32<Class_0x459> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x459>)>::at(detail::class_vtable(0x459), 6, self);
 }
-inline void Class_0x459Settings::Impl::Update(Class_0x459Settings* self) {
+inline void Class_0x459::Impl::Update(Class_0x459* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x45ASettings::Impl::Update(Luna::Ptr32<Class_0x45ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45ASettings>)>::at(detail::class_vtable(0x45A), 6, self);
+inline void Class_0x45A::Impl::Update(Luna::Ptr32<Class_0x45A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45A>)>::at(detail::class_vtable(0x45A), 6, self);
 }
-inline void Class_0x45ASettings::Impl::Update(Class_0x45ASettings* self) {
+inline void Class_0x45A::Impl::Update(Class_0x45A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x45BSettings::Impl::Update(Luna::Ptr32<Class_0x45BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45BSettings>)>::at(detail::class_vtable(0x45B), 6, self);
+inline void Class_0x45B::Impl::Update(Luna::Ptr32<Class_0x45B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45B>)>::at(detail::class_vtable(0x45B), 6, self);
 }
-inline void Class_0x45BSettings::Impl::Update(Class_0x45BSettings* self) {
+inline void Class_0x45B::Impl::Update(Class_0x45B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x45DSettings::Impl::Update(Luna::Ptr32<Class_0x45DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45DSettings>)>::at(detail::class_vtable(0x45D), 6, self);
+inline void Class_0x45D::Impl::Update(Luna::Ptr32<Class_0x45D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x45D>)>::at(detail::class_vtable(0x45D), 6, self);
 }
-inline void Class_0x45DSettings::Impl::Update(Class_0x45DSettings* self) {
+inline void Class_0x45D::Impl::Update(Class_0x45D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x460Settings::Impl::Update(Luna::Ptr32<Class_0x460Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x460Settings>)>::at(detail::class_vtable(0x460), 6, self);
+inline void Class_0x460::Impl::Update(Luna::Ptr32<Class_0x460> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x460>)>::at(detail::class_vtable(0x460), 6, self);
 }
-inline void Class_0x460Settings::Impl::Update(Class_0x460Settings* self) {
+inline void Class_0x460::Impl::Update(Class_0x460* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x462Settings::Impl::Update(Luna::Ptr32<Class_0x462Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x462Settings>)>::at(detail::class_vtable(0x462), 6, self);
+inline void Class_0x462::Impl::Update(Luna::Ptr32<Class_0x462> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x462>)>::at(detail::class_vtable(0x462), 6, self);
 }
-inline void Class_0x462Settings::Impl::Update(Class_0x462Settings* self) {
+inline void Class_0x462::Impl::Update(Class_0x462* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x464Settings::Impl::Update(Luna::Ptr32<Class_0x464Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x464Settings>)>::at(detail::class_vtable(0x464), 6, self);
+inline void Class_0x464::Impl::Update(Luna::Ptr32<Class_0x464> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x464>)>::at(detail::class_vtable(0x464), 6, self);
 }
-inline void Class_0x464Settings::Impl::Update(Class_0x464Settings* self) {
+inline void Class_0x464::Impl::Update(Class_0x464* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x465Settings::Impl::Update(Luna::Ptr32<Class_0x465Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x465Settings>)>::at(detail::class_vtable(0x465), 6, self);
+inline void Class_0x465::Impl::Update(Luna::Ptr32<Class_0x465> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x465>)>::at(detail::class_vtable(0x465), 6, self);
 }
-inline void Class_0x465Settings::Impl::Update(Class_0x465Settings* self) {
+inline void Class_0x465::Impl::Update(Class_0x465* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x466Settings::Impl::Update(Luna::Ptr32<Class_0x466Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x466Settings>)>::at(detail::class_vtable(0x466), 6, self);
+inline void Class_0x466::Impl::Update(Luna::Ptr32<Class_0x466> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x466>)>::at(detail::class_vtable(0x466), 6, self);
 }
-inline void Class_0x466Settings::Impl::Update(Class_0x466Settings* self) {
+inline void Class_0x466::Impl::Update(Class_0x466* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x46ASettings::Impl::Update(Luna::Ptr32<Class_0x46ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x46ASettings>)>::at(detail::class_vtable(0x46A), 6, self);
+inline void Class_0x46A::Impl::Update(Luna::Ptr32<Class_0x46A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x46A>)>::at(detail::class_vtable(0x46A), 6, self);
 }
-inline void Class_0x46ASettings::Impl::Update(Class_0x46ASettings* self) {
+inline void Class_0x46A::Impl::Update(Class_0x46A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableHealthCrateSettings::Impl::Update(Luna::Ptr32<BreakableHealthCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableHealthCrateSettings>)>::at(detail::class_vtable(0x46B), 6, self);
+inline void BreakableHealthCrate::Impl::Update(Luna::Ptr32<BreakableHealthCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableHealthCrate>)>::at(detail::class_vtable(0x46B), 6, self);
 }
-inline void BreakableHealthCrateSettings::Impl::Update(BreakableHealthCrateSettings* self) {
+inline void BreakableHealthCrate::Impl::Update(BreakableHealthCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x46DSettings::Impl::Update(Luna::Ptr32<Class_0x46DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x46DSettings>)>::at(detail::class_vtable(0x46D), 6, self);
+inline void Class_0x46D::Impl::Update(Luna::Ptr32<Class_0x46D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x46D>)>::at(detail::class_vtable(0x46D), 6, self);
 }
-inline void Class_0x46DSettings::Impl::Update(Class_0x46DSettings* self) {
+inline void Class_0x46D::Impl::Update(Class_0x46D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleSpringSettings::Impl::Update(Luna::Ptr32<PlatformGrappleSpringSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleSpringSettings>)>::at(detail::class_vtable(0x470), 6, self);
+inline void PlatformGrappleSpring::Impl::Update(Luna::Ptr32<PlatformGrappleSpring> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleSpring>)>::at(detail::class_vtable(0x470), 6, self);
 }
-inline void PlatformGrappleSpringSettings::Impl::Update(PlatformGrappleSpringSettings* self) {
+inline void PlatformGrappleSpring::Impl::Update(PlatformGrappleSpring* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RotaterConstantSettings::Impl::Update(Luna::Ptr32<RotaterConstantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotaterConstantSettings>)>::at(detail::class_vtable(0x474), 6, self);
+inline void RotaterConstant::Impl::Update(Luna::Ptr32<RotaterConstant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotaterConstant>)>::at(detail::class_vtable(0x474), 6, self);
 }
-inline void RotaterConstantSettings::Impl::Update(RotaterConstantSettings* self) {
+inline void RotaterConstant::Impl::Update(RotaterConstant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x475Settings::Impl::Update(Luna::Ptr32<Class_0x475Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x475Settings>)>::at(detail::class_vtable(0x475), 6, self);
+inline void Class_0x475::Impl::Update(Luna::Ptr32<Class_0x475> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x475>)>::at(detail::class_vtable(0x475), 6, self);
 }
-inline void Class_0x475Settings::Impl::Update(Class_0x475Settings* self) {
+inline void Class_0x475::Impl::Update(Class_0x475* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x477Settings::Impl::Update(Luna::Ptr32<Class_0x477Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x477Settings>)>::at(detail::class_vtable(0x477), 6, self);
+inline void Class_0x477::Impl::Update(Luna::Ptr32<Class_0x477> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x477>)>::at(detail::class_vtable(0x477), 6, self);
 }
-inline void Class_0x477Settings::Impl::Update(Class_0x477Settings* self) {
+inline void Class_0x477::Impl::Update(Class_0x477* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x47CSettings::Impl::Update(Luna::Ptr32<Class_0x47CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x47CSettings>)>::at(detail::class_vtable(0x47C), 6, self);
+inline void Class_0x47C::Impl::Update(Luna::Ptr32<Class_0x47C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x47C>)>::at(detail::class_vtable(0x47C), 6, self);
 }
-inline void Class_0x47CSettings::Impl::Update(Class_0x47CSettings* self) {
+inline void Class_0x47C::Impl::Update(Class_0x47C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x47ESettings::Impl::Update(Luna::Ptr32<Class_0x47ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x47ESettings>)>::at(detail::class_vtable(0x47E), 6, self);
+inline void Class_0x47E::Impl::Update(Luna::Ptr32<Class_0x47E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x47E>)>::at(detail::class_vtable(0x47E), 6, self);
 }
-inline void Class_0x47ESettings::Impl::Update(Class_0x47ESettings* self) {
+inline void Class_0x47E::Impl::Update(Class_0x47E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x480Settings::Impl::Update(Luna::Ptr32<Class_0x480Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x480Settings>)>::at(detail::class_vtable(0x480), 6, self);
+inline void Class_0x480::Impl::Update(Luna::Ptr32<Class_0x480> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x480>)>::at(detail::class_vtable(0x480), 6, self);
 }
-inline void Class_0x480Settings::Impl::Update(Class_0x480Settings* self) {
+inline void Class_0x480::Impl::Update(Class_0x480* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x481Settings::Impl::Update(Luna::Ptr32<Class_0x481Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x481Settings>)>::at(detail::class_vtable(0x481), 6, self);
+inline void Class_0x481::Impl::Update(Luna::Ptr32<Class_0x481> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x481>)>::at(detail::class_vtable(0x481), 6, self);
 }
-inline void Class_0x481Settings::Impl::Update(Class_0x481Settings* self) {
+inline void Class_0x481::Impl::Update(Class_0x481* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x484Settings::Impl::Update(Luna::Ptr32<Class_0x484Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x484Settings>)>::at(detail::class_vtable(0x484), 6, self);
+inline void Class_0x484::Impl::Update(Luna::Ptr32<Class_0x484> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x484>)>::at(detail::class_vtable(0x484), 6, self);
 }
-inline void Class_0x484Settings::Impl::Update(Class_0x484Settings* self) {
+inline void Class_0x484::Impl::Update(Class_0x484* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x48CSettings::Impl::Update(Luna::Ptr32<Class_0x48CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x48CSettings>)>::at(detail::class_vtable(0x48C), 6, self);
+inline void Class_0x48C::Impl::Update(Luna::Ptr32<Class_0x48C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x48C>)>::at(detail::class_vtable(0x48C), 6, self);
 }
-inline void Class_0x48CSettings::Impl::Update(Class_0x48CSettings* self) {
+inline void Class_0x48C::Impl::Update(Class_0x48C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x490Settings::Impl::Update(Luna::Ptr32<Class_0x490Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x490Settings>)>::at(detail::class_vtable(0x490), 6, self);
+inline void Class_0x490::Impl::Update(Luna::Ptr32<Class_0x490> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x490>)>::at(detail::class_vtable(0x490), 6, self);
 }
-inline void Class_0x490Settings::Impl::Update(Class_0x490Settings* self) {
+inline void Class_0x490::Impl::Update(Class_0x490* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x492Settings::Impl::Update(Luna::Ptr32<Class_0x492Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x492Settings>)>::at(detail::class_vtable(0x492), 6, self);
+inline void Class_0x492::Impl::Update(Luna::Ptr32<Class_0x492> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x492>)>::at(detail::class_vtable(0x492), 6, self);
 }
-inline void Class_0x492Settings::Impl::Update(Class_0x492Settings* self) {
+inline void Class_0x492::Impl::Update(Class_0x492* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x494Settings::Impl::Update(Luna::Ptr32<Class_0x494Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x494Settings>)>::at(detail::class_vtable(0x494), 6, self);
+inline void Class_0x494::Impl::Update(Luna::Ptr32<Class_0x494> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x494>)>::at(detail::class_vtable(0x494), 6, self);
 }
-inline void Class_0x494Settings::Impl::Update(Class_0x494Settings* self) {
+inline void Class_0x494::Impl::Update(Class_0x494* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x497Settings::Impl::Update(Luna::Ptr32<Class_0x497Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x497Settings>)>::at(detail::class_vtable(0x497), 6, self);
+inline void Class_0x497::Impl::Update(Luna::Ptr32<Class_0x497> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x497>)>::at(detail::class_vtable(0x497), 6, self);
 }
-inline void Class_0x497Settings::Impl::Update(Class_0x497Settings* self) {
+inline void Class_0x497::Impl::Update(Class_0x497* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x498Settings::Impl::Update(Luna::Ptr32<Class_0x498Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x498Settings>)>::at(detail::class_vtable(0x498), 6, self);
+inline void Class_0x498::Impl::Update(Luna::Ptr32<Class_0x498> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x498>)>::at(detail::class_vtable(0x498), 6, self);
 }
-inline void Class_0x498Settings::Impl::Update(Class_0x498Settings* self) {
+inline void Class_0x498::Impl::Update(Class_0x498* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpinnerBotSettings::Impl::Update(Luna::Ptr32<SpinnerBotSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpinnerBotSettings>)>::at(detail::class_vtable(0x4BF), 6, self);
+inline void SpinnerBot::Impl::Update(Luna::Ptr32<SpinnerBot> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpinnerBot>)>::at(detail::class_vtable(0x4BF), 6, self);
 }
-inline void SpinnerBotSettings::Impl::Update(SpinnerBotSettings* self) {
+inline void SpinnerBot::Impl::Update(SpinnerBot* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceNPCSettings::Impl::Update(Luna::Ptr32<SpaceNPCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceNPCSettings>)>::at(detail::class_vtable(0x4C4), 6, self);
+inline void SpaceNPC::Impl::Update(Luna::Ptr32<SpaceNPC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceNPC>)>::at(detail::class_vtable(0x4C4), 6, self);
 }
-inline void SpaceNPCSettings::Impl::Update(SpaceNPCSettings* self) {
+inline void SpaceNPC::Impl::Update(SpaceNPC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AzimuthSettings::Impl::Update(Luna::Ptr32<AzimuthSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AzimuthSettings>)>::at(detail::class_vtable(0x4C7), 6, self);
+inline void Azimuth::Impl::Update(Luna::Ptr32<Azimuth> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Azimuth>)>::at(detail::class_vtable(0x4C7), 6, self);
 }
-inline void AzimuthSettings::Impl::Update(AzimuthSettings* self) {
+inline void Azimuth::Impl::Update(Azimuth* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x4CESettings::Impl::Update(Luna::Ptr32<Class_0x4CESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4CESettings>)>::at(detail::class_vtable(0x4CE), 6, self);
+inline void Class_0x4CE::Impl::Update(Luna::Ptr32<Class_0x4CE> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4CE>)>::at(detail::class_vtable(0x4CE), 6, self);
 }
-inline void Class_0x4CESettings::Impl::Update(Class_0x4CESettings* self) {
+inline void Class_0x4CE::Impl::Update(Class_0x4CE* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x4D1Settings::Impl::Update(Luna::Ptr32<Class_0x4D1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4D1Settings>)>::at(detail::class_vtable(0x4D1), 6, self);
+inline void Class_0x4D1::Impl::Update(Luna::Ptr32<Class_0x4D1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4D1>)>::at(detail::class_vtable(0x4D1), 6, self);
 }
-inline void Class_0x4D1Settings::Impl::Update(Class_0x4D1Settings* self) {
+inline void Class_0x4D1::Impl::Update(Class_0x4D1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x4DBSettings::Impl::Update(Luna::Ptr32<Class_0x4DBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4DBSettings>)>::at(detail::class_vtable(0x4DB), 6, self);
+inline void Class_0x4DB::Impl::Update(Luna::Ptr32<Class_0x4DB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4DB>)>::at(detail::class_vtable(0x4DB), 6, self);
 }
-inline void Class_0x4DBSettings::Impl::Update(Class_0x4DBSettings* self) {
+inline void Class_0x4DB::Impl::Update(Class_0x4DB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x4E0Settings::Impl::Update(Luna::Ptr32<Class_0x4E0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4E0Settings>)>::at(detail::class_vtable(0x4E0), 6, self);
+inline void Class_0x4E0::Impl::Update(Luna::Ptr32<Class_0x4E0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4E0>)>::at(detail::class_vtable(0x4E0), 6, self);
 }
-inline void Class_0x4E0Settings::Impl::Update(Class_0x4E0Settings* self) {
+inline void Class_0x4E0::Impl::Update(Class_0x4E0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AgorianWarriorSettings::Impl::Update(Luna::Ptr32<AgorianWarriorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianWarriorSettings>)>::at(detail::class_vtable(0x4E1), 6, self);
+inline void AgorianWarrior::Impl::Update(Luna::Ptr32<AgorianWarrior> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianWarrior>)>::at(detail::class_vtable(0x4E1), 6, self);
 }
-inline void AgorianWarriorSettings::Impl::Update(AgorianWarriorSettings* self) {
+inline void AgorianWarrior::Impl::Update(AgorianWarrior* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x4EFSettings::Impl::Update(Luna::Ptr32<Class_0x4EFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4EFSettings>)>::at(detail::class_vtable(0x4EF), 6, self);
+inline void Class_0x4EF::Impl::Update(Luna::Ptr32<Class_0x4EF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x4EF>)>::at(detail::class_vtable(0x4EF), 6, self);
 }
-inline void Class_0x4EFSettings::Impl::Update(Class_0x4EFSettings* self) {
+inline void Class_0x4EF::Impl::Update(Class_0x4EF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x517Settings::Impl::Update(Luna::Ptr32<Class_0x517Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x517Settings>)>::at(detail::class_vtable(0x517), 6, self);
+inline void Class_0x517::Impl::Update(Luna::Ptr32<Class_0x517> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x517>)>::at(detail::class_vtable(0x517), 6, self);
 }
-inline void Class_0x517Settings::Impl::Update(Class_0x517Settings* self) {
+inline void Class_0x517::Impl::Update(Class_0x517* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x51CSettings::Impl::Update(Luna::Ptr32<Class_0x51CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x51CSettings>)>::at(detail::class_vtable(0x51C), 6, self);
+inline void Class_0x51C::Impl::Update(Luna::Ptr32<Class_0x51C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x51C>)>::at(detail::class_vtable(0x51C), 6, self);
 }
-inline void Class_0x51CSettings::Impl::Update(Class_0x51CSettings* self) {
+inline void Class_0x51C::Impl::Update(Class_0x51C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGreatClockTimeRecordPadSettings::Impl::Update(Luna::Ptr32<KbGreatClockTimeRecordPadSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGreatClockTimeRecordPadSettings>)>::at(detail::class_vtable(0x51E), 6, self);
+inline void KbGreatClockTimeRecordPad::Impl::Update(Luna::Ptr32<KbGreatClockTimeRecordPad> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGreatClockTimeRecordPad>)>::at(detail::class_vtable(0x51E), 6, self);
 }
-inline void KbGreatClockTimeRecordPadSettings::Impl::Update(KbGreatClockTimeRecordPadSettings* self) {
+inline void KbGreatClockTimeRecordPad::Impl::Update(KbGreatClockTimeRecordPad* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x51FSettings::Impl::Update(Luna::Ptr32<Class_0x51FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x51FSettings>)>::at(detail::class_vtable(0x51F), 6, self);
+inline void Class_0x51F::Impl::Update(Luna::Ptr32<Class_0x51F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x51F>)>::at(detail::class_vtable(0x51F), 6, self);
 }
-inline void Class_0x51FSettings::Impl::Update(Class_0x51FSettings* self) {
+inline void Class_0x51F::Impl::Update(Class_0x51F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x521Settings::Impl::Update(Luna::Ptr32<Class_0x521Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x521Settings>)>::at(detail::class_vtable(0x521), 6, self);
+inline void Class_0x521::Impl::Update(Luna::Ptr32<Class_0x521> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x521>)>::at(detail::class_vtable(0x521), 6, self);
 }
-inline void Class_0x521Settings::Impl::Update(Class_0x521Settings* self) {
+inline void Class_0x521::Impl::Update(Class_0x521* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x522Settings::Impl::Update(Luna::Ptr32<Class_0x522Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x522Settings>)>::at(detail::class_vtable(0x522), 6, self);
+inline void Class_0x522::Impl::Update(Luna::Ptr32<Class_0x522> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x522>)>::at(detail::class_vtable(0x522), 6, self);
 }
-inline void Class_0x522Settings::Impl::Update(Class_0x522Settings* self) {
+inline void Class_0x522::Impl::Update(Class_0x522* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x523Settings::Impl::Update(Luna::Ptr32<Class_0x523Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x523Settings>)>::at(detail::class_vtable(0x523), 6, self);
+inline void Class_0x523::Impl::Update(Luna::Ptr32<Class_0x523> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x523>)>::at(detail::class_vtable(0x523), 6, self);
 }
-inline void Class_0x523Settings::Impl::Update(Class_0x523Settings* self) {
+inline void Class_0x523::Impl::Update(Class_0x523* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x524Settings::Impl::Update(Luna::Ptr32<Class_0x524Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x524Settings>)>::at(detail::class_vtable(0x524), 6, self);
+inline void Class_0x524::Impl::Update(Luna::Ptr32<Class_0x524> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x524>)>::at(detail::class_vtable(0x524), 6, self);
 }
-inline void Class_0x524Settings::Impl::Update(Class_0x524Settings* self) {
+inline void Class_0x524::Impl::Update(Class_0x524* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x525Settings::Impl::Update(Luna::Ptr32<Class_0x525Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x525Settings>)>::at(detail::class_vtable(0x525), 6, self);
+inline void Class_0x525::Impl::Update(Luna::Ptr32<Class_0x525> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x525>)>::at(detail::class_vtable(0x525), 6, self);
 }
-inline void Class_0x525Settings::Impl::Update(Class_0x525Settings* self) {
+inline void Class_0x525::Impl::Update(Class_0x525* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x526Settings::Impl::Update(Luna::Ptr32<Class_0x526Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x526Settings>)>::at(detail::class_vtable(0x526), 6, self);
+inline void Class_0x526::Impl::Update(Luna::Ptr32<Class_0x526> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x526>)>::at(detail::class_vtable(0x526), 6, self);
 }
-inline void Class_0x526Settings::Impl::Update(Class_0x526Settings* self) {
+inline void Class_0x526::Impl::Update(Class_0x526* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlayerBaseSettings::Impl::Update(Luna::Ptr32<PlayerBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlayerBaseSettings>)>::at(detail::class_vtable(0x52E), 6, self);
+inline void PlayerBase::Impl::Update(Luna::Ptr32<PlayerBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlayerBase>)>::at(detail::class_vtable(0x52E), 6, self);
 }
-inline void PlayerBaseSettings::Impl::Update(PlayerBaseSettings* self) {
+inline void PlayerBase::Impl::Update(PlayerBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x534Settings::Impl::Update(Luna::Ptr32<Class_0x534Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x534Settings>)>::at(detail::class_vtable(0x534), 6, self);
+inline void Class_0x534::Impl::Update(Luna::Ptr32<Class_0x534> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x534>)>::at(detail::class_vtable(0x534), 6, self);
 }
-inline void Class_0x534Settings::Impl::Update(Class_0x534Settings* self) {
+inline void Class_0x534::Impl::Update(Class_0x534* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x535Settings::Impl::Update(Luna::Ptr32<Class_0x535Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x535Settings>)>::at(detail::class_vtable(0x535), 6, self);
+inline void Class_0x535::Impl::Update(Luna::Ptr32<Class_0x535> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x535>)>::at(detail::class_vtable(0x535), 6, self);
 }
-inline void Class_0x535Settings::Impl::Update(Class_0x535Settings* self) {
+inline void Class_0x535::Impl::Update(Class_0x535* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x537Settings::Impl::Update(Luna::Ptr32<Class_0x537Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x537Settings>)>::at(detail::class_vtable(0x537), 6, self);
+inline void Class_0x537::Impl::Update(Luna::Ptr32<Class_0x537> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x537>)>::at(detail::class_vtable(0x537), 6, self);
 }
-inline void Class_0x537Settings::Impl::Update(Class_0x537Settings* self) {
+inline void Class_0x537::Impl::Update(Class_0x537* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x539Settings::Impl::Update(Luna::Ptr32<Class_0x539Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x539Settings>)>::at(detail::class_vtable(0x539), 6, self);
+inline void Class_0x539::Impl::Update(Luna::Ptr32<Class_0x539> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x539>)>::at(detail::class_vtable(0x539), 6, self);
 }
-inline void Class_0x539Settings::Impl::Update(Class_0x539Settings* self) {
+inline void Class_0x539::Impl::Update(Class_0x539* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x53BSettings::Impl::Update(Luna::Ptr32<Class_0x53BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x53BSettings>)>::at(detail::class_vtable(0x53B), 6, self);
+inline void Class_0x53B::Impl::Update(Luna::Ptr32<Class_0x53B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x53B>)>::at(detail::class_vtable(0x53B), 6, self);
 }
-inline void Class_0x53BSettings::Impl::Update(Class_0x53BSettings* self) {
+inline void Class_0x53B::Impl::Update(Class_0x53B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x53CSettings::Impl::Update(Luna::Ptr32<Class_0x53CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x53CSettings>)>::at(detail::class_vtable(0x53C), 6, self);
+inline void Class_0x53C::Impl::Update(Luna::Ptr32<Class_0x53C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x53C>)>::at(detail::class_vtable(0x53C), 6, self);
 }
-inline void Class_0x53CSettings::Impl::Update(Class_0x53CSettings* self) {
+inline void Class_0x53C::Impl::Update(Class_0x53C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ButtonSettings::Impl::Update(Luna::Ptr32<ButtonSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ButtonSettings>)>::at(detail::class_vtable(0x541), 6, self);
+inline void Button::Impl::Update(Luna::Ptr32<Button> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Button>)>::at(detail::class_vtable(0x541), 6, self);
 }
-inline void ButtonSettings::Impl::Update(ButtonSettings* self) {
+inline void Button::Impl::Update(Button* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x543Settings::Impl::Update(Luna::Ptr32<Class_0x543Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x543Settings>)>::at(detail::class_vtable(0x543), 6, self);
+inline void Class_0x543::Impl::Update(Luna::Ptr32<Class_0x543> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x543>)>::at(detail::class_vtable(0x543), 6, self);
 }
-inline void Class_0x543Settings::Impl::Update(Class_0x543Settings* self) {
+inline void Class_0x543::Impl::Update(Class_0x543* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BurningTorchSettings::Impl::Update(Luna::Ptr32<BurningTorchSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BurningTorchSettings>)>::at(detail::class_vtable(0x544), 6, self);
+inline void BurningTorch::Impl::Update(Luna::Ptr32<BurningTorch> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BurningTorch>)>::at(detail::class_vtable(0x544), 6, self);
 }
-inline void BurningTorchSettings::Impl::Update(BurningTorchSettings* self) {
+inline void BurningTorch::Impl::Update(BurningTorch* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ConveyorBeltSettings::Impl::Update(Luna::Ptr32<ConveyorBeltSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorBeltSettings>)>::at(detail::class_vtable(0x545), 6, self);
+inline void ConveyorBelt::Impl::Update(Luna::Ptr32<ConveyorBelt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorBelt>)>::at(detail::class_vtable(0x545), 6, self);
 }
-inline void ConveyorBeltSettings::Impl::Update(ConveyorBeltSettings* self) {
+inline void ConveyorBelt::Impl::Update(ConveyorBelt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DoorSettings::Impl::Update(Luna::Ptr32<DoorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DoorSettings>)>::at(detail::class_vtable(0x548), 6, self);
+inline void Door::Impl::Update(Luna::Ptr32<Door> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Door>)>::at(detail::class_vtable(0x548), 6, self);
 }
-inline void DoorSettings::Impl::Update(DoorSettings* self) {
+inline void Door::Impl::Update(Door* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DoorAnimatedSettings::Impl::Update(Luna::Ptr32<DoorAnimatedSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DoorAnimatedSettings>)>::at(detail::class_vtable(0x54A), 6, self);
+inline void DoorAnimated::Impl::Update(Luna::Ptr32<DoorAnimated> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DoorAnimated>)>::at(detail::class_vtable(0x54A), 6, self);
 }
-inline void DoorAnimatedSettings::Impl::Update(DoorAnimatedSettings* self) {
+inline void DoorAnimated::Impl::Update(DoorAnimated* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformRotatingSettings::Impl::Update(Luna::Ptr32<PlatformRotatingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformRotatingSettings>)>::at(detail::class_vtable(0x54D), 6, self);
+inline void PlatformRotating::Impl::Update(Luna::Ptr32<PlatformRotating> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformRotating>)>::at(detail::class_vtable(0x54D), 6, self);
 }
-inline void PlatformRotatingSettings::Impl::Update(PlatformRotatingSettings* self) {
+inline void PlatformRotating::Impl::Update(PlatformRotating* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BatteryBotSettings::Impl::Update(Luna::Ptr32<BatteryBotSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BatteryBotSettings>)>::at(detail::class_vtable(0x54E), 6, self);
+inline void BatteryBot::Impl::Update(Luna::Ptr32<BatteryBot> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BatteryBot>)>::at(detail::class_vtable(0x54E), 6, self);
 }
-inline void BatteryBotSettings::Impl::Update(BatteryBotSettings* self) {
+inline void BatteryBot::Impl::Update(BatteryBot* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x54FSettings::Impl::Update(Luna::Ptr32<Class_0x54FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x54FSettings>)>::at(detail::class_vtable(0x54F), 6, self);
+inline void Class_0x54F::Impl::Update(Luna::Ptr32<Class_0x54F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x54F>)>::at(detail::class_vtable(0x54F), 6, self);
 }
-inline void Class_0x54FSettings::Impl::Update(Class_0x54FSettings* self) {
+inline void Class_0x54F::Impl::Update(Class_0x54F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x550Settings::Impl::Update(Luna::Ptr32<Class_0x550Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x550Settings>)>::at(detail::class_vtable(0x550), 6, self);
+inline void Class_0x550::Impl::Update(Luna::Ptr32<Class_0x550> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x550>)>::at(detail::class_vtable(0x550), 6, self);
 }
-inline void Class_0x550Settings::Impl::Update(Class_0x550Settings* self) {
+inline void Class_0x550::Impl::Update(Class_0x550* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x551Settings::Impl::Update(Luna::Ptr32<Class_0x551Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x551Settings>)>::at(detail::class_vtable(0x551), 6, self);
+inline void Class_0x551::Impl::Update(Luna::Ptr32<Class_0x551> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x551>)>::at(detail::class_vtable(0x551), 6, self);
 }
-inline void Class_0x551Settings::Impl::Update(Class_0x551Settings* self) {
+inline void Class_0x551::Impl::Update(Class_0x551* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x552Settings::Impl::Update(Luna::Ptr32<Class_0x552Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x552Settings>)>::at(detail::class_vtable(0x552), 6, self);
+inline void Class_0x552::Impl::Update(Luna::Ptr32<Class_0x552> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x552>)>::at(detail::class_vtable(0x552), 6, self);
 }
-inline void Class_0x552Settings::Impl::Update(Class_0x552Settings* self) {
+inline void Class_0x552::Impl::Update(Class_0x552* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformProceduralSettings::Impl::Update(Luna::Ptr32<PlatformProceduralSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformProceduralSettings>)>::at(detail::class_vtable(0x553), 6, self);
+inline void PlatformProcedural::Impl::Update(Luna::Ptr32<PlatformProcedural> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformProcedural>)>::at(detail::class_vtable(0x553), 6, self);
 }
-inline void PlatformProceduralSettings::Impl::Update(PlatformProceduralSettings* self) {
+inline void PlatformProcedural::Impl::Update(PlatformProcedural* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceAsteroidSettings::Impl::Update(Luna::Ptr32<SpaceAsteroidSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceAsteroidSettings>)>::at(detail::class_vtable(0x556), 6, self);
+inline void SpaceAsteroid::Impl::Update(Luna::Ptr32<SpaceAsteroid> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceAsteroid>)>::at(detail::class_vtable(0x556), 6, self);
 }
-inline void SpaceAsteroidSettings::Impl::Update(SpaceAsteroidSettings* self) {
+inline void SpaceAsteroid::Impl::Update(SpaceAsteroid* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x55ASettings::Impl::Update(Luna::Ptr32<Class_0x55ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55ASettings>)>::at(detail::class_vtable(0x55A), 6, self);
+inline void Class_0x55A::Impl::Update(Luna::Ptr32<Class_0x55A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55A>)>::at(detail::class_vtable(0x55A), 6, self);
 }
-inline void Class_0x55ASettings::Impl::Update(Class_0x55ASettings* self) {
+inline void Class_0x55A::Impl::Update(Class_0x55A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AntSwarmSettings::Impl::Update(Luna::Ptr32<AntSwarmSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AntSwarmSettings>)>::at(detail::class_vtable(0x55B), 6, self);
+inline void AntSwarm::Impl::Update(Luna::Ptr32<AntSwarm> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AntSwarm>)>::at(detail::class_vtable(0x55B), 6, self);
 }
-inline void AntSwarmSettings::Impl::Update(AntSwarmSettings* self) {
+inline void AntSwarm::Impl::Update(AntSwarm* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x55DSettings::Impl::Update(Luna::Ptr32<Class_0x55DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55DSettings>)>::at(detail::class_vtable(0x55D), 6, self);
+inline void Class_0x55D::Impl::Update(Luna::Ptr32<Class_0x55D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55D>)>::at(detail::class_vtable(0x55D), 6, self);
 }
-inline void Class_0x55DSettings::Impl::Update(Class_0x55DSettings* self) {
+inline void Class_0x55D::Impl::Update(Class_0x55D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x55ESettings::Impl::Update(Luna::Ptr32<Class_0x55ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55ESettings>)>::at(detail::class_vtable(0x55E), 6, self);
+inline void Class_0x55E::Impl::Update(Luna::Ptr32<Class_0x55E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x55E>)>::at(detail::class_vtable(0x55E), 6, self);
 }
-inline void Class_0x55ESettings::Impl::Update(Class_0x55ESettings* self) {
+inline void Class_0x55E::Impl::Update(Class_0x55E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ConveyorJunkSettings::Impl::Update(Luna::Ptr32<ConveyorJunkSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorJunkSettings>)>::at(detail::class_vtable(0x55F), 6, self);
+inline void ConveyorJunk::Impl::Update(Luna::Ptr32<ConveyorJunk> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorJunk>)>::at(detail::class_vtable(0x55F), 6, self);
 }
-inline void ConveyorJunkSettings::Impl::Update(ConveyorJunkSettings* self) {
+inline void ConveyorJunk::Impl::Update(ConveyorJunk* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x564Settings::Impl::Update(Luna::Ptr32<Class_0x564Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x564Settings>)>::at(detail::class_vtable(0x564), 6, self);
+inline void Class_0x564::Impl::Update(Luna::Ptr32<Class_0x564> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x564>)>::at(detail::class_vtable(0x564), 6, self);
 }
-inline void Class_0x564Settings::Impl::Update(Class_0x564Settings* self) {
+inline void Class_0x564::Impl::Update(Class_0x564* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x565Settings::Impl::Update(Luna::Ptr32<Class_0x565Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x565Settings>)>::at(detail::class_vtable(0x565), 6, self);
+inline void Class_0x565::Impl::Update(Luna::Ptr32<Class_0x565> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x565>)>::at(detail::class_vtable(0x565), 6, self);
 }
-inline void Class_0x565Settings::Impl::Update(Class_0x565Settings* self) {
+inline void Class_0x565::Impl::Update(Class_0x565* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x566Settings::Impl::Update(Luna::Ptr32<Class_0x566Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x566Settings>)>::at(detail::class_vtable(0x566), 6, self);
+inline void Class_0x566::Impl::Update(Luna::Ptr32<Class_0x566> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x566>)>::at(detail::class_vtable(0x566), 6, self);
 }
-inline void Class_0x566Settings::Impl::Update(Class_0x566Settings* self) {
+inline void Class_0x566::Impl::Update(Class_0x566* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DamageableSettings::Impl::Update(Luna::Ptr32<DamageableSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DamageableSettings>)>::at(detail::class_vtable(0x569), 6, self);
+inline void Damageable::Impl::Update(Luna::Ptr32<Damageable> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Damageable>)>::at(detail::class_vtable(0x569), 6, self);
 }
-inline void DamageableSettings::Impl::Update(DamageableSettings* self) {
+inline void Damageable::Impl::Update(Damageable* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakableSettings::Impl::Update(Luna::Ptr32<BreakableSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakableSettings>)>::at(detail::class_vtable(0x56A), 6, self);
+inline void Breakable::Impl::Update(Luna::Ptr32<Breakable> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Breakable>)>::at(detail::class_vtable(0x56A), 6, self);
 }
-inline void BreakableSettings::Impl::Update(BreakableSettings* self) {
+inline void Breakable::Impl::Update(Breakable* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x56BSettings::Impl::Update(Luna::Ptr32<Class_0x56BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x56BSettings>)>::at(detail::class_vtable(0x56B), 6, self);
+inline void Class_0x56B::Impl::Update(Luna::Ptr32<Class_0x56B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x56B>)>::at(detail::class_vtable(0x56B), 6, self);
 }
-inline void Class_0x56BSettings::Impl::Update(Class_0x56BSettings* self) {
+inline void Class_0x56B::Impl::Update(Class_0x56B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x56CSettings::Impl::Update(Luna::Ptr32<Class_0x56CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x56CSettings>)>::at(detail::class_vtable(0x56C), 6, self);
+inline void Class_0x56C::Impl::Update(Luna::Ptr32<Class_0x56C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x56C>)>::at(detail::class_vtable(0x56C), 6, self);
 }
-inline void Class_0x56CSettings::Impl::Update(Class_0x56CSettings* self) {
+inline void Class_0x56C::Impl::Update(Class_0x56C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DestructibleSettings::Impl::Update(Luna::Ptr32<DestructibleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DestructibleSettings>)>::at(detail::class_vtable(0x56E), 6, self);
+inline void Destructible::Impl::Update(Luna::Ptr32<Destructible> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Destructible>)>::at(detail::class_vtable(0x56E), 6, self);
 }
-inline void DestructibleSettings::Impl::Update(DestructibleSettings* self) {
+inline void Destructible::Impl::Update(Destructible* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HydroPlantSettings::Impl::Update(Luna::Ptr32<HydroPlantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HydroPlantSettings>)>::at(detail::class_vtable(0x570), 6, self);
+inline void HydroPlant::Impl::Update(Luna::Ptr32<HydroPlant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HydroPlant>)>::at(detail::class_vtable(0x570), 6, self);
 }
-inline void HydroPlantSettings::Impl::Update(HydroPlantSettings* self) {
+inline void HydroPlant::Impl::Update(HydroPlant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x571Settings::Impl::Update(Luna::Ptr32<Class_0x571Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x571Settings>)>::at(detail::class_vtable(0x571), 6, self);
+inline void Class_0x571::Impl::Update(Luna::Ptr32<Class_0x571> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x571>)>::at(detail::class_vtable(0x571), 6, self);
 }
-inline void Class_0x571Settings::Impl::Update(Class_0x571Settings* self) {
+inline void Class_0x571::Impl::Update(Class_0x571* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x572Settings::Impl::Update(Luna::Ptr32<Class_0x572Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x572Settings>)>::at(detail::class_vtable(0x572), 6, self);
+inline void Class_0x572::Impl::Update(Luna::Ptr32<Class_0x572> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x572>)>::at(detail::class_vtable(0x572), 6, self);
 }
-inline void Class_0x572Settings::Impl::Update(Class_0x572Settings* self) {
+inline void Class_0x572::Impl::Update(Class_0x572* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AmbrosiaPlantSettings::Impl::Update(Luna::Ptr32<AmbrosiaPlantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AmbrosiaPlantSettings>)>::at(detail::class_vtable(0x573), 6, self);
+inline void AmbrosiaPlant::Impl::Update(Luna::Ptr32<AmbrosiaPlant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AmbrosiaPlant>)>::at(detail::class_vtable(0x573), 6, self);
 }
-inline void AmbrosiaPlantSettings::Impl::Update(AmbrosiaPlantSettings* self) {
+inline void AmbrosiaPlant::Impl::Update(AmbrosiaPlant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HoverbootRampKickPadSettings::Impl::Update(Luna::Ptr32<HoverbootRampKickPadSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HoverbootRampKickPadSettings>)>::at(detail::class_vtable(0x577), 6, self);
+inline void HoverbootRampKickPad::Impl::Update(Luna::Ptr32<HoverbootRampKickPad> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HoverbootRampKickPad>)>::at(detail::class_vtable(0x577), 6, self);
 }
-inline void HoverbootRampKickPadSettings::Impl::Update(HoverbootRampKickPadSettings* self) {
+inline void HoverbootRampKickPad::Impl::Update(HoverbootRampKickPad* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x585Settings::Impl::Update(Luna::Ptr32<Class_0x585Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x585Settings>)>::at(detail::class_vtable(0x585), 6, self);
+inline void Class_0x585::Impl::Update(Luna::Ptr32<Class_0x585> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x585>)>::at(detail::class_vtable(0x585), 6, self);
 }
-inline void Class_0x585Settings::Impl::Update(Class_0x585Settings* self) {
+inline void Class_0x585::Impl::Update(Class_0x585* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x586Settings::Impl::Update(Luna::Ptr32<Class_0x586Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x586Settings>)>::at(detail::class_vtable(0x586), 6, self);
+inline void Class_0x586::Impl::Update(Luna::Ptr32<Class_0x586> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x586>)>::at(detail::class_vtable(0x586), 6, self);
 }
-inline void Class_0x586Settings::Impl::Update(Class_0x586Settings* self) {
+inline void Class_0x586::Impl::Update(Class_0x586* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x587Settings::Impl::Update(Luna::Ptr32<Class_0x587Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x587Settings>)>::at(detail::class_vtable(0x587), 6, self);
+inline void Class_0x587::Impl::Update(Luna::Ptr32<Class_0x587> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x587>)>::at(detail::class_vtable(0x587), 6, self);
 }
-inline void Class_0x587Settings::Impl::Update(Class_0x587Settings* self) {
+inline void Class_0x587::Impl::Update(Class_0x587* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x588Settings::Impl::Update(Luna::Ptr32<Class_0x588Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x588Settings>)>::at(detail::class_vtable(0x588), 6, self);
+inline void Class_0x588::Impl::Update(Luna::Ptr32<Class_0x588> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x588>)>::at(detail::class_vtable(0x588), 6, self);
 }
-inline void Class_0x588Settings::Impl::Update(Class_0x588Settings* self) {
+inline void Class_0x588::Impl::Update(Class_0x588* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleWindingSettings::Impl::Update(Luna::Ptr32<PlatformGrappleWindingSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleWindingSettings>)>::at(detail::class_vtable(0x589), 6, self);
+inline void PlatformGrappleWinding::Impl::Update(Luna::Ptr32<PlatformGrappleWinding> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleWinding>)>::at(detail::class_vtable(0x589), 6, self);
 }
-inline void PlatformGrappleWindingSettings::Impl::Update(PlatformGrappleWindingSettings* self) {
+inline void PlatformGrappleWinding::Impl::Update(PlatformGrappleWinding* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AgorianBattlebotSettings::Impl::Update(Luna::Ptr32<AgorianBattlebotSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianBattlebotSettings>)>::at(detail::class_vtable(0x590), 6, self);
+inline void AgorianBattlebot::Impl::Update(Luna::Ptr32<AgorianBattlebot> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianBattlebot>)>::at(detail::class_vtable(0x590), 6, self);
 }
-inline void AgorianBattlebotSettings::Impl::Update(AgorianBattlebotSettings* self) {
+inline void AgorianBattlebot::Impl::Update(AgorianBattlebot* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GenericPromptSettings::Impl::Update(Luna::Ptr32<GenericPromptSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GenericPromptSettings>)>::at(detail::class_vtable(0x591), 6, self);
+inline void GenericPrompt::Impl::Update(Luna::Ptr32<GenericPrompt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GenericPrompt>)>::at(detail::class_vtable(0x591), 6, self);
 }
-inline void GenericPromptSettings::Impl::Update(GenericPromptSettings* self) {
+inline void GenericPrompt::Impl::Update(GenericPrompt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LvAntSwarmSpawnerSettings::Impl::Update(Luna::Ptr32<LvAntSwarmSpawnerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LvAntSwarmSpawnerSettings>)>::at(detail::class_vtable(0x598), 6, self);
+inline void LvAntSwarmSpawner::Impl::Update(Luna::Ptr32<LvAntSwarmSpawner> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LvAntSwarmSpawner>)>::at(detail::class_vtable(0x598), 6, self);
 }
-inline void LvAntSwarmSpawnerSettings::Impl::Update(LvAntSwarmSpawnerSettings* self) {
+inline void LvAntSwarmSpawner::Impl::Update(LvAntSwarmSpawner* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleAutoSpringSettings::Impl::Update(Luna::Ptr32<PlatformGrappleAutoSpringSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleAutoSpringSettings>)>::at(detail::class_vtable(0x5A0), 6, self);
+inline void PlatformGrappleAutoSpring::Impl::Update(Luna::Ptr32<PlatformGrappleAutoSpring> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleAutoSpring>)>::at(detail::class_vtable(0x5A0), 6, self);
 }
-inline void PlatformGrappleAutoSpringSettings::Impl::Update(PlatformGrappleAutoSpringSettings* self) {
+inline void PlatformGrappleAutoSpring::Impl::Update(PlatformGrappleAutoSpring* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5A2Settings::Impl::Update(Luna::Ptr32<Class_0x5A2Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5A2Settings>)>::at(detail::class_vtable(0x5A2), 6, self);
+inline void Class_0x5A2::Impl::Update(Luna::Ptr32<Class_0x5A2> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5A2>)>::at(detail::class_vtable(0x5A2), 6, self);
 }
-inline void Class_0x5A2Settings::Impl::Update(Class_0x5A2Settings* self) {
+inline void Class_0x5A2::Impl::Update(Class_0x5A2* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CustomPistolSettings::Impl::Update(Luna::Ptr32<CustomPistolSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomPistolSettings>)>::at(detail::class_vtable(0x5A3), 6, self);
+inline void CustomPistol::Impl::Update(Luna::Ptr32<CustomPistol> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomPistol>)>::at(detail::class_vtable(0x5A3), 6, self);
 }
-inline void CustomPistolSettings::Impl::Update(CustomPistolSettings* self) {
+inline void CustomPistol::Impl::Update(CustomPistol* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CustomShotgunSettings::Impl::Update(Luna::Ptr32<CustomShotgunSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomShotgunSettings>)>::at(detail::class_vtable(0x5A4), 6, self);
+inline void CustomShotgun::Impl::Update(Luna::Ptr32<CustomShotgun> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomShotgun>)>::at(detail::class_vtable(0x5A4), 6, self);
 }
-inline void CustomShotgunSettings::Impl::Update(CustomShotgunSettings* self) {
+inline void CustomShotgun::Impl::Update(CustomShotgun* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5A5Settings::Impl::Update(Luna::Ptr32<Class_0x5A5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5A5Settings>)>::at(detail::class_vtable(0x5A5), 6, self);
+inline void Class_0x5A5::Impl::Update(Luna::Ptr32<Class_0x5A5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5A5>)>::at(detail::class_vtable(0x5A5), 6, self);
 }
-inline void Class_0x5A5Settings::Impl::Update(Class_0x5A5Settings* self) {
+inline void Class_0x5A5::Impl::Update(Class_0x5A5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BatteryBotSocketSettings::Impl::Update(Luna::Ptr32<BatteryBotSocketSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BatteryBotSocketSettings>)>::at(detail::class_vtable(0x5AC), 6, self);
+inline void BatteryBotSocket::Impl::Update(Luna::Ptr32<BatteryBotSocket> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BatteryBotSocket>)>::at(detail::class_vtable(0x5AC), 6, self);
 }
-inline void BatteryBotSocketSettings::Impl::Update(BatteryBotSocketSettings* self) {
+inline void BatteryBotSocket::Impl::Update(BatteryBotSocket* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ConveyorSmasherSettings::Impl::Update(Luna::Ptr32<ConveyorSmasherSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorSmasherSettings>)>::at(detail::class_vtable(0x5AF), 6, self);
+inline void ConveyorSmasher::Impl::Update(Luna::Ptr32<ConveyorSmasher> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConveyorSmasher>)>::at(detail::class_vtable(0x5AF), 6, self);
 }
-inline void ConveyorSmasherSettings::Impl::Update(ConveyorSmasherSettings* self) {
+inline void ConveyorSmasher::Impl::Update(ConveyorSmasher* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void JunkTraderSettings::Impl::Update(Luna::Ptr32<JunkTraderSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<JunkTraderSettings>)>::at(detail::class_vtable(0x5B0), 6, self);
+inline void JunkTrader::Impl::Update(Luna::Ptr32<JunkTrader> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<JunkTrader>)>::at(detail::class_vtable(0x5B0), 6, self);
 }
-inline void JunkTraderSettings::Impl::Update(JunkTraderSettings* self) {
+inline void JunkTrader::Impl::Update(JunkTrader* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5B1Settings::Impl::Update(Luna::Ptr32<Class_0x5B1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B1Settings>)>::at(detail::class_vtable(0x5B1), 6, self);
+inline void Class_0x5B1::Impl::Update(Luna::Ptr32<Class_0x5B1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B1>)>::at(detail::class_vtable(0x5B1), 6, self);
 }
-inline void Class_0x5B1Settings::Impl::Update(Class_0x5B1Settings* self) {
+inline void Class_0x5B1::Impl::Update(Class_0x5B1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5B2Settings::Impl::Update(Luna::Ptr32<Class_0x5B2Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B2Settings>)>::at(detail::class_vtable(0x5B2), 6, self);
+inline void Class_0x5B2::Impl::Update(Luna::Ptr32<Class_0x5B2> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B2>)>::at(detail::class_vtable(0x5B2), 6, self);
 }
-inline void Class_0x5B2Settings::Impl::Update(Class_0x5B2Settings* self) {
+inline void Class_0x5B2::Impl::Update(Class_0x5B2* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5B3Settings::Impl::Update(Luna::Ptr32<Class_0x5B3Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B3Settings>)>::at(detail::class_vtable(0x5B3), 6, self);
+inline void Class_0x5B3::Impl::Update(Luna::Ptr32<Class_0x5B3> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5B3>)>::at(detail::class_vtable(0x5B3), 6, self);
 }
-inline void Class_0x5B3Settings::Impl::Update(Class_0x5B3Settings* self) {
+inline void Class_0x5B3::Impl::Update(Class_0x5B3* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void WebtacleWallSettings::Impl::Update(Luna::Ptr32<WebtacleWallSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WebtacleWallSettings>)>::at(detail::class_vtable(0x5B7), 6, self);
+inline void WebtacleWall::Impl::Update(Luna::Ptr32<WebtacleWall> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WebtacleWall>)>::at(detail::class_vtable(0x5B7), 6, self);
 }
-inline void WebtacleWallSettings::Impl::Update(WebtacleWallSettings* self) {
+inline void WebtacleWall::Impl::Update(WebtacleWall* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5BBSettings::Impl::Update(Luna::Ptr32<Class_0x5BBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5BBSettings>)>::at(detail::class_vtable(0x5BB), 6, self);
+inline void Class_0x5BB::Impl::Update(Luna::Ptr32<Class_0x5BB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5BB>)>::at(detail::class_vtable(0x5BB), 6, self);
 }
-inline void Class_0x5BBSettings::Impl::Update(Class_0x5BBSettings* self) {
+inline void Class_0x5BB::Impl::Update(Class_0x5BB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HydraSettings::Impl::Update(Luna::Ptr32<HydraSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HydraSettings>)>::at(detail::class_vtable(0x5BE), 6, self);
+inline void Hydra::Impl::Update(Luna::Ptr32<Hydra> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Hydra>)>::at(detail::class_vtable(0x5BE), 6, self);
 }
-inline void HydraSettings::Impl::Update(HydraSettings* self) {
+inline void Hydra::Impl::Update(Hydra* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5BFSettings::Impl::Update(Luna::Ptr32<Class_0x5BFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5BFSettings>)>::at(detail::class_vtable(0x5BF), 6, self);
+inline void Class_0x5BF::Impl::Update(Luna::Ptr32<Class_0x5BF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5BF>)>::at(detail::class_vtable(0x5BF), 6, self);
 }
-inline void Class_0x5BFSettings::Impl::Update(Class_0x5BFSettings* self) {
+inline void Class_0x5BF::Impl::Update(Class_0x5BF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5C0Settings::Impl::Update(Luna::Ptr32<Class_0x5C0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5C0Settings>)>::at(detail::class_vtable(0x5C0), 6, self);
+inline void Class_0x5C0::Impl::Update(Luna::Ptr32<Class_0x5C0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5C0>)>::at(detail::class_vtable(0x5C0), 6, self);
 }
-inline void Class_0x5C0Settings::Impl::Update(Class_0x5C0Settings* self) {
+inline void Class_0x5C0::Impl::Update(Class_0x5C0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformGrappleJunkDoorSettings::Impl::Update(Luna::Ptr32<PlatformGrappleJunkDoorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleJunkDoorSettings>)>::at(detail::class_vtable(0x5C6), 6, self);
+inline void PlatformGrappleJunkDoor::Impl::Update(Luna::Ptr32<PlatformGrappleJunkDoor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleJunkDoor>)>::at(detail::class_vtable(0x5C6), 6, self);
 }
-inline void PlatformGrappleJunkDoorSettings::Impl::Update(PlatformGrappleJunkDoorSettings* self) {
+inline void PlatformGrappleJunkDoor::Impl::Update(PlatformGrappleJunkDoor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5CFSettings::Impl::Update(Luna::Ptr32<Class_0x5CFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5CFSettings>)>::at(detail::class_vtable(0x5CF), 6, self);
+inline void Class_0x5CF::Impl::Update(Luna::Ptr32<Class_0x5CF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5CF>)>::at(detail::class_vtable(0x5CF), 6, self);
 }
-inline void Class_0x5CFSettings::Impl::Update(Class_0x5CFSettings* self) {
+inline void Class_0x5CF::Impl::Update(Class_0x5CF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5D0Settings::Impl::Update(Luna::Ptr32<Class_0x5D0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5D0Settings>)>::at(detail::class_vtable(0x5D0), 6, self);
+inline void Class_0x5D0::Impl::Update(Luna::Ptr32<Class_0x5D0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5D0>)>::at(detail::class_vtable(0x5D0), 6, self);
 }
-inline void Class_0x5D0Settings::Impl::Update(Class_0x5D0Settings* self) {
+inline void Class_0x5D0::Impl::Update(Class_0x5D0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HoverbootBoltCrankSettings::Impl::Update(Luna::Ptr32<HoverbootBoltCrankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HoverbootBoltCrankSettings>)>::at(detail::class_vtable(0x5D2), 6, self);
+inline void HoverbootBoltCrank::Impl::Update(Luna::Ptr32<HoverbootBoltCrank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HoverbootBoltCrank>)>::at(detail::class_vtable(0x5D2), 6, self);
 }
-inline void HoverbootBoltCrankSettings::Impl::Update(HoverbootBoltCrankSettings* self) {
+inline void HoverbootBoltCrank::Impl::Update(HoverbootBoltCrank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ZoniSettings::Impl::Update(Luna::Ptr32<ZoniSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZoniSettings>)>::at(detail::class_vtable(0x5D3), 6, self);
+inline void Zoni::Impl::Update(Luna::Ptr32<Zoni> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Zoni>)>::at(detail::class_vtable(0x5D3), 6, self);
 }
-inline void ZoniSettings::Impl::Update(ZoniSettings* self) {
+inline void Zoni::Impl::Update(Zoni* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PanelHydroidSettings::Impl::Update(Luna::Ptr32<PanelHydroidSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PanelHydroidSettings>)>::at(detail::class_vtable(0x5D6), 6, self);
+inline void PanelHydroid::Impl::Update(Luna::Ptr32<PanelHydroid> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PanelHydroid>)>::at(detail::class_vtable(0x5D6), 6, self);
 }
-inline void PanelHydroidSettings::Impl::Update(PanelHydroidSettings* self) {
+inline void PanelHydroid::Impl::Update(PanelHydroid* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5D7Settings::Impl::Update(Luna::Ptr32<Class_0x5D7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5D7Settings>)>::at(detail::class_vtable(0x5D7), 6, self);
+inline void Class_0x5D7::Impl::Update(Luna::Ptr32<Class_0x5D7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5D7>)>::at(detail::class_vtable(0x5D7), 6, self);
 }
-inline void Class_0x5D7Settings::Impl::Update(Class_0x5D7Settings* self) {
+inline void Class_0x5D7::Impl::Update(Class_0x5D7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GrindVineSeedSettings::Impl::Update(Luna::Ptr32<GrindVineSeedSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindVineSeedSettings>)>::at(detail::class_vtable(0x5DA), 6, self);
+inline void GrindVineSeed::Impl::Update(Luna::Ptr32<GrindVineSeed> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindVineSeed>)>::at(detail::class_vtable(0x5DA), 6, self);
 }
-inline void GrindVineSeedSettings::Impl::Update(GrindVineSeedSettings* self) {
+inline void GrindVineSeed::Impl::Update(GrindVineSeed* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5DBSettings::Impl::Update(Luna::Ptr32<Class_0x5DBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5DBSettings>)>::at(detail::class_vtable(0x5DB), 6, self);
+inline void Class_0x5DB::Impl::Update(Luna::Ptr32<Class_0x5DB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5DB>)>::at(detail::class_vtable(0x5DB), 6, self);
 }
-inline void Class_0x5DBSettings::Impl::Update(Class_0x5DBSettings* self) {
+inline void Class_0x5DB::Impl::Update(Class_0x5DB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5DDSettings::Impl::Update(Luna::Ptr32<Class_0x5DDSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5DDSettings>)>::at(detail::class_vtable(0x5DD), 6, self);
+inline void Class_0x5DD::Impl::Update(Luna::Ptr32<Class_0x5DD> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5DD>)>::at(detail::class_vtable(0x5DD), 6, self);
 }
-inline void Class_0x5DDSettings::Impl::Update(Class_0x5DDSettings* self) {
+inline void Class_0x5DD::Impl::Update(Class_0x5DD* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void FongoidSettings::Impl::Update(Luna::Ptr32<FongoidSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FongoidSettings>)>::at(detail::class_vtable(0x5E0), 6, self);
+inline void Fongoid::Impl::Update(Luna::Ptr32<Fongoid> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Fongoid>)>::at(detail::class_vtable(0x5E0), 6, self);
 }
-inline void FongoidSettings::Impl::Update(FongoidSettings* self) {
+inline void Fongoid::Impl::Update(Fongoid* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5E1Settings::Impl::Update(Luna::Ptr32<Class_0x5E1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E1Settings>)>::at(detail::class_vtable(0x5E1), 6, self);
+inline void Class_0x5E1::Impl::Update(Luna::Ptr32<Class_0x5E1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E1>)>::at(detail::class_vtable(0x5E1), 6, self);
 }
-inline void Class_0x5E1Settings::Impl::Update(Class_0x5E1Settings* self) {
+inline void Class_0x5E1::Impl::Update(Class_0x5E1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DropshipAAgorianSettings::Impl::Update(Luna::Ptr32<DropshipAAgorianSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DropshipAAgorianSettings>)>::at(detail::class_vtable(0x5E4), 6, self);
+inline void DropshipAAgorian::Impl::Update(Luna::Ptr32<DropshipAAgorian> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DropshipAAgorian>)>::at(detail::class_vtable(0x5E4), 6, self);
 }
-inline void DropshipAAgorianSettings::Impl::Update(DropshipAAgorianSettings* self) {
+inline void DropshipAAgorian::Impl::Update(DropshipAAgorian* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5E5Settings::Impl::Update(Luna::Ptr32<Class_0x5E5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E5Settings>)>::at(detail::class_vtable(0x5E5), 6, self);
+inline void Class_0x5E5::Impl::Update(Luna::Ptr32<Class_0x5E5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E5>)>::at(detail::class_vtable(0x5E5), 6, self);
 }
-inline void Class_0x5E5Settings::Impl::Update(Class_0x5E5Settings* self) {
+inline void Class_0x5E5::Impl::Update(Class_0x5E5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5E6Settings::Impl::Update(Luna::Ptr32<Class_0x5E6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E6Settings>)>::at(detail::class_vtable(0x5E6), 6, self);
+inline void Class_0x5E6::Impl::Update(Luna::Ptr32<Class_0x5E6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5E6>)>::at(detail::class_vtable(0x5E6), 6, self);
 }
-inline void Class_0x5E6Settings::Impl::Update(Class_0x5E6Settings* self) {
+inline void Class_0x5E6::Impl::Update(Class_0x5E6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpawnerCannonSettings::Impl::Update(Luna::Ptr32<SpawnerCannonSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpawnerCannonSettings>)>::at(detail::class_vtable(0x5E8), 6, self);
+inline void SpawnerCannon::Impl::Update(Luna::Ptr32<SpawnerCannon> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpawnerCannon>)>::at(detail::class_vtable(0x5E8), 6, self);
 }
-inline void SpawnerCannonSettings::Impl::Update(SpawnerCannonSettings* self) {
+inline void SpawnerCannon::Impl::Update(SpawnerCannon* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5ECSettings::Impl::Update(Luna::Ptr32<Class_0x5ECSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5ECSettings>)>::at(detail::class_vtable(0x5EC), 6, self);
+inline void Class_0x5EC::Impl::Update(Luna::Ptr32<Class_0x5EC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5EC>)>::at(detail::class_vtable(0x5EC), 6, self);
 }
-inline void Class_0x5ECSettings::Impl::Update(Class_0x5ECSettings* self) {
+inline void Class_0x5EC::Impl::Update(Class_0x5EC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ZoniVesselSettings::Impl::Update(Luna::Ptr32<ZoniVesselSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZoniVesselSettings>)>::at(detail::class_vtable(0x5EE), 6, self);
+inline void ZoniVessel::Impl::Update(Luna::Ptr32<ZoniVessel> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZoniVessel>)>::at(detail::class_vtable(0x5EE), 6, self);
 }
-inline void ZoniVesselSettings::Impl::Update(ZoniVesselSettings* self) {
+inline void ZoniVessel::Impl::Update(ZoniVessel* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5F0Settings::Impl::Update(Luna::Ptr32<Class_0x5F0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F0Settings>)>::at(detail::class_vtable(0x5F0), 6, self);
+inline void Class_0x5F0::Impl::Update(Luna::Ptr32<Class_0x5F0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F0>)>::at(detail::class_vtable(0x5F0), 6, self);
 }
-inline void Class_0x5F0Settings::Impl::Update(Class_0x5F0Settings* self) {
+inline void Class_0x5F0::Impl::Update(Class_0x5F0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5F1Settings::Impl::Update(Luna::Ptr32<Class_0x5F1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F1Settings>)>::at(detail::class_vtable(0x5F1), 6, self);
+inline void Class_0x5F1::Impl::Update(Luna::Ptr32<Class_0x5F1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F1>)>::at(detail::class_vtable(0x5F1), 6, self);
 }
-inline void Class_0x5F1Settings::Impl::Update(Class_0x5F1Settings* self) {
+inline void Class_0x5F1::Impl::Update(Class_0x5F1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5F2Settings::Impl::Update(Luna::Ptr32<Class_0x5F2Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F2Settings>)>::at(detail::class_vtable(0x5F2), 6, self);
+inline void Class_0x5F2::Impl::Update(Luna::Ptr32<Class_0x5F2> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5F2>)>::at(detail::class_vtable(0x5F2), 6, self);
 }
-inline void Class_0x5F2Settings::Impl::Update(Class_0x5F2Settings* self) {
+inline void Class_0x5F2::Impl::Update(Class_0x5F2* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GeneralShipSettings::Impl::Update(Luna::Ptr32<GeneralShipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GeneralShipSettings>)>::at(detail::class_vtable(0x5F5), 6, self);
+inline void GeneralShip::Impl::Update(Luna::Ptr32<GeneralShip> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GeneralShip>)>::at(detail::class_vtable(0x5F5), 6, self);
 }
-inline void GeneralShipSettings::Impl::Update(GeneralShipSettings* self) {
+inline void GeneralShip::Impl::Update(GeneralShip* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x5FBSettings::Impl::Update(Luna::Ptr32<Class_0x5FBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5FBSettings>)>::at(detail::class_vtable(0x5FB), 6, self);
+inline void Class_0x5FB::Impl::Update(Luna::Ptr32<Class_0x5FB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5FB>)>::at(detail::class_vtable(0x5FB), 6, self);
 }
-inline void Class_0x5FBSettings::Impl::Update(Class_0x5FBSettings* self) {
+inline void Class_0x5FB::Impl::Update(Class_0x5FB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x601Settings::Impl::Update(Luna::Ptr32<Class_0x601Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x601Settings>)>::at(detail::class_vtable(0x601), 6, self);
+inline void Class_0x601::Impl::Update(Luna::Ptr32<Class_0x601> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x601>)>::at(detail::class_vtable(0x601), 6, self);
 }
-inline void Class_0x601Settings::Impl::Update(Class_0x601Settings* self) {
+inline void Class_0x601::Impl::Update(Class_0x601* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x602Settings::Impl::Update(Luna::Ptr32<Class_0x602Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x602Settings>)>::at(detail::class_vtable(0x602), 6, self);
+inline void Class_0x602::Impl::Update(Luna::Ptr32<Class_0x602> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x602>)>::at(detail::class_vtable(0x602), 6, self);
 }
-inline void Class_0x602Settings::Impl::Update(Class_0x602Settings* self) {
+inline void Class_0x602::Impl::Update(Class_0x602* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x603Settings::Impl::Update(Luna::Ptr32<Class_0x603Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x603Settings>)>::at(detail::class_vtable(0x603), 6, self);
+inline void Class_0x603::Impl::Update(Luna::Ptr32<Class_0x603> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x603>)>::at(detail::class_vtable(0x603), 6, self);
 }
-inline void Class_0x603Settings::Impl::Update(Class_0x603Settings* self) {
+inline void Class_0x603::Impl::Update(Class_0x603* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x604Settings::Impl::Update(Luna::Ptr32<Class_0x604Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x604Settings>)>::at(detail::class_vtable(0x604), 6, self);
+inline void Class_0x604::Impl::Update(Luna::Ptr32<Class_0x604> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x604>)>::at(detail::class_vtable(0x604), 6, self);
 }
-inline void Class_0x604Settings::Impl::Update(Class_0x604Settings* self) {
+inline void Class_0x604::Impl::Update(Class_0x604* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x605Settings::Impl::Update(Luna::Ptr32<Class_0x605Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x605Settings>)>::at(detail::class_vtable(0x605), 6, self);
+inline void Class_0x605::Impl::Update(Luna::Ptr32<Class_0x605> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x605>)>::at(detail::class_vtable(0x605), 6, self);
 }
-inline void Class_0x605Settings::Impl::Update(Class_0x605Settings* self) {
+inline void Class_0x605::Impl::Update(Class_0x605* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x606Settings::Impl::Update(Luna::Ptr32<Class_0x606Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x606Settings>)>::at(detail::class_vtable(0x606), 6, self);
+inline void Class_0x606::Impl::Update(Luna::Ptr32<Class_0x606> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x606>)>::at(detail::class_vtable(0x606), 6, self);
 }
-inline void Class_0x606Settings::Impl::Update(Class_0x606Settings* self) {
+inline void Class_0x606::Impl::Update(Class_0x606* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x607Settings::Impl::Update(Luna::Ptr32<Class_0x607Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x607Settings>)>::at(detail::class_vtable(0x607), 6, self);
+inline void Class_0x607::Impl::Update(Luna::Ptr32<Class_0x607> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x607>)>::at(detail::class_vtable(0x607), 6, self);
 }
-inline void Class_0x607Settings::Impl::Update(Class_0x607Settings* self) {
+inline void Class_0x607::Impl::Update(Class_0x607* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void FirstTBridgeSettings::Impl::Update(Luna::Ptr32<FirstTBridgeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FirstTBridgeSettings>)>::at(detail::class_vtable(0x60A), 6, self);
+inline void FirstTBridge::Impl::Update(Luna::Ptr32<FirstTBridge> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FirstTBridge>)>::at(detail::class_vtable(0x60A), 6, self);
 }
-inline void FirstTBridgeSettings::Impl::Update(FirstTBridgeSettings* self) {
+inline void FirstTBridge::Impl::Update(FirstTBridge* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CollisionStickerSettings::Impl::Update(Luna::Ptr32<CollisionStickerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CollisionStickerSettings>)>::at(detail::class_vtable(0x60B), 6, self);
+inline void CollisionSticker::Impl::Update(Luna::Ptr32<CollisionSticker> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CollisionSticker>)>::at(detail::class_vtable(0x60B), 6, self);
 }
-inline void CollisionStickerSettings::Impl::Update(CollisionStickerSettings* self) {
+inline void CollisionSticker::Impl::Update(CollisionSticker* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HangarTurretSettings::Impl::Update(Luna::Ptr32<HangarTurretSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HangarTurretSettings>)>::at(detail::class_vtable(0x60E), 6, self);
+inline void HangarTurret::Impl::Update(Luna::Ptr32<HangarTurret> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HangarTurret>)>::at(detail::class_vtable(0x60E), 6, self);
 }
-inline void HangarTurretSettings::Impl::Update(HangarTurretSettings* self) {
+inline void HangarTurret::Impl::Update(HangarTurret* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x610Settings::Impl::Update(Luna::Ptr32<Class_0x610Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x610Settings>)>::at(detail::class_vtable(0x610), 6, self);
+inline void Class_0x610::Impl::Update(Luna::Ptr32<Class_0x610> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x610>)>::at(detail::class_vtable(0x610), 6, self);
 }
-inline void Class_0x610Settings::Impl::Update(Class_0x610Settings* self) {
+inline void Class_0x610::Impl::Update(Class_0x610* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x611Settings::Impl::Update(Luna::Ptr32<Class_0x611Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x611Settings>)>::at(detail::class_vtable(0x611), 6, self);
+inline void Class_0x611::Impl::Update(Luna::Ptr32<Class_0x611> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x611>)>::at(detail::class_vtable(0x611), 6, self);
 }
-inline void Class_0x611Settings::Impl::Update(Class_0x611Settings* self) {
+inline void Class_0x611::Impl::Update(Class_0x611* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x612Settings::Impl::Update(Luna::Ptr32<Class_0x612Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x612Settings>)>::at(detail::class_vtable(0x612), 6, self);
+inline void Class_0x612::Impl::Update(Luna::Ptr32<Class_0x612> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x612>)>::at(detail::class_vtable(0x612), 6, self);
 }
-inline void Class_0x612Settings::Impl::Update(Class_0x612Settings* self) {
+inline void Class_0x612::Impl::Update(Class_0x612* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AgorianStraferSettings::Impl::Update(Luna::Ptr32<AgorianStraferSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianStraferSettings>)>::at(detail::class_vtable(0x613), 6, self);
+inline void AgorianStrafer::Impl::Update(Luna::Ptr32<AgorianStrafer> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianStrafer>)>::at(detail::class_vtable(0x613), 6, self);
 }
-inline void AgorianStraferSettings::Impl::Update(AgorianStraferSettings* self) {
+inline void AgorianStrafer::Impl::Update(AgorianStrafer* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x614Settings::Impl::Update(Luna::Ptr32<Class_0x614Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x614Settings>)>::at(detail::class_vtable(0x614), 6, self);
+inline void Class_0x614::Impl::Update(Luna::Ptr32<Class_0x614> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x614>)>::at(detail::class_vtable(0x614), 6, self);
 }
-inline void Class_0x614Settings::Impl::Update(Class_0x614Settings* self) {
+inline void Class_0x614::Impl::Update(Class_0x614* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x615Settings::Impl::Update(Luna::Ptr32<Class_0x615Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x615Settings>)>::at(detail::class_vtable(0x615), 6, self);
+inline void Class_0x615::Impl::Update(Luna::Ptr32<Class_0x615> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x615>)>::at(detail::class_vtable(0x615), 6, self);
 }
-inline void Class_0x615Settings::Impl::Update(Class_0x615Settings* self) {
+inline void Class_0x615::Impl::Update(Class_0x615* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ParkingArmSettings::Impl::Update(Luna::Ptr32<ParkingArmSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ParkingArmSettings>)>::at(detail::class_vtable(0x616), 6, self);
+inline void ParkingArm::Impl::Update(Luna::Ptr32<ParkingArm> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ParkingArm>)>::at(detail::class_vtable(0x616), 6, self);
 }
-inline void ParkingArmSettings::Impl::Update(ParkingArmSettings* self) {
+inline void ParkingArm::Impl::Update(ParkingArm* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x619Settings::Impl::Update(Luna::Ptr32<Class_0x619Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x619Settings>)>::at(detail::class_vtable(0x619), 6, self);
+inline void Class_0x619::Impl::Update(Luna::Ptr32<Class_0x619> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x619>)>::at(detail::class_vtable(0x619), 6, self);
 }
-inline void Class_0x619Settings::Impl::Update(Class_0x619Settings* self) {
+inline void Class_0x619::Impl::Update(Class_0x619* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DestructibleJunkPileSettings::Impl::Update(Luna::Ptr32<DestructibleJunkPileSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DestructibleJunkPileSettings>)>::at(detail::class_vtable(0x61C), 6, self);
+inline void DestructibleJunkPile::Impl::Update(Luna::Ptr32<DestructibleJunkPile> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DestructibleJunkPile>)>::at(detail::class_vtable(0x61C), 6, self);
 }
-inline void DestructibleJunkPileSettings::Impl::Update(DestructibleJunkPileSettings* self) {
+inline void DestructibleJunkPile::Impl::Update(DestructibleJunkPile* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x61DSettings::Impl::Update(Luna::Ptr32<Class_0x61DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x61DSettings>)>::at(detail::class_vtable(0x61D), 6, self);
+inline void Class_0x61D::Impl::Update(Luna::Ptr32<Class_0x61D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x61D>)>::at(detail::class_vtable(0x61D), 6, self);
 }
-inline void Class_0x61DSettings::Impl::Update(Class_0x61DSettings* self) {
+inline void Class_0x61D::Impl::Update(Class_0x61D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x61ESettings::Impl::Update(Luna::Ptr32<Class_0x61ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x61ESettings>)>::at(detail::class_vtable(0x61E), 6, self);
+inline void Class_0x61E::Impl::Update(Luna::Ptr32<Class_0x61E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x61E>)>::at(detail::class_vtable(0x61E), 6, self);
 }
-inline void Class_0x61ESettings::Impl::Update(Class_0x61ESettings* self) {
+inline void Class_0x61E::Impl::Update(Class_0x61E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DamageDistributerSettings::Impl::Update(Luna::Ptr32<DamageDistributerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DamageDistributerSettings>)>::at(detail::class_vtable(0x623), 6, self);
+inline void DamageDistributer::Impl::Update(Luna::Ptr32<DamageDistributer> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DamageDistributer>)>::at(detail::class_vtable(0x623), 6, self);
 }
-inline void DamageDistributerSettings::Impl::Update(DamageDistributerSettings* self) {
+inline void DamageDistributer::Impl::Update(DamageDistributer* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x627Settings::Impl::Update(Luna::Ptr32<Class_0x627Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x627Settings>)>::at(detail::class_vtable(0x627), 6, self);
+inline void Class_0x627::Impl::Update(Luna::Ptr32<Class_0x627> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x627>)>::at(detail::class_vtable(0x627), 6, self);
 }
-inline void Class_0x627Settings::Impl::Update(Class_0x627Settings* self) {
+inline void Class_0x627::Impl::Update(Class_0x627* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x62ASettings::Impl::Update(Luna::Ptr32<Class_0x62ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x62ASettings>)>::at(detail::class_vtable(0x62A), 6, self);
+inline void Class_0x62A::Impl::Update(Luna::Ptr32<Class_0x62A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x62A>)>::at(detail::class_vtable(0x62A), 6, self);
 }
-inline void Class_0x62ASettings::Impl::Update(Class_0x62ASettings* self) {
+inline void Class_0x62A::Impl::Update(Class_0x62A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CamArgPathTravelerSettings::Impl::Update(Luna::Ptr32<CamArgPathTravelerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CamArgPathTravelerSettings>)>::at(detail::class_vtable(0x62D), 6, self);
+inline void CamArgPathTraveler::Impl::Update(Luna::Ptr32<CamArgPathTraveler> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CamArgPathTraveler>)>::at(detail::class_vtable(0x62D), 6, self);
 }
-inline void CamArgPathTravelerSettings::Impl::Update(CamArgPathTravelerSettings* self) {
+inline void CamArgPathTraveler::Impl::Update(CamArgPathTraveler* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x62FSettings::Impl::Update(Luna::Ptr32<Class_0x62FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x62FSettings>)>::at(detail::class_vtable(0x62F), 6, self);
+inline void Class_0x62F::Impl::Update(Luna::Ptr32<Class_0x62F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x62F>)>::at(detail::class_vtable(0x62F), 6, self);
 }
-inline void Class_0x62FSettings::Impl::Update(Class_0x62FSettings* self) {
+inline void Class_0x62F::Impl::Update(Class_0x62F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TbGcClankSubTilePlatformSettings::Impl::Update(Luna::Ptr32<TbGcClankSubTilePlatformSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGcClankSubTilePlatformSettings>)>::at(detail::class_vtable(0x630), 6, self);
+inline void TbGcClankSubTilePlatform::Impl::Update(Luna::Ptr32<TbGcClankSubTilePlatform> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGcClankSubTilePlatform>)>::at(detail::class_vtable(0x630), 6, self);
 }
-inline void TbGcClankSubTilePlatformSettings::Impl::Update(TbGcClankSubTilePlatformSettings* self) {
+inline void TbGcClankSubTilePlatform::Impl::Update(TbGcClankSubTilePlatform* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x631Settings::Impl::Update(Luna::Ptr32<Class_0x631Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x631Settings>)>::at(detail::class_vtable(0x631), 6, self);
+inline void Class_0x631::Impl::Update(Luna::Ptr32<Class_0x631> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x631>)>::at(detail::class_vtable(0x631), 6, self);
 }
-inline void Class_0x631Settings::Impl::Update(Class_0x631Settings* self) {
+inline void Class_0x631::Impl::Update(Class_0x631* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PrizedJunkPickupSettings::Impl::Update(Luna::Ptr32<PrizedJunkPickupSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PrizedJunkPickupSettings>)>::at(detail::class_vtable(0x63D), 6, self);
+inline void PrizedJunkPickup::Impl::Update(Luna::Ptr32<PrizedJunkPickup> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PrizedJunkPickup>)>::at(detail::class_vtable(0x63D), 6, self);
 }
-inline void PrizedJunkPickupSettings::Impl::Update(PrizedJunkPickupSettings* self) {
+inline void PrizedJunkPickup::Impl::Update(PrizedJunkPickup* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void MachineSawbladeHazardSettings::Impl::Update(Luna::Ptr32<MachineSawbladeHazardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MachineSawbladeHazardSettings>)>::at(detail::class_vtable(0x63F), 6, self);
+inline void MachineSawbladeHazard::Impl::Update(Luna::Ptr32<MachineSawbladeHazard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MachineSawbladeHazard>)>::at(detail::class_vtable(0x63F), 6, self);
 }
-inline void MachineSawbladeHazardSettings::Impl::Update(MachineSawbladeHazardSettings* self) {
+inline void MachineSawbladeHazard::Impl::Update(MachineSawbladeHazard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void FlareSettings::Impl::Update(Luna::Ptr32<FlareSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FlareSettings>)>::at(detail::class_vtable(0x643), 6, self);
+inline void Flare::Impl::Update(Luna::Ptr32<Flare> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Flare>)>::at(detail::class_vtable(0x643), 6, self);
 }
-inline void FlareSettings::Impl::Update(FlareSettings* self) {
+inline void Flare::Impl::Update(Flare* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ConfirmPromptSettings::Impl::Update(Luna::Ptr32<ConfirmPromptSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConfirmPromptSettings>)>::at(detail::class_vtable(0x645), 6, self);
+inline void ConfirmPrompt::Impl::Update(Luna::Ptr32<ConfirmPrompt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ConfirmPrompt>)>::at(detail::class_vtable(0x645), 6, self);
 }
-inline void ConfirmPromptSettings::Impl::Update(ConfirmPromptSettings* self) {
+inline void ConfirmPrompt::Impl::Update(ConfirmPrompt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void QwarkSettings::Impl::Update(Luna::Ptr32<QwarkSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<QwarkSettings>)>::at(detail::class_vtable(0x646), 6, self);
+inline void Qwark::Impl::Update(Luna::Ptr32<Qwark> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Qwark>)>::at(detail::class_vtable(0x646), 6, self);
 }
-inline void QwarkSettings::Impl::Update(QwarkSettings* self) {
+inline void Qwark::Impl::Update(Qwark* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DeathBeamAsteroidSettings::Impl::Update(Luna::Ptr32<DeathBeamAsteroidSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DeathBeamAsteroidSettings>)>::at(detail::class_vtable(0x647), 6, self);
+inline void DeathBeamAsteroid::Impl::Update(Luna::Ptr32<DeathBeamAsteroid> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DeathBeamAsteroid>)>::at(detail::class_vtable(0x647), 6, self);
 }
-inline void DeathBeamAsteroidSettings::Impl::Update(DeathBeamAsteroidSettings* self) {
+inline void DeathBeamAsteroid::Impl::Update(DeathBeamAsteroid* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlatformAnimatedSettings::Impl::Update(Luna::Ptr32<PlatformAnimatedSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformAnimatedSettings>)>::at(detail::class_vtable(0x648), 6, self);
+inline void PlatformAnimated::Impl::Update(Luna::Ptr32<PlatformAnimated> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformAnimated>)>::at(detail::class_vtable(0x648), 6, self);
 }
-inline void PlatformAnimatedSettings::Impl::Update(PlatformAnimatedSettings* self) {
+inline void PlatformAnimated::Impl::Update(PlatformAnimated* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x649Settings::Impl::Update(Luna::Ptr32<Class_0x649Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x649Settings>)>::at(detail::class_vtable(0x649), 6, self);
+inline void Class_0x649::Impl::Update(Luna::Ptr32<Class_0x649> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x649>)>::at(detail::class_vtable(0x649), 6, self);
 }
-inline void Class_0x649Settings::Impl::Update(Class_0x649Settings* self) {
+inline void Class_0x649::Impl::Update(Class_0x649* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x64BSettings::Impl::Update(Luna::Ptr32<Class_0x64BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64BSettings>)>::at(detail::class_vtable(0x64B), 6, self);
+inline void Class_0x64B::Impl::Update(Luna::Ptr32<Class_0x64B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64B>)>::at(detail::class_vtable(0x64B), 6, self);
 }
-inline void Class_0x64BSettings::Impl::Update(Class_0x64BSettings* self) {
+inline void Class_0x64B::Impl::Update(Class_0x64B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x64DSettings::Impl::Update(Luna::Ptr32<Class_0x64DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64DSettings>)>::at(detail::class_vtable(0x64D), 6, self);
+inline void Class_0x64D::Impl::Update(Luna::Ptr32<Class_0x64D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64D>)>::at(detail::class_vtable(0x64D), 6, self);
 }
-inline void Class_0x64DSettings::Impl::Update(Class_0x64DSettings* self) {
+inline void Class_0x64D::Impl::Update(Class_0x64D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x64ESettings::Impl::Update(Luna::Ptr32<Class_0x64ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64ESettings>)>::at(detail::class_vtable(0x64E), 6, self);
+inline void Class_0x64E::Impl::Update(Luna::Ptr32<Class_0x64E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64E>)>::at(detail::class_vtable(0x64E), 6, self);
 }
-inline void Class_0x64ESettings::Impl::Update(Class_0x64ESettings* self) {
+inline void Class_0x64E::Impl::Update(Class_0x64E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x64FSettings::Impl::Update(Luna::Ptr32<Class_0x64FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64FSettings>)>::at(detail::class_vtable(0x64F), 6, self);
+inline void Class_0x64F::Impl::Update(Luna::Ptr32<Class_0x64F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x64F>)>::at(detail::class_vtable(0x64F), 6, self);
 }
-inline void Class_0x64FSettings::Impl::Update(Class_0x64FSettings* self) {
+inline void Class_0x64F::Impl::Update(Class_0x64F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x650Settings::Impl::Update(Luna::Ptr32<Class_0x650Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x650Settings>)>::at(detail::class_vtable(0x650), 6, self);
+inline void Class_0x650::Impl::Update(Luna::Ptr32<Class_0x650> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x650>)>::at(detail::class_vtable(0x650), 6, self);
 }
-inline void Class_0x650Settings::Impl::Update(Class_0x650Settings* self) {
+inline void Class_0x650::Impl::Update(Class_0x650* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x651Settings::Impl::Update(Luna::Ptr32<Class_0x651Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x651Settings>)>::at(detail::class_vtable(0x651), 6, self);
+inline void Class_0x651::Impl::Update(Luna::Ptr32<Class_0x651> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x651>)>::at(detail::class_vtable(0x651), 6, self);
 }
-inline void Class_0x651Settings::Impl::Update(Class_0x651Settings* self) {
+inline void Class_0x651::Impl::Update(Class_0x651* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x653Settings::Impl::Update(Luna::Ptr32<Class_0x653Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x653Settings>)>::at(detail::class_vtable(0x653), 6, self);
+inline void Class_0x653::Impl::Update(Luna::Ptr32<Class_0x653> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x653>)>::at(detail::class_vtable(0x653), 6, self);
 }
-inline void Class_0x653Settings::Impl::Update(Class_0x653Settings* self) {
+inline void Class_0x653::Impl::Update(Class_0x653* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x654Settings::Impl::Update(Luna::Ptr32<Class_0x654Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x654Settings>)>::at(detail::class_vtable(0x654), 6, self);
+inline void Class_0x654::Impl::Update(Luna::Ptr32<Class_0x654> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x654>)>::at(detail::class_vtable(0x654), 6, self);
 }
-inline void Class_0x654Settings::Impl::Update(Class_0x654Settings* self) {
+inline void Class_0x654::Impl::Update(Class_0x654* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x655Settings::Impl::Update(Luna::Ptr32<Class_0x655Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x655Settings>)>::at(detail::class_vtable(0x655), 6, self);
+inline void Class_0x655::Impl::Update(Luna::Ptr32<Class_0x655> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x655>)>::at(detail::class_vtable(0x655), 6, self);
 }
-inline void Class_0x655Settings::Impl::Update(Class_0x655Settings* self) {
+inline void Class_0x655::Impl::Update(Class_0x655* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x659Settings::Impl::Update(Luna::Ptr32<Class_0x659Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x659Settings>)>::at(detail::class_vtable(0x659), 6, self);
+inline void Class_0x659::Impl::Update(Luna::Ptr32<Class_0x659> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x659>)>::at(detail::class_vtable(0x659), 6, self);
 }
-inline void Class_0x659Settings::Impl::Update(Class_0x659Settings* self) {
+inline void Class_0x659::Impl::Update(Class_0x659* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CrankDrivenPlatformSettings::Impl::Update(Luna::Ptr32<CrankDrivenPlatformSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CrankDrivenPlatformSettings>)>::at(detail::class_vtable(0x65B), 6, self);
+inline void CrankDrivenPlatform::Impl::Update(Luna::Ptr32<CrankDrivenPlatform> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CrankDrivenPlatform>)>::at(detail::class_vtable(0x65B), 6, self);
 }
-inline void CrankDrivenPlatformSettings::Impl::Update(CrankDrivenPlatformSettings* self) {
+inline void CrankDrivenPlatform::Impl::Update(CrankDrivenPlatform* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlanetGameCSettings::Impl::Update(Luna::Ptr32<PlanetGameCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlanetGameCSettings>)>::at(detail::class_vtable(0x65C), 6, self);
+inline void PlanetGameC::Impl::Update(Luna::Ptr32<PlanetGameC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlanetGameC>)>::at(detail::class_vtable(0x65C), 6, self);
 }
-inline void PlanetGameCSettings::Impl::Update(PlanetGameCSettings* self) {
+inline void PlanetGameC::Impl::Update(PlanetGameC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x65FSettings::Impl::Update(Luna::Ptr32<Class_0x65FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x65FSettings>)>::at(detail::class_vtable(0x65F), 6, self);
+inline void Class_0x65F::Impl::Update(Luna::Ptr32<Class_0x65F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x65F>)>::at(detail::class_vtable(0x65F), 6, self);
 }
-inline void Class_0x65FSettings::Impl::Update(Class_0x65FSettings* self) {
+inline void Class_0x65F::Impl::Update(Class_0x65F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void WinchCrankSettings::Impl::Update(Luna::Ptr32<WinchCrankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WinchCrankSettings>)>::at(detail::class_vtable(0x665), 6, self);
+inline void WinchCrank::Impl::Update(Luna::Ptr32<WinchCrank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WinchCrank>)>::at(detail::class_vtable(0x665), 6, self);
 }
-inline void WinchCrankSettings::Impl::Update(WinchCrankSettings* self) {
+inline void WinchCrank::Impl::Update(WinchCrank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x666Settings::Impl::Update(Luna::Ptr32<Class_0x666Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x666Settings>)>::at(detail::class_vtable(0x666), 6, self);
+inline void Class_0x666::Impl::Update(Luna::Ptr32<Class_0x666> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x666>)>::at(detail::class_vtable(0x666), 6, self);
 }
-inline void Class_0x666Settings::Impl::Update(Class_0x666Settings* self) {
+inline void Class_0x666::Impl::Update(Class_0x666* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x667Settings::Impl::Update(Luna::Ptr32<Class_0x667Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x667Settings>)>::at(detail::class_vtable(0x667), 6, self);
+inline void Class_0x667::Impl::Update(Luna::Ptr32<Class_0x667> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x667>)>::at(detail::class_vtable(0x667), 6, self);
 }
-inline void Class_0x667Settings::Impl::Update(Class_0x667Settings* self) {
+inline void Class_0x667::Impl::Update(Class_0x667* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BlasterGameSettings::Impl::Update(Luna::Ptr32<BlasterGameSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlasterGameSettings>)>::at(detail::class_vtable(0x668), 6, self);
+inline void BlasterGame::Impl::Update(Luna::Ptr32<BlasterGame> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlasterGame>)>::at(detail::class_vtable(0x668), 6, self);
 }
-inline void BlasterGameSettings::Impl::Update(BlasterGameSettings* self) {
+inline void BlasterGame::Impl::Update(BlasterGame* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void QwarkDoorSettings::Impl::Update(Luna::Ptr32<QwarkDoorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<QwarkDoorSettings>)>::at(detail::class_vtable(0x669), 6, self);
+inline void QwarkDoor::Impl::Update(Luna::Ptr32<QwarkDoor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<QwarkDoor>)>::at(detail::class_vtable(0x669), 6, self);
 }
-inline void QwarkDoorSettings::Impl::Update(QwarkDoorSettings* self) {
+inline void QwarkDoor::Impl::Update(QwarkDoor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BlobSettings::Impl::Update(Luna::Ptr32<BlobSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlobSettings>)>::at(detail::class_vtable(0x66A), 6, self);
+inline void Blob::Impl::Update(Luna::Ptr32<Blob> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Blob>)>::at(detail::class_vtable(0x66A), 6, self);
 }
-inline void BlobSettings::Impl::Update(BlobSettings* self) {
+inline void Blob::Impl::Update(Blob* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x66CSettings::Impl::Update(Luna::Ptr32<Class_0x66CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66CSettings>)>::at(detail::class_vtable(0x66C), 6, self);
+inline void Class_0x66C::Impl::Update(Luna::Ptr32<Class_0x66C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66C>)>::at(detail::class_vtable(0x66C), 6, self);
 }
-inline void Class_0x66CSettings::Impl::Update(Class_0x66CSettings* self) {
+inline void Class_0x66C::Impl::Update(Class_0x66C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x66DSettings::Impl::Update(Luna::Ptr32<Class_0x66DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66DSettings>)>::at(detail::class_vtable(0x66D), 6, self);
+inline void Class_0x66D::Impl::Update(Luna::Ptr32<Class_0x66D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66D>)>::at(detail::class_vtable(0x66D), 6, self);
 }
-inline void Class_0x66DSettings::Impl::Update(Class_0x66DSettings* self) {
+inline void Class_0x66D::Impl::Update(Class_0x66D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x66ESettings::Impl::Update(Luna::Ptr32<Class_0x66ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66ESettings>)>::at(detail::class_vtable(0x66E), 6, self);
+inline void Class_0x66E::Impl::Update(Luna::Ptr32<Class_0x66E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66E>)>::at(detail::class_vtable(0x66E), 6, self);
 }
-inline void Class_0x66ESettings::Impl::Update(Class_0x66ESettings* self) {
+inline void Class_0x66E::Impl::Update(Class_0x66E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x66FSettings::Impl::Update(Luna::Ptr32<Class_0x66FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66FSettings>)>::at(detail::class_vtable(0x66F), 6, self);
+inline void Class_0x66F::Impl::Update(Luna::Ptr32<Class_0x66F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x66F>)>::at(detail::class_vtable(0x66F), 6, self);
 }
-inline void Class_0x66FSettings::Impl::Update(Class_0x66FSettings* self) {
+inline void Class_0x66F::Impl::Update(Class_0x66F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x670Settings::Impl::Update(Luna::Ptr32<Class_0x670Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x670Settings>)>::at(detail::class_vtable(0x670), 6, self);
+inline void Class_0x670::Impl::Update(Luna::Ptr32<Class_0x670> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x670>)>::at(detail::class_vtable(0x670), 6, self);
 }
-inline void Class_0x670Settings::Impl::Update(Class_0x670Settings* self) {
+inline void Class_0x670::Impl::Update(Class_0x670* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x671Settings::Impl::Update(Luna::Ptr32<Class_0x671Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x671Settings>)>::at(detail::class_vtable(0x671), 6, self);
+inline void Class_0x671::Impl::Update(Luna::Ptr32<Class_0x671> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x671>)>::at(detail::class_vtable(0x671), 6, self);
 }
-inline void Class_0x671Settings::Impl::Update(Class_0x671Settings* self) {
+inline void Class_0x671::Impl::Update(Class_0x671* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x672Settings::Impl::Update(Luna::Ptr32<Class_0x672Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x672Settings>)>::at(detail::class_vtable(0x672), 6, self);
+inline void Class_0x672::Impl::Update(Luna::Ptr32<Class_0x672> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x672>)>::at(detail::class_vtable(0x672), 6, self);
 }
-inline void Class_0x672Settings::Impl::Update(Class_0x672Settings* self) {
+inline void Class_0x672::Impl::Update(Class_0x672* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x674Settings::Impl::Update(Luna::Ptr32<Class_0x674Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x674Settings>)>::at(detail::class_vtable(0x674), 6, self);
+inline void Class_0x674::Impl::Update(Luna::Ptr32<Class_0x674> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x674>)>::at(detail::class_vtable(0x674), 6, self);
 }
-inline void Class_0x674Settings::Impl::Update(Class_0x674Settings* self) {
+inline void Class_0x674::Impl::Update(Class_0x674* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGreatClockPressurePadSettings::Impl::Update(Luna::Ptr32<KbGreatClockPressurePadSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGreatClockPressurePadSettings>)>::at(detail::class_vtable(0x678), 6, self);
+inline void KbGreatClockPressurePad::Impl::Update(Luna::Ptr32<KbGreatClockPressurePad> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGreatClockPressurePad>)>::at(detail::class_vtable(0x678), 6, self);
 }
-inline void KbGreatClockPressurePadSettings::Impl::Update(KbGreatClockPressurePadSettings* self) {
+inline void KbGreatClockPressurePad::Impl::Update(KbGreatClockPressurePad* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x67BSettings::Impl::Update(Luna::Ptr32<Class_0x67BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x67BSettings>)>::at(detail::class_vtable(0x67B), 6, self);
+inline void Class_0x67B::Impl::Update(Luna::Ptr32<Class_0x67B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x67B>)>::at(detail::class_vtable(0x67B), 6, self);
 }
-inline void Class_0x67BSettings::Impl::Update(Class_0x67BSettings* self) {
+inline void Class_0x67B::Impl::Update(Class_0x67B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceDriftingObjectBaseSettings::Impl::Update(Luna::Ptr32<SpaceDriftingObjectBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceDriftingObjectBaseSettings>)>::at(detail::class_vtable(0x67D), 6, self);
+inline void SpaceDriftingObjectBase::Impl::Update(Luna::Ptr32<SpaceDriftingObjectBase> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceDriftingObjectBase>)>::at(detail::class_vtable(0x67D), 6, self);
 }
-inline void SpaceDriftingObjectBaseSettings::Impl::Update(SpaceDriftingObjectBaseSettings* self) {
+inline void SpaceDriftingObjectBase::Impl::Update(SpaceDriftingObjectBase* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x67ESettings::Impl::Update(Luna::Ptr32<Class_0x67ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x67ESettings>)>::at(detail::class_vtable(0x67E), 6, self);
+inline void Class_0x67E::Impl::Update(Luna::Ptr32<Class_0x67E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x67E>)>::at(detail::class_vtable(0x67E), 6, self);
 }
-inline void Class_0x67ESettings::Impl::Update(Class_0x67ESettings* self) {
+inline void Class_0x67E::Impl::Update(Class_0x67E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x681Settings::Impl::Update(Luna::Ptr32<Class_0x681Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x681Settings>)>::at(detail::class_vtable(0x681), 6, self);
+inline void Class_0x681::Impl::Update(Luna::Ptr32<Class_0x681> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x681>)>::at(detail::class_vtable(0x681), 6, self);
 }
-inline void Class_0x681Settings::Impl::Update(Class_0x681Settings* self) {
+inline void Class_0x681::Impl::Update(Class_0x681* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x682Settings::Impl::Update(Luna::Ptr32<Class_0x682Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x682Settings>)>::at(detail::class_vtable(0x682), 6, self);
+inline void Class_0x682::Impl::Update(Luna::Ptr32<Class_0x682> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x682>)>::at(detail::class_vtable(0x682), 6, self);
 }
-inline void Class_0x682Settings::Impl::Update(Class_0x682Settings* self) {
+inline void Class_0x682::Impl::Update(Class_0x682* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NPCStateGotoPointSettings::Impl::Update(Luna::Ptr32<NPCStateGotoPointSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NPCStateGotoPointSettings>)>::at(detail::class_vtable(0x683), 6, self);
+inline void NPCStateGotoPoint::Impl::Update(Luna::Ptr32<NPCStateGotoPoint> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NPCStateGotoPoint>)>::at(detail::class_vtable(0x683), 6, self);
 }
-inline void NPCStateGotoPointSettings::Impl::Update(NPCStateGotoPointSettings* self) {
+inline void NPCStateGotoPoint::Impl::Update(NPCStateGotoPoint* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x694Settings::Impl::Update(Luna::Ptr32<Class_0x694Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x694Settings>)>::at(detail::class_vtable(0x694), 6, self);
+inline void Class_0x694::Impl::Update(Luna::Ptr32<Class_0x694> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x694>)>::at(detail::class_vtable(0x694), 6, self);
 }
-inline void Class_0x694Settings::Impl::Update(Class_0x694Settings* self) {
+inline void Class_0x694::Impl::Update(Class_0x694* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x696Settings::Impl::Update(Luna::Ptr32<Class_0x696Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x696Settings>)>::at(detail::class_vtable(0x696), 6, self);
+inline void Class_0x696::Impl::Update(Luna::Ptr32<Class_0x696> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x696>)>::at(detail::class_vtable(0x696), 6, self);
 }
-inline void Class_0x696Settings::Impl::Update(Class_0x696Settings* self) {
+inline void Class_0x696::Impl::Update(Class_0x696* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x697Settings::Impl::Update(Luna::Ptr32<Class_0x697Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x697Settings>)>::at(detail::class_vtable(0x697), 6, self);
+inline void Class_0x697::Impl::Update(Luna::Ptr32<Class_0x697> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x697>)>::at(detail::class_vtable(0x697), 6, self);
 }
-inline void Class_0x697Settings::Impl::Update(Class_0x697Settings* self) {
+inline void Class_0x697::Impl::Update(Class_0x697* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefariousSwarmerSettings::Impl::Update(Luna::Ptr32<NefariousSwarmerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousSwarmerSettings>)>::at(detail::class_vtable(0x699), 6, self);
+inline void NefariousSwarmer::Impl::Update(Luna::Ptr32<NefariousSwarmer> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousSwarmer>)>::at(detail::class_vtable(0x699), 6, self);
 }
-inline void NefariousSwarmerSettings::Impl::Update(NefariousSwarmerSettings* self) {
+inline void NefariousSwarmer::Impl::Update(NefariousSwarmer* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefariousTrooperSettings::Impl::Update(Luna::Ptr32<NefariousTrooperSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousTrooperSettings>)>::at(detail::class_vtable(0x69A), 6, self);
+inline void NefariousTrooper::Impl::Update(Luna::Ptr32<NefariousTrooper> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousTrooper>)>::at(detail::class_vtable(0x69A), 6, self);
 }
-inline void NefariousTrooperSettings::Impl::Update(NefariousTrooperSettings* self) {
+inline void NefariousTrooper::Impl::Update(NefariousTrooper* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void EnemyStateFollowTargetDebugDataSettings::Impl::Update(Luna::Ptr32<EnemyStateFollowTargetDebugDataSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyStateFollowTargetDebugDataSettings>)>::at(detail::class_vtable(0x69D), 6, self);
+inline void EnemyStateFollowTargetDebugData::Impl::Update(Luna::Ptr32<EnemyStateFollowTargetDebugData> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EnemyStateFollowTargetDebugData>)>::at(detail::class_vtable(0x69D), 6, self);
 }
-inline void EnemyStateFollowTargetDebugDataSettings::Impl::Update(EnemyStateFollowTargetDebugDataSettings* self) {
+inline void EnemyStateFollowTargetDebugData::Impl::Update(EnemyStateFollowTargetDebugData* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x69ESettings::Impl::Update(Luna::Ptr32<Class_0x69ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x69ESettings>)>::at(detail::class_vtable(0x69E), 6, self);
+inline void Class_0x69E::Impl::Update(Luna::Ptr32<Class_0x69E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x69E>)>::at(detail::class_vtable(0x69E), 6, self);
 }
-inline void Class_0x69ESettings::Impl::Update(Class_0x69ESettings* self) {
+inline void Class_0x69E::Impl::Update(Class_0x69E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AzimuthTankBStrafeSettings::Impl::Update(Luna::Ptr32<AzimuthTankBStrafeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AzimuthTankBStrafeSettings>)>::at(detail::class_vtable(0x6A0), 6, self);
+inline void AzimuthTankBStrafe::Impl::Update(Luna::Ptr32<AzimuthTankBStrafe> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AzimuthTankBStrafe>)>::at(detail::class_vtable(0x6A0), 6, self);
 }
-inline void AzimuthTankBStrafeSettings::Impl::Update(AzimuthTankBStrafeSettings* self) {
+inline void AzimuthTankBStrafe::Impl::Update(AzimuthTankBStrafe* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6A1Settings::Impl::Update(Luna::Ptr32<Class_0x6A1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6A1Settings>)>::at(detail::class_vtable(0x6A1), 6, self);
+inline void Class_0x6A1::Impl::Update(Luna::Ptr32<Class_0x6A1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6A1>)>::at(detail::class_vtable(0x6A1), 6, self);
 }
-inline void Class_0x6A1Settings::Impl::Update(Class_0x6A1Settings* self) {
+inline void Class_0x6A1::Impl::Update(Class_0x6A1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DiceCrateSettings::Impl::Update(Luna::Ptr32<DiceCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DiceCrateSettings>)>::at(detail::class_vtable(0x6A3), 6, self);
+inline void DiceCrate::Impl::Update(Luna::Ptr32<DiceCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DiceCrate>)>::at(detail::class_vtable(0x6A3), 6, self);
 }
-inline void DiceCrateSettings::Impl::Update(DiceCrateSettings* self) {
+inline void DiceCrate::Impl::Update(DiceCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CamoCrateSettings::Impl::Update(Luna::Ptr32<CamoCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CamoCrateSettings>)>::at(detail::class_vtable(0x6A4), 6, self);
+inline void CamoCrate::Impl::Update(Luna::Ptr32<CamoCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CamoCrate>)>::at(detail::class_vtable(0x6A4), 6, self);
 }
-inline void CamoCrateSettings::Impl::Update(CamoCrateSettings* self) {
+inline void CamoCrate::Impl::Update(CamoCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6A8Settings::Impl::Update(Luna::Ptr32<Class_0x6A8Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6A8Settings>)>::at(detail::class_vtable(0x6A8), 6, self);
+inline void Class_0x6A8::Impl::Update(Luna::Ptr32<Class_0x6A8> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6A8>)>::at(detail::class_vtable(0x6A8), 6, self);
 }
-inline void Class_0x6A8Settings::Impl::Update(Class_0x6A8Settings* self) {
+inline void Class_0x6A8::Impl::Update(Class_0x6A8* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void OrvusSettings::Impl::Update(Luna::Ptr32<OrvusSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusSettings>)>::at(detail::class_vtable(0x6A9), 6, self);
+inline void Orvus::Impl::Update(Luna::Ptr32<Orvus> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Orvus>)>::at(detail::class_vtable(0x6A9), 6, self);
 }
-inline void OrvusSettings::Impl::Update(OrvusSettings* self) {
+inline void Orvus::Impl::Update(Orvus* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GasRoomPadSettings::Impl::Update(Luna::Ptr32<GasRoomPadSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GasRoomPadSettings>)>::at(detail::class_vtable(0x6AF), 6, self);
+inline void GasRoomPad::Impl::Update(Luna::Ptr32<GasRoomPad> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GasRoomPad>)>::at(detail::class_vtable(0x6AF), 6, self);
 }
-inline void GasRoomPadSettings::Impl::Update(GasRoomPadSettings* self) {
+inline void GasRoomPad::Impl::Update(GasRoomPad* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TerachnoidSettings::Impl::Update(Luna::Ptr32<TerachnoidSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TerachnoidSettings>)>::at(detail::class_vtable(0x6B2), 6, self);
+inline void Terachnoid::Impl::Update(Luna::Ptr32<Terachnoid> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Terachnoid>)>::at(detail::class_vtable(0x6B2), 6, self);
 }
-inline void TerachnoidSettings::Impl::Update(TerachnoidSettings* self) {
+inline void Terachnoid::Impl::Update(Terachnoid* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6B3Settings::Impl::Update(Luna::Ptr32<Class_0x6B3Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6B3Settings>)>::at(detail::class_vtable(0x6B3), 6, self);
+inline void Class_0x6B3::Impl::Update(Luna::Ptr32<Class_0x6B3> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6B3>)>::at(detail::class_vtable(0x6B3), 6, self);
 }
-inline void Class_0x6B3Settings::Impl::Update(Class_0x6B3Settings* self) {
+inline void Class_0x6B3::Impl::Update(Class_0x6B3* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6B6Settings::Impl::Update(Luna::Ptr32<Class_0x6B6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6B6Settings>)>::at(detail::class_vtable(0x6B6), 6, self);
+inline void Class_0x6B6::Impl::Update(Luna::Ptr32<Class_0x6B6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6B6>)>::at(detail::class_vtable(0x6B6), 6, self);
 }
-inline void Class_0x6B6Settings::Impl::Update(Class_0x6B6Settings* self) {
+inline void Class_0x6B6::Impl::Update(Class_0x6B6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BlobSpawnerSettings::Impl::Update(Luna::Ptr32<BlobSpawnerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlobSpawnerSettings>)>::at(detail::class_vtable(0x6BD), 6, self);
+inline void BlobSpawner::Impl::Update(Luna::Ptr32<BlobSpawner> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlobSpawner>)>::at(detail::class_vtable(0x6BD), 6, self);
 }
-inline void BlobSpawnerSettings::Impl::Update(BlobSpawnerSettings* self) {
+inline void BlobSpawner::Impl::Update(BlobSpawner* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6C0Settings::Impl::Update(Luna::Ptr32<Class_0x6C0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6C0Settings>)>::at(detail::class_vtable(0x6C0), 6, self);
+inline void Class_0x6C0::Impl::Update(Luna::Ptr32<Class_0x6C0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6C0>)>::at(detail::class_vtable(0x6C0), 6, self);
 }
-inline void Class_0x6C0Settings::Impl::Update(Class_0x6C0Settings* self) {
+inline void Class_0x6C0::Impl::Update(Class_0x6C0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SubconMiniQwarkSettings::Impl::Update(Luna::Ptr32<SubconMiniQwarkSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SubconMiniQwarkSettings>)>::at(detail::class_vtable(0x6C7), 6, self);
+inline void SubconMiniQwark::Impl::Update(Luna::Ptr32<SubconMiniQwark> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SubconMiniQwark>)>::at(detail::class_vtable(0x6C7), 6, self);
 }
-inline void SubconMiniQwarkSettings::Impl::Update(SubconMiniQwarkSettings* self) {
+inline void SubconMiniQwark::Impl::Update(SubconMiniQwark* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6C9Settings::Impl::Update(Luna::Ptr32<Class_0x6C9Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6C9Settings>)>::at(detail::class_vtable(0x6C9), 6, self);
+inline void Class_0x6C9::Impl::Update(Luna::Ptr32<Class_0x6C9> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6C9>)>::at(detail::class_vtable(0x6C9), 6, self);
 }
-inline void Class_0x6C9Settings::Impl::Update(Class_0x6C9Settings* self) {
+inline void Class_0x6C9::Impl::Update(Class_0x6C9* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefariousLargeTrooperSettings::Impl::Update(Luna::Ptr32<NefariousLargeTrooperSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousLargeTrooperSettings>)>::at(detail::class_vtable(0x6CD), 6, self);
+inline void NefariousLargeTrooper::Impl::Update(Luna::Ptr32<NefariousLargeTrooper> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousLargeTrooper>)>::at(detail::class_vtable(0x6CD), 6, self);
 }
-inline void NefariousLargeTrooperSettings::Impl::Update(NefariousLargeTrooperSettings* self) {
+inline void NefariousLargeTrooper::Impl::Update(NefariousLargeTrooper* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void FongoidStaffPanelSettings::Impl::Update(Luna::Ptr32<FongoidStaffPanelSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FongoidStaffPanelSettings>)>::at(detail::class_vtable(0x6CE), 6, self);
+inline void FongoidStaffPanel::Impl::Update(Luna::Ptr32<FongoidStaffPanel> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FongoidStaffPanel>)>::at(detail::class_vtable(0x6CE), 6, self);
 }
-inline void FongoidStaffPanelSettings::Impl::Update(FongoidStaffPanelSettings* self) {
+inline void FongoidStaffPanel::Impl::Update(FongoidStaffPanel* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void StellarLeviathanSettings::Impl::Update(Luna::Ptr32<StellarLeviathanSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<StellarLeviathanSettings>)>::at(detail::class_vtable(0x6D0), 6, self);
+inline void StellarLeviathan::Impl::Update(Luna::Ptr32<StellarLeviathan> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<StellarLeviathan>)>::at(detail::class_vtable(0x6D0), 6, self);
 }
-inline void StellarLeviathanSettings::Impl::Update(StellarLeviathanSettings* self) {
+inline void StellarLeviathan::Impl::Update(StellarLeviathan* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TimedFloatingPlatformSettings::Impl::Update(Luna::Ptr32<TimedFloatingPlatformSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TimedFloatingPlatformSettings>)>::at(detail::class_vtable(0x6D4), 6, self);
+inline void TimedFloatingPlatform::Impl::Update(Luna::Ptr32<TimedFloatingPlatform> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TimedFloatingPlatform>)>::at(detail::class_vtable(0x6D4), 6, self);
 }
-inline void TimedFloatingPlatformSettings::Impl::Update(TimedFloatingPlatformSettings* self) {
+inline void TimedFloatingPlatform::Impl::Update(TimedFloatingPlatform* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SoakerRefillTankSettings::Impl::Update(Luna::Ptr32<SoakerRefillTankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SoakerRefillTankSettings>)>::at(detail::class_vtable(0x6D5), 6, self);
+inline void SoakerRefillTank::Impl::Update(Luna::Ptr32<SoakerRefillTank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SoakerRefillTank>)>::at(detail::class_vtable(0x6D5), 6, self);
 }
-inline void SoakerRefillTankSettings::Impl::Update(SoakerRefillTankSettings* self) {
+inline void SoakerRefillTank::Impl::Update(SoakerRefillTank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VacuumPadTransportTubeSettings::Impl::Update(Luna::Ptr32<VacuumPadTransportTubeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VacuumPadTransportTubeSettings>)>::at(detail::class_vtable(0x6D7), 6, self);
+inline void VacuumPadTransportTube::Impl::Update(Luna::Ptr32<VacuumPadTransportTube> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VacuumPadTransportTube>)>::at(detail::class_vtable(0x6D7), 6, self);
 }
-inline void VacuumPadTransportTubeSettings::Impl::Update(VacuumPadTransportTubeSettings* self) {
+inline void VacuumPadTransportTube::Impl::Update(VacuumPadTransportTube* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6D8Settings::Impl::Update(Luna::Ptr32<Class_0x6D8Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6D8Settings>)>::at(detail::class_vtable(0x6D8), 6, self);
+inline void Class_0x6D8::Impl::Update(Luna::Ptr32<Class_0x6D8> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6D8>)>::at(detail::class_vtable(0x6D8), 6, self);
 }
-inline void Class_0x6D8Settings::Impl::Update(Class_0x6D8Settings* self) {
+inline void Class_0x6D8::Impl::Update(Class_0x6D8* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ZolarBridgeChunksSettings::Impl::Update(Luna::Ptr32<ZolarBridgeChunksSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZolarBridgeChunksSettings>)>::at(detail::class_vtable(0x6DC), 6, self);
+inline void ZolarBridgeChunks::Impl::Update(Luna::Ptr32<ZolarBridgeChunks> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZolarBridgeChunks>)>::at(detail::class_vtable(0x6DC), 6, self);
 }
-inline void ZolarBridgeChunksSettings::Impl::Update(ZolarBridgeChunksSettings* self) {
+inline void ZolarBridgeChunks::Impl::Update(ZolarBridgeChunks* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6DFSettings::Impl::Update(Luna::Ptr32<Class_0x6DFSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6DFSettings>)>::at(detail::class_vtable(0x6DF), 6, self);
+inline void Class_0x6DF::Impl::Update(Luna::Ptr32<Class_0x6DF> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6DF>)>::at(detail::class_vtable(0x6DF), 6, self);
 }
-inline void Class_0x6DFSettings::Impl::Update(Class_0x6DFSettings* self) {
+inline void Class_0x6DF::Impl::Update(Class_0x6DF* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefariousDropshipSettings::Impl::Update(Luna::Ptr32<NefariousDropshipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousDropshipSettings>)>::at(detail::class_vtable(0x6E0), 6, self);
+inline void NefariousDropship::Impl::Update(Luna::Ptr32<NefariousDropship> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousDropship>)>::at(detail::class_vtable(0x6E0), 6, self);
 }
-inline void NefariousDropshipSettings::Impl::Update(NefariousDropshipSettings* self) {
+inline void NefariousDropship::Impl::Update(NefariousDropship* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SigmundSettings::Impl::Update(Luna::Ptr32<SigmundSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SigmundSettings>)>::at(detail::class_vtable(0x6E7), 6, self);
+inline void Sigmund::Impl::Update(Luna::Ptr32<Sigmund> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Sigmund>)>::at(detail::class_vtable(0x6E7), 6, self);
 }
-inline void SigmundSettings::Impl::Update(SigmundSettings* self) {
+inline void Sigmund::Impl::Update(Sigmund* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HbsBossSettings::Impl::Update(Luna::Ptr32<HbsBossSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HbsBossSettings>)>::at(detail::class_vtable(0x6E8), 6, self);
+inline void HbsBoss::Impl::Update(Luna::Ptr32<HbsBoss> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HbsBoss>)>::at(detail::class_vtable(0x6E8), 6, self);
 }
-inline void HbsBossSettings::Impl::Update(HbsBossSettings* self) {
+inline void HbsBoss::Impl::Update(HbsBoss* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GalactonFirstSettings::Impl::Update(Luna::Ptr32<GalactonFirstSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GalactonFirstSettings>)>::at(detail::class_vtable(0x6ED), 6, self);
+inline void GalactonFirst::Impl::Update(Luna::Ptr32<GalactonFirst> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GalactonFirst>)>::at(detail::class_vtable(0x6ED), 6, self);
 }
-inline void GalactonFirstSettings::Impl::Update(GalactonFirstSettings* self) {
+inline void GalactonFirst::Impl::Update(GalactonFirst* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6F0Settings::Impl::Update(Luna::Ptr32<Class_0x6F0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F0Settings>)>::at(detail::class_vtable(0x6F0), 6, self);
+inline void Class_0x6F0::Impl::Update(Luna::Ptr32<Class_0x6F0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F0>)>::at(detail::class_vtable(0x6F0), 6, self);
 }
-inline void Class_0x6F0Settings::Impl::Update(Class_0x6F0Settings* self) {
+inline void Class_0x6F0::Impl::Update(Class_0x6F0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6F1Settings::Impl::Update(Luna::Ptr32<Class_0x6F1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F1Settings>)>::at(detail::class_vtable(0x6F1), 6, self);
+inline void Class_0x6F1::Impl::Update(Luna::Ptr32<Class_0x6F1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F1>)>::at(detail::class_vtable(0x6F1), 6, self);
 }
-inline void Class_0x6F1Settings::Impl::Update(Class_0x6F1Settings* self) {
+inline void Class_0x6F1::Impl::Update(Class_0x6F1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6F6Settings::Impl::Update(Luna::Ptr32<Class_0x6F6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F6Settings>)>::at(detail::class_vtable(0x6F6), 6, self);
+inline void Class_0x6F6::Impl::Update(Luna::Ptr32<Class_0x6F6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F6>)>::at(detail::class_vtable(0x6F6), 6, self);
 }
-inline void Class_0x6F6Settings::Impl::Update(Class_0x6F6Settings* self) {
+inline void Class_0x6F6::Impl::Update(Class_0x6F6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6F7Settings::Impl::Update(Luna::Ptr32<Class_0x6F7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F7Settings>)>::at(detail::class_vtable(0x6F7), 6, self);
+inline void Class_0x6F7::Impl::Update(Luna::Ptr32<Class_0x6F7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6F7>)>::at(detail::class_vtable(0x6F7), 6, self);
 }
-inline void Class_0x6F7Settings::Impl::Update(Class_0x6F7Settings* self) {
+inline void Class_0x6F7::Impl::Update(Class_0x6F7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VersaBoltSettings::Impl::Update(Luna::Ptr32<VersaBoltSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VersaBoltSettings>)>::at(detail::class_vtable(0x6FC), 6, self);
+inline void VersaBolt::Impl::Update(Luna::Ptr32<VersaBolt> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VersaBolt>)>::at(detail::class_vtable(0x6FC), 6, self);
 }
-inline void VersaBoltSettings::Impl::Update(VersaBoltSettings* self) {
+inline void VersaBolt::Impl::Update(VersaBolt* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x6FESettings::Impl::Update(Luna::Ptr32<Class_0x6FESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6FESettings>)>::at(detail::class_vtable(0x6FE), 6, self);
+inline void Class_0x6FE::Impl::Update(Luna::Ptr32<Class_0x6FE> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x6FE>)>::at(detail::class_vtable(0x6FE), 6, self);
 }
-inline void Class_0x6FESettings::Impl::Update(Class_0x6FESettings* self) {
+inline void Class_0x6FE::Impl::Update(Class_0x6FE* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x705Settings::Impl::Update(Luna::Ptr32<Class_0x705Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x705Settings>)>::at(detail::class_vtable(0x705), 6, self);
+inline void Class_0x705::Impl::Update(Luna::Ptr32<Class_0x705> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x705>)>::at(detail::class_vtable(0x705), 6, self);
 }
-inline void Class_0x705Settings::Impl::Update(Class_0x705Settings* self) {
+inline void Class_0x705::Impl::Update(Class_0x705* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ArmorPadSettings::Impl::Update(Luna::Ptr32<ArmorPadSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ArmorPadSettings>)>::at(detail::class_vtable(0x706), 6, self);
+inline void ArmorPad::Impl::Update(Luna::Ptr32<ArmorPad> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ArmorPad>)>::at(detail::class_vtable(0x706), 6, self);
 }
-inline void ArmorPadSettings::Impl::Update(ArmorPadSettings* self) {
+inline void ArmorPad::Impl::Update(ArmorPad* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x707Settings::Impl::Update(Luna::Ptr32<Class_0x707Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x707Settings>)>::at(detail::class_vtable(0x707), 6, self);
+inline void Class_0x707::Impl::Update(Luna::Ptr32<Class_0x707> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x707>)>::at(detail::class_vtable(0x707), 6, self);
 }
-inline void Class_0x707Settings::Impl::Update(Class_0x707Settings* self) {
+inline void Class_0x707::Impl::Update(Class_0x707* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TbGCRingASettings::Impl::Update(Luna::Ptr32<TbGCRingASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGCRingASettings>)>::at(detail::class_vtable(0x708), 6, self);
+inline void TbGCRingA::Impl::Update(Luna::Ptr32<TbGCRingA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGCRingA>)>::at(detail::class_vtable(0x708), 6, self);
 }
-inline void TbGCRingASettings::Impl::Update(TbGCRingASettings* self) {
+inline void TbGCRingA::Impl::Update(TbGCRingA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x709Settings::Impl::Update(Luna::Ptr32<Class_0x709Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x709Settings>)>::at(detail::class_vtable(0x709), 6, self);
+inline void Class_0x709::Impl::Update(Luna::Ptr32<Class_0x709> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x709>)>::at(detail::class_vtable(0x709), 6, self);
 }
-inline void Class_0x709Settings::Impl::Update(Class_0x709Settings* self) {
+inline void Class_0x709::Impl::Update(Class_0x709* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x70BSettings::Impl::Update(Luna::Ptr32<Class_0x70BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70BSettings>)>::at(detail::class_vtable(0x70B), 6, self);
+inline void Class_0x70B::Impl::Update(Luna::Ptr32<Class_0x70B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70B>)>::at(detail::class_vtable(0x70B), 6, self);
 }
-inline void Class_0x70BSettings::Impl::Update(Class_0x70BSettings* self) {
+inline void Class_0x70B::Impl::Update(Class_0x70B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AxiomCargoSettings::Impl::Update(Luna::Ptr32<AxiomCargoSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AxiomCargoSettings>)>::at(detail::class_vtable(0x70D), 6, self);
+inline void AxiomCargo::Impl::Update(Luna::Ptr32<AxiomCargo> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AxiomCargo>)>::at(detail::class_vtable(0x70D), 6, self);
 }
-inline void AxiomCargoSettings::Impl::Update(AxiomCargoSettings* self) {
+inline void AxiomCargo::Impl::Update(AxiomCargo* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x70ESettings::Impl::Update(Luna::Ptr32<Class_0x70ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70ESettings>)>::at(detail::class_vtable(0x70E), 6, self);
+inline void Class_0x70E::Impl::Update(Luna::Ptr32<Class_0x70E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70E>)>::at(detail::class_vtable(0x70E), 6, self);
 }
-inline void Class_0x70ESettings::Impl::Update(Class_0x70ESettings* self) {
+inline void Class_0x70E::Impl::Update(Class_0x70E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x70FSettings::Impl::Update(Luna::Ptr32<Class_0x70FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70FSettings>)>::at(detail::class_vtable(0x70F), 6, self);
+inline void Class_0x70F::Impl::Update(Luna::Ptr32<Class_0x70F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x70F>)>::at(detail::class_vtable(0x70F), 6, self);
 }
-inline void Class_0x70FSettings::Impl::Update(Class_0x70FSettings* self) {
+inline void Class_0x70F::Impl::Update(Class_0x70F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CustomWeaponPartPickupSettings::Impl::Update(Luna::Ptr32<CustomWeaponPartPickupSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomWeaponPartPickupSettings>)>::at(detail::class_vtable(0x719), 6, self);
+inline void CustomWeaponPartPickup::Impl::Update(Luna::Ptr32<CustomWeaponPartPickup> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CustomWeaponPartPickup>)>::at(detail::class_vtable(0x719), 6, self);
 }
-inline void CustomWeaponPartPickupSettings::Impl::Update(CustomWeaponPartPickupSettings* self) {
+inline void CustomWeaponPartPickup::Impl::Update(CustomWeaponPartPickup* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RotatingMagbootLaserEmittersSettings::Impl::Update(Luna::Ptr32<RotatingMagbootLaserEmittersSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotatingMagbootLaserEmittersSettings>)>::at(detail::class_vtable(0x71A), 6, self);
+inline void RotatingMagbootLaserEmitters::Impl::Update(Luna::Ptr32<RotatingMagbootLaserEmitters> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RotatingMagbootLaserEmitters>)>::at(detail::class_vtable(0x71A), 6, self);
 }
-inline void RotatingMagbootLaserEmittersSettings::Impl::Update(RotatingMagbootLaserEmittersSettings* self) {
+inline void RotatingMagbootLaserEmitters::Impl::Update(RotatingMagbootLaserEmitters* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x71ESettings::Impl::Update(Luna::Ptr32<Class_0x71ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x71ESettings>)>::at(detail::class_vtable(0x71E), 6, self);
+inline void Class_0x71E::Impl::Update(Luna::Ptr32<Class_0x71E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x71E>)>::at(detail::class_vtable(0x71E), 6, self);
 }
-inline void Class_0x71ESettings::Impl::Update(Class_0x71ESettings* self) {
+inline void Class_0x71E::Impl::Update(Class_0x71E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x71FSettings::Impl::Update(Luna::Ptr32<Class_0x71FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x71FSettings>)>::at(detail::class_vtable(0x71F), 6, self);
+inline void Class_0x71F::Impl::Update(Luna::Ptr32<Class_0x71F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x71F>)>::at(detail::class_vtable(0x71F), 6, self);
 }
-inline void Class_0x71FSettings::Impl::Update(Class_0x71FSettings* self) {
+inline void Class_0x71F::Impl::Update(Class_0x71F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SrGreatClockElevatorStandardSettings::Impl::Update(Luna::Ptr32<SrGreatClockElevatorStandardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGreatClockElevatorStandardSettings>)>::at(detail::class_vtable(0x720), 6, self);
+inline void SrGreatClockElevatorStandard::Impl::Update(Luna::Ptr32<SrGreatClockElevatorStandard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGreatClockElevatorStandard>)>::at(detail::class_vtable(0x720), 6, self);
 }
-inline void SrGreatClockElevatorStandardSettings::Impl::Update(SrGreatClockElevatorStandardSettings* self) {
+inline void SrGreatClockElevatorStandard::Impl::Update(SrGreatClockElevatorStandard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x723Settings::Impl::Update(Luna::Ptr32<Class_0x723Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x723Settings>)>::at(detail::class_vtable(0x723), 6, self);
+inline void Class_0x723::Impl::Update(Luna::Ptr32<Class_0x723> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x723>)>::at(detail::class_vtable(0x723), 6, self);
 }
-inline void Class_0x723Settings::Impl::Update(Class_0x723Settings* self) {
+inline void Class_0x723::Impl::Update(Class_0x723* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x728Settings::Impl::Update(Luna::Ptr32<Class_0x728Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x728Settings>)>::at(detail::class_vtable(0x728), 6, self);
+inline void Class_0x728::Impl::Update(Luna::Ptr32<Class_0x728> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x728>)>::at(detail::class_vtable(0x728), 6, self);
 }
-inline void Class_0x728Settings::Impl::Update(Class_0x728Settings* self) {
+inline void Class_0x728::Impl::Update(Class_0x728* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LandingPadBeamSettings::Impl::Update(Luna::Ptr32<LandingPadBeamSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LandingPadBeamSettings>)>::at(detail::class_vtable(0x72C), 6, self);
+inline void LandingPadBeam::Impl::Update(Luna::Ptr32<LandingPadBeam> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LandingPadBeam>)>::at(detail::class_vtable(0x72C), 6, self);
 }
-inline void LandingPadBeamSettings::Impl::Update(LandingPadBeamSettings* self) {
+inline void LandingPadBeam::Impl::Update(LandingPadBeam* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void OccularScannerSettings::Impl::Update(Luna::Ptr32<OccularScannerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OccularScannerSettings>)>::at(detail::class_vtable(0x739), 6, self);
+inline void OccularScanner::Impl::Update(Luna::Ptr32<OccularScanner> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OccularScanner>)>::at(detail::class_vtable(0x739), 6, self);
 }
-inline void OccularScannerSettings::Impl::Update(OccularScannerSettings* self) {
+inline void OccularScanner::Impl::Update(OccularScanner* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void WaterTowerASettings::Impl::Update(Luna::Ptr32<WaterTowerASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WaterTowerASettings>)>::at(detail::class_vtable(0x73D), 6, self);
+inline void WaterTowerA::Impl::Update(Luna::Ptr32<WaterTowerA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<WaterTowerA>)>::at(detail::class_vtable(0x73D), 6, self);
 }
-inline void WaterTowerASettings::Impl::Update(WaterTowerASettings* self) {
+inline void WaterTowerA::Impl::Update(WaterTowerA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x73FSettings::Impl::Update(Luna::Ptr32<Class_0x73FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x73FSettings>)>::at(detail::class_vtable(0x73F), 6, self);
+inline void Class_0x73F::Impl::Update(Luna::Ptr32<Class_0x73F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x73F>)>::at(detail::class_vtable(0x73F), 6, self);
 }
-inline void Class_0x73FSettings::Impl::Update(Class_0x73FSettings* self) {
+inline void Class_0x73F::Impl::Update(Class_0x73F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PingPongGearsMachineSettings::Impl::Update(Luna::Ptr32<PingPongGearsMachineSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PingPongGearsMachineSettings>)>::at(detail::class_vtable(0x740), 6, self);
+inline void PingPongGearsMachine::Impl::Update(Luna::Ptr32<PingPongGearsMachine> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PingPongGearsMachine>)>::at(detail::class_vtable(0x740), 6, self);
 }
-inline void PingPongGearsMachineSettings::Impl::Update(PingPongGearsMachineSettings* self) {
+inline void PingPongGearsMachine::Impl::Update(PingPongGearsMachine* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGcPowerCordStraightMSettings::Impl::Update(Luna::Ptr32<KbGcPowerCordStraightMSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcPowerCordStraightMSettings>)>::at(detail::class_vtable(0x741), 6, self);
+inline void KbGcPowerCordStraightM::Impl::Update(Luna::Ptr32<KbGcPowerCordStraightM> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcPowerCordStraightM>)>::at(detail::class_vtable(0x741), 6, self);
 }
-inline void KbGcPowerCordStraightMSettings::Impl::Update(KbGcPowerCordStraightMSettings* self) {
+inline void KbGcPowerCordStraightM::Impl::Update(KbGcPowerCordStraightM* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PuzzleFancyDoorSettings::Impl::Update(Luna::Ptr32<PuzzleFancyDoorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PuzzleFancyDoorSettings>)>::at(detail::class_vtable(0x744), 6, self);
+inline void PuzzleFancyDoor::Impl::Update(Luna::Ptr32<PuzzleFancyDoor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PuzzleFancyDoor>)>::at(detail::class_vtable(0x744), 6, self);
 }
-inline void PuzzleFancyDoorSettings::Impl::Update(PuzzleFancyDoorSettings* self) {
+inline void PuzzleFancyDoor::Impl::Update(PuzzleFancyDoor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LawrenceHoloSettings::Impl::Update(Luna::Ptr32<LawrenceHoloSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LawrenceHoloSettings>)>::at(detail::class_vtable(0x745), 6, self);
+inline void LawrenceHolo::Impl::Update(Luna::Ptr32<LawrenceHolo> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LawrenceHolo>)>::at(detail::class_vtable(0x745), 6, self);
 }
-inline void LawrenceHoloSettings::Impl::Update(LawrenceHoloSettings* self) {
+inline void LawrenceHolo::Impl::Update(LawrenceHolo* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x746Settings::Impl::Update(Luna::Ptr32<Class_0x746Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x746Settings>)>::at(detail::class_vtable(0x746), 6, self);
+inline void Class_0x746::Impl::Update(Luna::Ptr32<Class_0x746> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x746>)>::at(detail::class_vtable(0x746), 6, self);
 }
-inline void Class_0x746Settings::Impl::Update(Class_0x746Settings* self) {
+inline void Class_0x746::Impl::Update(Class_0x746* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x747Settings::Impl::Update(Luna::Ptr32<Class_0x747Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x747Settings>)>::at(detail::class_vtable(0x747), 6, self);
+inline void Class_0x747::Impl::Update(Luna::Ptr32<Class_0x747> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x747>)>::at(detail::class_vtable(0x747), 6, self);
 }
-inline void Class_0x747Settings::Impl::Update(Class_0x747Settings* self) {
+inline void Class_0x747::Impl::Update(Class_0x747* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossTrooperSettings::Impl::Update(Luna::Ptr32<BossTrooperSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossTrooperSettings>)>::at(detail::class_vtable(0x749), 6, self);
+inline void BossTrooper::Impl::Update(Luna::Ptr32<BossTrooper> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossTrooper>)>::at(detail::class_vtable(0x749), 6, self);
 }
-inline void BossTrooperSettings::Impl::Update(BossTrooperSettings* self) {
+inline void BossTrooper::Impl::Update(BossTrooper* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x74BSettings::Impl::Update(Luna::Ptr32<Class_0x74BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x74BSettings>)>::at(detail::class_vtable(0x74B), 6, self);
+inline void Class_0x74B::Impl::Update(Luna::Ptr32<Class_0x74B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x74B>)>::at(detail::class_vtable(0x74B), 6, self);
 }
-inline void Class_0x74BSettings::Impl::Update(Class_0x74BSettings* self) {
+inline void Class_0x74B::Impl::Update(Class_0x74B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TumblerPuzzleSettings::Impl::Update(Luna::Ptr32<TumblerPuzzleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TumblerPuzzleSettings>)>::at(detail::class_vtable(0x74C), 6, self);
+inline void TumblerPuzzle::Impl::Update(Luna::Ptr32<TumblerPuzzle> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TumblerPuzzle>)>::at(detail::class_vtable(0x74C), 6, self);
 }
-inline void TumblerPuzzleSettings::Impl::Update(TumblerPuzzleSettings* self) {
+inline void TumblerPuzzle::Impl::Update(TumblerPuzzle* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SwarmBlockSettings::Impl::Update(Luna::Ptr32<SwarmBlockSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SwarmBlockSettings>)>::at(detail::class_vtable(0x74D), 6, self);
+inline void SwarmBlock::Impl::Update(Luna::Ptr32<SwarmBlock> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SwarmBlock>)>::at(detail::class_vtable(0x74D), 6, self);
 }
-inline void SwarmBlockSettings::Impl::Update(SwarmBlockSettings* self) {
+inline void SwarmBlock::Impl::Update(SwarmBlock* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x74FSettings::Impl::Update(Luna::Ptr32<Class_0x74FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x74FSettings>)>::at(detail::class_vtable(0x74F), 6, self);
+inline void Class_0x74F::Impl::Update(Luna::Ptr32<Class_0x74F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x74F>)>::at(detail::class_vtable(0x74F), 6, self);
 }
-inline void Class_0x74FSettings::Impl::Update(Class_0x74FSettings* self) {
+inline void Class_0x74F::Impl::Update(Class_0x74F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x751Settings::Impl::Update(Luna::Ptr32<Class_0x751Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x751Settings>)>::at(detail::class_vtable(0x751), 6, self);
+inline void Class_0x751::Impl::Update(Luna::Ptr32<Class_0x751> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x751>)>::at(detail::class_vtable(0x751), 6, self);
 }
-inline void Class_0x751Settings::Impl::Update(Class_0x751Settings* self) {
+inline void Class_0x751::Impl::Update(Class_0x751* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x753Settings::Impl::Update(Luna::Ptr32<Class_0x753Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x753Settings>)>::at(detail::class_vtable(0x753), 6, self);
+inline void Class_0x753::Impl::Update(Luna::Ptr32<Class_0x753> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x753>)>::at(detail::class_vtable(0x753), 6, self);
 }
-inline void Class_0x753Settings::Impl::Update(Class_0x753Settings* self) {
+inline void Class_0x753::Impl::Update(Class_0x753* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x754Settings::Impl::Update(Luna::Ptr32<Class_0x754Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x754Settings>)>::at(detail::class_vtable(0x754), 6, self);
+inline void Class_0x754::Impl::Update(Luna::Ptr32<Class_0x754> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x754>)>::at(detail::class_vtable(0x754), 6, self);
 }
-inline void Class_0x754Settings::Impl::Update(Class_0x754Settings* self) {
+inline void Class_0x754::Impl::Update(Class_0x754* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x755Settings::Impl::Update(Luna::Ptr32<Class_0x755Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x755Settings>)>::at(detail::class_vtable(0x755), 6, self);
+inline void Class_0x755::Impl::Update(Luna::Ptr32<Class_0x755> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x755>)>::at(detail::class_vtable(0x755), 6, self);
 }
-inline void Class_0x755Settings::Impl::Update(Class_0x755Settings* self) {
+inline void Class_0x755::Impl::Update(Class_0x755* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x756Settings::Impl::Update(Luna::Ptr32<Class_0x756Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x756Settings>)>::at(detail::class_vtable(0x756), 6, self);
+inline void Class_0x756::Impl::Update(Luna::Ptr32<Class_0x756> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x756>)>::at(detail::class_vtable(0x756), 6, self);
 }
-inline void Class_0x756Settings::Impl::Update(Class_0x756Settings* self) {
+inline void Class_0x756::Impl::Update(Class_0x756* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DerelictShipSettings::Impl::Update(Luna::Ptr32<DerelictShipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DerelictShipSettings>)>::at(detail::class_vtable(0x757), 6, self);
+inline void DerelictShip::Impl::Update(Luna::Ptr32<DerelictShip> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DerelictShip>)>::at(detail::class_vtable(0x757), 6, self);
 }
-inline void DerelictShipSettings::Impl::Update(DerelictShipSettings* self) {
+inline void DerelictShip::Impl::Update(DerelictShip* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x759Settings::Impl::Update(Luna::Ptr32<Class_0x759Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x759Settings>)>::at(detail::class_vtable(0x759), 6, self);
+inline void Class_0x759::Impl::Update(Luna::Ptr32<Class_0x759> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x759>)>::at(detail::class_vtable(0x759), 6, self);
 }
-inline void Class_0x759Settings::Impl::Update(Class_0x759Settings* self) {
+inline void Class_0x759::Impl::Update(Class_0x759* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceDefenseSatelliteSettings::Impl::Update(Luna::Ptr32<SpaceDefenseSatelliteSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceDefenseSatelliteSettings>)>::at(detail::class_vtable(0x75F), 6, self);
+inline void SpaceDefenseSatellite::Impl::Update(Luna::Ptr32<SpaceDefenseSatellite> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceDefenseSatellite>)>::at(detail::class_vtable(0x75F), 6, self);
 }
-inline void SpaceDefenseSatelliteSettings::Impl::Update(SpaceDefenseSatelliteSettings* self) {
+inline void SpaceDefenseSatellite::Impl::Update(SpaceDefenseSatellite* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x760Settings::Impl::Update(Luna::Ptr32<Class_0x760Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x760Settings>)>::at(detail::class_vtable(0x760), 6, self);
+inline void Class_0x760::Impl::Update(Luna::Ptr32<Class_0x760> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x760>)>::at(detail::class_vtable(0x760), 6, self);
 }
-inline void Class_0x760Settings::Impl::Update(Class_0x760Settings* self) {
+inline void Class_0x760::Impl::Update(Class_0x760* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void JnAxmPlanterBreakableSettings::Impl::Update(Luna::Ptr32<JnAxmPlanterBreakableSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<JnAxmPlanterBreakableSettings>)>::at(detail::class_vtable(0x762), 6, self);
+inline void JnAxmPlanterBreakable::Impl::Update(Luna::Ptr32<JnAxmPlanterBreakable> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<JnAxmPlanterBreakable>)>::at(detail::class_vtable(0x762), 6, self);
 }
-inline void JnAxmPlanterBreakableSettings::Impl::Update(JnAxmPlanterBreakableSettings* self) {
+inline void JnAxmPlanterBreakable::Impl::Update(JnAxmPlanterBreakable* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void VorselonsShipSettings::Impl::Update(Luna::Ptr32<VorselonsShipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VorselonsShipSettings>)>::at(detail::class_vtable(0x765), 6, self);
+inline void VorselonsShip::Impl::Update(Luna::Ptr32<VorselonsShip> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<VorselonsShip>)>::at(detail::class_vtable(0x765), 6, self);
 }
-inline void VorselonsShipSettings::Impl::Update(VorselonsShipSettings* self) {
+inline void VorselonsShip::Impl::Update(VorselonsShip* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x768Settings::Impl::Update(Luna::Ptr32<Class_0x768Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x768Settings>)>::at(detail::class_vtable(0x768), 6, self);
+inline void Class_0x768::Impl::Update(Luna::Ptr32<Class_0x768> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x768>)>::at(detail::class_vtable(0x768), 6, self);
 }
-inline void Class_0x768Settings::Impl::Update(Class_0x768Settings* self) {
+inline void Class_0x768::Impl::Update(Class_0x768* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceShockwaveMineSettings::Impl::Update(Luna::Ptr32<SpaceShockwaveMineSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceShockwaveMineSettings>)>::at(detail::class_vtable(0x76D), 6, self);
+inline void SpaceShockwaveMine::Impl::Update(Luna::Ptr32<SpaceShockwaveMine> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceShockwaveMine>)>::at(detail::class_vtable(0x76D), 6, self);
 }
-inline void SpaceShockwaveMineSettings::Impl::Update(SpaceShockwaveMineSettings* self) {
+inline void SpaceShockwaveMine::Impl::Update(SpaceShockwaveMine* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x76ESettings::Impl::Update(Luna::Ptr32<Class_0x76ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x76ESettings>)>::at(detail::class_vtable(0x76E), 6, self);
+inline void Class_0x76E::Impl::Update(Luna::Ptr32<Class_0x76E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x76E>)>::at(detail::class_vtable(0x76E), 6, self);
 }
-inline void Class_0x76ESettings::Impl::Update(Class_0x76ESettings* self) {
+inline void Class_0x76E::Impl::Update(Class_0x76E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x772Settings::Impl::Update(Luna::Ptr32<Class_0x772Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x772Settings>)>::at(detail::class_vtable(0x772), 6, self);
+inline void Class_0x772::Impl::Update(Luna::Ptr32<Class_0x772> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x772>)>::at(detail::class_vtable(0x772), 6, self);
 }
-inline void Class_0x772Settings::Impl::Update(Class_0x772Settings* self) {
+inline void Class_0x772::Impl::Update(Class_0x772* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HsbAmbientSettings::Impl::Update(Luna::Ptr32<HsbAmbientSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HsbAmbientSettings>)>::at(detail::class_vtable(0x775), 6, self);
+inline void HsbAmbient::Impl::Update(Luna::Ptr32<HsbAmbient> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HsbAmbient>)>::at(detail::class_vtable(0x775), 6, self);
 }
-inline void HsbAmbientSettings::Impl::Update(HsbAmbientSettings* self) {
+inline void HsbAmbient::Impl::Update(HsbAmbient* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossAzimuthSettings::Impl::Update(Luna::Ptr32<BossAzimuthSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossAzimuthSettings>)>::at(detail::class_vtable(0x77B), 6, self);
+inline void BossAzimuth::Impl::Update(Luna::Ptr32<BossAzimuth> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossAzimuth>)>::at(detail::class_vtable(0x77B), 6, self);
 }
-inline void BossAzimuthSettings::Impl::Update(BossAzimuthSettings* self) {
+inline void BossAzimuth::Impl::Update(BossAzimuth* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossCassySettings::Impl::Update(Luna::Ptr32<BossCassySettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossCassySettings>)>::at(detail::class_vtable(0x788), 6, self);
+inline void BossCassy::Impl::Update(Luna::Ptr32<BossCassy> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossCassy>)>::at(detail::class_vtable(0x788), 6, self);
 }
-inline void BossCassySettings::Impl::Update(BossCassySettings* self) {
+inline void BossCassy::Impl::Update(BossCassy* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x78BSettings::Impl::Update(Luna::Ptr32<Class_0x78BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x78BSettings>)>::at(detail::class_vtable(0x78B), 6, self);
+inline void Class_0x78B::Impl::Update(Luna::Ptr32<Class_0x78B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x78B>)>::at(detail::class_vtable(0x78B), 6, self);
 }
-inline void Class_0x78BSettings::Impl::Update(Class_0x78BSettings* self) {
+inline void Class_0x78B::Impl::Update(Class_0x78B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TbGcClankSubZoniScreenSettings::Impl::Update(Luna::Ptr32<TbGcClankSubZoniScreenSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGcClankSubZoniScreenSettings>)>::at(detail::class_vtable(0x78F), 6, self);
+inline void TbGcClankSubZoniScreen::Impl::Update(Luna::Ptr32<TbGcClankSubZoniScreen> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGcClankSubZoniScreen>)>::at(detail::class_vtable(0x78F), 6, self);
 }
-inline void TbGcClankSubZoniScreenSettings::Impl::Update(TbGcClankSubZoniScreenSettings* self) {
+inline void TbGcClankSubZoniScreen::Impl::Update(TbGcClankSubZoniScreen* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GcbSubconTubeSettings::Impl::Update(Luna::Ptr32<GcbSubconTubeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GcbSubconTubeSettings>)>::at(detail::class_vtable(0x790), 6, self);
+inline void GcbSubconTube::Impl::Update(Luna::Ptr32<GcbSubconTube> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GcbSubconTube>)>::at(detail::class_vtable(0x790), 6, self);
 }
-inline void GcbSubconTubeSettings::Impl::Update(GcbSubconTubeSettings* self) {
+inline void GcbSubconTube::Impl::Update(GcbSubconTube* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x795Settings::Impl::Update(Luna::Ptr32<Class_0x795Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x795Settings>)>::at(detail::class_vtable(0x795), 6, self);
+inline void Class_0x795::Impl::Update(Luna::Ptr32<Class_0x795> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x795>)>::at(detail::class_vtable(0x795), 6, self);
 }
-inline void Class_0x795Settings::Impl::Update(Class_0x795Settings* self) {
+inline void Class_0x795::Impl::Update(Class_0x795* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceMissionShipSettings::Impl::Update(Luna::Ptr32<SpaceMissionShipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceMissionShipSettings>)>::at(detail::class_vtable(0x796), 6, self);
+inline void SpaceMissionShip::Impl::Update(Luna::Ptr32<SpaceMissionShip> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceMissionShip>)>::at(detail::class_vtable(0x796), 6, self);
 }
-inline void SpaceMissionShipSettings::Impl::Update(SpaceMissionShipSettings* self) {
+inline void SpaceMissionShip::Impl::Update(SpaceMissionShip* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x799Settings::Impl::Update(Luna::Ptr32<Class_0x799Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x799Settings>)>::at(detail::class_vtable(0x799), 6, self);
+inline void Class_0x799::Impl::Update(Luna::Ptr32<Class_0x799> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x799>)>::at(detail::class_vtable(0x799), 6, self);
 }
-inline void Class_0x799Settings::Impl::Update(Class_0x799Settings* self) {
+inline void Class_0x799::Impl::Update(Class_0x799* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGcFixableSconceBSettings::Impl::Update(Luna::Ptr32<KbGcFixableSconceBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcFixableSconceBSettings>)>::at(detail::class_vtable(0x79B), 6, self);
+inline void KbGcFixableSconceB::Impl::Update(Luna::Ptr32<KbGcFixableSconceB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcFixableSconceB>)>::at(detail::class_vtable(0x79B), 6, self);
 }
-inline void KbGcFixableSconceBSettings::Impl::Update(KbGcFixableSconceBSettings* self) {
+inline void KbGcFixableSconceB::Impl::Update(KbGcFixableSconceB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SigmundSquawkBoxSettings::Impl::Update(Luna::Ptr32<SigmundSquawkBoxSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SigmundSquawkBoxSettings>)>::at(detail::class_vtable(0x79C), 6, self);
+inline void SigmundSquawkBox::Impl::Update(Luna::Ptr32<SigmundSquawkBox> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SigmundSquawkBox>)>::at(detail::class_vtable(0x79C), 6, self);
 }
-inline void SigmundSquawkBoxSettings::Impl::Update(SigmundSquawkBoxSettings* self) {
+inline void SigmundSquawkBox::Impl::Update(SigmundSquawkBox* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x79DSettings::Impl::Update(Luna::Ptr32<Class_0x79DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x79DSettings>)>::at(detail::class_vtable(0x79D), 6, self);
+inline void Class_0x79D::Impl::Update(Luna::Ptr32<Class_0x79D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x79D>)>::at(detail::class_vtable(0x79D), 6, self);
 }
-inline void Class_0x79DSettings::Impl::Update(Class_0x79DSettings* self) {
+inline void Class_0x79D::Impl::Update(Class_0x79D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceJumpingFireballSettings::Impl::Update(Luna::Ptr32<SpaceJumpingFireballSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceJumpingFireballSettings>)>::at(detail::class_vtable(0x7A5), 6, self);
+inline void SpaceJumpingFireball::Impl::Update(Luna::Ptr32<SpaceJumpingFireball> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceJumpingFireball>)>::at(detail::class_vtable(0x7A5), 6, self);
 }
-inline void SpaceJumpingFireballSettings::Impl::Update(SpaceJumpingFireballSettings* self) {
+inline void SpaceJumpingFireball::Impl::Update(SpaceJumpingFireball* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7A7Settings::Impl::Update(Luna::Ptr32<Class_0x7A7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7A7Settings>)>::at(detail::class_vtable(0x7A7), 6, self);
+inline void Class_0x7A7::Impl::Update(Luna::Ptr32<Class_0x7A7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7A7>)>::at(detail::class_vtable(0x7A7), 6, self);
 }
-inline void Class_0x7A7Settings::Impl::Update(Class_0x7A7Settings* self) {
+inline void Class_0x7A7::Impl::Update(Class_0x7A7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7AASettings::Impl::Update(Luna::Ptr32<Class_0x7AASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7AASettings>)>::at(detail::class_vtable(0x7AA), 6, self);
+inline void Class_0x7AA::Impl::Update(Luna::Ptr32<Class_0x7AA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7AA>)>::at(detail::class_vtable(0x7AA), 6, self);
 }
-inline void Class_0x7AASettings::Impl::Update(Class_0x7AASettings* self) {
+inline void Class_0x7AA::Impl::Update(Class_0x7AA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7ABSettings::Impl::Update(Luna::Ptr32<Class_0x7ABSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7ABSettings>)>::at(detail::class_vtable(0x7AB), 6, self);
+inline void Class_0x7AB::Impl::Update(Luna::Ptr32<Class_0x7AB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7AB>)>::at(detail::class_vtable(0x7AB), 6, self);
 }
-inline void Class_0x7ABSettings::Impl::Update(Class_0x7ABSettings* self) {
+inline void Class_0x7AB::Impl::Update(Class_0x7AB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGcPlatformGunHazardSettings::Impl::Update(Luna::Ptr32<KbGcPlatformGunHazardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcPlatformGunHazardSettings>)>::at(detail::class_vtable(0x7B0), 6, self);
+inline void KbGcPlatformGunHazard::Impl::Update(Luna::Ptr32<KbGcPlatformGunHazard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcPlatformGunHazard>)>::at(detail::class_vtable(0x7B0), 6, self);
 }
-inline void KbGcPlatformGunHazardSettings::Impl::Update(KbGcPlatformGunHazardSettings* self) {
+inline void KbGcPlatformGunHazard::Impl::Update(KbGcPlatformGunHazard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7B1Settings::Impl::Update(Luna::Ptr32<Class_0x7B1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7B1Settings>)>::at(detail::class_vtable(0x7B1), 6, self);
+inline void Class_0x7B1::Impl::Update(Luna::Ptr32<Class_0x7B1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7B1>)>::at(detail::class_vtable(0x7B1), 6, self);
 }
-inline void Class_0x7B1Settings::Impl::Update(Class_0x7B1Settings* self) {
+inline void Class_0x7B1::Impl::Update(Class_0x7B1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceCometSettings::Impl::Update(Luna::Ptr32<SpaceCometSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceCometSettings>)>::at(detail::class_vtable(0x7BB), 6, self);
+inline void SpaceComet::Impl::Update(Luna::Ptr32<SpaceComet> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceComet>)>::at(detail::class_vtable(0x7BB), 6, self);
 }
-inline void SpaceCometSettings::Impl::Update(SpaceCometSettings* self) {
+inline void SpaceComet::Impl::Update(SpaceComet* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7BCSettings::Impl::Update(Luna::Ptr32<Class_0x7BCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7BCSettings>)>::at(detail::class_vtable(0x7BC), 6, self);
+inline void Class_0x7BC::Impl::Update(Luna::Ptr32<Class_0x7BC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7BC>)>::at(detail::class_vtable(0x7BC), 6, self);
 }
-inline void Class_0x7BCSettings::Impl::Update(Class_0x7BCSettings* self) {
+inline void Class_0x7BC::Impl::Update(Class_0x7BC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7BDSettings::Impl::Update(Luna::Ptr32<Class_0x7BDSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7BDSettings>)>::at(detail::class_vtable(0x7BD), 6, self);
+inline void Class_0x7BD::Impl::Update(Luna::Ptr32<Class_0x7BD> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7BD>)>::at(detail::class_vtable(0x7BD), 6, self);
 }
-inline void Class_0x7BDSettings::Impl::Update(Class_0x7BDSettings* self) {
+inline void Class_0x7BD::Impl::Update(Class_0x7BD* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossRingSegCSettings::Impl::Update(Luna::Ptr32<BossRingSegCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossRingSegCSettings>)>::at(detail::class_vtable(0x7BE), 6, self);
+inline void BossRingSegC::Impl::Update(Luna::Ptr32<BossRingSegC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossRingSegC>)>::at(detail::class_vtable(0x7BE), 6, self);
 }
-inline void BossRingSegCSettings::Impl::Update(BossRingSegCSettings* self) {
+inline void BossRingSegC::Impl::Update(BossRingSegC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossNefariousSettings::Impl::Update(Luna::Ptr32<BossNefariousSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossNefariousSettings>)>::at(detail::class_vtable(0x7BF), 6, self);
+inline void BossNefarious::Impl::Update(Luna::Ptr32<BossNefarious> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossNefarious>)>::at(detail::class_vtable(0x7BF), 6, self);
 }
-inline void BossNefariousSettings::Impl::Update(BossNefariousSettings* self) {
+inline void BossNefarious::Impl::Update(BossNefarious* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BossShipInSpaceSettings::Impl::Update(Luna::Ptr32<BossShipInSpaceSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossShipInSpaceSettings>)>::at(detail::class_vtable(0x7C0), 6, self);
+inline void BossShipInSpace::Impl::Update(Luna::Ptr32<BossShipInSpace> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BossShipInSpace>)>::at(detail::class_vtable(0x7C0), 6, self);
 }
-inline void BossShipInSpaceSettings::Impl::Update(BossShipInSpaceSettings* self) {
+inline void BossShipInSpace::Impl::Update(BossShipInSpace* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7C1Settings::Impl::Update(Luna::Ptr32<Class_0x7C1Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7C1Settings>)>::at(detail::class_vtable(0x7C1), 6, self);
+inline void Class_0x7C1::Impl::Update(Luna::Ptr32<Class_0x7C1> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7C1>)>::at(detail::class_vtable(0x7C1), 6, self);
 }
-inline void Class_0x7C1Settings::Impl::Update(Class_0x7C1Settings* self) {
+inline void Class_0x7C1::Impl::Update(Class_0x7C1* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7C3Settings::Impl::Update(Luna::Ptr32<Class_0x7C3Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7C3Settings>)>::at(detail::class_vtable(0x7C3), 6, self);
+inline void Class_0x7C3::Impl::Update(Luna::Ptr32<Class_0x7C3> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7C3>)>::at(detail::class_vtable(0x7C3), 6, self);
 }
-inline void Class_0x7C3Settings::Impl::Update(Class_0x7C3Settings* self) {
+inline void Class_0x7C3::Impl::Update(Class_0x7C3* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E0Settings::Impl::Update(Luna::Ptr32<Class_0x7E0Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E0Settings>)>::at(detail::class_vtable(0x7E0), 6, self);
+inline void Class_0x7E0::Impl::Update(Luna::Ptr32<Class_0x7E0> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E0>)>::at(detail::class_vtable(0x7E0), 6, self);
 }
-inline void Class_0x7E0Settings::Impl::Update(Class_0x7E0Settings* self) {
+inline void Class_0x7E0::Impl::Update(Class_0x7E0* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E2Settings::Impl::Update(Luna::Ptr32<Class_0x7E2Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E2Settings>)>::at(detail::class_vtable(0x7E2), 6, self);
+inline void Class_0x7E2::Impl::Update(Luna::Ptr32<Class_0x7E2> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E2>)>::at(detail::class_vtable(0x7E2), 6, self);
 }
-inline void Class_0x7E2Settings::Impl::Update(Class_0x7E2Settings* self) {
+inline void Class_0x7E2::Impl::Update(Class_0x7E2* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TimePortalSettings::Impl::Update(Luna::Ptr32<TimePortalSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TimePortalSettings>)>::at(detail::class_vtable(0x7E3), 6, self);
+inline void TimePortal::Impl::Update(Luna::Ptr32<TimePortal> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TimePortal>)>::at(detail::class_vtable(0x7E3), 6, self);
 }
-inline void TimePortalSettings::Impl::Update(TimePortalSettings* self) {
+inline void TimePortal::Impl::Update(TimePortal* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E4Settings::Impl::Update(Luna::Ptr32<Class_0x7E4Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E4Settings>)>::at(detail::class_vtable(0x7E4), 6, self);
+inline void Class_0x7E4::Impl::Update(Luna::Ptr32<Class_0x7E4> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E4>)>::at(detail::class_vtable(0x7E4), 6, self);
 }
-inline void Class_0x7E4Settings::Impl::Update(Class_0x7E4Settings* self) {
+inline void Class_0x7E4::Impl::Update(Class_0x7E4* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E5Settings::Impl::Update(Luna::Ptr32<Class_0x7E5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E5Settings>)>::at(detail::class_vtable(0x7E5), 6, self);
+inline void Class_0x7E5::Impl::Update(Luna::Ptr32<Class_0x7E5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E5>)>::at(detail::class_vtable(0x7E5), 6, self);
 }
-inline void Class_0x7E5Settings::Impl::Update(Class_0x7E5Settings* self) {
+inline void Class_0x7E5::Impl::Update(Class_0x7E5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E6Settings::Impl::Update(Luna::Ptr32<Class_0x7E6Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E6Settings>)>::at(detail::class_vtable(0x7E6), 6, self);
+inline void Class_0x7E6::Impl::Update(Luna::Ptr32<Class_0x7E6> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E6>)>::at(detail::class_vtable(0x7E6), 6, self);
 }
-inline void Class_0x7E6Settings::Impl::Update(Class_0x7E6Settings* self) {
+inline void Class_0x7E6::Impl::Update(Class_0x7E6* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E7Settings::Impl::Update(Luna::Ptr32<Class_0x7E7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E7Settings>)>::at(detail::class_vtable(0x7E7), 6, self);
+inline void Class_0x7E7::Impl::Update(Luna::Ptr32<Class_0x7E7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E7>)>::at(detail::class_vtable(0x7E7), 6, self);
 }
-inline void Class_0x7E7Settings::Impl::Update(Class_0x7E7Settings* self) {
+inline void Class_0x7E7::Impl::Update(Class_0x7E7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7E8Settings::Impl::Update(Luna::Ptr32<Class_0x7E8Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E8Settings>)>::at(detail::class_vtable(0x7E8), 6, self);
+inline void Class_0x7E8::Impl::Update(Luna::Ptr32<Class_0x7E8> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7E8>)>::at(detail::class_vtable(0x7E8), 6, self);
 }
-inline void Class_0x7E8Settings::Impl::Update(Class_0x7E8Settings* self) {
+inline void Class_0x7E8::Impl::Update(Class_0x7E8* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BombEmitterSettings::Impl::Update(Luna::Ptr32<BombEmitterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BombEmitterSettings>)>::at(detail::class_vtable(0x7E9), 6, self);
+inline void BombEmitter::Impl::Update(Luna::Ptr32<BombEmitter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BombEmitter>)>::at(detail::class_vtable(0x7E9), 6, self);
 }
-inline void BombEmitterSettings::Impl::Update(BombEmitterSettings* self) {
+inline void BombEmitter::Impl::Update(BombEmitter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7EASettings::Impl::Update(Luna::Ptr32<Class_0x7EASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7EASettings>)>::at(detail::class_vtable(0x7EA), 6, self);
+inline void Class_0x7EA::Impl::Update(Luna::Ptr32<Class_0x7EA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7EA>)>::at(detail::class_vtable(0x7EA), 6, self);
 }
-inline void Class_0x7EASettings::Impl::Update(Class_0x7EASettings* self) {
+inline void Class_0x7EA::Impl::Update(Class_0x7EA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TjValBombPlateCSettings::Impl::Update(Luna::Ptr32<TjValBombPlateCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjValBombPlateCSettings>)>::at(detail::class_vtable(0x7EB), 6, self);
+inline void TjValBombPlateC::Impl::Update(Luna::Ptr32<TjValBombPlateC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjValBombPlateC>)>::at(detail::class_vtable(0x7EB), 6, self);
 }
-inline void TjValBombPlateCSettings::Impl::Update(TjValBombPlateCSettings* self) {
+inline void TjValBombPlateC::Impl::Update(TjValBombPlateC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void MlTombliForceFieldEmitterSettings::Impl::Update(Luna::Ptr32<MlTombliForceFieldEmitterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MlTombliForceFieldEmitterSettings>)>::at(detail::class_vtable(0x7ED), 6, self);
+inline void MlTombliForceFieldEmitter::Impl::Update(Luna::Ptr32<MlTombliForceFieldEmitter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MlTombliForceFieldEmitter>)>::at(detail::class_vtable(0x7ED), 6, self);
 }
-inline void MlTombliForceFieldEmitterSettings::Impl::Update(MlTombliForceFieldEmitterSettings* self) {
+inline void MlTombliForceFieldEmitter::Impl::Update(MlTombliForceFieldEmitter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TjValFloorRingCSettings::Impl::Update(Luna::Ptr32<TjValFloorRingCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjValFloorRingCSettings>)>::at(detail::class_vtable(0x7F3), 6, self);
+inline void TjValFloorRingC::Impl::Update(Luna::Ptr32<TjValFloorRingC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TjValFloorRingC>)>::at(detail::class_vtable(0x7F3), 6, self);
 }
-inline void TjValFloorRingCSettings::Impl::Update(TjValFloorRingCSettings* self) {
+inline void TjValFloorRingC::Impl::Update(TjValFloorRingC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BreakingFloorSettings::Impl::Update(Luna::Ptr32<BreakingFloorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakingFloorSettings>)>::at(detail::class_vtable(0x7F4), 6, self);
+inline void BreakingFloor::Impl::Update(Luna::Ptr32<BreakingFloor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BreakingFloor>)>::at(detail::class_vtable(0x7F4), 6, self);
 }
-inline void BreakingFloorSettings::Impl::Update(BreakingFloorSettings* self) {
+inline void BreakingFloor::Impl::Update(BreakingFloor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7F5Settings::Impl::Update(Luna::Ptr32<Class_0x7F5Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F5Settings>)>::at(detail::class_vtable(0x7F5), 6, self);
+inline void Class_0x7F5::Impl::Update(Luna::Ptr32<Class_0x7F5> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F5>)>::at(detail::class_vtable(0x7F5), 6, self);
 }
-inline void Class_0x7F5Settings::Impl::Update(Class_0x7F5Settings* self) {
+inline void Class_0x7F5::Impl::Update(Class_0x7F5* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7F7Settings::Impl::Update(Luna::Ptr32<Class_0x7F7Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F7Settings>)>::at(detail::class_vtable(0x7F7), 6, self);
+inline void Class_0x7F7::Impl::Update(Luna::Ptr32<Class_0x7F7> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F7>)>::at(detail::class_vtable(0x7F7), 6, self);
 }
-inline void Class_0x7F7Settings::Impl::Update(Class_0x7F7Settings* self) {
+inline void Class_0x7F7::Impl::Update(Class_0x7F7* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7F9Settings::Impl::Update(Luna::Ptr32<Class_0x7F9Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F9Settings>)>::at(detail::class_vtable(0x7F9), 6, self);
+inline void Class_0x7F9::Impl::Update(Luna::Ptr32<Class_0x7F9> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7F9>)>::at(detail::class_vtable(0x7F9), 6, self);
 }
-inline void Class_0x7F9Settings::Impl::Update(Class_0x7F9Settings* self) {
+inline void Class_0x7F9::Impl::Update(Class_0x7F9* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7FBSettings::Impl::Update(Luna::Ptr32<Class_0x7FBSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7FBSettings>)>::at(detail::class_vtable(0x7FB), 6, self);
+inline void Class_0x7FB::Impl::Update(Luna::Ptr32<Class_0x7FB> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7FB>)>::at(detail::class_vtable(0x7FB), 6, self);
 }
-inline void Class_0x7FBSettings::Impl::Update(Class_0x7FBSettings* self) {
+inline void Class_0x7FB::Impl::Update(Class_0x7FB* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x7FCSettings::Impl::Update(Luna::Ptr32<Class_0x7FCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7FCSettings>)>::at(detail::class_vtable(0x7FC), 6, self);
+inline void Class_0x7FC::Impl::Update(Luna::Ptr32<Class_0x7FC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x7FC>)>::at(detail::class_vtable(0x7FC), 6, self);
 }
-inline void Class_0x7FCSettings::Impl::Update(Class_0x7FCSettings* self) {
+inline void Class_0x7FC::Impl::Update(Class_0x7FC* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SecurityModuleSettings::Impl::Update(Luna::Ptr32<SecurityModuleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SecurityModuleSettings>)>::at(detail::class_vtable(0x800), 6, self);
+inline void SecurityModule::Impl::Update(Luna::Ptr32<SecurityModule> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SecurityModule>)>::at(detail::class_vtable(0x800), 6, self);
 }
-inline void SecurityModuleSettings::Impl::Update(SecurityModuleSettings* self) {
+inline void SecurityModule::Impl::Update(SecurityModule* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x802Settings::Impl::Update(Luna::Ptr32<Class_0x802Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x802Settings>)>::at(detail::class_vtable(0x802), 6, self);
+inline void Class_0x802::Impl::Update(Luna::Ptr32<Class_0x802> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x802>)>::at(detail::class_vtable(0x802), 6, self);
 }
-inline void Class_0x802Settings::Impl::Update(Class_0x802Settings* self) {
+inline void Class_0x802::Impl::Update(Class_0x802* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x803Settings::Impl::Update(Luna::Ptr32<Class_0x803Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x803Settings>)>::at(detail::class_vtable(0x803), 6, self);
+inline void Class_0x803::Impl::Update(Luna::Ptr32<Class_0x803> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x803>)>::at(detail::class_vtable(0x803), 6, self);
 }
-inline void Class_0x803Settings::Impl::Update(Class_0x803Settings* self) {
+inline void Class_0x803::Impl::Update(Class_0x803* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void OrvusStaffChamberSettings::Impl::Update(Luna::Ptr32<OrvusStaffChamberSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusStaffChamberSettings>)>::at(detail::class_vtable(0x804), 6, self);
+inline void OrvusStaffChamber::Impl::Update(Luna::Ptr32<OrvusStaffChamber> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusStaffChamber>)>::at(detail::class_vtable(0x804), 6, self);
 }
-inline void OrvusStaffChamberSettings::Impl::Update(OrvusStaffChamberSettings* self) {
+inline void OrvusStaffChamber::Impl::Update(OrvusStaffChamber* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void OrvusStaffPickupSettings::Impl::Update(Luna::Ptr32<OrvusStaffPickupSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusStaffPickupSettings>)>::at(detail::class_vtable(0x806), 6, self);
+inline void OrvusStaffPickup::Impl::Update(Luna::Ptr32<OrvusStaffPickup> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusStaffPickup>)>::at(detail::class_vtable(0x806), 6, self);
 }
-inline void OrvusStaffPickupSettings::Impl::Update(OrvusStaffPickupSettings* self) {
+inline void OrvusStaffPickup::Impl::Update(OrvusStaffPickup* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x809Settings::Impl::Update(Luna::Ptr32<Class_0x809Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x809Settings>)>::at(detail::class_vtable(0x809), 6, self);
+inline void Class_0x809::Impl::Update(Luna::Ptr32<Class_0x809> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x809>)>::at(detail::class_vtable(0x809), 6, self);
 }
-inline void Class_0x809Settings::Impl::Update(Class_0x809Settings* self) {
+inline void Class_0x809::Impl::Update(Class_0x809* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x80ASettings::Impl::Update(Luna::Ptr32<Class_0x80ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80ASettings>)>::at(detail::class_vtable(0x80A), 6, self);
+inline void Class_0x80A::Impl::Update(Luna::Ptr32<Class_0x80A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80A>)>::at(detail::class_vtable(0x80A), 6, self);
 }
-inline void Class_0x80ASettings::Impl::Update(Class_0x80ASettings* self) {
+inline void Class_0x80A::Impl::Update(Class_0x80A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TbGimlickGrindVineSpikeMobySettings::Impl::Update(Luna::Ptr32<TbGimlickGrindVineSpikeMobySettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGimlickGrindVineSpikeMobySettings>)>::at(detail::class_vtable(0x80B), 6, self);
+inline void TbGimlickGrindVineSpikeMoby::Impl::Update(Luna::Ptr32<TbGimlickGrindVineSpikeMoby> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGimlickGrindVineSpikeMoby>)>::at(detail::class_vtable(0x80B), 6, self);
 }
-inline void TbGimlickGrindVineSpikeMobySettings::Impl::Update(TbGimlickGrindVineSpikeMobySettings* self) {
+inline void TbGimlickGrindVineSpikeMoby::Impl::Update(TbGimlickGrindVineSpikeMoby* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x80CSettings::Impl::Update(Luna::Ptr32<Class_0x80CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80CSettings>)>::at(detail::class_vtable(0x80C), 6, self);
+inline void Class_0x80C::Impl::Update(Luna::Ptr32<Class_0x80C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80C>)>::at(detail::class_vtable(0x80C), 6, self);
 }
-inline void Class_0x80CSettings::Impl::Update(Class_0x80CSettings* self) {
+inline void Class_0x80C::Impl::Update(Class_0x80C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x80ESettings::Impl::Update(Luna::Ptr32<Class_0x80ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80ESettings>)>::at(detail::class_vtable(0x80E), 6, self);
+inline void Class_0x80E::Impl::Update(Luna::Ptr32<Class_0x80E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x80E>)>::at(detail::class_vtable(0x80E), 6, self);
 }
-inline void Class_0x80ESettings::Impl::Update(Class_0x80ESettings* self) {
+inline void Class_0x80E::Impl::Update(Class_0x80E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LargeBreakableCrateSettings::Impl::Update(Luna::Ptr32<LargeBreakableCrateSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LargeBreakableCrateSettings>)>::at(detail::class_vtable(0x810), 6, self);
+inline void LargeBreakableCrate::Impl::Update(Luna::Ptr32<LargeBreakableCrate> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LargeBreakableCrate>)>::at(detail::class_vtable(0x810), 6, self);
 }
-inline void LargeBreakableCrateSettings::Impl::Update(LargeBreakableCrateSettings* self) {
+inline void LargeBreakableCrate::Impl::Update(LargeBreakableCrate* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PollenPlantSettings::Impl::Update(Luna::Ptr32<PollenPlantSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PollenPlantSettings>)>::at(detail::class_vtable(0x811), 6, self);
+inline void PollenPlant::Impl::Update(Luna::Ptr32<PollenPlant> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PollenPlant>)>::at(detail::class_vtable(0x811), 6, self);
 }
-inline void PollenPlantSettings::Impl::Update(PollenPlantSettings* self) {
+inline void PollenPlant::Impl::Update(PollenPlant* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x812Settings::Impl::Update(Luna::Ptr32<Class_0x812Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x812Settings>)>::at(detail::class_vtable(0x812), 6, self);
+inline void Class_0x812::Impl::Update(Luna::Ptr32<Class_0x812> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x812>)>::at(detail::class_vtable(0x812), 6, self);
 }
-inline void Class_0x812Settings::Impl::Update(Class_0x812Settings* self) {
+inline void Class_0x812::Impl::Update(Class_0x812* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CombatModifierExplodingBarrelSettings::Impl::Update(Luna::Ptr32<CombatModifierExplodingBarrelSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CombatModifierExplodingBarrelSettings>)>::at(detail::class_vtable(0x813), 6, self);
+inline void CombatModifierExplodingBarrel::Impl::Update(Luna::Ptr32<CombatModifierExplodingBarrel> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CombatModifierExplodingBarrel>)>::at(detail::class_vtable(0x813), 6, self);
 }
-inline void CombatModifierExplodingBarrelSettings::Impl::Update(CombatModifierExplodingBarrelSettings* self) {
+inline void CombatModifierExplodingBarrel::Impl::Update(CombatModifierExplodingBarrel* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RedMistTankSettings::Impl::Update(Luna::Ptr32<RedMistTankSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RedMistTankSettings>)>::at(detail::class_vtable(0x814), 6, self);
+inline void RedMistTank::Impl::Update(Luna::Ptr32<RedMistTank> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RedMistTank>)>::at(detail::class_vtable(0x814), 6, self);
 }
-inline void RedMistTankSettings::Impl::Update(RedMistTankSettings* self) {
+inline void RedMistTank::Impl::Update(RedMistTank* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DeathBeamTurretSettings::Impl::Update(Luna::Ptr32<DeathBeamTurretSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DeathBeamTurretSettings>)>::at(detail::class_vtable(0x815), 6, self);
+inline void DeathBeamTurret::Impl::Update(Luna::Ptr32<DeathBeamTurret> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DeathBeamTurret>)>::at(detail::class_vtable(0x815), 6, self);
 }
-inline void DeathBeamTurretSettings::Impl::Update(DeathBeamTurretSettings* self) {
+inline void DeathBeamTurret::Impl::Update(DeathBeamTurret* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BlueprintSettings::Impl::Update(Luna::Ptr32<BlueprintSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BlueprintSettings>)>::at(detail::class_vtable(0x816), 6, self);
+inline void Blueprint::Impl::Update(Luna::Ptr32<Blueprint> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Blueprint>)>::at(detail::class_vtable(0x816), 6, self);
 }
-inline void BlueprintSettings::Impl::Update(BlueprintSettings* self) {
+inline void Blueprint::Impl::Update(Blueprint* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LagoonBirdSettings::Impl::Update(Luna::Ptr32<LagoonBirdSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LagoonBirdSettings>)>::at(detail::class_vtable(0x818), 6, self);
+inline void LagoonBird::Impl::Update(Luna::Ptr32<LagoonBird> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LagoonBird>)>::at(detail::class_vtable(0x818), 6, self);
 }
-inline void LagoonBirdSettings::Impl::Update(LagoonBirdSettings* self) {
+inline void LagoonBird::Impl::Update(LagoonBird* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x81ASettings::Impl::Update(Luna::Ptr32<Class_0x81ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x81ASettings>)>::at(detail::class_vtable(0x81A), 6, self);
+inline void Class_0x81A::Impl::Update(Luna::Ptr32<Class_0x81A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x81A>)>::at(detail::class_vtable(0x81A), 6, self);
 }
-inline void Class_0x81ASettings::Impl::Update(Class_0x81ASettings* self) {
+inline void Class_0x81A::Impl::Update(Class_0x81A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x81CSettings::Impl::Update(Luna::Ptr32<Class_0x81CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x81CSettings>)>::at(detail::class_vtable(0x81C), 6, self);
+inline void Class_0x81C::Impl::Update(Luna::Ptr32<Class_0x81C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x81C>)>::at(detail::class_vtable(0x81C), 6, self);
 }
-inline void Class_0x81CSettings::Impl::Update(Class_0x81CSettings* self) {
+inline void Class_0x81C::Impl::Update(Class_0x81C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void OrvusDoorSettings::Impl::Update(Luna::Ptr32<OrvusDoorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusDoorSettings>)>::at(detail::class_vtable(0x824), 6, self);
+inline void OrvusDoor::Impl::Update(Luna::Ptr32<OrvusDoor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<OrvusDoor>)>::at(detail::class_vtable(0x824), 6, self);
 }
-inline void OrvusDoorSettings::Impl::Update(OrvusDoorSettings* self) {
+inline void OrvusDoor::Impl::Update(OrvusDoor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x825Settings::Impl::Update(Luna::Ptr32<Class_0x825Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x825Settings>)>::at(detail::class_vtable(0x825), 6, self);
+inline void Class_0x825::Impl::Update(Luna::Ptr32<Class_0x825> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x825>)>::at(detail::class_vtable(0x825), 6, self);
 }
-inline void Class_0x825Settings::Impl::Update(Class_0x825Settings* self) {
+inline void Class_0x825::Impl::Update(Class_0x825* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x826Settings::Impl::Update(Luna::Ptr32<Class_0x826Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x826Settings>)>::at(detail::class_vtable(0x826), 6, self);
+inline void Class_0x826::Impl::Update(Luna::Ptr32<Class_0x826> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x826>)>::at(detail::class_vtable(0x826), 6, self);
 }
-inline void Class_0x826Settings::Impl::Update(Class_0x826Settings* self) {
+inline void Class_0x826::Impl::Update(Class_0x826* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x827Settings::Impl::Update(Luna::Ptr32<Class_0x827Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x827Settings>)>::at(detail::class_vtable(0x827), 6, self);
+inline void Class_0x827::Impl::Update(Luna::Ptr32<Class_0x827> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x827>)>::at(detail::class_vtable(0x827), 6, self);
 }
-inline void Class_0x827Settings::Impl::Update(Class_0x827Settings* self) {
+inline void Class_0x827::Impl::Update(Class_0x827* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ZfGearHazardSettings::Impl::Update(Luna::Ptr32<ZfGearHazardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZfGearHazardSettings>)>::at(detail::class_vtable(0x829), 6, self);
+inline void ZfGearHazard::Impl::Update(Luna::Ptr32<ZfGearHazard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ZfGearHazard>)>::at(detail::class_vtable(0x829), 6, self);
 }
-inline void ZfGearHazardSettings::Impl::Update(ZfGearHazardSettings* self) {
+inline void ZfGearHazard::Impl::Update(ZfGearHazard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x82BSettings::Impl::Update(Luna::Ptr32<Class_0x82BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82BSettings>)>::at(detail::class_vtable(0x82B), 6, self);
+inline void Class_0x82B::Impl::Update(Luna::Ptr32<Class_0x82B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82B>)>::at(detail::class_vtable(0x82B), 6, self);
 }
-inline void Class_0x82BSettings::Impl::Update(Class_0x82BSettings* self) {
+inline void Class_0x82B::Impl::Update(Class_0x82B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x82CSettings::Impl::Update(Luna::Ptr32<Class_0x82CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82CSettings>)>::at(detail::class_vtable(0x82C), 6, self);
+inline void Class_0x82C::Impl::Update(Luna::Ptr32<Class_0x82C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82C>)>::at(detail::class_vtable(0x82C), 6, self);
 }
-inline void Class_0x82CSettings::Impl::Update(Class_0x82CSettings* self) {
+inline void Class_0x82C::Impl::Update(Class_0x82C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x82FSettings::Impl::Update(Luna::Ptr32<Class_0x82FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82FSettings>)>::at(detail::class_vtable(0x82F), 6, self);
+inline void Class_0x82F::Impl::Update(Luna::Ptr32<Class_0x82F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x82F>)>::at(detail::class_vtable(0x82F), 6, self);
 }
-inline void Class_0x82FSettings::Impl::Update(Class_0x82FSettings* self) {
+inline void Class_0x82F::Impl::Update(Class_0x82F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x830Settings::Impl::Update(Luna::Ptr32<Class_0x830Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x830Settings>)>::at(detail::class_vtable(0x830), 6, self);
+inline void Class_0x830::Impl::Update(Luna::Ptr32<Class_0x830> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x830>)>::at(detail::class_vtable(0x830), 6, self);
 }
-inline void Class_0x830Settings::Impl::Update(Class_0x830Settings* self) {
+inline void Class_0x830::Impl::Update(Class_0x830* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x833Settings::Impl::Update(Luna::Ptr32<Class_0x833Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x833Settings>)>::at(detail::class_vtable(0x833), 6, self);
+inline void Class_0x833::Impl::Update(Luna::Ptr32<Class_0x833> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x833>)>::at(detail::class_vtable(0x833), 6, self);
 }
-inline void Class_0x833Settings::Impl::Update(Class_0x833Settings* self) {
+inline void Class_0x833::Impl::Update(Class_0x833* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LawrenceSettings::Impl::Update(Luna::Ptr32<LawrenceSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LawrenceSettings>)>::at(detail::class_vtable(0x834), 6, self);
+inline void Lawrence::Impl::Update(Luna::Ptr32<Lawrence> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Lawrence>)>::at(detail::class_vtable(0x834), 6, self);
 }
-inline void LawrenceSettings::Impl::Update(LawrenceSettings* self) {
+inline void Lawrence::Impl::Update(Lawrence* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GccClankBoothSettings::Impl::Update(Luna::Ptr32<GccClankBoothSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GccClankBoothSettings>)>::at(detail::class_vtable(0x836), 6, self);
+inline void GccClankBooth::Impl::Update(Luna::Ptr32<GccClankBooth> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GccClankBooth>)>::at(detail::class_vtable(0x836), 6, self);
 }
-inline void GccClankBoothSettings::Impl::Update(GccClankBoothSettings* self) {
+inline void GccClankBooth::Impl::Update(GccClankBooth* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void EmitterSettings::Impl::Update(Luna::Ptr32<EmitterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<EmitterSettings>)>::at(detail::class_vtable(0x837), 6, self);
+inline void Emitter::Impl::Update(Luna::Ptr32<Emitter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Emitter>)>::at(detail::class_vtable(0x837), 6, self);
 }
-inline void EmitterSettings::Impl::Update(EmitterSettings* self) {
+inline void Emitter::Impl::Update(Emitter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x838Settings::Impl::Update(Luna::Ptr32<Class_0x838Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x838Settings>)>::at(detail::class_vtable(0x838), 6, self);
+inline void Class_0x838::Impl::Update(Luna::Ptr32<Class_0x838> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x838>)>::at(detail::class_vtable(0x838), 6, self);
 }
-inline void Class_0x838Settings::Impl::Update(Class_0x838Settings* self) {
+inline void Class_0x838::Impl::Update(Class_0x838* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x839Settings::Impl::Update(Luna::Ptr32<Class_0x839Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x839Settings>)>::at(detail::class_vtable(0x839), 6, self);
+inline void Class_0x839::Impl::Update(Luna::Ptr32<Class_0x839> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x839>)>::at(detail::class_vtable(0x839), 6, self);
 }
-inline void Class_0x839Settings::Impl::Update(Class_0x839Settings* self) {
+inline void Class_0x839::Impl::Update(Class_0x839* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x83ASettings::Impl::Update(Luna::Ptr32<Class_0x83ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83ASettings>)>::at(detail::class_vtable(0x83A), 6, self);
+inline void Class_0x83A::Impl::Update(Luna::Ptr32<Class_0x83A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83A>)>::at(detail::class_vtable(0x83A), 6, self);
 }
-inline void Class_0x83ASettings::Impl::Update(Class_0x83ASettings* self) {
+inline void Class_0x83A::Impl::Update(Class_0x83A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x83BSettings::Impl::Update(Luna::Ptr32<Class_0x83BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83BSettings>)>::at(detail::class_vtable(0x83B), 6, self);
+inline void Class_0x83B::Impl::Update(Luna::Ptr32<Class_0x83B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83B>)>::at(detail::class_vtable(0x83B), 6, self);
 }
-inline void Class_0x83BSettings::Impl::Update(Class_0x83BSettings* self) {
+inline void Class_0x83B::Impl::Update(Class_0x83B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x83DSettings::Impl::Update(Luna::Ptr32<Class_0x83DSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83DSettings>)>::at(detail::class_vtable(0x83D), 6, self);
+inline void Class_0x83D::Impl::Update(Luna::Ptr32<Class_0x83D> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83D>)>::at(detail::class_vtable(0x83D), 6, self);
 }
-inline void Class_0x83DSettings::Impl::Update(Class_0x83DSettings* self) {
+inline void Class_0x83D::Impl::Update(Class_0x83D* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x83ESettings::Impl::Update(Luna::Ptr32<Class_0x83ESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83ESettings>)>::at(detail::class_vtable(0x83E), 6, self);
+inline void Class_0x83E::Impl::Update(Luna::Ptr32<Class_0x83E> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x83E>)>::at(detail::class_vtable(0x83E), 6, self);
 }
-inline void Class_0x83ESettings::Impl::Update(Class_0x83ESettings* self) {
+inline void Class_0x83E::Impl::Update(Class_0x83E* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GrindVineTreeSettings::Impl::Update(Luna::Ptr32<GrindVineTreeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindVineTreeSettings>)>::at(detail::class_vtable(0x83F), 6, self);
+inline void GrindVineTree::Impl::Update(Luna::Ptr32<GrindVineTree> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindVineTree>)>::at(detail::class_vtable(0x83F), 6, self);
 }
-inline void GrindVineTreeSettings::Impl::Update(GrindVineTreeSettings* self) {
+inline void GrindVineTree::Impl::Update(GrindVineTree* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceFlotsamSettings::Impl::Update(Luna::Ptr32<SpaceFlotsamSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceFlotsamSettings>)>::at(detail::class_vtable(0x842), 6, self);
+inline void SpaceFlotsam::Impl::Update(Luna::Ptr32<SpaceFlotsam> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceFlotsam>)>::at(detail::class_vtable(0x842), 6, self);
 }
-inline void SpaceFlotsamSettings::Impl::Update(SpaceFlotsamSettings* self) {
+inline void SpaceFlotsam::Impl::Update(SpaceFlotsam* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SrGcBossGlassOuterSettings::Impl::Update(Luna::Ptr32<SrGcBossGlassOuterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGcBossGlassOuterSettings>)>::at(detail::class_vtable(0x845), 6, self);
+inline void SrGcBossGlassOuter::Impl::Update(Luna::Ptr32<SrGcBossGlassOuter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGcBossGlassOuter>)>::at(detail::class_vtable(0x845), 6, self);
 }
-inline void SrGcBossGlassOuterSettings::Impl::Update(SrGcBossGlassOuterSettings* self) {
+inline void SrGcBossGlassOuter::Impl::Update(SrGcBossGlassOuter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TestAzMonitorSettings::Impl::Update(Luna::Ptr32<TestAzMonitorSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TestAzMonitorSettings>)>::at(detail::class_vtable(0x84B), 6, self);
+inline void TestAzMonitor::Impl::Update(Luna::Ptr32<TestAzMonitor> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TestAzMonitor>)>::at(detail::class_vtable(0x84B), 6, self);
 }
-inline void TestAzMonitorSettings::Impl::Update(TestAzMonitorSettings* self) {
+inline void TestAzMonitor::Impl::Update(TestAzMonitor* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x84CSettings::Impl::Update(Luna::Ptr32<Class_0x84CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x84CSettings>)>::at(detail::class_vtable(0x84C), 6, self);
+inline void Class_0x84C::Impl::Update(Luna::Ptr32<Class_0x84C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x84C>)>::at(detail::class_vtable(0x84C), 6, self);
 }
-inline void Class_0x84CSettings::Impl::Update(Class_0x84CSettings* self) {
+inline void Class_0x84C::Impl::Update(Class_0x84C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x857Settings::Impl::Update(Luna::Ptr32<Class_0x857Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x857Settings>)>::at(detail::class_vtable(0x857), 6, self);
+inline void Class_0x857::Impl::Update(Luna::Ptr32<Class_0x857> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x857>)>::at(detail::class_vtable(0x857), 6, self);
 }
-inline void Class_0x857Settings::Impl::Update(Class_0x857Settings* self) {
+inline void Class_0x857::Impl::Update(Class_0x857* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x85ASettings::Impl::Update(Luna::Ptr32<Class_0x85ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85ASettings>)>::at(detail::class_vtable(0x85A), 6, self);
+inline void Class_0x85A::Impl::Update(Luna::Ptr32<Class_0x85A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85A>)>::at(detail::class_vtable(0x85A), 6, self);
 }
-inline void Class_0x85ASettings::Impl::Update(Class_0x85ASettings* self) {
+inline void Class_0x85A::Impl::Update(Class_0x85A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x85CSettings::Impl::Update(Luna::Ptr32<Class_0x85CSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85CSettings>)>::at(detail::class_vtable(0x85C), 6, self);
+inline void Class_0x85C::Impl::Update(Luna::Ptr32<Class_0x85C> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85C>)>::at(detail::class_vtable(0x85C), 6, self);
 }
-inline void Class_0x85CSettings::Impl::Update(Class_0x85CSettings* self) {
+inline void Class_0x85C::Impl::Update(Class_0x85C* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void KbGcCPedestalASettings::Impl::Update(Luna::Ptr32<KbGcCPedestalASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcCPedestalASettings>)>::at(detail::class_vtable(0x85D), 6, self);
+inline void KbGcCPedestalA::Impl::Update(Luna::Ptr32<KbGcCPedestalA> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcCPedestalA>)>::at(detail::class_vtable(0x85D), 6, self);
 }
-inline void KbGcCPedestalASettings::Impl::Update(KbGcCPedestalASettings* self) {
+inline void KbGcCPedestalA::Impl::Update(KbGcCPedestalA* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LowerTowerSettings::Impl::Update(Luna::Ptr32<LowerTowerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LowerTowerSettings>)>::at(detail::class_vtable(0x85E), 6, self);
+inline void LowerTower::Impl::Update(Luna::Ptr32<LowerTower> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LowerTower>)>::at(detail::class_vtable(0x85E), 6, self);
 }
-inline void LowerTowerSettings::Impl::Update(LowerTowerSettings* self) {
+inline void LowerTower::Impl::Update(LowerTower* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x85FSettings::Impl::Update(Luna::Ptr32<Class_0x85FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85FSettings>)>::at(detail::class_vtable(0x85F), 6, self);
+inline void Class_0x85F::Impl::Update(Luna::Ptr32<Class_0x85F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x85F>)>::at(detail::class_vtable(0x85F), 6, self);
 }
-inline void Class_0x85FSettings::Impl::Update(Class_0x85FSettings* self) {
+inline void Class_0x85F::Impl::Update(Class_0x85F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BurnerPlatformSettings::Impl::Update(Luna::Ptr32<BurnerPlatformSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BurnerPlatformSettings>)>::at(detail::class_vtable(0x863), 6, self);
+inline void BurnerPlatform::Impl::Update(Luna::Ptr32<BurnerPlatform> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BurnerPlatform>)>::at(detail::class_vtable(0x863), 6, self);
 }
-inline void BurnerPlatformSettings::Impl::Update(BurnerPlatformSettings* self) {
+inline void BurnerPlatform::Impl::Update(BurnerPlatform* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x864Settings::Impl::Update(Luna::Ptr32<Class_0x864Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x864Settings>)>::at(detail::class_vtable(0x864), 6, self);
+inline void Class_0x864::Impl::Update(Luna::Ptr32<Class_0x864> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x864>)>::at(detail::class_vtable(0x864), 6, self);
 }
-inline void Class_0x864Settings::Impl::Update(Class_0x864Settings* self) {
+inline void Class_0x864::Impl::Update(Class_0x864* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void RatchetRcfSimpleSettings::Impl::Update(Luna::Ptr32<RatchetRcfSimpleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RatchetRcfSimpleSettings>)>::at(detail::class_vtable(0x869), 6, self);
+inline void RatchetRcfSimple::Impl::Update(Luna::Ptr32<RatchetRcfSimple> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<RatchetRcfSimple>)>::at(detail::class_vtable(0x869), 6, self);
 }
-inline void RatchetRcfSimpleSettings::Impl::Update(RatchetRcfSimpleSettings* self) {
+inline void RatchetRcfSimple::Impl::Update(RatchetRcfSimple* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void DcsGalactonTeaseGalactonSettings::Impl::Update(Luna::Ptr32<DcsGalactonTeaseGalactonSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DcsGalactonTeaseGalactonSettings>)>::at(detail::class_vtable(0x86B), 6, self);
+inline void DcsGalactonTeaseGalacton::Impl::Update(Luna::Ptr32<DcsGalactonTeaseGalacton> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<DcsGalactonTeaseGalacton>)>::at(detail::class_vtable(0x86B), 6, self);
 }
-inline void DcsGalactonTeaseGalactonSettings::Impl::Update(DcsGalactonTeaseGalactonSettings* self) {
+inline void DcsGalactonTeaseGalacton::Impl::Update(DcsGalactonTeaseGalacton* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SrGcMnemonicChamberLowerArmBrokenSettings::Impl::Update(Luna::Ptr32<SrGcMnemonicChamberLowerArmBrokenSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGcMnemonicChamberLowerArmBrokenSettings>)>::at(detail::class_vtable(0x86E), 6, self);
+inline void SrGcMnemonicChamberLowerArmBroken::Impl::Update(Luna::Ptr32<SrGcMnemonicChamberLowerArmBroken> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SrGcMnemonicChamberLowerArmBroken>)>::at(detail::class_vtable(0x86E), 6, self);
 }
-inline void SrGcMnemonicChamberLowerArmBrokenSettings::Impl::Update(SrGcMnemonicChamberLowerArmBrokenSettings* self) {
+inline void SrGcMnemonicChamberLowerArmBroken::Impl::Update(SrGcMnemonicChamberLowerArmBroken* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefariousSecurityCardSettings::Impl::Update(Luna::Ptr32<NefariousSecurityCardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousSecurityCardSettings>)>::at(detail::class_vtable(0x86F), 6, self);
+inline void NefariousSecurityCard::Impl::Update(Luna::Ptr32<NefariousSecurityCard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefariousSecurityCard>)>::at(detail::class_vtable(0x86F), 6, self);
 }
-inline void NefariousSecurityCardSettings::Impl::Update(NefariousSecurityCardSettings* self) {
+inline void NefariousSecurityCard::Impl::Update(NefariousSecurityCard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x872Settings::Impl::Update(Luna::Ptr32<Class_0x872Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x872Settings>)>::at(detail::class_vtable(0x872), 6, self);
+inline void Class_0x872::Impl::Update(Luna::Ptr32<Class_0x872> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x872>)>::at(detail::class_vtable(0x872), 6, self);
 }
-inline void Class_0x872Settings::Impl::Update(Class_0x872Settings* self) {
+inline void Class_0x872::Impl::Update(Class_0x872* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void CassyNpcTrapSettings::Impl::Update(Luna::Ptr32<CassyNpcTrapSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CassyNpcTrapSettings>)>::at(detail::class_vtable(0x874), 6, self);
+inline void CassyNpcTrap::Impl::Update(Luna::Ptr32<CassyNpcTrap> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<CassyNpcTrap>)>::at(detail::class_vtable(0x874), 6, self);
 }
-inline void CassyNpcTrapSettings::Impl::Update(CassyNpcTrapSettings* self) {
+inline void CassyNpcTrap::Impl::Update(CassyNpcTrap* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x87ASettings::Impl::Update(Luna::Ptr32<Class_0x87ASettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x87ASettings>)>::at(detail::class_vtable(0x87A), 6, self);
+inline void Class_0x87A::Impl::Update(Luna::Ptr32<Class_0x87A> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x87A>)>::at(detail::class_vtable(0x87A), 6, self);
 }
-inline void Class_0x87ASettings::Impl::Update(Class_0x87ASettings* self) {
+inline void Class_0x87A::Impl::Update(Class_0x87A* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void NefTrooperPingpongSettings::Impl::Update(Luna::Ptr32<NefTrooperPingpongSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefTrooperPingpongSettings>)>::at(detail::class_vtable(0x87B), 6, self);
+inline void NefTrooperPingpong::Impl::Update(Luna::Ptr32<NefTrooperPingpong> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<NefTrooperPingpong>)>::at(detail::class_vtable(0x87B), 6, self);
 }
-inline void NefTrooperPingpongSettings::Impl::Update(NefTrooperPingpongSettings* self) {
+inline void NefTrooperPingpong::Impl::Update(NefTrooperPingpong* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void MoonHillCraterSettings::Impl::Update(Luna::Ptr32<MoonHillCraterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MoonHillCraterSettings>)>::at(detail::class_vtable(0x882), 6, self);
+inline void MoonHillCrater::Impl::Update(Luna::Ptr32<MoonHillCrater> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<MoonHillCrater>)>::at(detail::class_vtable(0x882), 6, self);
 }
-inline void MoonHillCraterSettings::Impl::Update(MoonHillCraterSettings* self) {
+inline void MoonHillCrater::Impl::Update(MoonHillCrater* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PlanterSettings::Impl::Update(Luna::Ptr32<PlanterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlanterSettings>)>::at(detail::class_vtable(0x883), 6, self);
+inline void Planter::Impl::Update(Luna::Ptr32<Planter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Planter>)>::at(detail::class_vtable(0x883), 6, self);
 }
-inline void PlanterSettings::Impl::Update(PlanterSettings* self) {
+inline void Planter::Impl::Update(Planter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void FishnetSettings::Impl::Update(Luna::Ptr32<FishnetSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<FishnetSettings>)>::at(detail::class_vtable(0x885), 6, self);
+inline void Fishnet::Impl::Update(Luna::Ptr32<Fishnet> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Fishnet>)>::at(detail::class_vtable(0x885), 6, self);
 }
-inline void FishnetSettings::Impl::Update(FishnetSettings* self) {
+inline void Fishnet::Impl::Update(Fishnet* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void ForcefieldDoorsSettings::Impl::Update(Luna::Ptr32<ForcefieldDoorsSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ForcefieldDoorsSettings>)>::at(detail::class_vtable(0x88A), 6, self);
+inline void ForcefieldDoors::Impl::Update(Luna::Ptr32<ForcefieldDoors> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<ForcefieldDoors>)>::at(detail::class_vtable(0x88A), 6, self);
 }
-inline void ForcefieldDoorsSettings::Impl::Update(ForcefieldDoorsSettings* self) {
+inline void ForcefieldDoors::Impl::Update(ForcefieldDoors* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x88BSettings::Impl::Update(Luna::Ptr32<Class_0x88BSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x88BSettings>)>::at(detail::class_vtable(0x88B), 6, self);
+inline void Class_0x88B::Impl::Update(Luna::Ptr32<Class_0x88B> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x88B>)>::at(detail::class_vtable(0x88B), 6, self);
 }
-inline void Class_0x88BSettings::Impl::Update(Class_0x88BSettings* self) {
+inline void Class_0x88B::Impl::Update(Class_0x88B* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SecurityPlatformSettings::Impl::Update(Luna::Ptr32<SecurityPlatformSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SecurityPlatformSettings>)>::at(detail::class_vtable(0x893), 6, self);
+inline void SecurityPlatform::Impl::Update(Luna::Ptr32<SecurityPlatform> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SecurityPlatform>)>::at(detail::class_vtable(0x893), 6, self);
 }
-inline void SecurityPlatformSettings::Impl::Update(SecurityPlatformSettings* self) {
+inline void SecurityPlatform::Impl::Update(SecurityPlatform* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x896Settings::Impl::Update(Luna::Ptr32<Class_0x896Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x896Settings>)>::at(detail::class_vtable(0x896), 6, self);
+inline void Class_0x896::Impl::Update(Luna::Ptr32<Class_0x896> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x896>)>::at(detail::class_vtable(0x896), 6, self);
 }
-inline void Class_0x896Settings::Impl::Update(Class_0x896Settings* self) {
+inline void Class_0x896::Impl::Update(Class_0x896* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SimpleIdleCharacterSettings::Impl::Update(Luna::Ptr32<SimpleIdleCharacterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleIdleCharacterSettings>)>::at(detail::class_vtable(0x897), 6, self);
+inline void SimpleIdleCharacter::Impl::Update(Luna::Ptr32<SimpleIdleCharacter> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SimpleIdleCharacter>)>::at(detail::class_vtable(0x897), 6, self);
 }
-inline void SimpleIdleCharacterSettings::Impl::Update(SimpleIdleCharacterSettings* self) {
+inline void SimpleIdleCharacter::Impl::Update(SimpleIdleCharacter* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x898Settings::Impl::Update(Luna::Ptr32<Class_0x898Settings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x898Settings>)>::at(detail::class_vtable(0x898), 6, self);
+inline void Class_0x898::Impl::Update(Luna::Ptr32<Class_0x898> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x898>)>::at(detail::class_vtable(0x898), 6, self);
 }
-inline void Class_0x898Settings::Impl::Update(Class_0x898Settings* self) {
+inline void Class_0x898::Impl::Update(Class_0x898* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void AgorianSatelliteChampionShipSettings::Impl::Update(Luna::Ptr32<AgorianSatelliteChampionShipSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianSatelliteChampionShipSettings>)>::at(detail::class_vtable(0x899), 6, self);
+inline void AgorianSatelliteChampionShip::Impl::Update(Luna::Ptr32<AgorianSatelliteChampionShip> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianSatelliteChampionShip>)>::at(detail::class_vtable(0x899), 6, self);
 }
-inline void AgorianSatelliteChampionShipSettings::Impl::Update(AgorianSatelliteChampionShipSettings* self) {
+inline void AgorianSatelliteChampionShip::Impl::Update(AgorianSatelliteChampionShip* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceValkyrieBossLibraSettings::Impl::Update(Luna::Ptr32<SpaceValkyrieBossLibraSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceValkyrieBossLibraSettings>)>::at(detail::class_vtable(0x89A), 6, self);
+inline void SpaceValkyrieBossLibra::Impl::Update(Luna::Ptr32<SpaceValkyrieBossLibra> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceValkyrieBossLibra>)>::at(detail::class_vtable(0x89A), 6, self);
 }
-inline void SpaceValkyrieBossLibraSettings::Impl::Update(SpaceValkyrieBossLibraSettings* self) {
+inline void SpaceValkyrieBossLibra::Impl::Update(SpaceValkyrieBossLibra* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceValkyrieBossCarinaSettings::Impl::Update(Luna::Ptr32<SpaceValkyrieBossCarinaSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceValkyrieBossCarinaSettings>)>::at(detail::class_vtable(0x89B), 6, self);
+inline void SpaceValkyrieBossCarina::Impl::Update(Luna::Ptr32<SpaceValkyrieBossCarina> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceValkyrieBossCarina>)>::at(detail::class_vtable(0x89B), 6, self);
 }
-inline void SpaceValkyrieBossCarinaSettings::Impl::Update(SpaceValkyrieBossCarinaSettings* self) {
+inline void SpaceValkyrieBossCarina::Impl::Update(SpaceValkyrieBossCarina* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x89FSettings::Impl::Update(Luna::Ptr32<Class_0x89FSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x89FSettings>)>::at(detail::class_vtable(0x89F), 6, self);
+inline void Class_0x89F::Impl::Update(Luna::Ptr32<Class_0x89F> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x89F>)>::at(detail::class_vtable(0x89F), 6, self);
 }
-inline void Class_0x89FSettings::Impl::Update(Class_0x89FSettings* self) {
+inline void Class_0x89F::Impl::Update(Class_0x89F* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void PaSpeakerSettings::Impl::Update(Luna::Ptr32<PaSpeakerSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PaSpeakerSettings>)>::at(detail::class_vtable(0x8A2), 6, self);
+inline void PaSpeaker::Impl::Update(Luna::Ptr32<PaSpeaker> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PaSpeaker>)>::at(detail::class_vtable(0x8A2), 6, self);
 }
-inline void PaSpeakerSettings::Impl::Update(PaSpeakerSettings* self) {
+inline void PaSpeaker::Impl::Update(PaSpeaker* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void BucketOfWinTimePuzzleSettings::Impl::Update(Luna::Ptr32<BucketOfWinTimePuzzleSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BucketOfWinTimePuzzleSettings>)>::at(detail::class_vtable(0x8A5), 6, self);
+inline void BucketOfWinTimePuzzle::Impl::Update(Luna::Ptr32<BucketOfWinTimePuzzle> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<BucketOfWinTimePuzzle>)>::at(detail::class_vtable(0x8A5), 6, self);
 }
-inline void BucketOfWinTimePuzzleSettings::Impl::Update(BucketOfWinTimePuzzleSettings* self) {
+inline void BucketOfWinTimePuzzle::Impl::Update(BucketOfWinTimePuzzle* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceBillboardSettings::Impl::Update(Luna::Ptr32<SpaceBillboardSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceBillboardSettings>)>::at(detail::class_vtable(0x8A8), 6, self);
+inline void SpaceBillboard::Impl::Update(Luna::Ptr32<SpaceBillboard> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceBillboard>)>::at(detail::class_vtable(0x8A8), 6, self);
 }
-inline void SpaceBillboardSettings::Impl::Update(SpaceBillboardSettings* self) {
+inline void SpaceBillboard::Impl::Update(SpaceBillboard* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void Class_0x8AESettings::Impl::Update(Luna::Ptr32<Class_0x8AESettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x8AESettings>)>::at(detail::class_vtable(0x8AE), 6, self);
+inline void Class_0x8AE::Impl::Update(Luna::Ptr32<Class_0x8AE> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x8AE>)>::at(detail::class_vtable(0x8AE), 6, self);
 }
-inline void Class_0x8AESettings::Impl::Update(Class_0x8AESettings* self) {
+inline void Class_0x8AE::Impl::Update(Class_0x8AE* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void LightningPillarSettings::Impl::Update(Luna::Ptr32<LightningPillarSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LightningPillarSettings>)>::at(detail::class_vtable(0x8B9), 6, self);
+inline void LightningPillar::Impl::Update(Luna::Ptr32<LightningPillar> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<LightningPillar>)>::at(detail::class_vtable(0x8B9), 6, self);
 }
-inline void LightningPillarSettings::Impl::Update(LightningPillarSettings* self) {
+inline void LightningPillar::Impl::Update(LightningPillar* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void SpaceMissionNPCSettings::Impl::Update(Luna::Ptr32<SpaceMissionNPCSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceMissionNPCSettings>)>::at(detail::class_vtable(0x8BE), 6, self);
+inline void SpaceMissionNPC::Impl::Update(Luna::Ptr32<SpaceMissionNPC> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<SpaceMissionNPC>)>::at(detail::class_vtable(0x8BE), 6, self);
 }
-inline void SpaceMissionNPCSettings::Impl::Update(SpaceMissionNPCSettings* self) {
+inline void SpaceMissionNPC::Impl::Update(SpaceMissionNPC* self) {
     return Update(::Luna::AddressOf(*self));
 }
 

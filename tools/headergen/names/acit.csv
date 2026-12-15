@@ -1,6 +1,6 @@
 # Hand-picked PascalCase spellings of ACIT class names, for the classes whose
 # .fields name has no word breaks headergen can find (camarggravtube ->
-# CamArgGravTube). Used for <Name>Settings and ClassNumber::<Name>.
+# CamArgGravTube). Used for the class struct <Name> and ClassNumber::<Name>.
 # Each name must spell the .fields name with the same letters and digits
 # (case and punctuation aside); headergen refuses anything else. The .fields
 # name is still given in the struct's comment.

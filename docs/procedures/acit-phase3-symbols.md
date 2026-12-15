@@ -84,7 +84,7 @@ hooks are possible.
 The hero is a poor subject: its `.fields` fields are runtime state. Use a
 level-placed object instead, whose values come from the level file:
 `SimplePathFollower` (class `0x337`, seen in step 1), with two floats set in
-the level data (`classes.h`, `SimplePathFollowerSettings`):
+the level data (`classes.h`, `SimplePathFollower`):
 `+0x130` "Speed-like value" and `+0x14C` "Angle-like value".
 
 Shortcut: `tools/ps3mem/ps3mem.py mobies --class SimplePathFollower --show`

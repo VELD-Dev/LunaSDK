@@ -5,7 +5,7 @@
 //   using namespace Luna::Games::ACIT;
 //
 //   auto hero = Game::GetHero();                // the hero's update object, or null
-//   auto chr = Game::As<HeroHeroCharacterSettings>(hero);   // null if it is not one
+//   auto chr = Game::As<HeroHeroCharacter>(hero);   // null if it is not one
 //   Level level = Game::CurrentLevel();
 //   Luna::Ptr32<MobyInstance> m = Game::Resolve(handle);   // null once the moby is gone
 //   float dt = Game::DeltaTime();               // game seconds this frame (scaled)
@@ -29,14 +29,14 @@ namespace Luna::Games::ACIT::Game {
 /// The update object of the character player 0 controls, or null (no level
 /// loaded). An update object is the C++ object behind a moby (MobyInstance::
 /// settings): its class (Ratchet 0xF7, Clank...) gives its fields, the
-/// <Class>Settings struct in classes.h, and its vtable (the class's code,
+/// <Class> struct in classes.h, and its vtable (the class's code,
 /// Update run every frame). Its type here is the root class; use As<T> to
 /// get a particular class:
-///   if (auto r = Game::As<RatchetSettings>(Game::GetHero())) { ... }
+///   if (auto r = Game::As<Ratchet>(Game::GetHero())) { ... }
 /// Safe in every state: null before the game creates its players (boot,
 /// first menus), where calling Hero_Get directly crashes.
 /// Players_Instance is *named*: docs/procedures/acit-players.md checks it.
-inline Luna::Ptr32<IGGGameObjectUpdateSettings> GetHero() {
+inline Luna::Ptr32<IGGGameObjectUpdate> GetHero() {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     Luna::Ptr32<Luna::Ptr32<void>> players = Luna::GlobalPtr<Globals::Players_Instance>();
@@ -50,7 +50,7 @@ inline constexpr std::uint32_t kNoClass = 0xFFFFFFFFu;
 
 /// The class number of an update object (its classNumber, +4), or kNoClass
 /// for null.
-inline std::uint32_t ClassOf(Luna::Ptr32<IGGGameObjectUpdateSettings> object) {
+inline std::uint32_t ClassOf(Luna::Ptr32<IGGGameObjectUpdate> object) {
     return object ? static_cast<std::uint32_t>(object->classNumber) : kNoClass;
 }
 
@@ -65,17 +65,17 @@ inline bool IsA(std::uint32_t number, std::uint32_t ancestor) {
     return false;
 }
 
-/// Checked cast, like C#'s `as`: the object as a `T` (a <Class>Settings struct
+/// Checked cast, like C#'s `as`: the object as a `T` (a <Class> struct
 /// from classes.h) if its class is T's class or inherits from it, else null.
-/// Casting to a parent class needs no As: Ptr32<RatchetSettings> converts to
-/// Ptr32<HeroHeroCharacterSettings> by itself.
+/// Casting to a parent class needs no As: Ptr32<Ratchet> converts to
+/// Ptr32<HeroHeroCharacter> by itself.
 template <class T, class U>
 Luna::Ptr32<T> As(Luna::Ptr32<U> object) {
-    static_assert(std::is_base_of<IGGGameObjectUpdateSettings, T>::value,
-                  "As<T>: T must be a class struct from classes.h (<Class>Settings)");
-    static_assert(std::is_base_of<IGGGameObjectUpdateSettings, U>::value,
+    static_assert(std::is_base_of<IGGGameObjectUpdate, T>::value,
+                  "As<T>: T must be a class struct from classes.h (<Class>)");
+    static_assert(std::is_base_of<IGGGameObjectUpdate, U>::value,
                   "As<T>(object): object must point to a class struct");
-    Luna::Ptr32<IGGGameObjectUpdateSettings> base = object;
+    Luna::Ptr32<IGGGameObjectUpdate> base = object;
     if (!IsA(ClassOf(base), T::kClassNumber)) return {};
     return Luna::detail::PtrAccess::make<T>(base.address());
 }

@@ -28,7 +28,7 @@ Supported games: `acit` (A Crack in Time, namespace `Luna::Games::ACIT`).
 - One `enum class` per `.fields` enum, with the declared size as the underlying
   type. `flags` enums also get `LUNA_FLAGS(E)` (`|`, `&`, `~`, `any`).
 - `enum class ClassNumber`, which holds every declared class.
-- One struct per class, `<Name>Settings`. It holds the class object's settings
+- One struct per class, `<Name>`. It holds the class object's settings
   data at the game's offsets, plus:
   - `static constexpr std::uint32_t kClassNumber`;
   - its parent as C++ base class (single, non-virtual inheritance), and
@@ -51,7 +51,7 @@ member functions inherited by children (plan, phase 6).
 | Kind | Rule | Example |
 | --- | --- | --- |
 | Types | PascalCase; inner capitals are kept | `swamp flyer / wasp` → `SwampFlyerWasp`, `NPCBase` |
-| Unnamed class | Class number | `Class_0x14ASettings` |
+| Unnamed class | Class number | `Class_0x14A` |
 | Fields | camelCase; an all-caps first word is lowercased | `NPC id` → `npcId` |
 | Unnamed field | Offset | `unk_0xD20` |
 | Repeated field name in a class | Offset suffix | `visible_0xD28` |

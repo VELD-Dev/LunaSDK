@@ -69,8 +69,8 @@ class Names(unittest.TestCase):
             {
             }
             """)
-        self.assertEqual(g.struct_names, {0x10: "DoorSettings", 0x11: "Class_0x11Settings",
-                                          0x12: "Door_0x12Settings"})
+        self.assertEqual(g.struct_names, {0x10: "Door", 0x11: "Class_0x11",
+                                          0x12: "Door_0x12"})
 
 
     def test_name_overrides(self):
@@ -88,7 +88,7 @@ class Names(unittest.TestCase):
             path.write_text("# comment\nnumber,name\n0x10,CamArgGravTube\n0x11,VorselonsShip\n")
             names = H.load_names(str(path), ff)
             g = H.Generator(ff, "Test", "t", "s", names)
-            self.assertEqual(g.struct_names, {0x10: "CamArgGravTubeSettings", 0x11: "VorselonsShipSettings"})
+            self.assertEqual(g.struct_names, {0x10: "CamArgGravTube", 0x11: "VorselonsShip"})
             self.assertIn("    CamArgGravTube = 0x10,", g.generate())
             for bad, why in (("0x10,CamArgGravTubes", "does not spell"), ("0x12,Thing", "not a named class"),
                              ("0x10,Cam-Arg", "not a valid identifier"), ("0x10", "expected")):
@@ -119,7 +119,7 @@ class Layout(unittest.TestCase):
             }
             """)
         child = g.layout(0x11)
-        self.assertEqual(child.parent, "BaseSettings")
+        self.assertEqual(child.parent, "Base")
         self.assertEqual(child.parent_size, 8)
         self.assertEqual([(m.offset, m.cpp_type, m.name) for m in child.members], [
             (0x10, "float", "speed"),
@@ -128,13 +128,13 @@ class Layout(unittest.TestCase):
             (0x19, "std::uint8_t", "visible_0x19")])
         self.assertEqual(g.layout(0x10).members[0].cpp_type, "Luna::ReadOnly<std::uint32_t>")
         text = g.generate()
-        self.assertIn("struct ChildSettings : BaseSettings {\n", text)
-        self.assertIn("    using Parent = BaseSettings;\n\n    std::uint8_t _pad_0x8[0x8];\n", text)
+        self.assertIn("struct Child : Base {\n", text)
+        self.assertIn("    using Parent = Base;\n\n    std::uint8_t _pad_0x8[0x8];\n", text)
         self.assertNotIn(" base;", text)
         # Tail padding is explicit, so that no child can reuse it.
         self.assertIn("    std::uint8_t _pad_0x1A[0x2];  // explicit tail padding\n", text)
-        self.assertIn('static_assert(sizeof(ChildSettings) == 0x1C, "ChildSettings size");', text)
-        self.assertIn("static_assert(offsetof(ChildSettings, zone) == 0x14", text)
+        self.assertIn('static_assert(sizeof(Child) == 0x1C, "Child size");', text)
+        self.assertIn("static_assert(offsetof(Child, zone) == 0x14", text)
 
     def test_omissions(self):
         g = generator("""\
@@ -262,7 +262,7 @@ class Layout(unittest.TestCase):
             (inc / "classes.h").write_text(text)
             src = pathlib.Path(tmp) / "t.cpp"
             src.write_text("#include <luna/games/test/classes.h>\n"
-                           "static_assert(sizeof(Luna::Games::Test::ChildSettings) == 0x24, \"size\");\n")
+                           "static_assert(sizeof(Luna::Games::Test::Child) == 0x24, \"size\");\n")
             r = subprocess.run([cxx(), "-std=c++17", "-fsyntax-only", "-Wall", "-Wextra", "-Werror",
                                 "-I", str(ROOT / "sdk" / "include"), "-I", tmp, str(src)],
                                capture_output=True, text=True)
@@ -289,8 +289,8 @@ class Members(unittest.TestCase):
             }
             """), "test.fields")
         vt = D.Vtable(0x10, "named", 8, {6: "Update", 7: "Hit"}, "", "test",
-                      {6: D.parse_signature("void (BaseSettings* self)"),
-                       7: D.parse_signature("bool (BaseSettings* self, float damage, MidSettings* by)")})
+                      {6: D.parse_signature("void (Base* self)"),
+                       7: D.parse_signature("bool (Base* self, float damage, Mid* by)")})
         gl = [D.Global(n, "named", D.parse_type("u32[0x20]"), "", "") for n in globals_]
         return H.Generator(ff, "Test", "Test game", "test.fields", vtables=[vt], functions=list(functions),
                            globals_=gl)
@@ -301,22 +301,22 @@ class Members(unittest.TestCase):
     def test_virtual_impl_super(self):
         g = self.make()
         text = g.generate()
-        base = text[text.index("struct BaseSettings"):text.index("struct MidSettings")]
+        base = text[text.index("struct Base"):text.index("struct Mid")]
         self.assertIn("    LUNA_NAMED void Update();", base)
-        self.assertIn("    LUNA_NAMED bool Hit(float damage, Luna::Ptr32<MidSettings> by);", base)
+        self.assertIn("    LUNA_NAMED bool Hit(float damage, Luna::Ptr32<Mid> by);", base)
         self.assertIn("    struct Impl {", base)
         self.assertNotIn("Super", base.split("struct Impl")[1])          # no parent with an Impl
-        leaf = text[text.index("struct LeafSettings"):]
-        self.assertIn("static void Update(Luna::Ptr32<LeafSettings> self);", leaf)
-        self.assertIn("static void Update(LeafSettings* self);", leaf)
-        self.assertIn("using Super = MidSettings::Impl;", leaf)
+        leaf = text[text.index("struct Leaf"):]
+        self.assertIn("static void Update(Luna::Ptr32<Leaf> self);", leaf)
+        self.assertIn("static void Update(Leaf* self);", leaf)
+        self.assertIn("using Super = Mid::Impl;", leaf)
         self.assertNotIn("void Update();", leaf)                          # inherited, not redeclared
         m = g.members_h()
-        self.assertIn("inline void BaseSettings::Update() {", m)
-        self.assertIn("SlotCall<bool(Luna::Ptr32<BaseSettings>, float, Luna::Ptr32<MidSettings>)>::at("
+        self.assertIn("inline void Base::Update() {", m)
+        self.assertIn("SlotCall<bool(Luna::Ptr32<Base>, float, Luna::Ptr32<Mid>)>::at("
                       "::Luna::detail::read_word(self.address()), 7, self, damage, by);", m)
-        self.assertIn("SlotCall<void(Luna::Ptr32<LeafSettings>)>::at(detail::class_vtable(0x12), 6, self);", m)
-        self.assertEqual(m.count("inline void LeafSettings::Impl::Update("), 2)
+        self.assertIn("SlotCall<void(Luna::Ptr32<Leaf>)>::at(detail::class_vtable(0x12), 6, self);", m)
+        self.assertEqual(m.count("inline void Leaf::Impl::Update("), 2)
 
     def test_no_impl_without_class_table(self):
         g = self.make(globals_=())
@@ -326,12 +326,12 @@ class Members(unittest.TestCase):
         self.assertNotIn("class_vtable", g.members_h())
 
     def test_class_functions(self):
-        g = self.make([self.fn("Mid", "Boost", "float (MidSettings* self, u32 times)", "verified"),
+        g = self.make([self.fn("Mid", "Boost", "float (Mid* self, u32 times)", "verified"),
                        self.fn("Mid", "Grab", "void (void* self)"),
-                       self.fn("Mid", "Aim", "void (MidSettings* self, CameraState* cam)"),
-                       self.fn("Mid", "Speed2", "void (MidSettings* self)", "unknown")])
+                       self.fn("Mid", "Aim", "void (Mid* self, CameraState* cam)"),
+                       self.fn("Mid", "Speed2", "void (Mid* self)", "unknown")])
         text = g.generate()
-        mid = text[text.index("struct MidSettings"):text.index("struct LeafSettings")]
+        mid = text[text.index("struct Mid"):text.index("struct Leaf")]
         self.assertIn("    float Boost(std::uint32_t times);", mid)        # verified: no LUNA_NAMED
         self.assertIn("// Grab: not a member: takes void* as self (call Functions::Mid::Grab).", mid)
         self.assertIn("// Aim: not a member: its signature uses a type classes.h cannot name", mid)
@@ -367,10 +367,10 @@ class Skeletons(unittest.TestCase):
     def test_layout(self):
         g = self.make()
         text = g.generate()
-        self.assertIn("struct Class_0x11Settings : BaseSettings {", text)
+        self.assertIn("struct Class_0x11 : Base {", text)
         self.assertIn("    std::uint8_t unk[0x12];\n", text)          # 0x8 .. 0x1A
-        self.assertIn('static_assert(sizeof(Class_0x11Settings) == 0x1C, "Class_0x11Settings size");', text)
-        self.assertIn("struct LeafSettings : Class_0x11Settings {", text)
+        self.assertIn('static_assert(sizeof(Class_0x11) == 0x1C, "Class_0x11 size");', text)
+        self.assertIn("struct Leaf : Class_0x11 {", text)
         self.assertIn("    Class_0x11 = 0x11,", text)
         self.assertEqual(g.layout(0x12).omitted, [])
         self.assertEqual(H.known_from(g).class_numbers, {0x10, 0x12})
@@ -385,9 +385,9 @@ class Skeletons(unittest.TestCase):
             src = pathlib.Path(tmp) / "t.cpp"
             src.write_text("#include <luna/games/test/classes.h>\n"
                            "using namespace Luna::Games::Test;\n"
-                           "static_assert(sizeof(LeafSettings) == 0x24, \"size\");\n"
-                           "static_assert(std::is_convertible<Luna::Ptr32<LeafSettings>, "
-                           "Luna::Ptr32<BaseSettings>>::value, \"to base\");\n")
+                           "static_assert(sizeof(Leaf) == 0x24, \"size\");\n"
+                           "static_assert(std::is_convertible<Luna::Ptr32<Leaf>, "
+                           "Luna::Ptr32<Base>>::value, \"to base\");\n")
             r = subprocess.run([cxx(), "-std=c++17", "-fsyntax-only", "-Wall", "-Wextra", "-Werror",
                                 "-I", str(ROOT / "sdk" / "include"), "-I", tmp, str(src)],
                                capture_output=True, text=True)

@@ -51,19 +51,19 @@ the comment says what it does, how sure we are (`Status`), and ends with
 
 ```cpp
 /// Use:
-/// Luna::Ptr32<IGGGameObjectUpdateSettings> r = Luna::Call<Hero_Get>(player);
-/// LUNA_HOOK(Hero_Get, Luna::Ptr32<IGGGameObjectUpdateSettings>, (std::uint32_t player)) { return original(player); }
+/// Luna::Ptr32<IGGGameObjectUpdate> r = Luna::Call<Hero_Get>(player);
+/// LUNA_HOOK(Hero_Get, Luna::Ptr32<IGGGameObjectUpdate>, (std::uint32_t player)) { return original(player); }
 /// LUNA_PREFIX(Hero_Get, (std::uint32_t player)) { return Luna::Continue; }
-/// LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdateSettings>& result) { }
+/// LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdate>& result) { }
 struct Hero_Get {
     static constexpr bool kHookable = true;
-    using Signature = Luna::Ptr32<IGGGameObjectUpdateSettings>(std::uint32_t player);
+    using Signature = Luna::Ptr32<IGGGameObjectUpdate>(std::uint32_t player);
 };
 ```
 
 `Signature` is the C++ function type: **result type `(` parameters `)`**.
 Here: takes one `std::uint32_t` named `player`, returns a
-`Ptr32<IGGGameObjectUpdateSettings>` (a 32-bit game pointer, see
+`Ptr32<IGGGameObjectUpdate>` (a 32-bit game pointer, see
 [Game memory](#game-memory)). `void()` means no parameters and no result:
 `Level_StartGameplay` is `void()`. The Use lines are generated from the
 signature and compiled by a test (`host.usage_snippets`), so they are always
@@ -78,7 +78,7 @@ parameters, in order; the result is what the call expression returns.
 using namespace Luna::Games::ACIT;
 using namespace Luna::Games::ACIT::Functions;
 
-auto hero = Luna::Call<Hero_Get>(0);          // player 0; hero is a Ptr32<IGGGameObjectUpdateSettings>
+auto hero = Luna::Call<Hero_Get>(0);          // player 0; hero is a Ptr32<IGGGameObjectUpdate>
 if (hero) Luna::Log("hero at %x", hero.address());
 
 Luna::Call<Level_StartGameplay>();            // void(): no arguments, nothing returned
@@ -120,13 +120,13 @@ error); the names are yours to choose. A function without parameters uses
 ```cpp
 // Prefix: change an argument (take it by non-const reference), or cancel.
 LUNA_PREFIX(Hero_Get, (std::uint32_t& player)) {
-    if (player > 3) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdateSettings>{});   // result: null
+    if (player > 3) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdate>{});   // result: null
     player = 0;                                                                     // passed on changed
     return Luna::Continue;
 }
 
 // Postfix on a function with a result: the last argument names it.
-LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdateSettings>& result) {
+LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdate>& result) {
     if (!result) Luna::Log("no hero for player %u", player);
 }
 
@@ -195,7 +195,7 @@ functions that take one. `Luna::GameInfo()` describes the running game
 ```cpp
 using namespace Luna::Games::ACIT;
 auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null; safe in every state
-auto chr = Game::As<HeroHeroCharacterSettings>(hero);   // checked cast; null if not one
+auto chr = Game::As<HeroHeroCharacter>(hero);   // checked cast; null if not one
 Level level = Game::CurrentLevel();   // Level_GetCurrent
 auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
 float dt = Game::DeltaTime();         // game seconds this frame (scaled; 0 in pause)
@@ -222,16 +222,16 @@ instance, with a handle. Its behaviour is a C++ object of the game, its
 **update object** (`MobyInstance::settings`, at +0x40; it points back to
 its moby at +0x14). The update object's **class** (a number at +4, e.g.
 0xF7 Ratchet) decides its fields and its code (its vtable; `Update` runs
-every frame). classes.h has one struct per class, `<Class>Settings`, with
-the game's inheritance:
+every frame). classes.h has one struct per class, named after the class
+(`Ratchet`, `HeroHeroCharacter`), with the game's inheritance:
 
 ```
-IGGGameObjectUpdateSettings (0x6)        root: vtable, classNumber
-  MobyBaseUpdateSettings (0x47)          mobyInstance, playingSounds...
-    PlayerBaseSettings (0x52E)
-      HeroHeroBaseSettings (0xE5)
-        HeroHeroCharacterSettings (0xF6)
-          RatchetSettings (0xF7)         the hero in most levels
+IGGGameObjectUpdate (0x6)        root: vtable, classNumber
+  MobyBaseUpdate (0x47)          mobyInstance, playingSounds...
+    PlayerBase (0x52E)
+      HeroHeroBase (0xE5)
+        HeroHeroCharacter (0xF6)
+          Ratchet (0xF7)         the hero in most levels
 ```
 
 `Game::GetHero()` is null until the game has created its players (boot, first
@@ -242,12 +242,12 @@ since the hero can be several classes. To use its fields, cast it with
 class table (like C#'s `as`; null if it is not a `T`):
 
 ```cpp
-if (auto hero = Game::As<HeroHeroCharacterSettings>(Game::GetHero())) {
-    // hero is a Ptr32<HeroHeroCharacterSettings>: Ratchet, or any other
+if (auto hero = Game::As<HeroHeroCharacter>(Game::GetHero())) {
+    // hero is a Ptr32<HeroHeroCharacter>: Ratchet, or any other
     // HERO_HeroCharacter class
 }
-if (auto ratchet = Game::As<RatchetSettings>(Game::GetHero())) {
-    Luna::Ptr32<HeroHeroCharacterSettings> chr = ratchet;   // to a parent: no As needed
+if (auto ratchet = Game::As<Ratchet>(Game::GetHero())) {
+    Luna::Ptr32<HeroHeroCharacter> chr = ratchet;   // to a parent: no As needed
 }
 ```
 
@@ -255,6 +255,14 @@ if (auto ratchet = Game::As<RatchetSettings>(Game::GetHero())) {
 `Game::IsA(number, ancestor)` tests inheritance; `ClassNumber::Ratchet`
 (classes.h) names the numbers. Many fields are still `unk_0x...` or padding:
 what is known comes from the ReLunacy `.fields`.
+
+To keep mod code short, alias the namespace, or name the classes you use:
+
+```cpp
+namespace acit = Luna::Games::ACIT;
+using acit::Ratchet;
+auto r = acit::Game::As<Ratchet>(acit::Game::GetHero());
+```
 
 ### Frame time
 
@@ -319,8 +327,8 @@ mod, not only unsafe ones:
 using namespace Luna::Games::ACIT;
 Re::Describe(0x337);   // class 0x337 SimplePathFollower: size 0x158, vtable 0xC45230
                        //   parent 0x47 MobyBaseUpdate ...
-int n = Re::ForEach<SimplePathFollowerSettings>(
-    [](Luna::Ptr32<SimplePathFollowerSettings> obj, Luna::Ptr32<MobyInstance> moby) { Re::Dump(obj); });
+int n = Re::ForEach<SimplePathFollower>(
+    [](Luna::Ptr32<SimplePathFollower> obj, Luna::Ptr32<MobyInstance> moby) { Re::Dump(obj); });
 ```
 
 | Helper | What it gives | From |
@@ -364,18 +372,18 @@ Game classes have member functions, generated from `decls/` (vtable slots
 with a signature, functions declared with `class`):
 
 ```cpp
-Luna::Ptr32<RatchetSettings> ratchet = ...;
+Luna::Ptr32<Ratchet> ratchet = ...;
 ratchet->Update();                              // virtual: runs Ratchet's own slot 6
-Luna::Ptr32<MobyBaseUpdateSettings> base = ratchet;
+Luna::Ptr32<MobyBaseUpdate> base = ratchet;
 base->Update();                                 // still Ratchet's, as in C++
-RatchetSettings::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
-RatchetSettings::Super::Update(ratchet.get());  // the parent's implementation
+Ratchet::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
+Ratchet::Super::Update(ratchet.get());  // the parent's implementation
 ```
 
 - **Virtual members** read the object's own game vtable (its first word)
   and call the entry for their slot, as the game does. C++ `virtual` cannot
   be used: the game's vtables hold 4-byte pointers to `.opd` descriptors.
-  A qualified call (`obj->MobyBaseUpdateSettings::Update()`) is still
+  A qualified call (`obj->MobyBaseUpdate::Update()`) is still
   virtual for the same reason; use `Impl` for one class's version.
 - **`Impl`** holds a class's own implementations: its vtable from the class
   table (`ClassTable_Vtables`), whatever the object is. `Super` is the

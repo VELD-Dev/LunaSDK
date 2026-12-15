@@ -247,10 +247,10 @@ static_assert(std::is_standard_layout<GameClocks>::value, "GameClocks standard l
 /// to each moby.
 struct MobyInstance {
     std::uint8_t _pad_0x0[0x40];
-    /// The moby's update object: a class object whose fields are its class's <Class>Settings
-    /// struct (classes.h). The class number is at +4.
-    /// Offset 0x40, IGGGameObjectUpdateSettings*.
-    Luna::Ptr32<IGGGameObjectUpdateSettings> settings;
+    /// The moby's update object: a class object whose fields are its class's <Class> struct
+    /// (classes.h). The class number is at +4.
+    /// Offset 0x40, IGGGameObjectUpdate*.
+    Luna::Ptr32<::Luna::Games::ACIT::IGGGameObjectUpdate> settings;
     /// This moby's handle. Its low 16 bits are the index in Moby_Table; a handle is valid only
     /// while this whole value still matches.
     /// Offset 0x44, u32.

@@ -130,16 +130,16 @@ struct Moby_FromHandle {
 /// in the class table, whose moby (+0x14) points back to it at +0x40.
 /// Use:
 /// ```cpp
-/// Luna::Ptr32<IGGGameObjectUpdateSettings> r = Luna::Call<Hero_Get>(player);
-/// LUNA_HOOK(Hero_Get, Luna::Ptr32<IGGGameObjectUpdateSettings>, (std::uint32_t player)) { return original(player); }
+/// Luna::Ptr32<::Luna::Games::ACIT::IGGGameObjectUpdate> r = Luna::Call<Hero_Get>(player);
+/// LUNA_HOOK(Hero_Get, Luna::Ptr32<::Luna::Games::ACIT::IGGGameObjectUpdate>, (std::uint32_t player)) { return original(player); }
 /// LUNA_PREFIX(Hero_Get, (std::uint32_t player)) { return Luna::Continue; }
-/// LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<IGGGameObjectUpdateSettings>& result) { }
+/// LUNA_POSTFIX(Hero_Get, (std::uint32_t player), Luna::Ptr32<::Luna::Games::ACIT::IGGGameObjectUpdate>& result) { }
 /// ```
 struct Hero_Get {
     static constexpr const char* kName = "Hero_Get";
     static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = true;
-    using Signature = Luna::Ptr32<IGGGameObjectUpdateSettings>(std::uint32_t player);
+    using Signature = Luna::Ptr32<::Luna::Games::ACIT::IGGGameObjectUpdate>(std::uint32_t player);
 };
 
 /// Runs once per level load, after the level data is in memory: applies the spawn rules,

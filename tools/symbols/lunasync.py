@@ -73,7 +73,7 @@ class Types:
         if name in GHIDRA_SCALARS:
             return GHIDRA_SCALARS[name]
         if name in self.class_names:            # Ghidra namespace type of a class
-            return name + "Settings"
+            return name
         if name in self.names:
             return name
         return None
@@ -338,7 +338,7 @@ def class_names_for(game: str) -> dict[int, str]:
     import headergen as H
     gen = H.class_generator(game)
     gen.generate()
-    return {lay.cls.number: lay.struct[:-len("Settings")] for lay in gen.layouts.values()}
+    return {lay.cls.number: lay.struct for lay in gen.layouts.values()}
 
 
 def known_for(game: str) -> D.Known:

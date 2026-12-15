@@ -8,7 +8,7 @@ types.h, functions.h, globals.h and unsafe.h from decls/<game>/ (declsgen.py,
 docs/decls-format.md).
 
 classes.h holds one enum class per .fields
-enum and one struct per class, named <Class>Settings, holding the class
+enum and one struct per class, named after the class (Ratchet, HeroCharacter), holding the class
 object's settings data at the game's offsets (rule 9: class fields come only
 from the .fields).
 
@@ -56,6 +56,11 @@ from declsgen import D  # noqa: E402
 CLASSES_DIR = os.path.join(ROOT, "external", "relunacy", "ReLunacy.Engine", "Resources", "Classes")
 
 # Supported games: directory under luna/games, namespace, .fields file.
+# Names the SDK already uses in Luna::Games::<Game> (hand-written namespaces and
+# generated tables): a class with one of these names gets its number appended.
+RESERVED_NAMES = {"Game", "Re", "Lua", "Functions", "Globals", "ClassInfo", "ClassNumber", "Pad",
+                  "Controller", "Luna", "Unsafe"}
+
 GAMES = {
     "acit": {"namespace": "ACIT", "fields": "ACrackInTime.fields",
              "title": "Ratchet & Clank Future: A Crack in Time"},
@@ -238,13 +243,13 @@ class Generator:
             if cls.number in names:
                 continue
             base = self.names.get(cls.number) or (type_name(cls.name) if cls.name else "")
-            name = f"{base}Settings" if base else f"Class_{hx(cls.number)}Settings"
-            if name in used or name[:-8] in self.enum_names.values():
-                name = f"{base}_{hx(cls.number)}Settings"
+            name = base or f"Class_{hx(cls.number)}"
+            if name in used or name in self.enum_names.values() or name in RESERVED_NAMES:
+                name = f"{base}_{hx(cls.number)}"
             used[name] = cls.number
             names[cls.number] = name
         for k in self.skeletons.values():
-            names[k.number] = f"{k.name}Settings"
+            names[k.number] = k.name
         return names
 
     # Types.
@@ -504,7 +509,7 @@ class Generator:
                 m = build(name, sig, vt.status, slot, None, number, "", f"vtable {hx(number)} slot {slot}")
                 if m:
                     self.members.setdefault(number, []).append(m)
-        by_name = {lay.struct[:-len("Settings")]: n for n, lay in self.layouts.items()}
+        by_name = {lay.struct: n for n, lay in self.layouts.items()}
         for f in self.functions:
             if not f.cls or f.status == "unknown" or f.signature is None or f.slot is not None or f.glue:
                 continue
@@ -551,7 +556,7 @@ class Generator:
             if m.slot is not None:
                 doc.append(f"Virtual (game vtable slot {m.slot}, +{hx(4 * m.slot)}): runs the object's own "
                            f"implementation, as a C++ virtual call does. One class's implementation: "
-                           f"<Class>Settings::Impl::{m.name}(obj), or Super::{m.name}(this) for the parent's.")
+                           f"<Class>::Impl::{m.name}(obj), or Super::{m.name}(this) for the parent's.")
             else:
                 doc.append(f"Calls {m.descriptor} with this object as self.")
             doc.append(f"Status: {m.status}. Defined in members.h (included by functions.h).")
@@ -562,7 +567,7 @@ class Generator:
         if impl:
             out.append("")
             out.append(f"    /// This class's own implementations of its virtual functions (its game vtable,")
-            out.append(f"    /// from the class table), like {s[:-len('Settings')]}::F() in C++.")
+            out.append(f"    /// from the class table), like {s}::F() in C++.")
             out.append("    struct Impl {")
             for m in impl:
                 named = "LUNA_NAMED " if m.status == "named" else ""
@@ -797,7 +802,7 @@ class Generator:
         out.append("/// Class numbers of the classes declared in the .fields, and of the skeletons.")
         out.append("enum class ClassNumber : std::uint32_t {")
         for lay in sorted(layouts, key=lambda l: l.cls.number):
-            out.append(f"    {lay.struct[:-len('Settings')]} = {hx(lay.cls.number)},")
+            out.append(f"    {lay.struct} = {hx(lay.cls.number)},")
         out.append("};")
         out.append("")
         for lay in layouts:
@@ -868,7 +873,7 @@ def classinfo_h(gen: "Generator", game: str) -> str:
         for off, size, kind, name, spelling in fields:
             out.append(f"    {{{hx(off)}, {hx(size)}, K::{kind}, \"{name}\", \"{spelling}\"}},")
         parent = hx(lay.cls.parent) if lay.cls.parent is not None else "::Luna::Reflect::kNoClass"
-        rows.append(f"    {{{hx(lay.cls.number)}, {parent}, {hx(lay.size)}, \"{lay.struct[:-len('Settings')]}\", "
+        rows.append(f"    {{{hx(lay.cls.number)}, {parent}, {hx(lay.size)}, \"{lay.struct}\", "
                     f"{first}, {len(fields)}}},")
         first += len(fields)
     if first == 0:
@@ -900,7 +905,7 @@ def known_from(gen: Generator) -> D.Known:
     return D.Known(
         enums={gen.enum_names[e.name]: e.size for e in gen.ff.enums.values()},
         classes={lay.struct: (lay.size, lay.align) for lay in gen.layouts.values()},
-        class_names={lay.struct[:-len("Settings")] for lay in gen.layouts.values()},
+        class_names={lay.struct for lay in gen.layouts.values()},
         class_numbers=set(gen.fields_numbers))
 
 

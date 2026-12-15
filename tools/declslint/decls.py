@@ -199,7 +199,7 @@ class Decls:
 class Known:
     """C++ names generated from the .fields, for type resolution and clashes."""
     enums: dict[str, int]                   # C++ enum name -> size
-    classes: dict[str, tuple[int, int]]     # <Name>Settings -> (size, align)
+    classes: dict[str, tuple[int, int]]     # class struct name -> (size, align)
     class_names: set[str]                   # ClassNumber enumerators
     class_numbers: set[int] = dataclasses.field(default_factory=set)   # .fields classes only
 
@@ -537,10 +537,13 @@ class Resolved:
 
 
 class Checker:
-    def __init__(self, d: Decls, known: Known, prefix: str = ""):
+    def __init__(self, d: Decls, known: Known, prefix: str = "", class_prefix: str | None = None):
         self.d = d
         self.known = known
         self.prefix = prefix    # qualifies game type names (unsafe.h lives in another namespace)
+        # Class structs share their name with the class's function namespace
+        # (Functions::Ratchet), so generated code names them fully qualified.
+        self.class_prefix = prefix if class_prefix is None else class_prefix
         self.enums = {e.name: e for e in d.enums}
         self.structs = {s.name: s for s in d.structs}
         self.issues: list[Issue] = []
@@ -562,7 +565,7 @@ class Checker:
             return Resolved(self.prefix + base, n, n)
         if base in self.known.classes:
             size, align = self.known.classes[base]
-            return Resolved(self.prefix + base, size, align)
+            return Resolved(self.class_prefix + base, size, align)
         if base in self.structs:
             if base in stack:
                 self.issue(where, f"struct {base} contains itself", "struct-cycle")
@@ -585,7 +588,8 @@ class Checker:
             if pointee in ("void",) or pointee in SCALARS or pointee in self.enums or pointee in self.structs \
                     or pointee in self.known.enums or pointee in self.known.classes:
                 cpp = "void" if pointee == "void" else (
-                    SCALARS[pointee][0] if pointee in SCALARS else self.prefix + pointee)
+                    SCALARS[pointee][0] if pointee in SCALARS
+                    else (self.class_prefix if pointee in self.known.classes else self.prefix) + pointee)
                 for _ in range(t.pointers):
                     cpp = f"Luna::Ptr32<{cpp}>"
                 r = Resolved(cpp, PTR_SIZE, PTR_SIZE)
@@ -681,7 +685,7 @@ class Checker:
         for x, kind in [(f, "functions") for f in d.functions if not f.cls] + [(g, "globals") for g in d.globals]:
             if x.name in classes:
                 self.issue(f"{rel}/{kind}.yaml: {x.name}", "name already used by a class namespace", "clash")
-            if x.name in type_names:
+            elif x.name in type_names:
                 self.issue(f"{rel}/{kind}.yaml: {x.name}", "name already used by a type", "clash")
         for g in d.globals:
             where = f"{rel}/globals.yaml: {g.name}"

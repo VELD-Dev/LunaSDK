@@ -22,8 +22,8 @@ def layout(struct_name, parent, members):
 
 
 LAYOUTS = {
-    0x6: layout("BaseSettings", None, [member(4, 4, "Luna::ReadOnly<std::uint32_t>", "classNumber", "Class number")]),
-    0x337: layout("FollowerSettings", 0x6, [member(0x10, 4, "float", "speed", "Speed"),
+    0x6: layout("Base", None, [member(4, 4, "Luna::ReadOnly<std::uint32_t>", "classNumber", "Class number")]),
+    0x337: layout("Follower", 0x6, [member(0x10, 4, "float", "speed", "Speed"),
                                             member(0x14, 4, "Level", "level")]),
 }
 SYMBOLS = {"symbols": [

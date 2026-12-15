@@ -112,11 +112,11 @@ structs:
     size: 0x180
     fields:
       - offset: 0x40
-        type: "IGGGameObjectUpdateSettings*"
+        type: "IGGGameObjectUpdate*"
         name: settings
         doc: >-
           The moby's update object: a class object whose fields are its class's
-          <Class>Settings struct (classes.h). The class number is at +4.
+          <Class> struct (classes.h). The class number is at +4.
       - offset: 0x44
         type: u32
         name: handle
@@ -1794,7 +1794,7 @@ vtables:
     status: named
     slots: 58
     names: { 6: Update }
-    signatures: { 6: "void (MobyBaseUpdateSettings* self)" }
+    signatures: { 6: "void (MobyBaseUpdate* self)" }
     doc: "Vtable of MobyBaseUpdate (class 0x47). Slot 6 is Update, called once per frame for each live moby."
     evidence: >-
       Slot count measured in the EBOOT by tools/symbols/skeletons.py

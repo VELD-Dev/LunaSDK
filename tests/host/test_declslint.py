@@ -22,7 +22,7 @@ import headergen as H  # noqa: E402
 CLASSES = ROOT / "external" / "relunacy" / "ReLunacy.Engine" / "Resources" / "Classes"
 HAVE_FIELDS = (CLASSES / "ACrackInTime.fields").exists()
 
-KNOWN = D.Known(enums={"Level": 4}, classes={"HeroSettings": (0x10, 4), "AphelionShipHeroSettings": (0x110, 4)},
+KNOWN = D.Known(enums={"Level": 4}, classes={"Hero": (0x10, 4), "AphelionShipHero": (0x110, 4)},
                 class_names={"Hero", "AphelionShipHero"})
 
 # A fixture using every feature: free and class functions, unknown and alias,
@@ -40,7 +40,7 @@ functions:
   - name: LiftOff
     class: AphelionShipHero
     status: named
-    signature: "bool (AphelionShipHeroSettings* self, float height, CameraState* camera)"
+    signature: "bool (AphelionShipHero* self, float height, CameraState* camera)"
     doc: "Takes off."
     evidence: "test"
   - name: sub_1234
@@ -172,7 +172,7 @@ class Check(unittest.TestCase):
               - { name: B, status: named, doc: x, evidence: y, signature: "void (u32[4] a)" }
               - { name: C, status: named, doc: x, evidence: y, signature: "void (void a)" }
               - { name: D, status: named, doc: x, evidence: y, signature: "void (u32 a, u32 a)" }
-              - { name: E, status: named, doc: x, evidence: y, signature: "Level (HeroSettings* h, void* p)" }
+              - { name: E, status: named, doc: x, evidence: y, signature: "Level (Hero* h, void* p)" }
             """, globals_="""\
             game: acit
             globals:
@@ -184,9 +184,9 @@ class Check(unittest.TestCase):
         _, issues = load(functions="""\
             game: acit
             functions:
-              - { name: Jump, class: Hero, status: named, doc: x, evidence: y, signature: "void (HeroSettings* self)" }
-              - { name: Jump, class: Nope, status: named, doc: x, evidence: y, signature: "void (HeroSettings* self)" }
-              - { name: Run, class: Hero, status: named, doc: x, evidence: y, signature: "void (HeroSettings* hero)" }
+              - { name: Jump, class: Hero, status: named, doc: x, evidence: y, signature: "void (Hero* self)" }
+              - { name: Jump, class: Nope, status: named, doc: x, evidence: y, signature: "void (Hero* self)" }
+              - { name: Run, class: Hero, status: named, doc: x, evidence: y, signature: "void (Hero* hero)" }
               - { name: Hop, class: Hero, status: named, doc: x, evidence: y, signature: "void ()" }
               - { name: Hero, status: named, doc: x, evidence: y, signature: "void ()" }
             """)
@@ -198,7 +198,7 @@ class Check(unittest.TestCase):
             functions:
               - { name: X, status: named, doc: x, evidence: y, signature: "void ()", aliases: [sub_1] }
               - { name: X, status: named, doc: x, evidence: y, signature: "void ()", aliases: [old] }
-              - { name: HeroSettings, status: named, doc: x, evidence: y, signature: "void ()" }
+              - { name: Hero, status: named, doc: x, evidence: y, signature: "void ()" }
               - { name: class, status: named, doc: x, evidence: y, signature: "void ()" }
             """, globals_="""\
             game: acit
@@ -300,7 +300,7 @@ class SlotFunctions(unittest.TestCase):
 
 class SlotSignatures(unittest.TestCase):
     def test_lint(self):
-        known = D.Known(enums={}, classes={"BaseSettings": (8, 4)}, class_names={"Base"}, class_numbers={0x10})
+        known = D.Known(enums={}, classes={"Base": (8, 4)}, class_names={"Base"}, class_numbers={0x10})
         types = TYPES + textwrap.dedent("""\
             vtables:
               - class: 0x10
@@ -308,9 +308,9 @@ class SlotSignatures(unittest.TestCase):
                 slots: 9
                 names: { 6: Update, 7: Hit, 8: Bad }
                 signatures:
-                  6: "void (BaseSettings* self)"
-                  7: "bool (BaseSettings* self, float damage)"
-                  5: "void (BaseSettings* self)"
+                  6: "void (Base* self)"
+                  7: "bool (Base* self, float damage)"
+                  5: "void (Base* self)"
                   8: "void (float damage)"
                 evidence: "test"
             """)
@@ -369,7 +369,7 @@ class Generate(unittest.TestCase):
         self.assertIn("struct LUNA_NAMED LiftOff {", f)
         self.assertIn('kName = "AphelionShipHero::LiftOff"', f)
         self.assertIn("kClass = ClassNumber::AphelionShipHero", f)
-        self.assertIn("using Signature = bool(Luna::Ptr32<AphelionShipHeroSettings> self, float height, "
+        self.assertIn("using Signature = bool(Luna::Ptr32<::Luna::Games::ACIT::AphelionShipHero> self, float height, "
                       "Luna::Ptr32<CameraState> camera);", f)
         self.assertIn("Callable, not hookable.", f)
         self.assertNotIn("sub_1234", f)

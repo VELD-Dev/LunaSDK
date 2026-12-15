@@ -30,7 +30,7 @@ Naming:
   `self` and must be a pointer.
 - A function in any other namespace `N` becomes `N_Name`.
 - Types are translated from Ghidra's names: `uint` → `u32`, `float`, `Level`
-  (any `.fields` enum or `decls` type), `Hero *` → `HeroSettings*`, a pointer
+  (any `.fields` enum or `decls` type), `Hero *` → `Hero*`, a pointer
   to a type the SDK does not know → `void*`.
   Ghidra's `undefined`, `long` and `ulong` have no equivalent: set a real type
   in Ghidra first.

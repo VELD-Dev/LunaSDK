@@ -50,7 +50,7 @@ exist, plus a few more:
 | `bool` | `bool` | In a signature (returned in a register) |
 | `char` | `char` | A character; `char*` is a C string (game pointer) |
 | `bool8` `bool32` | `std::uint8_t` `std::uint32_t` | In memory: a 1- or 4-byte flag, as in the `.fields` |
-| `T*` | `Luna::Ptr32<T>` | A game pointer, always 4 bytes. `T` is any type here, a `types.yaml` type, or a class as `<Name>Settings` |
+| `T*` | `Luna::Ptr32<T>` | A game pointer, always 4 bytes. `T` is any type here, a `types.yaml` type, or a class as `<Name>` |
 | `T[N]` | `T[N]` | Fixed array; `N` decimal or hex |
 | enum or struct name | generated type | From `types.yaml` or the `.fields` |
 
@@ -71,7 +71,7 @@ functions:
   - name: LiftOff                 # a function of a class (example, not a real declaration)
     class: AphelionShipHero       # a ClassNumber name (classes.h)
     status: named
-    signature: "void (AphelionShipHeroSettings* self, float height)"
+    signature: "void (AphelionShipHero* self, float height)"
     doc: "..."
     evidence: "..."
 ```
@@ -171,7 +171,7 @@ classes:
 
 One entry per class of the game's class table that has no `.fields` entry
 (phase 3). Its name is generated, `Class_0x1FD`, and its struct
-`Class_0x1FDSettings`: the parent as base class, then the rest of `size` as one
+`Class_0x1FD`: the parent as base class, then the rest of `size` as one
 opaque array `unk`. Number, parent and size come from the class table of the
 pilot version (`symbols/<game>/<version>-classes.csv`), which is why the
 status is `unknown`: nothing about the class is understood yet. A name is
@@ -199,7 +199,7 @@ A named slot can also have a **signature**, the object first as `self`
 ```yaml
   - class: 0x47
     names: { 6: Update }
-    signatures: { 6: "void (MobyBaseUpdateSettings* self)" }
+    signatures: { 6: "void (MobyBaseUpdate* self)" }
 ```
 
 The slot then becomes a member function of the class (and, through C++
@@ -210,7 +210,7 @@ types `classes.h` can name (built-in types, `.fields` enums, class structs);
 the generator refuses a member whose name is already a field or constant of
 the class.
 
-Functions with **`class`** whose `self` is `<Class>Settings*` also become
+Functions with **`class`** whose `self` is `<Class>*` also become
 members of that class; the others stay `Functions::<Class>::<Name>` only,
 with a comment in the class saying why.
 

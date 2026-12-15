@@ -17,7 +17,7 @@ LUNA_HOOK(Class_SizeOf, std::uint32_t, (std::uint32_t c)) {
 }
 
 LUNA_PREFIX(Hero_Get, (std::uint32_t & player)) {
-    if (player > 3) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdateSettings>{});
+    if (player > 3) return Luna::Skip(Luna::Ptr32<IGGGameObjectUpdate>{});
     player = 0;
     return Luna::Continue;
 }
@@ -97,17 +97,17 @@ float smoke_lua_wide() {
 Re::Watch g_watch;
 // Member functions (classes.h / members.h): a virtual call through the
 // object's game vtable, one class's implementation, the parent's (never run).
-void smoke_members(Luna::Ptr32<RatchetSettings> ratchet) {
+void smoke_members(Luna::Ptr32<Ratchet> ratchet) {
     ratchet->Update();                              // Ratchet's own slot 6
-    RatchetSettings::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
-    RatchetSettings::Super::Update(ratchet.get());  // the parent's (HeroHeroCharacter)
-    Luna::Ptr32<MobyBaseUpdateSettings> base = ratchet;
+    Ratchet::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
+    Ratchet::Super::Update(ratchet.get());  // the parent's (HeroHeroCharacter)
+    Luna::Ptr32<MobyBaseUpdate> base = ratchet;
     base->Update();                                 // still Ratchet's: virtual
 }
 
 int smoke_re() {
     Re::Describe(0x337);
-    int n = Re::ForEach<SimplePathFollowerSettings>([](Luna::Ptr32<SimplePathFollowerSettings> o,
+    int n = Re::ForEach<SimplePathFollower>([](Luna::Ptr32<SimplePathFollower> o,
                                                        Luna::Ptr32<MobyInstance>) { Re::Dump(o, "follower"); });
     Re::ForEachMoby([](Luna::Ptr32<MobyInstance> m, std::uint32_t) { Re::Dump(m->settings); });
     g_watch = Re::Watch(Game::GetHero(), 0x40, 0x10, "hero");
@@ -120,10 +120,10 @@ void Luna::OnLoad() {
 }
 
 // Game::As: checked downcast of an update object (and the implicit upcast).
-Luna::Ptr32<HeroHeroCharacterSettings> smoke_as() {
-    Luna::Ptr32<RatchetSettings> r = Game::As<RatchetSettings>(Game::GetHero());
-    Luna::Ptr32<HeroHeroCharacterSettings> up = r;
-    return up ? up : Game::As<HeroHeroCharacterSettings>(Game::GetHero());
+Luna::Ptr32<HeroHeroCharacter> smoke_as() {
+    Luna::Ptr32<Ratchet> r = Game::As<Ratchet>(Game::GetHero());
+    Luna::Ptr32<HeroHeroCharacter> up = r;
+    return up ? up : Game::As<HeroHeroCharacter>(Game::GetHero());
 }
 
 // Game::Controllers: buttons, pressure, sticks, Sixaxis.

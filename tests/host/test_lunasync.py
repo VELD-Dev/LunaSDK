@@ -17,7 +17,7 @@ import lunasync as S  # noqa: E402
 D = S.D
 yaml = S.yaml
 
-KNOWN = D.Known(enums={"Level": 4}, classes={"HeroSettings": (0x100, 4)}, class_names={"Hero"})
+KNOWN = D.Known(enums={"Level": 4}, classes={"Hero": (0x100, 4)}, class_names={"Hero"})
 
 FUNCTIONS = textwrap.dedent("""\
     # header comment, kept
@@ -60,8 +60,8 @@ class Pieces(unittest.TestCase):
         t = self.types.translate
         self.assertEqual(t("uint"), "u32")
         self.assertEqual(t("Level"), "Level")
-        self.assertEqual(t("Hero *"), "HeroSettings*")
-        self.assertEqual(t("HeroSettings * *"), "HeroSettings**")
+        self.assertEqual(t("Hero *"), "Hero*")
+        self.assertEqual(t("Hero * *"), "Hero**")
         self.assertEqual(t("SomeGhidraStruct *"), "void*")
         self.assertIsNone(t("SomeGhidraStruct * *"))
         self.assertIsNone(t("SomeGhidraStruct"))
@@ -121,7 +121,7 @@ class Merge(unittest.TestCase):
         self.assertEqual((rep.skipped, rep.conflicts), ([], []))
         jump = next(f for f in d.functions if f.symbol == "Hero::Jump")
         self.assertEqual([(p.type.spelling, p.name) for p in jump.signature.params],
-                         [("HeroSettings*", "self"), ("float", "height")])
+                         [("Hero*", "self"), ("float", "height")])
         get = next(f for f in d.functions if f.symbol == "Players_Get")
         self.assertFalse(get.hookable)
         self.assertEqual([g.name for g in d.globals], ["Level_Now"])

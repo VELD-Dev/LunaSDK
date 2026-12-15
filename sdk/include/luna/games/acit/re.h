@@ -6,7 +6,7 @@
 //
 //   using namespace Luna::Games::ACIT;
 //   Re::Describe(0x337);                         // number, name, size, vtable, parent chain
-//   Re::ForEach<SimplePathFollowerSettings>([](auto obj, auto moby) { Re::Dump(obj); });
+//   Re::ForEach<SimplePathFollower>([](auto obj, auto moby) { Re::Dump(obj); });
 //   Re::Watch w(hero, 0x40, 0x10, "hero");       // then w.Poll() in LUNA_ON_FRAME
 
 #ifndef LUNA_GAMES_ACIT_RE_H
@@ -44,7 +44,7 @@ std::uint32_t address(Ptr32<T> p) {
 
 /// The class number of a class object (its classNumber field at +4), or
 /// kNoClass for null.
-inline std::uint32_t ClassOf(Ptr32<IGGGameObjectUpdateSettings> object) { return Game::ClassOf(object); }
+inline std::uint32_t ClassOf(Ptr32<IGGGameObjectUpdate> object) { return Game::ClassOf(object); }
 
 /// The class's name in ClassNumber (classes.h), or null if it is not there.
 inline const char* NameOf(std::uint32_t number) {
@@ -135,7 +135,7 @@ int ForEachObject(std::uint32_t number, F&& f) {
 /// The same with the class's struct: f(Ptr32<T> object, Ptr32<MobyInstance>).
 template <class T, class F>
 int ForEach(F&& f) {
-    return ForEachObject(T::kClassNumber, [&](Ptr32<IGGGameObjectUpdateSettings> o, Ptr32<MobyInstance> m) {
+    return ForEachObject(T::kClassNumber, [&](Ptr32<IGGGameObjectUpdate> o, Ptr32<MobyInstance> m) {
         f(detail::ptr<T>(detail::address(o)), m);
     });
 }
@@ -143,7 +143,7 @@ int ForEach(F&& f) {
 /// Logs a class object: its class (Describe), then the known fields of each
 /// class of its chain, root first, with their values. Bytes no class names
 /// are not shown: Luna::Unsafe::Dump or the RPCS3 memory viewer show those.
-inline void Dump(Ptr32<IGGGameObjectUpdateSettings> object, const char* label = nullptr) {
+inline void Dump(Ptr32<IGGGameObjectUpdate> object, const char* label = nullptr) {
     if (!object) {
         ::Luna::Log("%s: null", label ? label : "object");
         return;
@@ -160,9 +160,9 @@ inline void Dump(Ptr32<IGGGameObjectUpdateSettings> object, const char* label = 
         Luna::Reflect::DumpFields(ClassInfo::kTable, *c, object.get(), detail::log_line, nullptr);
     }
 }
-template <class T, class = std::enable_if_t<std::is_base_of<IGGGameObjectUpdateSettings, T>::value>>
+template <class T, class = std::enable_if_t<std::is_base_of<IGGGameObjectUpdate, T>::value>>
 void Dump(Ptr32<T> object, const char* label = nullptr) {
-    Dump(Ptr32<IGGGameObjectUpdateSettings>(object), label);
+    Dump(Ptr32<IGGGameObjectUpdate>(object), label);
 }
 
 /// A polled watch on game memory (Luna::Reflect::Watch): logs the words that

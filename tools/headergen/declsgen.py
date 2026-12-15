@@ -62,7 +62,7 @@ class DeclsGenerator:
         self.d = d
         self.ns = namespace
         self.title = title
-        self.local = D.Checker(d, known)
+        self.local = D.Checker(d, known, class_prefix=f"::Luna::Games::{namespace}::")
         self.qualified = D.Checker(d, known, prefix=f"::Luna::Games::{namespace}::")
         issues = self.local.run()
         if issues:

@@ -202,7 +202,7 @@ class Game:
         self.table = table
         self.layouts = layouts or {}
         self.enums = enums or {}
-        self.names = {n: lay.struct[:-len("Settings")] for n, lay in self.layouts.items()}
+        self.names = {n: lay.struct for n, lay in self.layouts.items()}
 
     def address(self, text: str) -> int:
         """A sum of terms: numbers (hex or decimal) and symbol names, joined by

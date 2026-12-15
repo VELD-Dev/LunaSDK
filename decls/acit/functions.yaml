@@ -69,7 +69,7 @@ functions:
 
   - name: Hero_Get
     status: verified
-    signature: "IGGGameObjectUpdateSettings* (u32 player)"
+    signature: "IGGGameObjectUpdate* (u32 player)"
     hookable: true
     doc: >-
       Update object of the character player `player` controls (0 = the hero),
