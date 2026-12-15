@@ -82,16 +82,16 @@ inline void PickupSpecialBaseSettings::Impl::Update(Luna::Ptr32<PickupSpecialBas
 inline void PickupSpecialBaseSettings::Impl::Update(PickupSpecialBaseSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HEROHeroBaseSettings::Impl::Update(Luna::Ptr32<HEROHeroBaseSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HEROHeroBaseSettings>)>::at(detail::class_vtable(0xE5), 6, self);
+inline void HeroHeroBaseSettings::Impl::Update(Luna::Ptr32<HeroHeroBaseSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroBaseSettings>)>::at(detail::class_vtable(0xE5), 6, self);
 }
-inline void HEROHeroBaseSettings::Impl::Update(HEROHeroBaseSettings* self) {
+inline void HeroHeroBaseSettings::Impl::Update(HeroHeroBaseSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void HEROHeroCharacterSettings::Impl::Update(Luna::Ptr32<HEROHeroCharacterSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HEROHeroCharacterSettings>)>::at(detail::class_vtable(0xF6), 6, self);
+inline void HeroHeroCharacterSettings::Impl::Update(Luna::Ptr32<HeroHeroCharacterSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<HeroHeroCharacterSettings>)>::at(detail::class_vtable(0xF6), 6, self);
 }
-inline void HEROHeroCharacterSettings::Impl::Update(HEROHeroCharacterSettings* self) {
+inline void HeroHeroCharacterSettings::Impl::Update(HeroHeroCharacterSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
 inline void RatchetSettings::Impl::Update(Luna::Ptr32<RatchetSettings> self) {
@@ -1540,6 +1540,12 @@ inline void Class_0x588Settings::Impl::Update(Luna::Ptr32<Class_0x588Settings> s
 inline void Class_0x588Settings::Impl::Update(Class_0x588Settings* self) {
     return Update(::Luna::AddressOf(*self));
 }
+inline void PlatformGrappleWindingSettings::Impl::Update(Luna::Ptr32<PlatformGrappleWindingSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleWindingSettings>)>::at(detail::class_vtable(0x589), 6, self);
+}
+inline void PlatformGrappleWindingSettings::Impl::Update(PlatformGrappleWindingSettings* self) {
+    return Update(::Luna::AddressOf(*self));
+}
 inline void AgorianBattlebotSettings::Impl::Update(Luna::Ptr32<AgorianBattlebotSettings> self) {
     return ::Luna::detail::SlotCall<void(Luna::Ptr32<AgorianBattlebotSettings>)>::at(detail::class_vtable(0x590), 6, self);
 }
@@ -1556,6 +1562,12 @@ inline void LvAntSwarmSpawnerSettings::Impl::Update(Luna::Ptr32<LvAntSwarmSpawne
     return ::Luna::detail::SlotCall<void(Luna::Ptr32<LvAntSwarmSpawnerSettings>)>::at(detail::class_vtable(0x598), 6, self);
 }
 inline void LvAntSwarmSpawnerSettings::Impl::Update(LvAntSwarmSpawnerSettings* self) {
+    return Update(::Luna::AddressOf(*self));
+}
+inline void PlatformGrappleAutoSpringSettings::Impl::Update(Luna::Ptr32<PlatformGrappleAutoSpringSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleAutoSpringSettings>)>::at(detail::class_vtable(0x5A0), 6, self);
+}
+inline void PlatformGrappleAutoSpringSettings::Impl::Update(PlatformGrappleAutoSpringSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
 inline void Class_0x5A2Settings::Impl::Update(Luna::Ptr32<Class_0x5A2Settings> self) {
@@ -1646,6 +1658,12 @@ inline void Class_0x5C0Settings::Impl::Update(Luna::Ptr32<Class_0x5C0Settings> s
     return ::Luna::detail::SlotCall<void(Luna::Ptr32<Class_0x5C0Settings>)>::at(detail::class_vtable(0x5C0), 6, self);
 }
 inline void Class_0x5C0Settings::Impl::Update(Class_0x5C0Settings* self) {
+    return Update(::Luna::AddressOf(*self));
+}
+inline void PlatformGrappleJunkDoorSettings::Impl::Update(Luna::Ptr32<PlatformGrappleJunkDoorSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PlatformGrappleJunkDoorSettings>)>::at(detail::class_vtable(0x5C6), 6, self);
+}
+inline void PlatformGrappleJunkDoorSettings::Impl::Update(PlatformGrappleJunkDoorSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
 inline void Class_0x5CFSettings::Impl::Update(Luna::Ptr32<Class_0x5CFSettings> self) {
@@ -2560,6 +2578,12 @@ inline void Class_0x73FSettings::Impl::Update(Luna::Ptr32<Class_0x73FSettings> s
 inline void Class_0x73FSettings::Impl::Update(Class_0x73FSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
+inline void PingPongGearsMachineSettings::Impl::Update(Luna::Ptr32<PingPongGearsMachineSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<PingPongGearsMachineSettings>)>::at(detail::class_vtable(0x740), 6, self);
+}
+inline void PingPongGearsMachineSettings::Impl::Update(PingPongGearsMachineSettings* self) {
+    return Update(::Luna::AddressOf(*self));
+}
 inline void KbGcPowerCordStraightMSettings::Impl::Update(Luna::Ptr32<KbGcPowerCordStraightMSettings> self) {
     return ::Luna::detail::SlotCall<void(Luna::Ptr32<KbGcPowerCordStraightMSettings>)>::at(detail::class_vtable(0x741), 6, self);
 }
@@ -3022,10 +3046,10 @@ inline void Class_0x80ASettings::Impl::Update(Luna::Ptr32<Class_0x80ASettings> s
 inline void Class_0x80ASettings::Impl::Update(Class_0x80ASettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void TbGimlickGrindvineSpikeMobySettings::Impl::Update(Luna::Ptr32<TbGimlickGrindvineSpikeMobySettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGimlickGrindvineSpikeMobySettings>)>::at(detail::class_vtable(0x80B), 6, self);
+inline void TbGimlickGrindVineSpikeMobySettings::Impl::Update(Luna::Ptr32<TbGimlickGrindVineSpikeMobySettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<TbGimlickGrindVineSpikeMobySettings>)>::at(detail::class_vtable(0x80B), 6, self);
 }
-inline void TbGimlickGrindvineSpikeMobySettings::Impl::Update(TbGimlickGrindvineSpikeMobySettings* self) {
+inline void TbGimlickGrindVineSpikeMobySettings::Impl::Update(TbGimlickGrindVineSpikeMobySettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
 inline void Class_0x80CSettings::Impl::Update(Luna::Ptr32<Class_0x80CSettings> self) {
@@ -3214,10 +3238,10 @@ inline void Class_0x83ESettings::Impl::Update(Luna::Ptr32<Class_0x83ESettings> s
 inline void Class_0x83ESettings::Impl::Update(Class_0x83ESettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
-inline void GrindvineTreeSettings::Impl::Update(Luna::Ptr32<GrindvineTreeSettings> self) {
-    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindvineTreeSettings>)>::at(detail::class_vtable(0x83F), 6, self);
+inline void GrindVineTreeSettings::Impl::Update(Luna::Ptr32<GrindVineTreeSettings> self) {
+    return ::Luna::detail::SlotCall<void(Luna::Ptr32<GrindVineTreeSettings>)>::at(detail::class_vtable(0x83F), 6, self);
 }
-inline void GrindvineTreeSettings::Impl::Update(GrindvineTreeSettings* self) {
+inline void GrindVineTreeSettings::Impl::Update(GrindVineTreeSettings* self) {
     return Update(::Luna::AddressOf(*self));
 }
 inline void SpaceFlotsamSettings::Impl::Update(Luna::Ptr32<SpaceFlotsamSettings> self) {

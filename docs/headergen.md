@@ -100,11 +100,8 @@ of a game struct is a C++ pointer.
   struct's alignment. The game's real class sizes (`symbols/acit/*-classes.csv`)
   are larger: the `.fields` do not know the tail.
 
-In ACIT (ReLunacy 41abc8d), five fields are omitted:
-
-- three parent retypes: `0x198` and `0x6B2` at `0xD24`, `0x553` at `0x11C`;
-- the misaligned `0x24C` at `0x54A`;
-- the repeat of `Range` in `0x35E` at `0xC`.
+In ACIT (ReLunacy 0165d20), one field is omitted: the repeat of `Range` in
+`0x35E` at `0xC`.
 
 ## Tests
 

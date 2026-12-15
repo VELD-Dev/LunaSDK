@@ -5,7 +5,7 @@
 //   using namespace Luna::Games::ACIT;
 //
 //   auto hero = Game::GetHero();                // the hero's update object, or null
-//   auto chr = Game::As<HEROHeroCharacterSettings>(hero);   // null if it is not one
+//   auto chr = Game::As<HeroHeroCharacterSettings>(hero);   // null if it is not one
 //   Level level = Game::CurrentLevel();
 //   Luna::Ptr32<MobyInstance> m = Game::Resolve(handle);   // null once the moby is gone
 //   float dt = Game::DeltaTime();               // game seconds this frame (scaled)
@@ -68,7 +68,7 @@ inline bool IsA(std::uint32_t number, std::uint32_t ancestor) {
 /// Checked cast, like C#'s `as`: the object as a `T` (a <Class>Settings struct
 /// from classes.h) if its class is T's class or inherits from it, else null.
 /// Casting to a parent class needs no As: Ptr32<RatchetSettings> converts to
-/// Ptr32<HEROHeroCharacterSettings> by itself.
+/// Ptr32<HeroHeroCharacterSettings> by itself.
 template <class T, class U>
 Luna::Ptr32<T> As(Luna::Ptr32<U> object) {
     static_assert(std::is_base_of<IGGGameObjectUpdateSettings, T>::value,

@@ -1,7 +1,7 @@
 # fieldslint: lint for ReLunacy's `.fields`
 
 Phase 1. `tools/fieldslint/` reads the `.fields` files of the pinned ReLunacy
-submodule (`external/relunacy`, `dev` @ `41abc8d`). Those files are the only
+submodule (`external/relunacy`, `dev` @ `0165d20`). Those files are the only
 source for class fields (rule 9), so headergen (phase 2) must never see a file
 the lint rejects.
 
@@ -96,12 +96,12 @@ python3 tools/fieldslint/fieldslint.py --missing-classes \
     external/relunacy/ReLunacy.Engine/Resources/Classes/ACrackInTime.fields
 ```
 
-At `41abc8d`, 1435 registered ACIT classes are missing from the file. Phase 3
+At `41abc8d`, 1435 registered ACIT classes were missing from the file. Phase 3
 turns them into skeletons in `decls/`.
 
 ## Lint base: the fixed files
 
-`tools/fieldslint/fixes/relunacy-41abc8d.patch` holds every proposed fix as one
+`tools/fieldslint/fixes/relunacy-0165d20.patch` holds every proposed fix as one
 patch against the pinned files. It is the text to upstream. The tests
 (`FixedRelunacy` in `tests/host/test_fieldslint.py`) copy `Resources/Classes`
 to a temporary directory and apply the patch with `git apply`. They then
@@ -116,32 +116,28 @@ How sure each fix is:
 
 | Fix | Source |
 | --- | --- |
-| ACIT, all | EBOOT class table and methods, static analysis; now fixed on ReLunacy's dev branch. Only the `Far draw distance` name on `0x550` is a guess. |
 | QfB: second `class 0x66 MobyBaseUpdate : 0x66` removed | The first declaration (line 6) has no parent and the same name. |
 | ToD: `: 0x66` removed from `MobyBaseUpdate` | A class cannot be its own parent. ACIT's table also gives `0x66` no parent. |
 | FoM: `0x224` `size 0x3C` → `0x40` | **Unverified.** Only the sibling `0x223` (`size 0x40`, field at `0x3C`) suggests it. Check in the FoM EBOOT before upstreaming. |
 
-## Known issues at `41abc8d` and proposed upstream fixes
+## Known issues at `0165d20` and proposed upstream fixes
 
 These are proposals for ReLunacy. Each must be checked against the game
 before it is applied.
 
-The ACIT rows were worked out from the EBOOT and are fixed on ReLunacy's dev
-branch. They stay listed here until the submodule is bumped past 41abc8d; then
-the known issues and the patch must be updated (the tests fail otherwise).
+The ACIT issues (parent retypes, the misaligned field, undeclared parents,
+table parents) were worked out from the EBOOT and fixed upstream; the
+submodule has carried those fixes since `0165d20`, so ACIT has no lint error.
 
 | File | Issue | Proposed fix |
 | --- | --- | --- |
 | ToolsOfDestruction, QuestForBooty | `class 0x66 MobyBaseUpdate : 0x66` inherits from itself | Remove `: 0x66`. |
 | QuestForBooty | `0x66` declared twice (lines 6 and 328) | Keep one declaration. |
-| ACrackInTime | `0x198` and `0x6B2` redeclare `[0xD24, u32] Visible` of `0x187` as `ref` / `Area` | `0xD24`/`0xD28` are in `NPCBase`'s tail padding, used by each child: move both `Visible` fields to `0x86B`. |
-| ACrackInTime | `0x553` redeclares `[0x11C, float] Speed` of `0x201` as `Volume` | Same tail padding: move `Speed` to `0x54D PlatformRotating`. |
-| ACrackInTime | `[0x54A, float] Far draw distance` in `0x24C` is not 4-byte aligned | The game reads `0x54A` as a byte; the floats are at `0x54C` and `0x550`. |
 | RFallOfMan | `0x224 ScriptElem_TN_BaseNugget` has `size 0x3C` but a field `[0x3C, NuggetOp]` | Probably `size 0x40`, like its sibling `0x223`. |
 
 These issues were described differently in the plan. Here is how they compare:
 
 - The plan's "24 overlaps within a single class" are fields inside a `component(...)`, such as `NPCBase` at `0x910`. They are members of the component, so they are not reported. Only a field crossing the component's edge would be.
-- The plan counted 5 conflicts with the parent class. The pinned commit has 4: 3 change the type (`parent-retype`, errors), and 1 repeats it (`0x35E` at `0xC`, a `parent-repeat` warning).
+- The plan counted 5 conflicts with the parent class. `41abc8d` had 4: 3 changed the type (`parent-retype`, errors, fixed upstream since), and 1 repeats it (`0x35E` at `0xC`, a `parent-repeat` warning, still there).
 - The `undocumented-type` warnings in Fall of Man (`mobyclass`, `ptr Element`, `ptr Variable`, `ptr Script`, `ptr String`) and the Tools of Destruction `possible-bool32` warnings are reported as warnings, not listed as known errors.
-- The plan's undeclared parents in A Crack in Time (`0x149` of `0x14A`, `0x274` of `0x3C0` and `0x4DB`, `0x44B` of `0x44C`, `0x522` of `0x4E0`, `0x66C` of `0x671` and `0x67B`) are `undeclared-parent` warnings. The `.fields` are incomplete; these classes come from the EBOOT's class table in phase 3, so they are not upstream fixes. Their fields can be reported to ReLunacy once they are reverse-engineered.
+- The plan's undeclared parents in A Crack in Time (`0x149` of `0x14A`, `0x274` of `0x3C0` and `0x4DB`, `0x44B` of `0x44C`, `0x522` of `0x4E0`, `0x66C` of `0x671` and `0x67B`) were `undeclared-parent` warnings until `0165d20`, which declares the five classes upstream (their placeholder entries were removed from `decls/acit/types.yaml`).

@@ -20,7 +20,7 @@ import fieldslint  # noqa: E402
 CLASSES = ROOT / "external" / "relunacy" / "ReLunacy.Engine" / "Resources" / "Classes"
 KNOWN = ROOT / "tools" / "fieldslint" / "known-issues.txt"
 ACIT_TABLE = ROOT / "symbols" / "acit" / "NPUA80966-01.20-classes.csv"
-FIXES = ROOT / "tools" / "fieldslint" / "fixes" / "relunacy-41abc8d.patch"
+FIXES = ROOT / "tools" / "fieldslint" / "fixes" / "relunacy-0165d20.patch"
 
 HEADER = """\
 # Test file.
@@ -267,11 +267,10 @@ class PinnedRelunacy(unittest.TestCase):
     def test_plan_known_issues(self):
         self.assertTrue({("self-inheritance", "0x66")} <= self.ids("ToolsOfDestruction"))
         self.assertTrue({("self-inheritance", "0x66"), ("duplicate-class", "0x66")} <= self.ids("QuestForBooty"))
-        acit = self.ids("ACrackInTime")
-        undeclared = {k.split(":")[1] for r, k in self.ids("ACrackInTime", "warning") if r == "undeclared-parent"}
-        self.assertEqual(undeclared, {"0x149", "0x274", "0x44B", "0x522", "0x66C"})
-        self.assertIn(("misaligned", "0x24C+0x54A"), acit)
-        self.assertIn(("parent-retype", "0x198+0xD24"), acit)
+        # ACIT's issues (undeclared parents, retypes, misaligned field) were fixed
+        # upstream (ReLunacy dev, merged by 0165d20).
+        self.assertEqual(self.ids("ACrackInTime"), set())
+        self.assertNotIn("undeclared-parent", {r for r, _ in self.ids("ACrackInTime", "warning")})
         types = {d.message.split("'")[1] for d in self.diags("RFallOfMan") if d.rule == "undocumented-type"}
         self.assertEqual(types, {"mobyclass", "ptr Element", "ptr Variable", "ptr Script", "ptr String"})
         self.assertTrue(any(d.rule == "possible-bool32" for d in self.diags("ToolsOfDestruction")))

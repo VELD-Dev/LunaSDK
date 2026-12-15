@@ -623,7 +623,6 @@ classes:
   - { number: 0x144, status: unknown, parent: 0xDA, size: 0x1C }
   - { number: 0x145, status: unknown, parent: 0x144, size: 0x2C }
   - { number: 0x147, status: unknown, parent: 0xDA, size: 0x20 }
-  - { number: 0x149, status: unknown, parent: 0x148, size: 0xB0 }
   - { number: 0x14B, status: unknown, size: 0x80 }
   - { number: 0x14C, status: unknown, size: 0x10 }
   - { number: 0x14D, status: unknown, size: 0x4 }
@@ -808,7 +807,6 @@ classes:
   - { number: 0x26D, status: unknown, size: 0x14 }
   - { number: 0x271, status: unknown, parent: 0x252, size: 0x70 }
   - { number: 0x272, status: unknown, parent: 0x207, size: 0x30 }
-  - { number: 0x274, status: unknown, parent: 0x154, size: 0x170 }
   - { number: 0x275, status: unknown, parent: 0x205, size: 0x34 }
   - { number: 0x276, status: unknown, parent: 0x47, size: 0x60 }
   - { number: 0x277, status: unknown, parent: 0x207, size: 0x5C }
@@ -1062,7 +1060,6 @@ classes:
   - { number: 0x446, status: unknown, size: 0x8 }
   - { number: 0x447, status: unknown, size: 0x1C }
   - { number: 0x44A, status: unknown, parent: 0x47, size: 0x60 }
-  - { number: 0x44B, status: unknown, parent: 0x47, size: 0x88 }
   - { number: 0x44D, status: unknown, parent: 0x207, size: 0x1C }
   - { number: 0x450, status: unknown, parent: 0x24E, size: 0x3C }
   - { number: 0x451, status: unknown, parent: 0x1, size: 0xC0 }
@@ -1198,7 +1195,6 @@ classes:
   - { number: 0x51B, status: unknown, size: 0xF5390 }
   - { number: 0x51F, status: unknown, parent: 0x274, size: 0x170 }
   - { number: 0x520, status: unknown, parent: 0xDA, size: 0x13D0 }
-  - { number: 0x522, status: unknown, parent: 0x521, size: 0x130 }
   - { number: 0x523, status: unknown, parent: 0x522, size: 0x130 }
   - { number: 0x524, status: unknown, parent: 0x522, size: 0x130 }
   - { number: 0x525, status: unknown, parent: 0x522, size: 0x130 }
@@ -1402,7 +1398,6 @@ classes:
   - { number: 0x664, status: unknown, parent: 0xDA, size: 0x11D0 }
   - { number: 0x666, status: unknown, parent: 0x274, size: 0x180 }
   - { number: 0x66B, status: unknown, size: 0x20 }
-  - { number: 0x66C, status: unknown, parent: 0x47, size: 0xF0 }
   - { number: 0x66D, status: unknown, parent: 0x66C, size: 0x130 }
   - { number: 0x66E, status: unknown, parent: 0x47, size: 0x60 }
   - { number: 0x66F, status: unknown, parent: 0x66C, size: 0x110 }

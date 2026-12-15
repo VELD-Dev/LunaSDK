@@ -195,7 +195,7 @@ functions that take one. `Luna::GameInfo()` describes the running game
 ```cpp
 using namespace Luna::Games::ACIT;
 auto hero = Game::GetHero();          // hero's update object (Hero_Get(0)), or null; safe in every state
-auto chr = Game::As<HEROHeroCharacterSettings>(hero);   // checked cast; null if not one
+auto chr = Game::As<HeroHeroCharacterSettings>(hero);   // checked cast; null if not one
 Level level = Game::CurrentLevel();   // Level_GetCurrent
 auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
 float dt = Game::DeltaTime();         // game seconds this frame (scaled; 0 in pause)
@@ -229,8 +229,8 @@ the game's inheritance:
 IGGGameObjectUpdateSettings (0x6)        root: vtable, classNumber
   MobyBaseUpdateSettings (0x47)          mobyInstance, playingSounds...
     PlayerBaseSettings (0x52E)
-      HEROHeroBaseSettings (0xE5)
-        HEROHeroCharacterSettings (0xF6)
+      HeroHeroBaseSettings (0xE5)
+        HeroHeroCharacterSettings (0xF6)
           RatchetSettings (0xF7)         the hero in most levels
 ```
 
@@ -242,12 +242,12 @@ since the hero can be several classes. To use its fields, cast it with
 class table (like C#'s `as`; null if it is not a `T`):
 
 ```cpp
-if (auto hero = Game::As<HEROHeroCharacterSettings>(Game::GetHero())) {
-    // hero is a Ptr32<HEROHeroCharacterSettings>: Ratchet, or any other
+if (auto hero = Game::As<HeroHeroCharacterSettings>(Game::GetHero())) {
+    // hero is a Ptr32<HeroHeroCharacterSettings>: Ratchet, or any other
     // HERO_HeroCharacter class
 }
 if (auto ratchet = Game::As<RatchetSettings>(Game::GetHero())) {
-    Luna::Ptr32<HEROHeroCharacterSettings> chr = ratchet;   // to a parent: no As needed
+    Luna::Ptr32<HeroHeroCharacterSettings> chr = ratchet;   // to a parent: no As needed
 }
 ```
 

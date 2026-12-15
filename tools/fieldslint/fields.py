@@ -1,7 +1,7 @@
 """Strict reader for ReLunacy's .fields files (shared by fieldslint and headergen).
 
 The grammar is ReLunacy's own (external/relunacy, ReLunacy.Engine/Assets/
-LevelElements/ClassFields.cs, `Parse` and `TypeOf`, pinned commit 41abc8d):
+LevelElements/ClassFields.cs, `Parse` and `TypeOf`, unchanged up to the pinned commit 0165d20):
 
     enum Name : u32 { Entry = 1; }       flags Name : u8 { Bit = 0x1; }
     class 0xNUMBER Name : 0xPARENT

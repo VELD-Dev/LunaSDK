@@ -410,8 +410,7 @@ class PinnedAcit(unittest.TestCase):
         # tools/fieldslint/known-issues.txt; fixed on ReLunacy's dev branch).
         omitted = sorted((lay.cls.number, o.field.offset) for lay in self.g.layouts.values()
                          for o in lay.omitted + [o for *_, om in lay.components for o in om])
-        self.assertEqual(omitted, [(0x198, 0xD24), (0x24C, 0x54A), (0x35E, 0xC), (0x553, 0x11C),
-                                   (0x6B2, 0xD24)])
+        self.assertEqual(omitted, [(0x35E, 0xC)])
 
     def test_committed_header_is_current(self):
         committed = ROOT / "sdk" / "include" / "luna" / "games" / "acit" / "classes.h"

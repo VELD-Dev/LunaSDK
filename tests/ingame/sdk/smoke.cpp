@@ -100,7 +100,7 @@ Re::Watch g_watch;
 void smoke_members(Luna::Ptr32<RatchetSettings> ratchet) {
     ratchet->Update();                              // Ratchet's own slot 6
     RatchetSettings::Impl::Update(ratchet);         // Ratchet's implementation, explicitly
-    RatchetSettings::Super::Update(ratchet.get());  // the parent's (HEROHeroCharacter)
+    RatchetSettings::Super::Update(ratchet.get());  // the parent's (HeroHeroCharacter)
     Luna::Ptr32<MobyBaseUpdateSettings> base = ratchet;
     base->Update();                                 // still Ratchet's: virtual
 }
@@ -120,10 +120,10 @@ void Luna::OnLoad() {
 }
 
 // Game::As: checked downcast of an update object (and the implicit upcast).
-Luna::Ptr32<HEROHeroCharacterSettings> smoke_as() {
+Luna::Ptr32<HeroHeroCharacterSettings> smoke_as() {
     Luna::Ptr32<RatchetSettings> r = Game::As<RatchetSettings>(Game::GetHero());
-    Luna::Ptr32<HEROHeroCharacterSettings> up = r;
-    return up ? up : Game::As<HEROHeroCharacterSettings>(Game::GetHero());
+    Luna::Ptr32<HeroHeroCharacterSettings> up = r;
+    return up ? up : Game::As<HeroHeroCharacterSettings>(Game::GetHero());
 }
 
 // Game::Controllers: buttons, pressure, sticks, Sixaxis.
