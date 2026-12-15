@@ -38,28 +38,47 @@ namespace {
     }
 }
 
-// Check each frame if HP has changed, if it did, narrow the fields.
+// Triggered each frame
 LUNA_ON_FRAME() {
-    auto clank = Game::As<ClankSettings>(Game::GetHero());
-    if (clank) {
-        float hp = Lua::hero_get_health(Lua::get_hero());
-        if (hp != g_last) {
+
+    // Used to find where CLank's HP are
+    if (const auto clank = Game::As<ClankSettings>(Game::GetHero())) {
+        if (const float hp = Lua::hero_get_health(Lua::get_hero());
+            hp != g_last)
+        {
             g_last = hp;
             Narrow(clank, hp);
         }
         g_watch.Poll();
     }
 
-    auto ratchet = Game::As<RatchetSettings>(Game::GetHero());
-    if (ratchet) {
-        // should be documented as hp later in ReLunacy .fields
-        auto hp = static_cast<float>(ratchet->unk_0x17F0);
+    if (const auto ratchet = Game::As<RatchetSettings>(Game::GetHero()))
+    {
+        // This checks if DOWN and CROSS are held, and then if R1 is pressed (hence jump + chronobomb)
+        const auto decreaseCombo = Game::Controllers[0]->IsHeld(PadButton::Down | PadButton::Cross);
+        const auto increaseCombo = Game::Controllers[0]->IsHeld(PadButton::Up | PadButton::Cross);
+        const auto trigger = Game::Controllers[0]->IsPressed(PadButton::R1);
+
+        float& hp = ratchet->hp;
         // Can also be gotten through Luna::Unsafe::View<float>(ratchet, 0x17F0);
+        // but this is not recommended for known fields! Though it can be really helpful for reverse engineering,
+        // or when the doxygen lints aren't up to date.
 
         // View gets a reference as well
-        float& maxHp = Luna::Unsafe::View<float>(ratchet, 0x17F4);
+        // Max HP are at offset 0x17F4 in Ratchet's class
+        float& maxHp = ratchet->maxHP;
+        // Formerly Luna::Unsafe::View<float>(ratchet, 0x17F4);
         // same as float* maxHp = reinterpret_cast<float*>(static_cast<uintptr_t>(ratchet.address() + 0x17F4));
-        // Which is what View<T>(gameObject, offset) does internally
+
+        // If the buttons are pressed, then increase HP
+        if (increaseCombo && trigger) {
+            maxHp += 1.0f;
+            Luna::Log("increased maxHp: %f", maxHp);
+        }
+        else if (decreaseCombo && trigger) {  // or decrease
+            maxHp -= 1.0f;
+            Luna::Log("decreased maxHp: %f", maxHp);
+        }
     }
 }
 
