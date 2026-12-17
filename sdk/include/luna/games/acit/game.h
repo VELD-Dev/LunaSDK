@@ -102,7 +102,8 @@ inline float DeltaTime() {
 #pragma GCC diagnostic pop
 }
 
-/// Seconds of real time this frame, clamped to [1/75, 0.08]: not affected by
+/// Seconds of real time this frame, clamped to [1/60, 0.08] in a level
+/// ([1/75, 0.08] before the first level loads): not affected by
 /// pause, the time scale or the slow-down (1/60 at 60 fps).
 inline float UnscaledDeltaTime() {
 #pragma GCC diagnostic push

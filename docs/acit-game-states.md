@@ -110,7 +110,7 @@ reached only through its descriptor):
 
 | Value | `GameClockMode` | Game step | Set by |
 | --- | --- | --- | --- |
-| 0 | `Running` | the frame step | `GameClocks_ResetMode` (0x66A2DC) |
+| 0 | `Running` | the frame step, clamped to [`minDt`, `maxDt`] | `GameClocks_ResetMode` (0x66A2DC) |
 | 1 | `FrameStep` | 0, except while pad slot 0 holds R3, and for one frame when L3 is pressed | nothing in the game: a debug mode left in the code |
 | 2 | `Stopped` | 0 | `Movie_Start` |
 | 4 | `SlowDown` | step × (1 − 0.6667 × `slowDown`) | not found |
@@ -118,6 +118,28 @@ reached only through its descriptor):
 The pause menu does not use a clock mode: state 5 simply does not run the
 gameplay module. The Lua time scale (`set_time_scale`) and the class
 `TimeScaleController` (0x336) change the game clock's own scale instead.
+
+## Frame-rate cap
+
+Two limits keep the game at 60 fps (static analysis 2026-12-17):
+
+- **The frame limiter.** `FrameLimiter_Wait` (0x5C4D00) busy-waits until a
+  deadline (0xF4E198), then moves it forward by one display period
+  (`Display_FramePeriod`, 0xF4DEE0). The display setup (0x5C5458) sets that
+  period to 0.016683 s at 59.94 Hz (constant 0xCA2370), 0.02 s at 50 Hz, or
+  1/60 s (0xCA2380).
+- **The step floor.** `GameClocks_Tick` clamps the frame step to
+  [`minDt`, `maxDt`]. `minDt` is 1/75 s at boot (constant 0xCA3FE0, read by
+  `GameClocks_Init` and `GameClocks_ResetMode`); every level load sets it
+  to 1/60 s (constant 0xC9420C) and `maxDt` to 0.08 s (0xC94214), in
+  `Level_LoadStateMachine` at 0x32B020. Above 60 fps each frame would
+  still count as 1/60 s, so the game would run fast.
+
+RPCS3's `patch.yml` "Unlock FPS" for this EBOOT (PPU hash
+`139ccf98…`, by illusion) writes 0.001 to exactly these three constants:
+0xCA2370 ("Max FPS": the limiter's period) and 0xCA3FE0 / 0xC9420C ("Min
+gamespeed": the two `minDt` floors). The same patch for another release of
+the game uses other addresses (0xCA2448, 0xCA40B8, 0xC942FC).
 
 ## Other names from round 2
 

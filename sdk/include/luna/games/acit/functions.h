@@ -167,10 +167,11 @@ struct Level_StartGameplay {
 /// Updates the game-state stack (front end, level, loading...): runs the current state's update
 /// once and adds the float at +0x64 to the stack's clock (+0). That step is
 /// Game_Clocks.frame.dt (GameStates is followed by Game_Clocks, so +0x64 is 0xF70E44): the real
-/// frame time clamped to [1/75, 0.08] s by GameClocks_Tick, hence 0.08 s for the first frame
-/// after a debugger pause. The main loop calls it once per iteration with fromMainLoop = true;
-/// startup calls it with false until the first states are set up. A postfix with fromMainLoop =
-/// true is the per-frame event (OnFrame), in every state, menus and loading included.
+/// frame time clamped to [minDt, 0.08] s by GameClocks_Tick (minDt is 1/60 s in a level), hence
+/// 0.08 s for the first frame after a debugger pause. The main loop calls it once per iteration
+/// with fromMainLoop = true; startup calls it with false until the first states are set up. A
+/// postfix with fromMainLoop = true is the per-frame event (OnFrame), in every state, menus and
+/// loading included.
 /// Status: verified. Evidence: Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose
 /// loop is `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the only other
 /// caller, 0x669AAC (startup, from 0x329E18), loops on it with 0 until the stack settles.

@@ -199,7 +199,7 @@ auto chr = Game::As<HeroHeroCharacter>(hero);   // checked cast; null if not one
 Level level = Game::CurrentLevel();   // Level_GetCurrent
 auto moby = Game::Resolve(handle);    // MobyInstance for a u32 handle; null once it is gone
 float dt = Game::DeltaTime();         // game seconds this frame (scaled; 0 in pause)
-float rt = Game::UnscaledDeltaTime(); // real seconds this frame, clamped to [1/75, 0.08]
+float rt = Game::UnscaledDeltaTime(); // real seconds this frame, clamped to [1/60, 0.08] in a level
 
 LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
 LUNA_ON_FRAME() { /* once per frame */ }
@@ -274,6 +274,10 @@ by. It is 0 while paused and smaller under the time scale (Lua
 `set_time_scale`) and the global slow-down. `UnscaledDeltaTime()` is the real
 frame step (`Game_Clocks.frame.dt`), not affected by any of those.
 
+- The frame step never goes below 1/60 s in a level: the level loader sets
+  `Game_Clocks.minDt` to 1/60 (1/75 before the first level). Above 60 fps the
+  game would run fast; the game also caps its frame rate at the display's
+  refresh (see [acit-game-states.md](acit-game-states.md#frame-rate-cap)).
 - There is no fixed physics step (no `fixedDeltaTime`): no fixed-step loop
   was found in the clock update or in the physics objects' updates.
 - Per-object time effects (the Time Bomb's field) are not in `DeltaTime()`:

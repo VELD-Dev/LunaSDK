@@ -86,6 +86,13 @@ the globals `GameStates` and `GameMenu_Screen`, the types `GameState`,
 If this matches: `GameClockMode` (`decls/acit/types.yaml`) and
 `Game::SetFrameStepping` become `verified`.
 
+4. Frame-step floor (no frame stepping needed). In the main menu, read the
+   floats at **`0xF70E04`** (`minDt`) and **`0xF70E08`** (`maxDt`). Expected:
+   **`0x3C5A740E`** (1/75) and **`0x3DA3D70A`** (0.08). Load a save and read
+   them again in play. Expected: **`0x3C888889`** (1/60) and `0x3DA3D70A`.
+
+If this matches: the `minDt` doc (1/60 in a level) becomes verified.
+
 ## 4. Movie state and clock mode 2
 
 1. Start a cutscene that is a movie (FMV), for example the intro movie of a
@@ -121,6 +128,6 @@ become `verified`.
 | 2.1–2.4 states | 12 in menu, 1 in play, request 5 with screen 0 on Start, 5 then 1 |
 | 2.6 menu screens | Start: r3 = 0; Select: r3 = 7 (note the screen) |
 | 2.5 LoadLevel | r3 = new level = `Level_Current` |
-| 3 frame step | freeze; R3 runs; L3 steps one frame |
+| 3 frame step | freeze; R3 runs; L3 steps one frame; `minDt` 1/75 in the menu, 1/60 in play |
 | 4 movie | `Movie_Start` hits; mode 2; state 3, 13 or 11; optional `Game_PlayMovie` / `Movie_Finish` |
 | 5 rumble | port 0, handle = slot<<24 \| 0<<16 \| counter |

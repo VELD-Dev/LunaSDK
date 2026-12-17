@@ -273,10 +273,12 @@ struct GameClocks {
     /// frame), Stopped (movies), SlowDown.
     /// Offset 0x0, GameClockMode.
     GameClockMode mode;
-    /// Lower bound of the frame step (at least 1/75 s).
+    /// Lower bound of the frame step: 1/75 s at boot (GameClocks_Init), 1/60 s once a level
+    /// loads (the level loader writes it, with maxDt = 0.08). So the step never goes below 1/60
+    /// s in a level, even above 60 fps.
     /// Offset 0x4, float.
     float minDt;
-    /// Upper bound of the frame step (at most 0.08 s).
+    /// Upper bound of the frame step: 0.08 s.
     /// Offset 0x8, float.
     float maxDt;
     std::uint8_t _pad_0xC[0x4];

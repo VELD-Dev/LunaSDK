@@ -183,8 +183,8 @@ structs:
     size: 0xD8
     fields:
       - { offset: 0x0, type: GameClockMode, name: mode, doc: "How the game clocks advance: Running, FrameStep (debug: R3 held runs, L3 steps one frame), Stopped (movies), SlowDown." }
-      - { offset: 0x4, type: float, name: minDt, doc: "Lower bound of the frame step (at least 1/75 s)." }
-      - { offset: 0x8, type: float, name: maxDt, doc: "Upper bound of the frame step (at most 0.08 s)." }
+      - { offset: 0x4, type: float, name: minDt, doc: "Lower bound of the frame step: 1/75 s at boot (GameClocks_Init), 1/60 s once a level loads (the level loader writes it, with maxDt = 0.08). So the step never goes below 1/60 s in a level, even above 60 fps." }
+      - { offset: 0x8, type: float, name: maxDt, doc: "Upper bound of the frame step: 0.08 s." }
       - { offset: 0x10, type: GameClock, name: real, doc: "Real time, not clamped." }
       - { offset: 0x40, type: GameClock, name: frame, doc: "Real frame step, clamped to [minDt, maxDt]; ignores pause and time scale." }
       - { offset: 0x70, type: GameClock, name: game2, doc: "A second game clock; no reader found." }
