@@ -1,18 +1,24 @@
 # ACIT: Ghidra RE round 2 candidates (hero helpers, game states, clocks, rumble)
 
 What this checks: the functions and globals found by static analysis in
-Ghidra RE rounds 1 and 2 (2026-12-17) that are proposed for `decls/`. None of
-them is declared yet; each step says what would change if it passes.
+Ghidra RE rounds 1 and 2 (2026-12-17). The game states, menu screens, movie
+functions and clock modes (steps 2–4) are already declared as `named` in
+`decls/` and used by the SDK (`Game::CurrentState`, `LUNA_ON_STATE_CHANGE`,
+`Game::SetFrameStepping`...); if a step passes, its entries become `verified`.
+The hero helpers (step 1) are not declared yet. Reference:
+[acit-game-states.md](../acit-game-states.md).
 
 Setup: NPUA80966 01.20, PPU decoder **Interpreter** (breakpoints), the
 memory viewer for "read X" (32-bit big-endian words; decode floats with any
 hex-to-float tool). Write down every value you read. Remove each breakpoint
 before the next step.
 
-Two calling-convention reminders: a function whose first parameter is a
-float receives it in **f1** and its first pointer in **r3** (floats do not
-use a GPR); the return value is in **r3** when the function returns (step
-out, or read r3 at the caller's next instruction).
+Two calling-convention reminders: argument *i* is in **r(3+i)** if it is an
+integer or pointer; a float goes in the next free **f** register (f1 first)
+but still uses up its GPR position, so in `(hero, float, flag)` the hero is
+in r3, the float in f1 and the flag in **r5** (r4 is unused). The return
+value is in **r3** (or **f1** for a float) when the function returns (step
+out, or read it at the caller's next instruction).
 
 ## 1. Hero helpers (round 1)
 
@@ -27,14 +33,16 @@ out, or read r3 at the caller's next instruction).
    positive integer). Read the word at **`0xE24F68`** (inventory bolts) before
    and after one resumed frame: it grows by r4.
 3. **AddXP `0x1DED48`.** Breakpoint on `0x1DED48`, defeat an enemy.
-   Expected: **f1 = the XP amount**, **r3 = H**. Write down **r4** and **r5**
-   (their meaning is not known; r5 is a 0/1 flag). Read the word at
+   Expected: **f1 = the XP amount**, **r3 = H**. Write down **r5** (third
+   argument, a 0/1 flag whose meaning is not known; r4 is only the float's
+   unused GPR slot). Read the word at
    **`0xE24F64`** (inventory XP) before and after: it grows by about f1.
 
-If they match: `HeroCharacter_Heal` (`void (f32 amount, HeroCharacter* hero)`),
-`HeroCharacter_AddBolts` (`void (HeroCharacter* hero, s32 amount)`) become
-`verified` entries in `decls/acit/functions.yaml`; `HeroCharacter_AddXP` too
-once r4 is understood.
+If they match: `HeroCharacter_Heal` (`void (HeroCharacter* hero, float amount)`),
+`HeroCharacter_AddBolts` (`void (HeroCharacter* hero, s32 amount)`) and
+`HeroCharacter_AddXP` (`void (HeroCharacter* hero, float xp, bool flag)`,
+the flag's meaning still open) become `verified` entries in
+`decls/acit/functions.yaml`.
 
 ## 2. Game states
 
@@ -54,10 +62,16 @@ game, `0xDE1AA8` = 5 in-game menu, `0xDE1C10` = 11 boot movie,
    another planet. Expected: **r3 = the new level number**; after the load,
    the word at `0xEF7D90` (`Level_Current`) equals it.
 
-If they match: `GameStates_Request` (`void (GameStates* s, s16 id)`),
-`Game_GetCurrentState` (`0x329AD4`, `s16 ()`), the global `GameStates`
-(`0xF70DE0`) and an enum `GameState` (1, 3, 5, 11, 12, 13; others unknown)
-can be declared.
+6. Breakpoint on **`0x4A74CC`** (`GameMenu_SetScreen`). In play, press
+   **Start**: expected **r3 = 0** (`GameMenuScreen::Pause`). Close the menu,
+   press **Select**: expected **r3 = 7** (`SelectButton`); write down what
+   the screen shows (the map?).
+
+If they match: `GameStates_Request`, `Game_GetCurrentState`,
+`Game_GetRequestedState`, `Game_IsStateRequestPending`, `GameMenu_SetScreen`,
+the globals `GameStates` and `GameMenu_Screen`, the types `GameState`,
+`GameStateStack`, `GameStateDef` and `GameMenuScreen` become `verified`
+(Select's screen gets its name).
 
 ## 3. Clock mode 1: frame stepping
 
@@ -69,9 +83,8 @@ can be declared.
    once: the game advances by one frame.
 3. Set `0xF70E00` back to **`0x00000000`**. Expected: normal play.
 
-If this matches: the `mode` field of `GameClocks` (`decls/acit/types.yaml`)
-gets the documented value 1 (frame stepping: R3 held runs, L3 steps one
-frame), and the SDK may expose it.
+If this matches: `GameClockMode` (`decls/acit/types.yaml`) and
+`Game::SetFrameStepping` become `verified`.
 
 ## 4. Movie state and clock mode 2
 
@@ -81,6 +94,14 @@ frame), and the SDK may expose it.
 2. Read `0xF70E00` (clock mode) and `0xF70DF8` (state). Expected: mode
    **2**, state `0x00DE1A30` (3, in game) or `0x00DE1C88` (13, from the
    front end) or `0x00DE1C10` (11, boot).
+3. Optional, from the main menu: breakpoint on **`0x32A148`**
+   (`Game_PlayMovie`) and play a movie from the extras, if the menu offers
+   one. Expected: a hit with **r3** a small number (the movie); the state
+   then becomes `0x00DE1C88` (13). At the end, breakpoint on **`0x2AA580`**
+   (`Movie_Finish`): a hit, then the state goes back to 12.
+
+If they match: `Game_PlayMovie`, `Movie_Finish` and `GameClockMode::Stopped`
+become `verified`.
 
 ## 5. Rumble (optional)
 
@@ -96,9 +117,10 @@ frame), and the SDK may expose it.
 | --- | --- |
 | 1.1 Heal | f1 > 0, r3 = hero H, H+0x17F0 += f1 (≤ H+0x17F4) |
 | 1.2 AddBolts | r3 = H, r4 > 0, `0xE24F68` += r4 |
-| 1.3 AddXP | f1 > 0, r3 = H, `0xE24F64` grows; note r4, r5 |
+| 1.3 AddXP | f1 > 0, r3 = H, `0xE24F64` grows; note r5 |
 | 2.1–2.4 states | 12 in menu, 1 in play, request 5 with screen 0 on Start, 5 then 1 |
+| 2.6 menu screens | Start: r3 = 0; Select: r3 = 7 (note the screen) |
 | 2.5 LoadLevel | r3 = new level = `Level_Current` |
 | 3 frame step | freeze; R3 runs; L3 steps one frame |
-| 4 movie | `Movie_Start` hits; mode 2; state 3, 13 or 11 |
+| 4 movie | `Movie_Start` hits; mode 2; state 3, 13 or 11; optional `Game_PlayMovie` / `Movie_Finish` |
 | 5 rumble | port 0, handle = slot<<24 \| 0<<16 \| counter |
