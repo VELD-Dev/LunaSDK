@@ -203,6 +203,7 @@ float rt = Game::UnscaledDeltaTime(); // real seconds this frame, clamped to [1/
 
 LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
 LUNA_ON_FRAME() { /* once per frame */ }
+LUNA_ON_STATE_CHANGE(from, to) { /* pause, menus, movies, level loads: see Game states */ }
 ```
 
 `LUNA_ON_LEVEL_LOAD` is a postfix of `Level_StartGameplay` (verified): once
@@ -280,6 +281,68 @@ frame step (`Game_Clocks.frame.dt`), not affected by any of those.
   known yet.
 - `Game_Clocks` is `named` (static analysis):
   `docs/procedures/acit-frame-time.md` checks it in RPCS3.
+
+### Game states
+
+The game runs as a stack of **states** (`GameState`, types.h): `Gameplay`
+while a level is played, `Menu` over it for the pause and every in-game menu
+(the world is frozen, the level stays loaded), `Movie` for a movie,
+`FrontEnd` for the main menu, and a few more. The table, the modules behind
+each state and what is still unknown are in
+[acit-game-states.md](acit-game-states.md).
+
+```cpp
+GameState s = Game::CurrentState();     // GameState::None before the first one
+if (Game::InGameplay()) { ... }          // a level is played: no menu, no movie, no change pending
+if (Game::InMenu() && Game::MenuScreen() == GameMenuScreen::Upgrades) { ... }
+Game::OpenMenu(GameMenuScreen::Pause);   // as the Start button does; only from InGameplay()
+Game::QuitToMainMenu();                  // unloads the level (Lua show_frontend)
+
+LUNA_ON_STATE_CHANGE(from, to) {         // once per change, after that frame's update
+    if (to == GameState::Menu) Luna::Log("menu %u", unsigned(Game::MenuScreen()));
+}
+```
+
+`LUNA_ON_STATE_CHANGE` checks the state once per frame (a postfix of
+`GameStates_Update`, like `LUNA_ON_FRAME`); its first call has
+`from == GameState::None`. A state becomes current when the game starts the
+switch; its modules start over the next frames.
+
+Hook points (every one `hookable`):
+
+| Function | Hook it to |
+| --- | --- |
+| `GameStates_Request(states, state)` | see or cancel any state change (`Luna::Skip()` in a prefix): block the pause, a movie, the menu |
+| `GameMenu_SetScreen(screen)` | know which menu screen opens, or open another |
+| `Game_PlayMovie(movie)` | skip movies (prefix returns `Luna::Skip()`) |
+| `Movie_Finish()` | run code when a movie ends |
+| `Game_RequestGameplay()`, `Game_GoToFrontEnd()` | back to play, to the main menu |
+
+To change level, use `Lua::set_level` (it adds the game's per-planet logic),
+not a raw state request.
+
+### Frame stepping
+
+The game keeps a debug mode in its clock update (`GameClockMode::FrameStep`):
+the game clocks stand still, except while controller slot 0 holds **R3** (the
+game runs) and for one frame each time **L3** is pressed. Nothing in the
+game turns it on; `Game::SetFrameStepping(true)` does (it writes
+`Game_Clocks.mode`):
+
+```cpp
+LUNA_ON_FRAME() {
+    auto pad = Game::Controllers[0];
+    if (pad->IsHeld(PadButton::L1 | PadButton::L2) && pad->IsPressed(PadButton::Down))
+        Game::SetFrameStepping(!Game::IsFrameStepping());
+}
+```
+
+It turns on only while the clocks run normally (`Running`) and off only from
+`FrameStep`, so it never fights a movie (`Stopped`). Everything that moves
+by `DeltaTime()` stops; menus, the camera and rendering keep running.
+
+All of this is `named`: [procedures/acit-re-round2.md](procedures/acit-re-round2.md)
+checks it in RPCS3.
 
 ### Controllers
 

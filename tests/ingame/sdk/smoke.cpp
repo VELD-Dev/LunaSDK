@@ -135,3 +135,19 @@ float smoke_pad() {
     Luna::Vec4 tilt = pad->ReadValue<Luna::Vec4>(Game::PadAxis::Motion);
     return pad->ReadValue<float>(PadButton::R2) + left.x + tilt.w;
 }
+
+// Game states, menu screens, frame stepping.
+LUNA_ON_STATE_CHANGE(from, to) {
+    Luna::Log("state %d -> %d", static_cast<int>(from), static_cast<int>(to));
+    if (to == GameState::Menu) Luna::Log("screen %u", static_cast<unsigned>(Game::MenuScreen()));
+}
+LUNA_ON_STATE_CHANGE(from, to) { (void)from; (void)to; }   // a second one is a distinct hook
+LUNA_PREFIX(GameStates_Request, (Luna::Ptr32<GameStateStack>, GameState state)) {
+    if (state == GameState::Movie) return Luna::Skip();
+    return Luna::Continue;
+}
+bool smoke_states() {
+    if (Game::InGameplay() && Game::Controllers[0]->IsPressed(PadButton::Select)) return Game::OpenMenu(GameMenuScreen::Upgrades);
+    if (Game::Controllers[0]->IsPressed(PadButton::L3 | PadButton::R3)) return Game::SetFrameStepping(!Game::IsFrameStepping());
+    return Game::InMenu() || Game::QuitToMainMenu();
+}

@@ -47,9 +47,85 @@ enum class PadButton : std::uint32_t {
 };
 LUNA_FLAGS(PadButton)
 
+/// A state of the game's state stack (global GameStates), the id of its definition. Each state
+/// is a list of modules, bottom first; states share their bottom ones. Gameplay: a level is
+/// played. Menu: gameplay frozen under the in-game menu (pause, upgrades, vendors, credits;
+/// GameMenu_Screen says which). Movie: a movie plays in a level; BootMovie and FrontEndMovie
+/// outside one. FrontEnd: the main menu (level 0x16). Boot: the first state. State2/4/6/7 add
+/// one module of their own on top of the gameplay modules and update the world partly (meaning
+/// not found yet); State8/9/10 are the base modules only (State8: the point the stack unwinds
+/// to when a level is left). None: no state (Game_GetCurrentState before the first). The full
+/// table is in docs/acit-game-states.md.
+/// Status: named. Evidence: Static analysis 2026-12-17: 14 definitions of 0x3C bytes at
+/// 0xDE197C (s16 id, u16 module count, up to 14 module pointers). Meanings from the modules
+/// (level 0xEB3A80, gameplay 0xEB3BF0, movie 0xEB3AE0, menu 0xEB42A0, boot movie 0xEB3C20,
+/// front end 0xEB4300) and the requesters: Game_LoadLevel 1, Game_PlayMovie 3 or 13, the pause
+/// 5, Game_GoToFrontEnd 12 (Level_Current = 0x16 'front_end'), boot 0x329DC0 11.
+enum class GameState : std::uint16_t {
+    Boot = 0x0,
+    Gameplay = 0x1,
+    State2 = 0x2,
+    Movie = 0x3,
+    State4 = 0x4,
+    Menu = 0x5,
+    State6 = 0x6,
+    State7 = 0x7,
+    State8 = 0x8,
+    State9 = 0x9,
+    State10 = 0xA,
+    BootMovie = 0xB,
+    FrontEnd = 0xC,
+    FrontEndMovie = 0xD,
+    None = 0xFFFF,
+};
+
+/// The screen the in-game menu (GameState::Menu) shows: GameMenu_Screen, set by
+/// GameMenu_SetScreen. Names come from the code that opens each one: Pause from the Start
+/// button, SelectButton from the Select button (screen not identified), the others from the Lua
+/// natives that open them (show_arena_menu, ProcGen show_menu, roll_credits, replay_screen,
+/// show_upgrade_screen, show_control_config, show_difficulty_select, show_info_screen). Other
+/// values the game uses: 6, 0xA, 0xC, 0xD.
+/// Status: named. Evidence: Static analysis 2026-12-17: the constant each caller passes to
+/// GameMenu_SetScreen (0x4A74CC) before GameStates_Request(.., 5): GameplayModule_Update 0
+/// (Start pressed, or no controller for 18 frames) and 7 (Select), Lua_show_arena_menu 4,
+/// Lua_ProcGen_show_menu 5, Lua_roll_credits 8, Lua_replay_screen 9, Lua_show_upgrade_screen
+/// 0xB, Lua_show_control_config 0xE, Lua_show_difficulty_select 0xF, Lua_show_info_screen 0x10;
+/// 6 Blaster_game_668_v8, 0xA 0x466000 and 0x466454, 0xC 0x451358, 0xD
+/// Gcc_clankbooth_836_Update.
+enum class GameMenuScreen : std::uint32_t {
+    Pause = 0x0,
+    ArenaMenu = 0x4,
+    ProcGenMenu = 0x5,
+    SelectButton = 0x7,
+    Credits = 0x8,
+    Replay = 0x9,
+    Upgrades = 0xB,
+    ControlConfig = 0xE,
+    DifficultySelect = 0xF,
+    InfoScreen = 0x10,
+};
+
+/// How GameClocks_Tick advances the game clocks (GameClocks.mode). Running: by the frame step.
+/// FrameStep: a debug mode left in the game: the game clocks stand still except while
+/// controller slot 0 holds R3, and for one frame each time L3 is pressed. Stopped: they stand
+/// still (movies). SlowDown: the step is multiplied by 1 - 0.6667 x GameClocks.slowDown.
+/// Status: named. Evidence: Static analysis 2026-12-17: GameClocks_Tick (0x66A524) and its copy
+/// GameClocks_GameStep (0x66A320) switch on +0: 2 gives a zero step; 1 a zero step unless
+/// Pad_Slots[0] held has 0x800 (R3) or pressed has 0x400 (L3); 4 the slowed step. Movie_Start
+/// writes 2; GameClocks_ResetMode (0x66A2DC) writes 0. No writer of 1 or 4 found: FrameStep is
+/// reached only by writing the field.
+enum class GameClockMode : std::uint32_t {
+    Running = 0x0,
+    FrameStep = 0x1,
+    Stopped = 0x2,
+    SlowDown = 0x4,
+};
+
 struct PadSlot;
 struct GameClock;
 struct GameClocks;
+struct GameStateDef;
+struct GameStateStack;
 struct MobyInstance;
 struct MobyTable;
 struct area_handle;
@@ -193,10 +269,10 @@ static_assert(std::is_standard_layout<GameClock>::value, "GameClock standard lay
 /// both use (0xF70E00). Readers: 667 of clock3.dt, 3202 of clock3.time, 11 of clock1.dt
 /// (GameStates_Update adds it to the state clock: 1/60 seen in RPCS3 on 2026-12-12).
 struct GameClocks {
-    /// 2: game clocks stopped (pause); 1: stopped under two pause flags; 4: game clocks slowed
-    /// by slowDown.
-    /// Offset 0x0, u32.
-    std::uint32_t mode;
+    /// How the game clocks advance: Running, FrameStep (debug: R3 held runs, L3 steps one
+    /// frame), Stopped (movies), SlowDown.
+    /// Offset 0x0, GameClockMode.
+    GameClockMode mode;
     /// Lower bound of the frame step (at least 1/75 s).
     /// Offset 0x4, float.
     float minDt;
@@ -213,8 +289,8 @@ struct GameClocks {
     /// A second game clock; no reader found.
     /// Offset 0x70, GameClock.
     GameClock game2;
-    /// The game clock: stops in pause, slows with its scale (Lua set_time_scale) and in mode 4.
-    /// Almost all gameplay reads it.
+    /// The game clock: stops in movies and FrameStep, slows with its scale (Lua set_time_scale)
+    /// and in SlowDown. Almost all gameplay reads it.
     /// Offset 0xA0, GameClock.
     GameClock game;
     /// Frames in which the game clock advanced.
@@ -235,6 +311,66 @@ static_assert(offsetof(GameClocks, frameCount) == 0xD0, "GameClocks::frameCount"
 static_assert(offsetof(GameClocks, slowDown) == 0xD4, "GameClocks::slowDown");
 static_assert(sizeof(GameClocks) == 0xD8, "GameClocks size");
 static_assert(std::is_standard_layout<GameClocks>::value, "GameClocks standard layout");
+
+/// One state of the game's state stack: its id and its modules (GameStates.defs).
+/// Status: named. Evidence: Static analysis 2026-12-17: 14 definitions at 0xDE197C;
+/// GameStates_Request finds one by comparing the s16 at +0 with its argument; GameStates_Update
+/// walks +4 up to the u16 count at +2.
+struct GameStateDef {
+    /// The state this definition describes.
+    /// Offset 0x0, GameState.
+    GameState id;
+    /// Number of modules in `modules`.
+    /// Offset 0x2, u16.
+    std::uint16_t moduleCount;
+    /// Addresses of the state's module objects, bottom first.
+    /// Offset 0x4, u32[0xe].
+    std::uint32_t modules[0xE];
+};
+static_assert(offsetof(GameStateDef, id) == 0x0, "GameStateDef::id");
+static_assert(offsetof(GameStateDef, moduleCount) == 0x2, "GameStateDef::moduleCount");
+static_assert(offsetof(GameStateDef, modules) == 0x4, "GameStateDef::modules");
+static_assert(sizeof(GameStateDef) == 0x3C, "GameStateDef size");
+static_assert(std::is_standard_layout<GameStateDef>::value, "GameStateDef standard layout");
+
+/// The game's state stack (global GameStates), updated once per frame by GameStates_Update.
+/// Status: named. Evidence: Static analysis 2026-12-17: GameStates_Request writes +0, +0x10,
+/// +0x14; GameStates_Update moves +0x10 to +0x18, steps the modules from index +0xC and adds
+/// Game_Clocks.frame.dt (0xF70E44, i.e. +0x64) to +0; GameStates_Init (0x66A1A8) sets +8 and +4
+/// from its arguments (the 14 definitions at 0xDE197C). Game_Clocks follows at +0x20.
+struct GameStateStack {
+    /// Seconds since the last request (adds Game_Clocks.frame.dt each frame).
+    /// Offset 0x0, float.
+    float time;
+    /// Number of definitions (14).
+    /// Offset 0x4, u32.
+    std::uint32_t defCount;
+    /// The definitions.
+    /// Offset 0x8, GameStateDef*.
+    Luna::Ptr32<GameStateDef> defs;
+    /// Index (from 1) of the module being started or stopped.
+    /// Offset 0xC, u32.
+    std::uint32_t moduleIndex;
+    /// The state requested and not yet taken, or null.
+    /// Offset 0x10, GameStateDef*.
+    Luna::Ptr32<GameStateDef> requested;
+    /// The state down to which the stack stops modules, or null.
+    /// Offset 0x14, GameStateDef*.
+    Luna::Ptr32<GameStateDef> unwindTarget;
+    /// The current state, or null.
+    /// Offset 0x18, GameStateDef*.
+    Luna::Ptr32<GameStateDef> current;
+    std::uint8_t _pad_0x1C[0x4];
+};
+static_assert(offsetof(GameStateStack, time) == 0x0, "GameStateStack::time");
+static_assert(offsetof(GameStateStack, defCount) == 0x4, "GameStateStack::defCount");
+static_assert(offsetof(GameStateStack, defs) == 0x8, "GameStateStack::defs");
+static_assert(offsetof(GameStateStack, moduleIndex) == 0xC, "GameStateStack::moduleIndex");
+static_assert(offsetof(GameStateStack, requested) == 0x10, "GameStateStack::requested");
+static_assert(offsetof(GameStateStack, unwindTarget) == 0x14, "GameStateStack::unwindTarget");
+static_assert(offsetof(GameStateStack, current) == 0x18, "GameStateStack::current");
+static_assert(sizeof(GameStateStack) == 0x20, "GameStateStack size");
+static_assert(std::is_standard_layout<GameStateStack>::value, "GameStateStack standard layout");
 
 /// A moby: an object placed in the level. Only the link to its update object and its handle are
 /// declared so far.

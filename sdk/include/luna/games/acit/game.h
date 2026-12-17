@@ -12,6 +12,7 @@
 //
 //   LUNA_ON_LEVEL_LOAD() { Luna::Log("level %d", int(Game::CurrentLevel())); }
 //   LUNA_ON_FRAME() { ... }
+//   LUNA_ON_STATE_CHANGE(from, to) { ... }   // pause, menus, movies, level loads
 #ifndef LUNA_GAMES_ACIT_GAME_H
 #define LUNA_GAMES_ACIT_GAME_H
 
@@ -108,6 +109,119 @@ inline float UnscaledDeltaTime() {
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     return Global<Globals::Game_Clocks>().frame.dt;
 #pragma GCC diagnostic pop
+}
+
+// ---- Game states -----------------------------------------------------------
+// The game runs as a stack of states (global GameStates, *named*:
+// docs/procedures/acit-re-round2.md checks it): Gameplay while a level is
+// played, Menu over it for the pause and every in-game menu, Movie for a
+// movie, FrontEnd for the main menu... (GameState, types.h; the full table is
+// in docs/acit-game-states.md).
+//
+//   if (Game::InGameplay()) { ... }              // a level is played, no menu, no movie
+//   LUNA_ON_STATE_CHANGE(from, to) { if (to == GameState::Menu) ... }
+
+/// The state the game is in, or GameState::None before the first one (or if
+/// GameStates cannot be resolved). It changes on the frame the game starts
+/// the switch; the new state's modules start over the next frames.
+inline GameState CurrentState() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameStateStack> states = Luna::GlobalPtr<Globals::GameStates>();
+#pragma GCC diagnostic pop
+    if (!states || !states->current) return GameState::None;
+    return states->current->id;
+}
+
+/// The state the game was asked to move to and has not taken yet, or
+/// GameState::None.
+inline GameState RequestedState() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameStateStack> states = Luna::GlobalPtr<Globals::GameStates>();
+#pragma GCC diagnostic pop
+    if (!states || !states->requested) return GameState::None;
+    return states->requested->id;
+}
+
+/// A level is played: GameState::Gameplay, no menu or movie over it, and no
+/// change pending. The state where the game itself accepts the pause.
+inline bool InGameplay() {
+    return CurrentState() == GameState::Gameplay && RequestedState() == GameState::None;
+}
+
+/// The in-game menu is open (pause, upgrades, vendor, credits...): the
+/// world is frozen under it. MenuScreen() says which screen.
+inline bool InMenu() { return CurrentState() == GameState::Menu; }
+
+/// The screen of the in-game menu (GameMenu_Screen). Meaningful only while
+/// InMenu(); it keeps the last value after the menu closes.
+inline GameMenuScreen MenuScreen() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameMenuScreen> screen = Luna::GlobalPtr<Globals::GameMenu_Screen>();
+#pragma GCC diagnostic pop
+    return screen ? *screen : GameMenuScreen::Pause;
+}
+
+/// Opens the in-game menu on `screen`, as the game does for the pause
+/// (GameMenu_SetScreen, then GameStates_Request(Menu)). Only from
+/// InGameplay(); returns false (and does nothing) otherwise.
+inline bool OpenMenu(GameMenuScreen screen) {
+    if (!InGameplay()) return false;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameStateStack> states = Luna::GlobalPtr<Globals::GameStates>();
+    if (!states) return false;
+    Luna::Call<Functions::GameMenu_SetScreen>(screen);
+    Luna::Call<Functions::GameStates_Request>(states, GameState::Menu);
+#pragma GCC diagnostic pop
+    return true;
+}
+
+/// Quits to the main menu, unloading the level (Game_GoToFrontEnd, the
+/// game's Lua show_frontend). Only from InGameplay() or InMenu(); returns
+/// false otherwise.
+inline bool QuitToMainMenu() {
+    if (!InGameplay() && !InMenu()) return false;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Call<Functions::Game_GoToFrontEnd>();
+#pragma GCC diagnostic pop
+    return true;
+}
+
+// ---- Frame stepping ----------------------------------------------------------
+// The game keeps a debug mode in its clock update (GameClockMode::FrameStep):
+// the game clocks stand still, except while controller slot 0 holds R3 (the
+// game runs) and for one frame each time L3 is pressed. Menus, the camera
+// and rendering keep running; everything that moves by DeltaTime() stops.
+// Nothing in the game turns it on: these helpers write Game_Clocks.mode.
+
+/// Frame stepping is on.
+inline bool IsFrameStepping() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameClocks> clocks = Luna::GlobalPtr<Globals::Game_Clocks>();
+#pragma GCC diagnostic pop
+    return clocks && clocks->mode == GameClockMode::FrameStep;
+}
+
+/// Turns frame stepping on or off. Turning it on works only while the clocks
+/// run normally (not during a movie, which stops them itself); turning it off
+/// only undoes FrameStep. Returns whether the mode changed. A movie that
+/// starts while stepping replaces the mode, and the game resets it to
+/// Running afterwards.
+inline bool SetFrameStepping(bool on) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Luna::Ptr32<GameClocks> clocks = Luna::GlobalPtr<Globals::Game_Clocks>();
+#pragma GCC diagnostic pop
+    if (!clocks) return false;
+    GameClockMode from = on ? GameClockMode::Running : GameClockMode::FrameStep;
+    if (clocks->mode != from) return false;
+    clocks->mode = on ? GameClockMode::FrameStep : GameClockMode::Running;
+    return true;
 }
 
 // ---- Controllers -----------------------------------------------------------
@@ -276,5 +390,27 @@ inline constexpr detail::ControllerList Controllers{};
         if (fromMainLoop) Id();                                                                      \
     }                                                                                                \
     static void Id()
+
+/// Runs once each time the game's state changes (Game::CurrentState()), with
+/// the state left and the state entered: pause and in-game menus (Menu),
+/// movies, level loads (Gameplay), the main menu (FrontEnd). Checked once per
+/// frame after the game's update (a postfix of GameStates_Update, like
+/// LUNA_ON_FRAME); the first call has from = GameState::None.
+///   LUNA_ON_STATE_CHANGE(from, to) { if (to == GameState::Menu) ... }
+#define LUNA_ON_STATE_CHANGE(From, To) \
+    LUNA_DETAIL_ON_STATE_CHANGE(LUNA_DETAIL_CAT(luna_on_state_change_, __COUNTER__), From, To)
+#define LUNA_DETAIL_ON_STATE_CHANGE(Id, From, To)                                                    \
+    static void Id(::Luna::Games::ACIT::GameState, ::Luna::Games::ACIT::GameState);                  \
+    LUNA_POSTFIX(::Luna::Games::ACIT::Functions::GameStates_Update,                                  \
+                 (::Luna::Ptr32<void>, bool fromMainLoop)) {                                         \
+        static ::Luna::Games::ACIT::GameState last = ::Luna::Games::ACIT::GameState::None;           \
+        if (!fromMainLoop) return;                                                                   \
+        ::Luna::Games::ACIT::GameState now = ::Luna::Games::ACIT::Game::CurrentState();              \
+        if (now == last) return;                                                                     \
+        ::Luna::Games::ACIT::GameState was = last;                                                   \
+        last = now;                                                                                  \
+        Id(was, now);                                                                                \
+    }                                                                                                \
+    static void Id(::Luna::Games::ACIT::GameState From, ::Luna::Games::ACIT::GameState To)
 
 #endif  // LUNA_GAMES_ACIT_GAME_H

@@ -162,6 +162,100 @@ symbols:
     status: named
     evidence: "Static analysis: TOC slot passed to GameClocks_Tick (0x66A524) and GameClocks_Init (0x66A474)"
 
+  # Game states, menu screens, movies (decls/acit/functions.yaml). Descriptors
+  # found in .opd by their {code, TOC} words (static analysis 2026-12-17).
+  - name: GameStates_Request
+    kind: function
+    opd: 0x00D17CD0
+    code: 0x00669EAC
+    toc: 0x00D34770
+    first_insn: 0x81230018   # lwz r9, 0x18(r3)
+    signature: "81230018 2F890000 419E0000/FFFF0003 79290020"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x669EAC, TOC}"
+  - name: Game_GetCurrentState
+    kind: function
+    opd: 0x00CE2790
+    code: 0x00329AD4
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C6802A6 FBC10070 83C20000/FFFF0000 F8610090 807E0000/FFFF0000 48000001/FC000003 60000000 E8010090 EBC10070 78630420 7C0803A6 38210080 4E800020 F821FF81 7CE802A6"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x329AD4, TOC}"
+  - name: Game_GetRequestedState
+    kind: function
+    opd: 0x00CE2788
+    code: 0x00329A9C
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C6802A6 FBC10070 83C20000/FFFF0000 F8610090 807E0000/FFFF0000 48000001/FC000003 60000000 E8010090 EBC10070 78630420 7C0803A6 38210080 4E800020 F821FF81 7C6802A6"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x329A9C, TOC}"
+  - name: Game_IsStateRequestPending
+    kind: function
+    opd: 0x00CE2780
+    code: 0x00329A58
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7CC802A6 FBC10070 83C20000/FFFF0000 F8C10090 807E0000/FFFF0000 48000001/FC000003 60000000 E8010090"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x329A58, TOC}"
+  - name: Game_RequestGameplay
+    kind: function
+    opd: 0x00CE27D8
+    code: 0x00329EF0
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C6802A6 FBC10070 83C20000/FFFF0000 38800001"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x329EF0, TOC}"
+  - name: Game_GoToFrontEnd
+    kind: function
+    opd: 0x00CE27D0
+    code: 0x00329E7C
+    toc: 0x00D34770
+    first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
+    signature: "F821FF71 7C6802A6 FBC10080 83C20000/FFFF0000 38A00016"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x329E7C, TOC}"
+  - name: Game_PlayMovie
+    kind: function
+    opd: 0x00CE2838
+    code: 0x0032A148
+    toc: 0x00D34770
+    first_insn: 0xF821FF81   # stdu r1, -0x80(r1)
+    signature: "F821FF81 7C8802A6 FBC10070 83C20000/FFFF0000 FBE10078 F8810090 813E0000/FFFF0000"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x32A148, TOC}"
+  - name: Movie_Finish
+    kind: function
+    opd: 0x00CD4410
+    code: 0x002AA580
+    toc: 0x00D34770
+    first_insn: 0xF821FF71   # stdu r1, -0x90(r1)
+    signature: "F821FF71 7C0802A6 FBC10080 83C20000/FFFF0000 FBE10088 FBA10078 3BA0FFFF"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x2AA580, TOC}"
+  - name: GameMenu_SetScreen
+    kind: function
+    opd: 0x00D04A28
+    code: 0x004A74CC
+    toc: 0x00D34770
+    first_insn: 0xFBC1FFF0   # std r30, -0x10(r1)
+    signature: "FBC1FFF0 83C20000/FFFF0000 38000000 813E0000/FFFF0000 817E0000/FFFF0000 EBC1FFF0 90090000/FFFF0000 906B0000/FFFF0000 4E800020"
+    status: named
+    evidence: "Static analysis 2026-12-17: .opd descriptor {0x4A74CC, TOC}"
+  - name: GameStates
+    kind: global
+    address: 0x00F70DE0
+    status: named
+    evidence: "Static analysis 2026-12-17: r3 of every GameStates_Request call; GameStates_Update hit with r3 = 0xF70DE0 in RPCS3 (docs/procedures/acit-phase6.md, step 1)"
+  - name: GameMenu_Screen
+    kind: global
+    address: 0x00EE7618
+    status: named
+    evidence: "Static analysis 2026-12-17: the word GameMenu_SetScreen (0x4A74CC) stores"
+
   # tolua++ runtime (decls/acit/functions.yaml). Descriptors in .opd, one each.
   - name: tolua_function
     kind: function

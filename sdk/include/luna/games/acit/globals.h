@@ -119,6 +119,26 @@ struct LUNA_NAMED Game_Clocks {
     using Type = GameClocks;
 };
 
+/// The game's state stack: which state the game is in (GameStates.current) and the one it moves
+/// to. Read it through Game_GetCurrentState, change it through GameStates_Request.
+/// Status: named. Evidence: Static analysis 2026-12-17: r3 of every GameStates_Request call
+/// (29) and of GameStates_Update; 2026-12-12, RPCS3 debugger (docs/procedures/acit-phase6.md,
+/// step 1): GameStates_Update hit with r3 = 0xF70DE0.
+struct LUNA_NAMED GameStates {
+    static constexpr const char* kName = "GameStates";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = GameStateStack;
+};
+
+/// The screen the in-game menu shows (GameState::Menu), set by GameMenu_SetScreen.
+/// Status: named. Evidence: Static analysis 2026-12-17: written only by GameMenu_SetScreen
+/// (0x4A74CC); read by the menu code at 0x4A7508, 0x4A75F4 and 0x4A7610.
+struct LUNA_NAMED GameMenu_Screen {
+    static constexpr const char* kName = "GameMenu_Screen";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = GameMenuScreen;
+};
+
 }  // namespace Luna::Games::ACIT::Globals
 
 #endif  // LUNA_GAMES_ACIT_GLOBALS_H

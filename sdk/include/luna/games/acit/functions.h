@@ -165,12 +165,12 @@ struct Level_StartGameplay {
 };
 
 /// Updates the game-state stack (front end, level, loading...): runs the current state's update
-/// once and adds the float at +0x64 to the stack's clock (+0). That step is not a constant:
-/// 1/60 s at 60 FPS, 0.08 s for the first frame after a debugger pause (presumably the measured
-/// frame time, capped; its writer is not found). The main loop calls it once per iteration with
-/// fromMainLoop = true; startup calls it with false until the first states are set up. A
-/// postfix with fromMainLoop = true is the per-frame event (OnFrame), in every state, menus and
-/// loading included.
+/// once and adds the float at +0x64 to the stack's clock (+0). That step is
+/// Game_Clocks.frame.dt (GameStates is followed by Game_Clocks, so +0x64 is 0xF70E44): the real
+/// frame time clamped to [1/75, 0.08] s by GameClocks_Tick, hence 0.08 s for the first frame
+/// after a debugger pause. The main loop calls it once per iteration with fromMainLoop = true;
+/// startup calls it with false until the first states are set up. A postfix with fromMainLoop =
+/// true is the per-frame event (OnFrame), in every state, menus and loading included.
 /// Status: verified. Evidence: Static analysis 2026-12-12: main (0x4E158C) -> 0x4E14B4, whose
 /// loop is `while (running) { 0xA484E4(); GameStates_Update(0xF70DE0, 1); }`; the only other
 /// caller, 0x669AAC (startup, from 0x329E18), loops on it with 0 until the stack settles.
@@ -209,6 +209,177 @@ struct Level_GetCurrent {
     static constexpr Luna::Status kStatus = Luna::Status::Verified;
     static constexpr bool kHookable = false;
     using Signature = Level();
+};
+
+/// Asks the state stack (always the global GameStates) to move to `state`; nothing happens if
+/// it is already the current one. The change itself is done over the next frames by
+/// GameStates_Update, which stops the modules the new state does not share with the old one and
+/// starts its own. Every state change of the game goes through here (pause, menus, movies,
+/// level loads, front end), so a prefix sees them all and can cancel one with Luna::Skip().
+/// Status: named. Evidence: Static analysis 2026-12-17: looks up the definition whose s16 id is
+/// `state` in states->defs (14 of 0x3C bytes at 0xDE197C), stores it as the requested
+/// definition (+0x10) and the unwind target (+0x14), and zeroes the state clock (+0). 29 call
+/// sites, every one with r3 = 0xF70DE0 and a constant id: 1 from Game_RequestGameplay /
+/// Game_LoadLevel, 3 from Game_PlayMovie, 5 from the pause (GameplayModule_Update), the Lua
+/// menu natives, vendors and Movie_Finish, 12 from Game_GoToFrontEnd.
+/// Use:
+/// ```cpp
+/// Luna::Call<GameStates_Request>(states, state);
+/// LUNA_HOOK(GameStates_Request, void, (Luna::Ptr32<GameStateStack> states, GameState state)) { original(states, state); }
+/// LUNA_PREFIX(GameStates_Request, (Luna::Ptr32<GameStateStack> states, GameState state)) { return Luna::Continue; }
+/// LUNA_POSTFIX(GameStates_Request, (Luna::Ptr32<GameStateStack> states, GameState state)) { }
+/// ```
+struct LUNA_NAMED GameStates_Request {
+    static constexpr const char* kName = "GameStates_Request";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void(Luna::Ptr32<GameStateStack> states, GameState state);
+};
+
+/// The state the stack is in (GameStates.current), or GameState::None before the first one. A
+/// state stays current while its modules start, so the value changes on the frame the game
+/// begins the switch.
+/// Status: named. Evidence: Static analysis 2026-12-17: calls 0x669494, which returns the s16
+/// id of GameStates.current (+0x18) or 0xFFFF if it is null; ~40 callers compare it with 1, 5,
+/// 0xB, 0xC, 0xD (Movie_Start, Movie_Finish, the pause test of GameplayModule_Update).
+/// Callable, not hookable.
+/// Use:
+/// ```cpp
+/// GameState r = Luna::Call<Game_GetCurrentState>();
+/// ```
+struct LUNA_NAMED Game_GetCurrentState {
+    static constexpr const char* kName = "Game_GetCurrentState";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    using Signature = GameState();
+};
+
+/// The state requested and not yet taken (GameStates.requested), or GameState::None.
+/// Status: named. Evidence: Static analysis 2026-12-17: same shape as Game_GetCurrentState, on
+/// +0x10 (0x6694B8).
+/// Callable, not hookable.
+/// Use:
+/// ```cpp
+/// GameState r = Luna::Call<Game_GetRequestedState>();
+/// ```
+struct LUNA_NAMED Game_GetRequestedState {
+    static constexpr const char* kName = "Game_GetRequestedState";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    using Signature = GameState();
+};
+
+/// True while a state request waits to be taken (Game_GetRequestedState() != None).
+/// Status: named. Evidence: Static analysis 2026-12-17: returns Game_GetRequestedState() !=
+/// 0xFFFF; the pause test of GameplayModule_Update calls it.
+/// Callable, not hookable.
+/// Use:
+/// ```cpp
+/// bool r = Luna::Call<Game_IsStateRequestPending>();
+/// ```
+struct LUNA_NAMED Game_IsStateRequestPending {
+    static constexpr const char* kName = "Game_IsStateRequestPending";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = false;
+    using Signature = bool();
+};
+
+/// Back to gameplay (GameState::Gameplay) from the in-game menu or a movie. The game's Lua
+/// `start_challenge` and Movie_Finish use it.
+/// Status: named. Evidence: Static analysis 2026-12-17: GameStates_Request(&GameStates, 1);
+/// called by Lua_start_challenge and Movie_Finish.
+/// Use:
+/// ```cpp
+/// Luna::Call<Game_RequestGameplay>();
+/// LUNA_HOOK(Game_RequestGameplay, void, ()) { original(); }
+/// LUNA_PREFIX(Game_RequestGameplay, ()) { return Luna::Continue; }
+/// LUNA_POSTFIX(Game_RequestGameplay, ()) { }
+/// ```
+struct LUNA_NAMED Game_RequestGameplay {
+    static constexpr const char* kName = "Game_RequestGameplay";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void();
+};
+
+/// Quits to the main menu: sets the current level to the front end (level 0x16), requests
+/// GameState::FrontEnd and unwinds the stack down to the base modules, so the level is
+/// unloaded. Lua `show_frontend` calls it.
+/// Status: named. Evidence: Static analysis 2026-12-17: writes Level_Current = 0x16 and its
+/// name, GameStates_Request(&GameStates, 12), GameStates_UnwindTo(&GameStates, 8); called by
+/// Lua_show_frontend and Movie_Finish (after a front-end movie).
+/// Use:
+/// ```cpp
+/// Luna::Call<Game_GoToFrontEnd>();
+/// LUNA_HOOK(Game_GoToFrontEnd, void, ()) { original(); }
+/// LUNA_PREFIX(Game_GoToFrontEnd, ()) { return Luna::Continue; }
+/// LUNA_POSTFIX(Game_GoToFrontEnd, ()) { }
+/// ```
+struct LUNA_NAMED Game_GoToFrontEnd {
+    static constexpr const char* kName = "Game_GoToFrontEnd";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void();
+};
+
+/// Plays movie number `movie`: stores it for the movie module and requests GameState::Movie, or
+/// GameState::FrontEndMovie from the main menu. The game clocks stop while it plays
+/// (GameClockMode::Stopped). A prefix that returns Luna::Skip() keeps the movie from starting.
+/// Status: named. Evidence: Static analysis 2026-12-17: stores r3 at 0xEB3AF8 (+0x18 of the
+/// movie module 0xEB3AE0), then GameStates_Request(&GameStates, 13 if the current state is 12,
+/// else 3). Movie_Start (0x2AB9A8), the module's start, sets Game_Clocks.mode = 2.
+/// Use:
+/// ```cpp
+/// Luna::Call<Game_PlayMovie>(movie);
+/// LUNA_HOOK(Game_PlayMovie, void, (std::uint32_t movie)) { original(movie); }
+/// LUNA_PREFIX(Game_PlayMovie, (std::uint32_t movie)) { return Luna::Continue; }
+/// LUNA_POSTFIX(Game_PlayMovie, (std::uint32_t movie)) { }
+/// ```
+struct LUNA_NAMED Game_PlayMovie {
+    static constexpr const char* kName = "Game_PlayMovie";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void(std::uint32_t movie);
+};
+
+/// Ends the movie that plays and leaves its state: to the front end after a boot or front-end
+/// movie, else to gameplay, or to an in-game menu screen when the movie was started from one.
+/// Status: named. Evidence: Static analysis 2026-12-17: Game_GoToFrontEnd if the current state
+/// is 13 or 11; else Game_RequestGameplay if the word at 0xD36998 is negative, else
+/// GameMenu_SetScreen(that word) and GameStates_Request(&GameStates, 5).
+/// Use:
+/// ```cpp
+/// Luna::Call<Movie_Finish>();
+/// LUNA_HOOK(Movie_Finish, void, ()) { original(); }
+/// LUNA_PREFIX(Movie_Finish, ()) { return Luna::Continue; }
+/// LUNA_POSTFIX(Movie_Finish, ()) { }
+/// ```
+struct LUNA_NAMED Movie_Finish {
+    static constexpr const char* kName = "Movie_Finish";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void();
+};
+
+/// Chooses the screen the in-game menu (GameState::Menu) shows. The game calls it right before
+/// requesting that state, so a postfix tells which menu opens (pause, upgrades, credits...).
+/// Status: named. Evidence: Static analysis 2026-12-17: stores r3 in GameMenu_Screen (0xEE7618)
+/// and clears 0xEBB380. Each caller passes a constant then requests state 5: 0 from the Start
+/// button (GameplayModule_Update), 7 from Select, 8 from Lua roll_credits, 9 replay_screen, 0xB
+/// show_upgrade_screen, 0xE show_control_config, 0xF show_difficulty_select, 0x10
+/// show_info_screen.
+/// Use:
+/// ```cpp
+/// Luna::Call<GameMenu_SetScreen>(screen);
+/// LUNA_HOOK(GameMenu_SetScreen, void, (GameMenuScreen screen)) { original(screen); }
+/// LUNA_PREFIX(GameMenu_SetScreen, (GameMenuScreen screen)) { return Luna::Continue; }
+/// LUNA_POSTFIX(GameMenu_SetScreen, (GameMenuScreen screen)) { }
+/// ```
+struct LUNA_NAMED GameMenu_SetScreen {
+    static constexpr const char* kName = "GameMenu_SetScreen";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    static constexpr bool kHookable = true;
+    using Signature = void(GameMenuScreen screen);
 };
 
 /// Registers func (a lua_CFunction descriptor) as `name` in the table on top of the Lua stack.

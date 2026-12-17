@@ -65,7 +65,7 @@ luna_add_mod(luna_test_hook_b GUID hook-b VERSION 1.0.0 GAMES ${_game} PRIORITY 
 # loader skips it if it is copied. Checks: the hook targets reach mod.json.
 luna_add_mod(luna_sdk_smoke GUID sdk-smoke VERSION 1.0.0 GAMES NPXX00000 SOURCES sdk/smoke.cpp)
 add_test(NAME ppu.sdk_smoke_hooks
-         COMMAND ${LUNA_PYTHON} -c "import json,sys; h=json.load(open(sys.argv[1]))['hooks']; sys.exit(h != ['Class_SizeOf','GameStates_Update','Hero_Get','Level_StartGameplay'])"
+         COMMAND ${LUNA_PYTHON} -c "import json,sys; h=json.load(open(sys.argv[1]))['hooks']; sys.exit(h != ['Class_SizeOf','GameStates_Request','GameStates_Update','Hero_Get','Level_StartGameplay'])"
                  "${LUNA_STAGE_DIR}/mods/sdk-smoke/mod.json")
 
 # In-game check of the second Lua pass (docs/procedures/acit-lua-second-pass.md):
