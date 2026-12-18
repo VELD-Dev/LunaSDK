@@ -256,6 +256,48 @@ symbols:
     status: named
     evidence: "Static analysis 2026-12-17: the word GameMenu_SetScreen (0x4A74CC) stores"
 
+  # Frame-rate limits (decls/acit/globals.yaml).
+  - name: Display_FramePeriod
+    kind: global
+    address: 0x00F4DEE0
+    status: named
+    evidence: "Static analysis 2026-12-18: written only by the display setup 0x5C5458; read by FrameLimiter_Wait 0x5C4D00"
+  - name: Display_Period5994Hz
+    kind: global
+    address: 0x00CA2370
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by the display setup at 0x5C5568"
+  - name: Display_Period50Hz
+    kind: global
+    address: 0x00CA2378
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by the display setup at 0x5C5570"
+  - name: Display_PeriodDefault
+    kind: global
+    address: 0x00CA2380
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by the display setup at 0x5C5578"
+  - name: GameClocks_BootMinDt
+    kind: global
+    address: 0x00CA3FE0
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by GameClocks_ResetMode 0x66A308 and GameClocks_Init 0x66A4E4"
+  - name: GameClocks_BootMaxDt
+    kind: global
+    address: 0x00CA3FD8
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by GameClocks_ResetMode 0x66A2F4 and GameClocks_Init 0x66A4E8"
+  - name: GameClocks_LevelMinDt
+    kind: global
+    address: 0x00C9420C
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by the level loader at 0x32B020"
+  - name: GameClocks_LevelMaxDt
+    kind: global
+    address: 0x00C94214
+    status: named
+    evidence: "Static analysis 2026-12-18: read only by the level loader at 0x32B01C"
+
   # tolua++ runtime (decls/acit/functions.yaml). Descriptors in .opd, one each.
   - name: tolua_function
     kind: function

@@ -225,6 +225,96 @@ inline bool SetFrameStepping(bool on) {
     return true;
 }
 
+// ---- Frame rate ------------------------------------------------------------
+// Two limits hold the game at 60 fps (docs/acit-game-states.md, "Frame-rate
+// cap"; globals *named*, docs/procedures/acit-re-round2.md checks them):
+//  - the frame limiter waits Display_FramePeriod seconds per frame (1/59.94);
+//  - the clocks clamp the frame step to [minDt, maxDt] (1/60 and 0.08 s in a
+//    level), so above 60 fps each frame still counts as 1/60 s and the game
+//    runs fast.
+// The game reloads these from constants (display setup, boot, every level
+// load); the setters write the live value and those constants, so a change
+// lasts until the mod changes it again. Only useful where the output can go
+// above 60 fps (RPCS3 with its frame limit off).
+//
+//   Game::SetMaxFrameRate(120.0f);   // cap at 120 fps, game speed unchanged
+
+/// Seconds per frame of the frame-rate cap (0.016683 on a 59.94 Hz display).
+inline float FramePeriod() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    return Global<Globals::Display_FramePeriod>();
+#pragma GCC diagnostic pop
+}
+
+/// Sets the frame-rate cap to `seconds` per frame (> 0). Besides the limiter,
+/// two readers use the period: a render time ratio and a counter that is 2 at
+/// 60 fps (frames per 30 Hz tick), whose effect at other rates is unknown.
+/// Returns false, changing nothing, if `seconds` is not > 0.
+inline bool SetFramePeriod(float seconds) {
+    if (!(seconds > 0.0f)) return false;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Global<Globals::Display_Period5994Hz>() = seconds;
+    Global<Globals::Display_Period50Hz>() = seconds;
+    Global<Globals::Display_PeriodDefault>() = seconds;
+    Global<Globals::Display_FramePeriod>() = seconds;
+#pragma GCC diagnostic pop
+    return true;
+}
+
+/// The bounds of the frame step, in seconds (Game_Clocks.minDt, maxDt).
+inline float MinFrameStep() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    return Global<Globals::Game_Clocks>().minDt;
+#pragma GCC diagnostic pop
+}
+inline float MaxFrameStep() {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    return Global<Globals::Game_Clocks>().maxDt;
+#pragma GCC diagnostic pop
+}
+
+/// Sets the bounds of the frame step (0 < minSeconds <= maxSeconds), now and
+/// for every later level load. A frame faster than minSeconds still counts
+/// as minSeconds; a slower one than maxSeconds counts as maxSeconds (the
+/// game slows down rather than taking huge steps). Game defaults: 1/60 and
+/// 0.08 in a level. Returns false, changing nothing, for bad bounds.
+inline bool SetFrameStepLimits(float minSeconds, float maxSeconds) {
+    if (!(minSeconds > 0.0f) || !(minSeconds <= maxSeconds)) return false;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    Global<Globals::GameClocks_BootMinDt>() = minSeconds;
+    Global<Globals::GameClocks_BootMaxDt>() = maxSeconds;
+    Global<Globals::GameClocks_LevelMinDt>() = minSeconds;
+    Global<Globals::GameClocks_LevelMaxDt>() = maxSeconds;
+    GameClocks& clocks = Global<Globals::Game_Clocks>();
+#pragma GCC diagnostic pop
+    clocks.minDt = minSeconds;
+    clocks.maxDt = maxSeconds;
+    return true;
+}
+
+/// Caps the frame rate at `fps` and lowers the step floor to match, so the
+/// game keeps its speed (what RPCS3's "Unlock FPS" patch does, with a
+/// chosen cap). Returns false, changing nothing, if `fps` is not > 0.
+inline bool SetMaxFrameRate(float fps) {
+    if (!(fps > 0.0f)) return false;
+    float period = 1.0f / fps;
+    float maxStep = MaxFrameStep();
+    if (!(period <= maxStep)) return false;
+    if (!SetFramePeriod(period)) return false;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    float levelMin = Global<Globals::GameClocks_LevelMinDt>();
+#pragma GCC diagnostic pop
+    // The floor in a level, not only the live one (1/75 at boot).
+    if (period < MinFrameStep() || period < levelMin) SetFrameStepLimits(period, maxStep);
+    return true;
+}
+
 // ---- Controllers -----------------------------------------------------------
 // The game rebuilds 4 controller slots once per frame (global Pad_Slots,
 // *named*: docs/procedures/acit-pads.md checks it). Slot 0 is most likely

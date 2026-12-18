@@ -141,6 +141,25 @@ RPCS3's `patch.yml` "Unlock FPS" for this EBOOT (PPU hash
 gamespeed": the two `minDt` floors). The same patch for another release of
 the game uses other addresses (0xCA2448, 0xCA40B8, 0xC942FC).
 
+Every one of these values is in the ELF's read-write segment, and each
+constant has a single reader, so changing one has no other effect. They are
+declared in `decls/acit/globals.yaml` (`named`):
+
+| Global | Address | Value | Read by |
+| --- | --- | --- | --- |
+| `Display_FramePeriod` | 0xF4DEE0 | 0.016683 | `FrameLimiter_Wait`, 0x5CAB74 (a second limiter copy), `Render_BuildFrame` (a time ratio), 0x52C0E0 (0.0333668 / period) |
+| `Display_Period5994Hz` | 0xCA2370 | 0.016683 | display setup |
+| `Display_Period50Hz` | 0xCA2378 | 0.02 | display setup |
+| `Display_PeriodDefault` | 0xCA2380 | 1/60 | display setup |
+| `GameClocks_BootMinDt` | 0xCA3FE0 | 1/75 | `GameClocks_Init`, `GameClocks_ResetMode` (only if `minDt` <= 0) |
+| `GameClocks_BootMaxDt` | 0xCA3FD8 | 0.08 | `GameClocks_Init`, `GameClocks_ResetMode` (only if `maxDt` <= 0) |
+| `GameClocks_LevelMinDt` | 0xC9420C | 1/60 | level loader (0x32B020) |
+| `GameClocks_LevelMaxDt` | 0xC94214 | 0.08 | level loader (0x32B01C) |
+
+The SDK's `Game::SetFramePeriod`, `SetFrameStepLimits` and `SetMaxFrameRate`
+write the live value and these constants together
+([sdk.md](sdk.md#frame-rate)).
+
 ## Other names from round 2
 
 - Input: `Pad_Shutdown`, `Pad_UpdateBoth`, `Rumble_*` (2 ports × 32 effect

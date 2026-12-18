@@ -151,3 +151,10 @@ bool smoke_states() {
     if (Game::Controllers[0]->IsPressed(PadButton::L3 | PadButton::R3)) return Game::SetFrameStepping(!Game::IsFrameStepping());
     return Game::InMenu() || Game::QuitToMainMenu();
 }
+
+// Frame rate: the cap and the step bounds (compile check).
+bool smoke_frame_rate() {
+    if (Game::FramePeriod() > 0.02f) return Game::SetFramePeriod(1.0f / 60.0f);
+    if (Game::MinFrameStep() > Game::MaxFrameStep()) return Game::SetFrameStepLimits(1.0f / 60.0f, 0.08f);
+    return Game::SetMaxFrameRate(120.0f);
+}

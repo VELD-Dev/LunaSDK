@@ -139,6 +139,86 @@ struct LUNA_NAMED GameMenu_Screen {
     using Type = GameMenuScreen;
 };
 
+/// Seconds per frame of the frame-rate cap: 0.016683 on a 59.94 Hz display. The frame limiter
+/// waits for this period after every frame. Also read by Render_BuildFrame (a time ratio) and
+/// 0x52C0E0 (0.0333668 / period, so 2 at 60 fps).
+/// Status: named. Evidence: Static analysis 2026-12-18: written only by the display setup
+/// (0x5C5458, from Display_Period5994Hz, Display_Period50Hz or Display_PeriodDefault); read by
+/// FrameLimiter_Wait (0x5C4D00) and 0x5CAB74, which add period x 79.8e6 timebase ticks to the
+/// deadline 0xF4E198, and by 0x4DFF2C and 0x52C130.
+struct LUNA_NAMED Display_FramePeriod {
+    static constexpr const char* kName = "Display_FramePeriod";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant the display setup copies to Display_FramePeriod on a 59.94 Hz display: 0.016683 s
+/// (RPCS3 patch.yml "Unlock FPS": "Max FPS").
+/// Status: named. Evidence: Static analysis 2026-12-18: read only by the display setup
+/// (0x5C5568); value 0x3C88AB86.
+struct LUNA_NAMED Display_Period5994Hz {
+    static constexpr const char* kName = "Display_Period5994Hz";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant the display setup copies to Display_FramePeriod on a 50 Hz display: 0.02 s.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only by the display setup
+/// (0x5C5570); value 0x3CA3D70A.
+struct LUNA_NAMED Display_Period50Hz {
+    static constexpr const char* kName = "Display_Period50Hz";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant the display setup copies to Display_FramePeriod on any other display: 1/60 s.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only by the display setup
+/// (0x5C5578); value 0x3C888889.
+struct LUNA_NAMED Display_PeriodDefault {
+    static constexpr const char* kName = "Display_PeriodDefault";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant GameClocks_Init puts in Game_Clocks.minDt at boot (and GameClocks_ResetMode if
+/// minDt <= 0): 1/75 s.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only at 0x66A308
+/// (GameClocks_ResetMode) and 0x66A4E4 (GameClocks_Init); value 0x3C5A740E.
+struct LUNA_NAMED GameClocks_BootMinDt {
+    static constexpr const char* kName = "GameClocks_BootMinDt";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant GameClocks_Init puts in Game_Clocks.maxDt at boot (and GameClocks_ResetMode if
+/// maxDt <= 0): 0.08 s.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only at 0x66A2F4
+/// (GameClocks_ResetMode) and 0x66A4E8 (GameClocks_Init); value 0x3DA3D70A.
+struct LUNA_NAMED GameClocks_BootMaxDt {
+    static constexpr const char* kName = "GameClocks_BootMaxDt";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant every level load puts in Game_Clocks.minDt: 1/60 s, so the frame step never goes
+/// below 1/60 s in a level.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only at 0x32B020
+/// (Level_LoadStateMachine, stored to Game_Clocks+4); value 0x3C888889.
+struct LUNA_NAMED GameClocks_LevelMinDt {
+    static constexpr const char* kName = "GameClocks_LevelMinDt";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
+/// Constant every level load puts in Game_Clocks.maxDt: 0.08 s.
+/// Status: named. Evidence: Static analysis 2026-12-18: read only at 0x32B01C
+/// (Level_LoadStateMachine, stored to Game_Clocks+8); value 0x3DA3D70A.
+struct LUNA_NAMED GameClocks_LevelMaxDt {
+    static constexpr const char* kName = "GameClocks_LevelMaxDt";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = float;
+};
+
 }  // namespace Luna::Games::ACIT::Globals
 
 #endif  // LUNA_GAMES_ACIT_GLOBALS_H

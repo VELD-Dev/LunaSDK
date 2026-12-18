@@ -91,7 +91,27 @@ If this matches: `GameClockMode` (`decls/acit/types.yaml`) and
    **`0x3C5A740E`** (1/75) and **`0x3DA3D70A`** (0.08). Load a save and read
    them again in play. Expected: **`0x3C888889`** (1/60) and `0x3DA3D70A`.
 
-If this matches: the `minDt` doc (1/60 in a level) becomes verified.
+5. Frame-rate cap. In RPCS3, set **Configuration > GPU > Frame limit** to
+   **Off** first; otherwise RPCS3 itself holds 60 fps. In play, read
+   **`0xF4DEE0`** (`Display_FramePeriod`). Expected: **`0x3C88AB86`**
+   (0.016683, 59.94 Hz), or `0x3CA3D70A` (50 Hz) / `0x3C888889` (other). Write
+   **`0x3C088889`** (1/120) there and watch RPCS3's FPS counter. Expected: it
+   goes above 60 if your PC can keep up, and the game runs **fast** (the step
+   floor is still 1/60). Then also write `0x3C088889` to `0xF70E04` (`minDt`).
+   Expected: normal game speed at the higher frame rate. Write `0x3C88AB86`
+   and `0x3C888889` back to restore.
+6. Constants. Read the words at **`0xC9420C`** (`0x3C888889`), **`0xC94214`**
+   (`0x3DA3D70A`), **`0xCA3FD8`** (`0x3DA3D70A`), **`0xCA3FE0`**
+   (`0x3C5A740E`) and **`0xCA2370`** (`0x3C88AB86`). Write `0x3C088889` to
+   `0xC9420C`, then load another level and read `0xF70E04` again. Expected:
+   `0x3C088889` (the level load copies the constant). Restart the game
+   afterwards.
+
+If this matches: the `minDt` doc (1/60 in a level) becomes verified, and so
+do the frame-rate globals (`Display_FramePeriod`, `Display_Period*`,
+`GameClocks_Boot*` / `GameClocks_Level*`) and `Game::SetFramePeriod`,
+`SetFrameStepLimits` and `SetMaxFrameRate`. If the game crashes or misbehaves
+at 120 fps, note what happens: the doc lists the period's other readers.
 
 ## 4. Movie state and clock mode 2
 
@@ -129,5 +149,6 @@ become `verified`.
 | 2.6 menu screens | Start: r3 = 0; Select: r3 = 7 (note the screen) |
 | 2.5 LoadLevel | r3 = new level = `Level_Current` |
 | 3 frame step | freeze; R3 runs; L3 steps one frame; `minDt` 1/75 in the menu, 1/60 in play |
+| 3.5–3.6 frame rate | period `0x3C88AB86`; 1/120 there: > 60 fps, game fast; plus `minDt` 1/120: normal speed; level load copies `0xC9420C` |
 | 4 movie | `Movie_Start` hits; mode 2; state 3, 13 or 11; optional `Game_PlayMovie` / `Movie_Finish` |
 | 5 rumble | port 0, handle = slot<<24 \| 0<<16 \| counter |

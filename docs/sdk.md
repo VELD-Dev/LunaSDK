@@ -348,6 +348,35 @@ by `DeltaTime()` stops; menus, the camera and rendering keep running.
 All of this is `named`: [procedures/acit-re-round2.md](procedures/acit-re-round2.md)
 checks it in RPCS3.
 
+### Frame rate
+
+Two limits hold the game at 60 fps
+([acit-game-states.md](acit-game-states.md#frame-rate-cap)): the frame
+limiter waits `Display_FramePeriod` seconds per frame, and the clocks clamp
+the frame step to [`minDt`, `maxDt`] (1/60 and 0.08 s in a level). Above
+60 fps with only the cap raised, each frame still counts as 1/60 s and the
+game runs fast. Mods can change both at runtime:
+
+| Helper | Does |
+| --- | --- |
+| `Game::FramePeriod()` / `SetFramePeriod(s)` | The cap, in seconds per frame |
+| `Game::MinFrameStep()`, `MaxFrameStep()` / `SetFrameStepLimits(min, max)` | The step bounds |
+| `Game::SetMaxFrameRate(fps)` | Both: cap at `fps`, floor lowered to 1/`fps` if needed |
+
+```cpp
+LUNA_ON_LEVEL_LOAD() { Game::SetMaxFrameRate(120.0f); }
+```
+
+The game reloads these values from constants (display setup, boot, every
+level load). The setters write the live value and those constants
+(`Display_Period*`, `GameClocks_Boot*`, `GameClocks_Level*`, all declared in
+`globals.h`), so a change lasts until a mod changes it again; calling it once
+is enough. It only helps where the output can exceed 60 fps (RPCS3 with its
+own frame limit off). The period has two other readers (a render time ratio,
+and a value that is 2 at 60 fps), whose behaviour at other rates is not
+known. Status `named`; step 3.5 of
+[procedures/acit-re-round2.md](procedures/acit-re-round2.md) checks it.
+
 ### Controllers
 
 The game rebuilds 4 controller slots every frame (`Pad_Slots`, *named*:
