@@ -109,15 +109,19 @@ globals:
     status: named
     type: "float"
     doc: >-
-      Seconds per frame of the frame-rate cap: 0.016683 on a 59.94 Hz display.
-      The frame limiter waits for this period after every frame. Also read by
-      Render_BuildFrame (a time ratio) and 0x52C0E0 (0.0333668 / period, so 2 at
-      60 fps).
+      Seconds per frame of the software frame limiter: 0.016683 on a 59.94 Hz
+      display. Used only in display sync mode 0 (no vsync): a level runs in
+      mode 2, where the vsync and 0.9 x Game_Clocks.minDt pace the frames
+      instead. Movies (mode 0) wait 0.0333668 / period periods, a fixed 1/29.97 s.
+      Also read by Render_BuildFrame (a time ratio).
     evidence: >-
       Static analysis 2026-12-18: written only by the display setup (0x5C5458,
       from Display_Period5994Hz, Display_Period50Hz or Display_PeriodDefault);
       read by FrameLimiter_Wait (0x5C4D00) and 0x5CAB74, which add period x
       79.8e6 timebase ticks to the deadline 0xF4E198, and by 0x4DFF2C and 0x52C130.
+      2026-12-18: the frame end 0x52C0E0 calls FrameLimiter_Wait only if the sync
+      mode 0xF6CB84 (cellGcmSetFlipMode, set by 0x661750) is 0; the level module's
+      Enter 0x32AB34 sets it to 2.
   - name: Display_Period5994Hz
     status: named
     type: "float"
@@ -146,7 +150,7 @@ globals:
   - name: GameClocks_LevelMinDt
     status: named
     type: "float"
-    doc: "Constant every level load puts in Game_Clocks.minDt: 1/60 s, so the frame step never goes below 1/60 s in a level."
+    doc: "Constant every level load puts in Game_Clocks.minDt: 1/60 s, so the frame step never goes below 1/60 s in a level, and the frame end waits at least 0.9 x 1/60 s."
     evidence: "Static analysis 2026-12-18: read only at 0x32B020 (Level_LoadStateMachine, stored to Game_Clocks+4); value 0x3C888889."
   - name: GameClocks_LevelMaxDt
     status: named

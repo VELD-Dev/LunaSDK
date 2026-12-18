@@ -350,18 +350,32 @@ checks it in RPCS3.
 
 ### Frame rate
 
+The words, as the game uses them (static analysis; `GameClocks_Tick`
+0x66A524 runs once per frame):
+
+| Term | Where | Meaning |
+| --- | --- | --- |
+| Real time | `Game_Clocks.real` | Wall-clock time measured each frame from the timebase. Never clamped. |
+| Frame step | `Game_Clocks.frame.dt`, `UnscaledDeltaTime()` | Real time of the frame clamped to [`minDt`, `maxDt`]. |
+| `minDt` | `Game_Clocks.minDt` | Step floor: a faster frame still counts as `minDt` (1/60 s in a level, 1/75 s at boot). With vsync on (in a level) the frame end also waits 0.9 × `minDt`. |
+| `maxDt` | `Game_Clocks.maxDt` | Step ceiling (0.08 s): a slower frame counts as 0.08 s, so below 12.5 fps the game slows down instead of taking huge steps. |
+| Game step | `Game_Clocks.game.dt`, `DeltaTime()` | Frame step × the clock mode (0 in movies and frame stepping, reduced in slow-down) × the game clock's scale (Lua `set_time_scale`). What gameplay integrates. |
+| Game time | `Game_Clocks.game.time` | Sum of the game steps. |
+| Frame period | `Display_FramePeriod` | The software limiter's period (0.016683 s), used only without vsync (display sync mode 0, not in a level). |
+| Frame stepping | `GameClockMode::FrameStep` | Debug mode: game step 0 except while R3 is held or for one frame on L3 (above). |
+
 Two limits hold the game at 60 fps
 ([acit-game-states.md](acit-game-states.md#frame-rate-cap)): the frame
-limiter waits `Display_FramePeriod` seconds per frame, and the clocks clamp
-the frame step to [`minDt`, `maxDt`] (1/60 and 0.08 s in a level). Above
-60 fps with only the cap raised, each frame still counts as 1/60 s and the
-game runs fast. Mods can change both at runtime:
+pacing (in a level the vsync, plus a wait of 0.9 × `minDt`; elsewhere,
+without vsync, the software limiter's period) and the step floor `minDt`.
+Above 60 fps with a floor of 1/60 s, each frame still counts as 1/60 s and
+the game runs fast. Mods can change both at runtime:
 
 | Helper | Does |
 | --- | --- |
-| `Game::FramePeriod()` / `SetFramePeriod(s)` | The cap, in seconds per frame |
-| `Game::MinFrameStep()`, `MaxFrameStep()` / `SetFrameStepLimits(min, max)` | The step bounds |
-| `Game::SetMaxFrameRate(fps)` | Both: cap at `fps`, floor lowered to 1/`fps` if needed |
+| `Game::FramePeriod()` / `SetFramePeriod(s)` | The software limiter's period (not used in a level) |
+| `Game::MinFrameStep()`, `MaxFrameStep()` / `SetFrameStepLimits(min, max)` | The step bounds (in a level `min` also sets the frame wait) |
+| `Game::SetMaxFrameRate(fps)` | Both: period 1/`fps`, floor lowered to 1/`fps` if higher |
 
 ```cpp
 LUNA_ON_LEVEL_LOAD() { Game::SetMaxFrameRate(120.0f); }
@@ -371,11 +385,14 @@ The game reloads these values from constants (display setup, boot, every
 level load). The setters write the live value and those constants
 (`Display_Period*`, `GameClocks_Boot*`, `GameClocks_Level*`, all declared in
 `globals.h`), so a change lasts until a mod changes it again; calling it once
-is enough. It only helps where the output can exceed 60 fps (RPCS3 with its
-own frame limit off). The period has two other readers (a render time ratio,
-and a value that is 2 at 60 fps), whose behaviour at other rates is not
-known. Status `named`; step 3.5 of
-[procedures/acit-re-round2.md](procedures/acit-re-round2.md) checks it.
+is enough. In a level the display's refresh still caps the frame rate: above
+60 fps needs RPCS3 with its frame limit off and a higher vblank rate.
+Raising `minDt` above the real frame time speeds the whole game up (every
+frame counts for more than it lasted); raising `maxDt` keeps real speed
+under lag at the cost of larger steps. Code that counts frames instead of
+reading the step would run faster at a higher frame rate; none is known, but
+it has not been searched for. Status `named`; steps 3.5–3.6 of
+[procedures/acit-re-round2.md](procedures/acit-re-round2.md) check it.
 
 ### Controllers
 

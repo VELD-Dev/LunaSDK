@@ -121,13 +121,24 @@ gameplay module. The Lua time scale (`set_time_scale`) and the class
 
 ## Frame-rate cap
 
-Two limits keep the game at 60 fps (static analysis 2026-12-17):
+Two limits keep the game at 60 fps (static analysis 2026-12-17/18):
 
-- **The frame limiter.** `FrameLimiter_Wait` (0x5C4D00) busy-waits until a
-  deadline (0xF4E198), then moves it forward by one display period
-  (`Display_FramePeriod`, 0xF4DEE0). The display setup (0x5C5458) sets that
-  period to 0.016683 s at 59.94 Hz (constant 0xCA2370), 0.02 s at 50 Hz, or
-  1/60 s (0xCA2380).
+- **The frame pacing.** At the end of its update every game module calls
+  0x52C0E0, which paces the frame in one of two ways, by the display sync
+  mode (0xF6CB84, set with `cellGcmSetFlipMode` by 0x661750):
+  - **Sync mode 0** (HSYNC flip, no vsync): `FrameLimiter_Wait` (0x5C4D00)
+    busy-waits until a deadline (0xF4E198), then moves it forward by one
+    display period (`Display_FramePeriod`, 0xF4DEE0). The display setup
+    (0x5C5458) sets that period to 0.016683 s at 59.94 Hz (constant
+    0xCA2370), 0.02 s at 50 Hz, or 1/60 s (0xCA2380). Movies use this mode
+    but wait 0.0333668 / period periods, a fixed 1/29.97 s whatever the
+    period.
+  - **Other modes** (VSYNC flip): the game waits until 0.9 × `minDt`
+    (0.015 s in a level) has passed since the last frame, and the vsync does
+    the rest. **A level runs in mode 2** (the level module's Enter, 0x32AB34,
+    sets it and its Exit restores the old one), so in play the cap is the
+    display's refresh and `Display_FramePeriod` is not used. The boot mode
+    comes from the engine's init settings (not read).
 - **The step floor.** `GameClocks_Tick` clamps the frame step to
   [`minDt`, `maxDt`]. `minDt` is 1/75 s at boot (constant 0xCA3FE0, read by
   `GameClocks_Init` and `GameClocks_ResetMode`); every level load sets it
@@ -135,7 +146,7 @@ Two limits keep the game at 60 fps (static analysis 2026-12-17):
   `Level_LoadStateMachine` at 0x32B020. Above 60 fps each frame would
   still count as 1/60 s, so the game would run fast.
 
-RPCS3's `patch.yml` "Unlock FPS" for this EBOOT (PPU hash
+So in a level `minDt` is both the step floor and the software wait. RPCS3's `patch.yml` "Unlock FPS" for this EBOOT (PPU hash
 `139ccf98…`, by illusion) writes 0.001 to exactly these three constants:
 0xCA2370 ("Max FPS": the limiter's period) and 0xCA3FE0 / 0xC9420C ("Min
 gamespeed": the two `minDt` floors). The same patch for another release of
@@ -147,7 +158,7 @@ declared in `decls/acit/globals.yaml` (`named`):
 
 | Global | Address | Value | Read by |
 | --- | --- | --- | --- |
-| `Display_FramePeriod` | 0xF4DEE0 | 0.016683 | `FrameLimiter_Wait`, 0x5CAB74 (a second limiter copy), `Render_BuildFrame` (a time ratio), 0x52C0E0 (0.0333668 / period) |
+| `Display_FramePeriod` | 0xF4DEE0 | 0.016683 | `FrameLimiter_Wait` (sync mode 0 only), 0x5CAB74 (a second limiter copy), `Render_BuildFrame` (a time ratio), 0x52C0E0 (movies: 0.0333668 / period) |
 | `Display_Period5994Hz` | 0xCA2370 | 0.016683 | display setup |
 | `Display_Period50Hz` | 0xCA2378 | 0.02 | display setup |
 | `Display_PeriodDefault` | 0xCA2380 | 1/60 | display setup |

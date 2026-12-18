@@ -275,7 +275,8 @@ struct GameClocks {
     GameClockMode mode;
     /// Lower bound of the frame step: 1/75 s at boot (GameClocks_Init), 1/60 s once a level
     /// loads (the level loader writes it, with maxDt = 0.08). So the step never goes below 1/60
-    /// s in a level, even above 60 fps.
+    /// s in a level, even above 60 fps. With vsync on (display sync mode != 0, as in a level)
+    /// the frame end also waits until 0.9 x minDt has passed since the last frame.
     /// Offset 0x4, float.
     float minDt;
     /// Upper bound of the frame step: 0.08 s.

@@ -228,18 +228,23 @@ inline bool SetFrameStepping(bool on) {
 // ---- Frame rate ------------------------------------------------------------
 // Two limits hold the game at 60 fps (docs/acit-game-states.md, "Frame-rate
 // cap"; globals *named*, docs/procedures/acit-re-round2.md checks them):
-//  - the frame limiter waits Display_FramePeriod seconds per frame (1/59.94);
+//  - frame pacing: in a level the display runs with vsync, and the frame end
+//    waits at least 0.9 x minDt; without vsync (sync mode 0, set outside
+//    levels) a software limiter waits Display_FramePeriod (1/59.94) instead;
 //  - the clocks clamp the frame step to [minDt, maxDt] (1/60 and 0.08 s in a
 //    level), so above 60 fps each frame still counts as 1/60 s and the game
 //    runs fast.
+// Above 60 fps in a level also needs a display that refreshes faster: in
+// RPCS3, a higher vblank rate (its frame limit off).
 // The game reloads these from constants (display setup, boot, every level
 // load); the setters write the live value and those constants, so a change
-// lasts until the mod changes it again. Only useful where the output can go
-// above 60 fps (RPCS3 with its frame limit off).
+// lasts until the mod changes it again.
 //
 //   Game::SetMaxFrameRate(120.0f);   // cap at 120 fps, game speed unchanged
 
-/// Seconds per frame of the frame-rate cap (0.016683 on a 59.94 Hz display).
+/// Seconds per frame of the software limiter (0.016683 on a 59.94 Hz
+/// display). Used only without vsync (display sync mode 0), not in a level;
+/// movies wait a fixed 1/29.97 s whatever it is.
 inline float FramePeriod() {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
@@ -247,9 +252,9 @@ inline float FramePeriod() {
 #pragma GCC diagnostic pop
 }
 
-/// Sets the frame-rate cap to `seconds` per frame (> 0). Besides the limiter,
-/// two readers use the period: a render time ratio and a counter that is 2 at
-/// 60 fps (frames per 30 Hz tick), whose effect at other rates is unknown.
+/// Sets the software limiter's period to `seconds` (> 0). No effect on the
+/// frame rate in a level (vsync); see SetFrameStepLimits. Render_BuildFrame
+/// also reads it (a time ratio), with unknown effect at other values.
 /// Returns false, changing nothing, if `seconds` is not > 0.
 inline bool SetFramePeriod(float seconds) {
     if (!(seconds > 0.0f)) return false;
@@ -278,7 +283,9 @@ inline float MaxFrameStep() {
 }
 
 /// Sets the bounds of the frame step (0 < minSeconds <= maxSeconds), now and
-/// for every later level load. A frame faster than minSeconds still counts
+/// for every later level load. In a level minSeconds also sets the frame
+/// end's wait (0.9 x minSeconds), so it caps the frame rate at about
+/// 1 / (0.9 x minSeconds) below the display's refresh. A frame faster than minSeconds still counts
 /// as minSeconds; a slower one than maxSeconds counts as maxSeconds (the
 /// game slows down rather than taking huge steps). Game defaults: 1/60 and
 /// 0.08 in a level. Returns false, changing nothing, for bad bounds.
@@ -297,9 +304,10 @@ inline bool SetFrameStepLimits(float minSeconds, float maxSeconds) {
     return true;
 }
 
-/// Caps the frame rate at `fps` and lowers the step floor to match, so the
-/// game keeps its speed (what RPCS3's "Unlock FPS" patch does, with a
-/// chosen cap). Returns false, changing nothing, if `fps` is not > 0.
+/// Lets the game run up to about `fps` at normal speed: lowers the step floor
+/// (and with it the level's frame wait) to 1/fps if it is higher, and sets
+/// the software limiter's period to 1/fps (what RPCS3's "Unlock FPS" patch
+/// does, with a chosen value). The display's refresh still caps it. Returns false, changing nothing, if `fps` is not > 0.
 inline bool SetMaxFrameRate(float fps) {
     if (!(fps > 0.0f)) return false;
     float period = 1.0f / fps;
