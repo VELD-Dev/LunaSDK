@@ -5,6 +5,7 @@
 #   Linux            ~/.config/rpcs3
 #   macOS            ~/Library/Application Support/rpcs3
 #   Windows          the folder holding rpcs3.exe
+# LUNA_USERNS: keep-id with rootless Podman (below); leave it unset with Docker.
 # Unset, an empty folder (.devcontainer/rpcs3-not-set) is mounted and the
 # deploy task says so. ":z" relabels for SELinux hosts; others ignore it.
 services:
@@ -13,4 +14,9 @@ services:
     volumes:
       - ..:/workspace:cached,z
       - ${LUNA_RPCS3_DIR:-./rpcs3-not-set}:/rpcs3:z
+    # Rootless Podman maps the container's uid 1000 to another uid on the
+    # host, so files written in the mod folder are not yours: Podman users
+    # set LUNA_USERNS=keep-id on the host. "host" (the default) changes
+    # nothing under Docker.
+    userns_mode: ${LUNA_USERNS:-host}
     command: sleep infinity

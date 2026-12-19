@@ -9,6 +9,7 @@ same on Windows, macOS and Linux.
 | --- | --- |
 | [VS Code](https://code.visualstudio.com/) | the editor |
 | Docker Desktop (Windows, macOS) or Docker / Podman (Linux) | running the container |
+| With Podman: `podman-compose` | the template's container is a compose service |
 | [RPCS3](https://rpcs3.net/), with A Crack in Time 01.20 (NPUA80966) | the game |
 
 The image is `ghcr.io/veld-dev/lunasdk-dev:latest`. **Not published yet**:
@@ -34,6 +35,12 @@ podman build -t ghcr.io/veld-dev/lunasdk-dev:latest -f tools/devcontainer/Contai
    | macOS | `~/Library/Application Support/rpcs3` |
    | Linux (Flatpak) | `~/.var/app/net.rpcs3.RPCS3/config/rpcs3` |
    | Linux (AppImage, native) | `~/.config/rpcs3` |
+
+   **Podman only** (rootless): also set **`LUNA_USERNS=keep-id`**, so files
+   the container writes stay yours (without it, the build fails with
+   "permission denied"). In VS Code's settings, set **Dev › Containers:
+   Docker Path** to `podman` and **Docker Compose Path** to `podman-compose`.
+   Docker users skip this.
 
 3. Open the folder in VS Code and accept the recommended extensions. Then run
    **Dev Containers: Reopen in Container** (from the command palette, F1).
