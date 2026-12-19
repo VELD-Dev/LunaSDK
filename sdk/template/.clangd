@@ -1,8 +1,10 @@
 # clangd (VS Code, Qt Creator, any LSP editor): the build's own flags come from
 # compile_commands.json; --query-driver (.vscode/settings.json) adds ppu-g++'s
-# target (big-endian powerpc64) and headers.
+# target (big-endian powerpc64-ps3-elf) and headers.
 CompileFlags:
   CompilationDatabase: .
+  # clang has no "cell" CPU; 970 is the closest (64-bit PowerPC with AltiVec).
+  Remove: [-mcpu=cell]
+  Add: [-mcpu=970]
 Diagnostics:
-  # The generated headers hold thousands of offset checks; clangd checks them too.
   UnusedIncludes: None
