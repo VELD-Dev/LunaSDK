@@ -48,6 +48,7 @@ podman build -t ghcr.io/veld-dev/lunasdk-dev:latest -f tools/devcontainer/Contai
 | --- | --- |
 | Build | **Ctrl+Shift+B** (task "Build mod"), or F7 |
 | Deploy to RPCS3 | task **"Deploy to RPCS3"** (Terminal → Run Task). It builds the target `luna_deploy`, which installs every mod of the project into RPCS3 and regenerates the game's patch. The first deploy also installs the loader |
+| First run only | in RPCS3, **Manage → Game Patches**, tick **LunaModLoader bootstrap** under A Crack in Time (01.20). RPCS3 leaves patches off until ticked; later deploys keep it ticked |
 | Run | restart the game in RPCS3. The loader reads mods and the patch at boot; the log is `dev_hdd0/game/NPUA80966/USRDIR/luna.log` |
 
 The container cannot start or restart RPCS3 (it runs on the host), so the
