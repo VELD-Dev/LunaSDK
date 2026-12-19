@@ -21,7 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python-is-python3 python3-yaml cmake && \
     rm -rf /var/lib/apt/lists/*
 COPY tools/ps3dev/build-toolchain.sh /tmp/build-toolchain.sh
-RUN /tmp/build-toolchain.sh /opt/ps3dev /tmp/ps3dev-work && rm -rf /tmp/ps3dev-work
+# --no-libraries: LunaSDK uses no ps3libraries, and some of their sources are gone.
+RUN /tmp/build-toolchain.sh --no-libraries /opt/ps3dev /tmp/ps3dev-work && rm -rf /tmp/ps3dev-work
 
 # ---- 2. The SDK, and the loader built with it ---------------------------------
 FROM toolchain AS sdk

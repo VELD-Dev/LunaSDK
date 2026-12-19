@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the PS3 toolchain LunaSDK is pinned to (docs/toolchain.md) into PS3DEV.
 #
-# Usage: tools/ps3dev/build-toolchain.sh [--prepare-only] PS3DEV [WORKDIR]
+# Usage: tools/ps3dev/build-toolchain.sh [--prepare-only] [--no-libraries] PS3DEV [WORKDIR]
 #
 #   PS3DEV   install prefix (created if missing; must be writable)
 #   WORKDIR  where sources are checked out and built (default: PS3DEV/../ps3dev-work)
@@ -16,6 +16,10 @@
 # PS3DEV/luna-toolchain.txt.
 #
 # --prepare-only stops after the checkouts (no compiler is built).
+# --no-libraries skips ps3libraries (ps3toolchain step 9: zlib, libpng,
+# cairo... ported to the PS3). LunaSDK does not use them, and some of their
+# download URLs are dead (libzip 0.9.3 on nih.at, 2026-12-19). The mod dev
+# image (tools/devcontainer) builds with it.
 set -euo pipefail
 
 # Pins. Change them together with docs/toolchain.md, and refresh the ppu
@@ -28,10 +32,14 @@ PS3LIBRARIES_URL=https://github.com/ps3dev/ps3libraries
 PS3LIBRARIES_REV=df6a3a867f55be032a9df30cbdf23664e197d430
 
 prepare_only=0
-if [ "${1:-}" = "--prepare-only" ]; then
-    prepare_only=1
-    shift
-fi
+no_libraries=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --prepare-only) prepare_only=1; shift ;;
+        --no-libraries) no_libraries=1; shift ;;
+        *) break ;;
+    esac
+done
 if [ $# -lt 1 ] || [ $# -gt 2 ]; then
     sed -n '4,8p' "$0" | sed 's/^# \{0,1\}//' >&2
     exit 2
@@ -87,13 +95,20 @@ echo "== Building into $PS3DEV (30-90 min)"
 export PS3DEV
 export PSL1GHT=$PS3DEV/psl1ght
 export PATH=$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH
-"$WORK/ps3toolchain/toolchain.sh"
+if [ "$no_libraries" = 1 ]; then
+    # Every ps3toolchain step but 009-ps3libraries.sh (numbers from scripts/).
+    steps=$(ls "$WORK/ps3toolchain/scripts" | sed -n 's/^\([0-9]*\)-.*/\1/p' | grep -v '^009$' | sed 's/^0*//')
+    # shellcheck disable=SC2086
+    "$WORK/ps3toolchain/toolchain.sh" $steps
+else
+    "$WORK/ps3toolchain/toolchain.sh"
+fi
 
 {
     echo "# Written by LunaSDK tools/ps3dev/build-toolchain.sh on $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "ps3toolchain $PS3TOOLCHAIN_REV"
     echo "PSL1GHT $PSL1GHT_REV"
-    echo "ps3libraries $PS3LIBRARIES_REV"
+    if [ "$no_libraries" = 1 ]; then echo "ps3libraries not built (--no-libraries)"; else echo "ps3libraries $PS3LIBRARIES_REV"; fi
     echo "ppu-gcc $("$PS3DEV/ppu/bin/ppu-gcc" -dumpversion)"
     echo "ppu-ld $("$PS3DEV/ppu/bin/ppu-ld" --version | head -1)"
 } > "$PS3DEV/luna-toolchain.txt"

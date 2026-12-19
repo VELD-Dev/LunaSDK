@@ -29,6 +29,10 @@ but fetches PSL1GHT and ps3libraries from their `master` branch. The script
 checks those two out at the pinned commits instead and puts them where
 ps3toolchain looks for its downloads. The versions used are written to
 `$PS3DEV/luna-toolchain.txt`. `--prepare-only` stops before compiling.
+`--no-libraries` skips ps3libraries (zlib, libpng, cairo... ported to the
+PS3): LunaSDK uses none of them, and one of their sources is gone (libzip
+0.9.3 on nih.at, 2026-12-19), so a full build currently fails at that step.
+The mod dev image builds with `--no-libraries`.
 
 The result runs on the host too. Point CMake at it with `PS3DEV`: in the
 environment, or with a `CMakeUserPresets.json` (`docs/clion.md`).
