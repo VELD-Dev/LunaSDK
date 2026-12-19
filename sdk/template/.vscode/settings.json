@@ -1,0 +1,12 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  // clangd reads ./compile_commands.json (exported by the presets).
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    // Lets clangd ask ppu-g++ for its target and system headers.
+    "--query-driver=/opt/ps3dev/ppu/bin/*,**/ps3dev/ppu/bin/*",
+    "--header-insertion=never"
+  ]
+}

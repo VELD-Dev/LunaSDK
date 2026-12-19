@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build mod",
+      "type": "cmake",
+      "command": "build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      // Builds the mod and installs it into RPCS3 (luna_deploy: every mod of
+      // this project, LunaSDK docs/vscode.md). Restart the game in RPCS3 afterwards.
+      "label": "Deploy to RPCS3",
+      "type": "cmake",
+      "command": "build",
+      "targets": ["luna_deploy"],
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

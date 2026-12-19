@@ -33,6 +33,10 @@ ps3toolchain looks for its downloads. The versions used are written to
 The result runs on the host too. Point CMake at it with `PS3DEV`: in the
 environment, or with a `CMakeUserPresets.json` (`docs/clion.md`).
 
+For modders, the toolchain ships prebuilt in the mod dev image
+(`tools/devcontainer/Containerfile`: this build, plus the SDK and the loader;
+[vscode.md](vscode.md)).
+
 The toolchain is **not** a submodule: ps3toolchain only holds scripts that
 download and build GCC/binutils/newlib, and phase 7 ships it prebuilt. The
 pins live in `build-toolchain.sh` and here:

@@ -30,8 +30,8 @@ hooks-from-elf copies the names a mod declared with LUNA_CODE_HOOK_TARGET
 (section .luna.hooks of its ELF) into its mod.json "hooks"; luna_add_mod
 runs it after each build.
 
---rpcs3: RPCS3's configuration folder (default: the Flatpak one, then
-~/.config/rpcs3). --build: the PPU build folder holding
+--rpcs3: RPCS3's configuration folder (default: $LUNA_RPCS3, then the
+Flatpak one, ~/.config/rpcs3, ~/Library/Application Support/rpcs3). --build: the PPU build folder holding
 loader/bootstrap/bootstrap-<TITLE_ID>.bin (default: build/ppu-local).
 """
 
@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -159,10 +160,24 @@ def hooks_from_elf(elf_path: str, manifest_path: str) -> None:
 # ---- install, remove, sync -------------------------------------------------------
 
 def default_rpcs3() -> pathlib.Path:
-    for p in (pathlib.Path.home() / ".var/app/net.rpcs3.RPCS3/config/rpcs3", pathlib.Path.home() / ".config/rpcs3"):
+    """RPCS3's configuration folder: $LUNA_RPCS3 (the dev container mounts it
+    at /rpcs3), else the usual places on Linux (Flatpak, native) and macOS.
+    Windows builds of RPCS3 keep it next to rpcs3.exe: set LUNA_RPCS3."""
+    env = os.environ.get("LUNA_RPCS3")
+    if env:
+        p = pathlib.Path(env)
+        if not (p / "dev_hdd0").is_dir():
+            hint = (" In the dev container, set LUNA_RPCS3_DIR on the host to RPCS3's folder, then"
+                    " rebuild the container (docs/vscode.md)." if env == "/rpcs3" else "")
+            raise LunaError(f"LUNA_RPCS3={env}: no dev_hdd0 there (not RPCS3's folder, or not mounted).{hint}")
+        return p
+    home = pathlib.Path.home()
+    for p in (home / ".var/app/net.rpcs3.RPCS3/config/rpcs3", home / ".config/rpcs3",
+              home / "Library/Application Support/rpcs3"):
         if p.is_dir():
             return p
-    raise LunaError("RPCS3 configuration folder not found: pass --rpcs3")
+    raise LunaError("RPCS3 configuration folder not found: pass --rpcs3 or set LUNA_RPCS3 "
+                    "(on Windows, the folder holding rpcs3.exe)")
 
 
 class Game:
@@ -321,6 +336,14 @@ def install(game: Game, src: pathlib.Path, out=sys.stdout) -> None:
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
     print(f"installed {guid} {data.get('version', '')} in {dst}", file=out)
+    # A first install (fresh RPCS3, dev container): put the loader in too.
+    if not (game.usrdir / LOADER).is_file():
+        if game.loader.is_file():
+            shutil.copyfile(game.loader, game.usrdir / LOADER)
+            print(f"installed {LOADER} in {game.usrdir} (it was missing)", file=out)
+        else:
+            print(f"warning: {LOADER} is not installed and {game.loader} is not built: "
+                  "mods do not load without it (install-loader)", file=out)
     sync(game, out)
 
 

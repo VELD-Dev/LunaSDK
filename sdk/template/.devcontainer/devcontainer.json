@@ -1,0 +1,23 @@
+// The mod's dev container (LunaSDK docs/vscode.md): the PS3 toolchain, the
+// SDK and clangd, on any OS with Docker or Podman. VS Code: "Dev Containers:
+// Reopen in Container". RPCS3's folder on the host is mounted at /rpcs3: set
+// LUNA_RPCS3_DIR on the host first (see compose.yaml).
+{
+  "name": "LunaSDK mod",
+  "dockerComposeFile": "compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd"
+      ],
+      "settings": {
+        "cmake.configurePreset": "ppu",
+        "cmake.buildPreset": "ppu"
+      }
+    }
+  }
+}

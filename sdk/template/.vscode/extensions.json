@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-vscode-remote.remote-containers",
+    "ms-vscode.cmake-tools",
+    "llvm-vs-code-extensions.vscode-clangd"
+  ],
+  // clangd gives the completion; Microsoft's C++ IntelliSense would compete with it.
+  "unwantedRecommendations": ["ms-vscode.cpptools"]
+}

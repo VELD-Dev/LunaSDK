@@ -1,0 +1,9 @@
+# Build context of tools/devcontainer/Containerfile (the repository root).
+.git
+.idea
+.run
+build
+**/build
+**/cmake-build-*
+external
+CMakeUserPresets.json

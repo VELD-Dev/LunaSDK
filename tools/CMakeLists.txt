@@ -9,6 +9,8 @@
 #   ps3dev-image      build the toolchain container image (podman or docker)
 #   ps3dev-toolchain  build the pinned PS3 toolchain into LUNA_TOOLCHAIN_DIR,
 #                     inside that image (30-90 min)
+#   dev-image         build the mod dev container image (toolchain + SDK +
+#                     loader, tools/devcontainer, docs/vscode.md; 30-90 min)
 
 set(_classes "${PROJECT_SOURCE_DIR}/external/relunacy/ReLunacy.Engine/Resources/Classes")
 file(GLOB _fields "${_classes}/*.fields")
@@ -59,5 +61,11 @@ if(LUNA_CONTAINER_ENGINE)
                 /src/tools/ps3dev/build-toolchain.sh "${LUNA_TOOLCHAIN_DIR}" "${LUNA_TOOLCHAIN_DIR}-work"
         DEPENDS ps3dev-image
         COMMENT "Building the PS3 toolchain into ${LUNA_TOOLCHAIN_DIR} (30-90 min)"
+        VERBATIM USES_TERMINAL)
+    set(LUNA_DEV_IMAGE "localhost/lunasdk-dev" CACHE STRING "Mod dev container image name")
+    add_custom_target(dev-image
+        COMMAND "${LUNA_CONTAINER_ENGINE}" build -t "${LUNA_DEV_IMAGE}"
+                -f "${CMAKE_CURRENT_SOURCE_DIR}/devcontainer/Containerfile" "${PROJECT_SOURCE_DIR}"
+        COMMENT "Building the mod dev image ${LUNA_DEV_IMAGE} (docs/vscode.md; 30-90 min)"
         VERBATIM USES_TERMINAL)
 endif()

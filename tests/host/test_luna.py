@@ -6,6 +6,7 @@ import struct
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "luna"))
@@ -139,6 +140,27 @@ class InstallSync(unittest.TestCase):
         L.install_loader(self.game, self.out)
         self.assertEqual((self.game.usrdir / "LunaModLoader.sprx").read_bytes(), b"SCE")
         self.assertIn('"LunaModLoader bootstrap"', self.game.patch.read_text())
+
+    def test_install_puts_a_missing_loader(self):
+        L.install(self.game, self.mod("a", "a"), self.out)   # loader not built: a warning only
+        self.assertIn("LunaModLoader.sprx is not installed", self.out.getvalue())
+        self.game.loader.parent.mkdir(parents=True)
+        self.game.loader.write_bytes(b"SCE")
+        L.install(self.game, self.mod("b", "b"), self.out)
+        self.assertEqual((self.game.usrdir / "LunaModLoader.sprx").read_bytes(), b"SCE")
+        self.game.loader.write_bytes(b"NEW")                 # installed already: left alone
+        L.install(self.game, self.mod("c", "c"), self.out)
+        self.assertEqual((self.game.usrdir / "LunaModLoader.sprx").read_bytes(), b"SCE")
+
+    def test_rpcs3_from_the_environment(self):
+        with unittest.mock.patch.dict(L.os.environ, {"LUNA_RPCS3": str(self.rpcs3)}):
+            with self.assertRaisesRegex(L.LunaError, "no dev_hdd0"):
+                L.default_rpcs3()
+            (self.rpcs3 / "dev_hdd0").mkdir(parents=True)
+            self.assertEqual(L.default_rpcs3(), self.rpcs3)
+        with unittest.mock.patch.dict(L.os.environ, {"LUNA_RPCS3": "/rpcs3-missing"}):
+            with self.assertRaisesRegex(L.LunaError, "no dev_hdd0 there"):
+                L.default_rpcs3()
 
     def test_unknown_and_unnamed_targets_get_no_stub(self):
         L.install(self.game, self.mod("a", "a", ["No_Such_Function"]), self.out)

@@ -1,0 +1,8 @@
+# clangd (VS Code, Qt Creator, any LSP editor): the build's own flags come from
+# compile_commands.json; --query-driver (.vscode/settings.json) adds ppu-g++'s
+# target (big-endian powerpc64) and headers.
+CompileFlags:
+  CompilationDatabase: .
+Diagnostics:
+  # The generated headers hold thousands of offset checks; clangd checks them too.
+  UnusedIncludes: None

@@ -1,0 +1,16 @@
+# LUNA_RPCS3_DIR: RPCS3's folder on the host (the one holding dev_hdd0/ and
+# patches/), mounted at /rpcs3 for the deploy task. Set it as an environment
+# variable on the host before opening the container, e.g.
+#   Linux (Flatpak)  ~/.var/app/net.rpcs3.RPCS3/config/rpcs3
+#   Linux            ~/.config/rpcs3
+#   macOS            ~/Library/Application Support/rpcs3
+#   Windows          the folder holding rpcs3.exe
+# Unset, an empty folder (.devcontainer/rpcs3-not-set) is mounted and the
+# deploy task says so. ":z" relabels for SELinux hosts; others ignore it.
+services:
+  dev:
+    image: ghcr.io/veld-dev/lunasdk-dev:latest
+    volumes:
+      - ..:/workspace:cached,z
+      - ${LUNA_RPCS3_DIR:-./rpcs3-not-set}:/rpcs3:z
+    command: sleep infinity

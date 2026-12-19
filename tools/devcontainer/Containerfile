@@ -1,0 +1,61 @@
+# LunaSDK dev image: the pinned PS3 toolchain, the SDK (headers, CMake
+# modules, tools) and a prebuilt loader, ready for a mod's dev container
+# (sdk/template/.devcontainer, docs/vscode.md).
+#
+# Build from the repository root (30-90 min, the toolchain build):
+#   podman build -t lunasdk-dev -f tools/devcontainer/Containerfile .
+#   (or: docker build -t lunasdk-dev -f tools/devcontainer/Containerfile .)
+#
+# Inside: PS3DEV=/opt/ps3dev, LUNA_SDK=/opt/lunasdk, LUNA_SDK_BUILD (the
+# loader and bootstrap luna.py installs), LUNA_RPCS3=/rpcs3 (the template's
+# dev container mounts the host's RPCS3 folder there).
+
+# ---- 1. Toolchain (tools/ps3dev: Ubuntu 22.04, the pins need its GCC) ----------
+FROM docker.io/library/ubuntu:22.04 AS toolchain
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential autoconf automake libtool libtool-bin bison flex texinfo \
+      make patch pkg-config wget curl git ca-certificates xz-utils bzip2 unzip file \
+      libgmp-dev libmpfr-dev libmpc-dev libelf-dev libncurses-dev \
+      zlib1g-dev libssl-dev \
+      python3 python-is-python3 python3-yaml cmake && \
+    rm -rf /var/lib/apt/lists/*
+COPY tools/ps3dev/build-toolchain.sh /tmp/build-toolchain.sh
+RUN /tmp/build-toolchain.sh /opt/ps3dev /tmp/ps3dev-work && rm -rf /tmp/ps3dev-work
+
+# ---- 2. The SDK, and the loader built with it ---------------------------------
+FROM toolchain AS sdk
+COPY . /src
+RUN cmake -S /src -B /src/build/ppu -G "Unix Makefiles" \
+          -DCMAKE_TOOLCHAIN_FILE=/src/sdk/cmake/ps3-ppu.toolchain.cmake -DPS3DEV=/opt/ps3dev && \
+    cmake --build /src/build/ppu --target luna_loader luna_bootstrap -j"$(nproc)"
+# What a mod build and `luna install` read (LunaMod.cmake, luna.py).
+RUN mkdir -p /opt/lunasdk/build/loader/bootstrap /opt/lunasdk/build/USRDIR /opt/lunasdk/tools /opt/lunasdk/loader && \
+    cp -r /src/sdk /src/symbols /src/docs /opt/lunasdk/ && \
+    cp -r /src/loader/core /opt/lunasdk/loader/ && \
+    cp -r /src/tools/luna /src/tools/prx /src/tools/rpcs3patch /opt/lunasdk/tools/ && \
+    cp /src/build/ppu/loader/bootstrap/bootstrap-*.bin /opt/lunasdk/build/loader/bootstrap/ && \
+    cp /src/build/ppu/USRDIR/LunaModLoader.sprx /opt/lunasdk/build/USRDIR/ && \
+    rm -f "/opt/lunasdk/docs/LunaSDK — action plan.md" "/opt/lunasdk/docs/LunaSDK — action plan.pdf"
+
+# ---- 3. The image a mod's dev container runs -----------------------------------
+FROM docker.io/library/ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      cmake make python3 python-is-python3 python3-yaml clangd-15 git ca-certificates \
+      libgmp10 libmpfr6 libmpc3 zlib1g && \
+    ln -s /usr/bin/clangd-15 /usr/local/bin/clangd && \
+    rm -rf /var/lib/apt/lists/*
+COPY --from=toolchain /opt/ps3dev /opt/ps3dev
+COPY --from=sdk /opt/lunasdk /opt/lunasdk
+ENV PS3DEV=/opt/ps3dev \
+    PSL1GHT=/opt/ps3dev \
+    LUNA_SDK=/opt/lunasdk \
+    LUNA_SDK_BUILD=/opt/lunasdk/build \
+    LUNA_RPCS3=/rpcs3 \
+    PATH=/opt/ps3dev/bin:/opt/ps3dev/ppu/bin:/opt/ps3dev/spu/bin:$PATH
+# A non-root user (uid 1000, like most single-user hosts) so files the
+# container writes in the mod folder and RPCS3's folder stay the host user's.
+RUN useradd -m -u 1000 -s /bin/bash dev
+USER dev
+WORKDIR /workspace

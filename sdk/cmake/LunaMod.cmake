@@ -26,6 +26,7 @@
 #   Builds <guid>.sprx, writes its mod.json (docs/mod-manifest.md) and stages
 #   both, with the icon and the extra files, in <build>/USRDIR/mods/<guid>/.
 #   Target <target>_install (not built by default) installs the staged mod
+#   (luna_deploy installs every mod of the project: the IDE task's target)
 #   into RPCS3 with tools/luna/luna.py install, for each GAMES title that has
 #   a symbol file; LUNA_RPCS3 sets RPCS3's configuration folder (default:
 #   luna.py's), LUNA_SDK_BUILD the SDK's PPU build folder (bootstrap blob).
@@ -42,13 +43,17 @@ include("${CMAKE_CURRENT_LIST_DIR}/LunaPrx.cmake")
 set(LUNA_STAGE_DIR "${CMAKE_BINARY_DIR}/USRDIR")
 
 # Where `luna install` finds the bootstrap blob: this build when it is the
-# SDK's own, else the SDK checkout's build/ppu-local.
+# SDK's own, else $LUNA_SDK_BUILD (the dev container's prebuilt SDK), else the
+# SDK checkout's build/ppu-local.
 if(CMAKE_PROJECT_NAME STREQUAL "LunaSDK")
     set(_luna_sdk_build_default "${CMAKE_BINARY_DIR}")
+elseif(DEFINED ENV{LUNA_SDK_BUILD})
+    set(_luna_sdk_build_default "$ENV{LUNA_SDK_BUILD}")
 else()
     set(_luna_sdk_build_default "${LUNA_SDK_ROOT}/build/ppu-local")
 endif()
 set(LUNA_SDK_BUILD "${_luna_sdk_build_default}" CACHE PATH "LunaSDK PPU build folder (holds loader/bootstrap)")
+# Empty: luna.py's default ($LUNA_RPCS3, then the usual folders).
 set(LUNA_RPCS3 "" CACHE PATH "RPCS3 configuration folder for <mod>_install (empty: luna.py's default)")
 
 # The API version mods are built against (sdk/include/luna/version.h).
@@ -238,5 +243,10 @@ function(luna_add_mod target)
     if(_install)
         add_custom_target(${target}_install ${_install} DEPENDS ${target} VERBATIM
                           COMMENT "Installing ${MOD_GUID} into RPCS3")
+        # luna_deploy: every mod of the project, one name for IDE tasks.
+        if(NOT TARGET luna_deploy)
+            add_custom_target(luna_deploy COMMENT "Mods installed into RPCS3; restart the game")
+        endif()
+        add_dependencies(luna_deploy ${target}_install)
     endif()
 endfunction()

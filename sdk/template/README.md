@@ -1,5 +1,12 @@
 # LunaSDK mod template
 
+**VS Code (any OS):** open this folder and reopen it in its dev container.
+The toolchain, the SDK and clangd come with the container; build with
+Ctrl+Shift+B, then run the task "Deploy to RPCS3". Set `LUNA_RPCS3_DIR`
+first: LunaSDK `docs/vscode.md`.
+
+**Other IDEs, or a toolchain on the machine:**
+
 1. Copy this folder out of LunaSDK and rename it.
 2. In `CMakeLists.txt`, set `GUID`, `NAME`, `DESCRIPTION`, and the target
    name (`my_mod`).
@@ -17,8 +24,8 @@
    needs a Windows ps3toolchain and `make`, which LunaSDK has not tested
    (WSL works like Linux). From a terminal:
    `cmake --preset ppu-local && cmake --build --preset ppu-local`.
-5. Install into RPCS3: build the target `my_mod_install` (in the IDE's target
-   list), or copy `build/ppu-local/USRDIR/` into the game's `USRDIR` by hand
+5. Install into RPCS3: build the target `luna_deploy` (every mod of the
+   project) or `my_mod_install` (in the IDE's target list), or copy `build/ppu-local/USRDIR/` into the game's `USRDIR` by hand
    and run `luna.py sync`. Start the game; the log is `USRDIR/luna.log`.
 
 Everything a mod calls is in LunaSDK `docs/sdk.md`: game functions,
