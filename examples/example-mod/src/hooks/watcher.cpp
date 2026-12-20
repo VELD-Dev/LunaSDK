@@ -9,6 +9,7 @@
 #include <luna/games/acit/re.h>
 #include <luna/games/acit/lua.h>
 #include <luna/unsafe.h>
+#include "../main.hpp"
 
 using namespace std;
 using namespace Luna::Games::ACIT;
@@ -42,7 +43,7 @@ namespace {
 LUNA_ON_FRAME() {
 
     // Used to find where CLank's HP are
-    if (const auto clank = Game::As<ClankSettings>(Game::GetHero())) {
+    if (const auto clank = Game::As<Clank>(Game::GetHero())) {
         if (const float hp = Lua::hero_get_health(Lua::get_hero());
             hp != g_last)
         {
@@ -52,7 +53,7 @@ LUNA_ON_FRAME() {
         g_watch.Poll();
     }
 
-    if (const auto ratchet = Game::As<RatchetSettings>(Game::GetHero()))
+    if (const auto ratchet = Game::As<Ratchet>(Game::GetHero()))
     {
         // This checks if DOWN and CROSS are held, and then if R1 is pressed (hence jump + chronobomb)
         const auto decreaseCombo = Game::Controllers[0]->IsHeld(PadButton::Down | PadButton::Cross);
@@ -87,4 +88,6 @@ LUNA_ON_LEVEL_LOAD() {
     g_started = false;
     g_last = -1.0f;
     g_watch = Re::Watch();
+
+    Game::SetMaxFrameRate(maxFps);
 }

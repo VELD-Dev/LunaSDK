@@ -47,5 +47,5 @@ luna_add_mod(example_mod
     DESCRIPTION "Example mod for the Luna Mod Loader"
     GAMES "NPUA80966:[01.20,01.20]"     # A Crack in Time 01.20
     SOURCES
-        src/main.cpp
+        src/main.hpp
         src/hooks/watcher.cpp)
