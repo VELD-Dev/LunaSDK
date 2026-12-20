@@ -5,8 +5,11 @@
 
 using namespace Luna::Games::ACIT;
 
+inline Luna::ConfigFile Config;
+inline Luna::ConfigEntry<float> maxFps;
+
 void Luna::OnLoad() {
-    Luna::Log("loaded");
-    ConfigFile config = ConfigManager::InitConfig();
-    ConfigEntry<int> entry = config.Bind<int>("value_a", 10, "A value stored in a config file that can be used anywhere.");
+    Log("loaded");
+    Config = ConfigManager::InitConfig();
+    maxFps = Config.Bind<float>("max_framerate", 60.0f, "Maximum framerate.");
 }
