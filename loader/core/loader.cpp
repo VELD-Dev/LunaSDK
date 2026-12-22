@@ -119,6 +119,10 @@ void read_manifests(const char* mods_dir, std::size_t count) {
 
 // Loads and starts one mod; false (with m.reason) on failure.
 bool load(const char* mods_dir, Mod& m, std::size_t index) {
+    g_luna_mods[index].guid = m.manifest.guid;
+    g_luna_mods[index].folder = m.folder;
+    g_luna_mods[index].unsafe = m.manifest.unsafe;
+    if (m.manifest.module[0] == '\0') return true;   // UI-only mod: nothing to load (its "ui" block is served later)
     char path[kPathMax];
     Buf p(path, sizeof path);
     p.fmt("%s/%s/%s", mods_dir, m.folder, m.manifest.module);
@@ -137,9 +141,6 @@ bool load(const char* mods_dir, Mod& m, std::size_t index) {
         return false;
     }
     std::int32_t result = 0;
-    g_luna_mods[index].guid = m.manifest.guid;
-    g_luna_mods[index].folder = m.folder;
-    g_luna_mods[index].unsafe = m.manifest.unsafe;
     g_starts[index] = LunaStart{LUNA_START_MAGIC, sizeof(LunaStart), &api::table(), &g_luna_mods[index]};
     std::int32_t r = lv2::prx_start(id, result, &g_starts[index]);
     // module_start: 0 = stays resident, 1 = done (and may be unloaded).
@@ -210,7 +211,8 @@ void run(const void* directory) {
             log::line("skipped %s: %s", m.folder, m.reason);
             continue;
         }
-        log::line("loading %s %s (%s/%s)", m.manifest.guid, m.manifest.version_text, m.folder, m.manifest.module);
+        log::line("loading %s %s (%s/%s)", m.manifest.guid, m.manifest.version_text, m.folder,
+                  m.manifest.module[0] ? m.manifest.module : "UI only");
         if (m.manifest.unsafe)
             log::line("warning: %s uses unsafe features (Luna::Unsafe: raw addresses or unknown symbols)",
                       m.manifest.guid);

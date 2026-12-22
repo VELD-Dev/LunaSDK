@@ -55,7 +55,7 @@ object.
 |---|---|---|
 | `name` | yes | Display name. |
 | `author` | no | Who made the mod: one string, at most 95 bytes; several authors as `"A, B"`. Kept by the loader for mod managers (`luna list`, the planned in-game mod list). |
-| `description` | no | For mod managers. The loader checks that it is a string and does nothing else with it. |
+| `description` | no | Free text for mod managers and the in-game Mods screen, at most 255 bytes. |
 | `guid` | yes | Unique id: letters, digits, `_`, `.`, `-`, at most 63 characters, e.g. reverse-DNS `me.mymod`. Dependencies name mods by guid. |
 | `version` | yes | [Semver 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally `-prerelease` and `+build` (`2.0.0-beta.1`). Compared by semver precedence: `1.0.0-beta` < `1.0.0`, and build metadata is ignored. |
 | `api` | yes | The oldest loader API the mod works with (`LUNA_API_VERSION`, `sdk/include/luna/version.h`). |
@@ -65,10 +65,37 @@ object.
 | `games` | yes | The game versions the mod is made for, as `TITLEID:range` or a bare `TITLEID` for any version. Up to 16 entries. |
 | `icon` | no | Path of an image (PNG) inside the mod's folder: `/` separates folders, and `..` is not allowed. The loader does not use it. Mod managers will. |
 | `dependencies` | no | `guid:range` or a bare `guid` for any version. Up to 16 entries, one per guid. |
-| `module` | no | The `.sprx` file in the folder. Default: `<guid>.sprx`. |
+| `module` | no | The `.sprx` file in the folder. Default: `<guid>.sprx`, except for a mod with a `ui` block, which then has no module (a UI-only mod) unless it names one. |
+| `ui` | no | UI patches: movies injected into the game's screens, game UI files served from the mod, strings. See [UI patches](#ui-patches). |
 | `hooks` | no | Names of the game functions the mod code-hooks (`LUNA_CODE_HOOK_TARGET`). Written by the build (`luna_add_mod`), read by `luna sync` to give each one a stub in the RPCS3 patch (docs/hooks.md). The loader ignores it. |
 
 Unknown keys are ignored, so later versions can add keys.
+
+### UI patches
+
+For games with a Scaleform UI (A Crack in Time). The movies themselves are
+made with the ReLunacy UI editor. The names are the game's: a **screen** is
+a movie of the game's UI file list (`MainMenu` is `/scaleform/mainmenu.swf`;
+case is ignored).
+
+```json
+"ui": {
+  "version": 1,
+  "inject": [ { "screen": "MainMenu", "movie": "ui/luna_mods.swf" } ],
+  "lang": "ui/lang",
+  "override": { "/scaleform/pausemenu.swf": "ui/pausemenu.swf" }
+}
+```
+
+| Key | Required | Meaning |
+|---|---|---|
+| `version` | yes | `1`. A loader refuses a version it doesn't know. |
+| `inject` | no | Up to 4 `{screen, movie}`. The loader loads `movie` (a `.swf` in the mod's folder) into each new instance of the screen's movie, as a clip named `luna_<guid>` (characters outside `A-Z a-z 0-9 _` become `_`), at a depth it assigns by load order, so several mods stack on one screen. No other key is allowed in an entry. |
+| `lang` | no | Folder of string files `<code>.json` (`en.json`, `fr.json`...), flat `{"key": "text"}`. A movie asks for `luna.<guid>.<key>` with the game's `Localize2` FSCommand; the loader answers in the game's language, falling back to `en`. |
+| `override` | no | Up to 4 game UI files, keyed as the game opens them (`/scaleform/<file>`), each served from a file of the mod instead. Only one mod can override a file: the loader reports the conflict, and the other mods' injections still apply. |
+
+Unknown keys inside `ui` are errors (unlike the top level), so a typo
+doesn't silently drop a patch.
 
 ### Version ranges
 

@@ -17,6 +17,13 @@ constexpr std::size_t kIconMax = 160;       // a path inside the mod's folder
 constexpr std::size_t kRangeTextMax = 48;
 constexpr std::size_t kMaxGames = 16;
 constexpr std::size_t kMaxDependencies = 16;
+constexpr std::size_t kDescriptionMax = 256;
+constexpr std::size_t kUiPathMax = 96;      // a path inside the mod's folder ("ui/x.swf")
+constexpr std::size_t kScreenMax = 32;      // a screen: a movie of the game's UI file list ("MainMenu")
+constexpr std::size_t kGameFileMax = 64;    // a game UI file as the game opens it ("/scaleform/x.swf")
+constexpr std::size_t kMaxUiInjects = 4;
+constexpr std::size_t kMaxUiOverrides = 4;
+constexpr std::int32_t kUiVersion = 1;      // the "ui" block version this loader reads
 
 struct GameTarget {
     char title_id[10] = {};       // "NPUA80966"
@@ -29,10 +36,33 @@ struct Dependency {
     char range_text[kRangeTextMax] = {};   // as written, for messages ("" = any)
 };
 
+// "ui": one movie loaded into each new instance of a screen's movie.
+struct UiInject {
+    char screen[kScreenMax] = {};
+    char movie[kUiPathMax] = {};
+};
+
+// "ui": a game UI file served from the mod's folder instead.
+struct UiOverride {
+    char game_file[kGameFileMax] = {};
+    char path[kUiPathMax] = {};
+};
+
+// The optional "ui" block (UI patches; docs/mod-manifest.md).
+struct UiBlock {
+    bool present = false;
+    UiInject injects[kMaxUiInjects];
+    std::size_t inject_count = 0;
+    UiOverride overrides[kMaxUiOverrides];
+    std::size_t override_count = 0;
+    char lang[kUiPathMax] = {};   // folder of <code>.json string files ("" = none)
+};
+
 struct Manifest {
     char guid[kGuidMax] = {};    // unique; what dependencies name
     char name[kNameMax] = {};    // display name
     char author[kNameMax] = {};  // optional, free text ("A, B" for several)
+    char description[kDescriptionMax] = {};   // optional, free text (the Mods screen shows it)
     SemVer version;
     char version_text[64] = {};
     std::int32_t api = 0;        // minimum loader API version
@@ -43,8 +73,9 @@ struct Manifest {
     std::size_t game_count = 0;
     Dependency dependencies[kMaxDependencies];
     std::size_t dependency_count = 0;
-    char module[kFileMax] = {};  // SPRX file in the mod's folder (default <guid>.sprx)
+    char module[kFileMax] = {};  // SPRX file in the mod's folder (default <guid>.sprx; "" = UI-only mod)
     char icon[kIconMax] = {};    // optional, relative to the mod's folder
+    UiBlock ui;
 };
 
 // Parses and validates mod.json. `text` is modified. On failure, writes one

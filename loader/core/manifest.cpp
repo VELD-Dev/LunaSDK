@@ -64,6 +64,71 @@ struct Reader {
     }
 };
 
+
+// A game UI file as the game's file opener sees it: "/scaleform/<name>".
+bool valid_game_file(Str s) {
+    return s.n > 1 && s[0] == '/' && valid_relative_path(Str(s.p + 1, s.n - 1));
+}
+
+bool parse_ui(Reader& r, const json::Node* ui, UiBlock& out) {
+    const json::Document& doc = r.doc;
+    out.present = true;
+    const json::Node* v = doc.get(ui, Str("version"));
+    if (!v) return r.bad("ui", "'version' missing (this loader reads version 1)");
+    if (v->type != json::Type::Int) return r.bad("ui", "'version' must be an integer");
+    if (v->integer != kUiVersion) return r.bad("ui", "unsupported 'version' (this loader reads version 1)");
+    for (auto f = doc.child(ui); f; f = doc.next(f)) {
+        Str k = f->key;
+        if (!(k == Str("version") || k == Str("inject") || k == Str("override") || k == Str("lang"))) {
+            r.error.fmt("'ui': unknown key \"%S\"", &k);
+            return false;
+        }
+    }
+    if (const json::Node* a = doc.get(ui, Str("inject"))) {
+        if (a->type != json::Type::Array) return r.bad("ui", "'inject' must be an array");
+        for (auto e = doc.child(a); e; e = doc.next(e)) {
+            if (e->type != json::Type::Object)
+                return r.bad("ui", "'inject' entries must be objects, e.g. {\"screen\": \"MainMenu\", \"movie\": \"ui/x.swf\"}");
+            if (out.inject_count == kMaxUiInjects) return r.bad("ui", "too many 'inject' entries");
+            const json::Node* screen = doc.get(e, Str("screen"));
+            const json::Node* movie = doc.get(e, Str("movie"));
+            if (!screen || screen->type != json::Type::String || !valid_id(screen->text))
+                return r.bad("ui", "'inject': 'screen' must be a screen name, e.g. \"MainMenu\"");
+            if (!movie || movie->type != json::Type::String || !valid_relative_path(movie->text) ||
+                !movie->text.ends_with(".swf"))
+                return r.bad("ui", "'inject': 'movie' must be a .swf path inside the mod's folder");
+            for (auto f = doc.child(e); f; f = doc.next(f))
+                if (!(f->key == Str("screen") || f->key == Str("movie"))) {
+                    Str k = f->key;
+                    r.error.fmt("'ui': 'inject': unknown key \"%S\"", &k);
+                    return false;
+                }
+            UiInject& in = out.injects[out.inject_count++];
+            if (!copy(in.screen, sizeof in.screen, screen->text)) return r.bad("ui", "'inject': 'screen' too long");
+            if (!copy(in.movie, sizeof in.movie, movie->text)) return r.bad("ui", "'inject': 'movie' too long");
+        }
+    }
+    if (const json::Node* o = doc.get(ui, Str("override"))) {
+        if (o->type != json::Type::Object)
+            return r.bad("ui", "'override' must be an object, e.g. {\"/scaleform/mainmenu.swf\": \"ui/mainmenu.swf\"}");
+        for (auto e = doc.child(o); e; e = doc.next(e)) {
+            if (out.override_count == kMaxUiOverrides) return r.bad("ui", "too many 'override' entries");
+            if (!valid_game_file(e->key))
+                return r.bad("ui", "'override': keys are game UI files as the game opens them, e.g. \"/scaleform/mainmenu.swf\"");
+            if (e->type != json::Type::String || !valid_relative_path(e->text))
+                return r.bad("ui", "'override': values must be paths inside the mod's folder");
+            UiOverride& ov = out.overrides[out.override_count++];
+            if (!copy(ov.game_file, sizeof ov.game_file, e->key)) return r.bad("ui", "'override': game file too long");
+            if (!copy(ov.path, sizeof ov.path, e->text)) return r.bad("ui", "'override': path too long");
+        }
+    }
+    if (const json::Node* l = doc.get(ui, Str("lang"))) {
+        if (l->type != json::Type::String || !valid_relative_path(l->text))
+            return r.bad("ui", "'lang' must be a folder inside the mod's folder");
+        if (!copy(out.lang, sizeof out.lang, l->text)) return r.bad("ui", "'lang' too long");
+    }
+    return true;
+}
 }  // namespace
 
 bool valid_id(Str s) {
@@ -130,7 +195,9 @@ bool parse_manifest(char* text, std::size_t size, Manifest& m, Buf& error) {
         if (!r.text("author", m.author, sizeof m.author, n->text)) return false;
     }
     if (!ok) return false;
-    r.field("description", json::Type::String, false, ok);   // for mod managers; not kept
+    if (auto n = r.field("description", json::Type::String, false, ok)) {
+        if (!copy(m.description, sizeof m.description, n->text)) return r.bad("description", "too long");
+    }
     if (!ok) return false;
     if (auto n = r.field("version", json::Type::String, true, ok)) {
         if (!parse_semver(n->text, m.version, why)) return r.bad("version", why);
@@ -197,17 +264,24 @@ bool parse_manifest(char* text, std::size_t size, Manifest& m, Buf& error) {
     }
     if (!ok) return false;
 
+    if (auto n = r.field("ui", json::Type::Object, false, ok)) {
+        if (!parse_ui(r, n, m.ui)) return false;
+    }
+    if (!ok) return false;
+
+    bool has_module = false;
     if (auto n = r.field("module", json::Type::String, false, ok)) {
         if (!valid_id(n->text)) return r.bad("module", "must be a file name in the mod's folder");
         if (!r.text("module", m.module, sizeof m.module, n->text)) return false;
+        has_module = true;
     }
     if (!ok) return false;
-    if (m.module[0] == '\0') {
+    if (!has_module && !m.ui.present) {   // a UI-only mod has no module unless it names one
         Buf b(m.module, sizeof m.module);
         b.add(Str(m.guid)).add(".sprx");
         if (b.truncated()) return r.bad("guid", "too long for a module name");
     }
-    if (!Str(m.module).ends_with(".sprx")) return r.bad("module", "must be a .sprx file");
+    if (m.module[0] && !Str(m.module).ends_with(".sprx")) return r.bad("module", "must be a .sprx file");
     if (auto n = r.field("icon", json::Type::String, false, ok)) {
         if (!valid_relative_path(n->text)) return r.bad("icon", "must be a path inside the mod's folder");
         if (!r.text("icon", m.icon, sizeof m.icon, n->text)) return false;

@@ -385,6 +385,44 @@ static void test_manifest() {
     CHECK(!manifest(with(R"(, "icon": "/x.png")").c_str(), m, err));
     CHECK(!manifest(with(R"(, "icon": "a//x.png")").c_str(), m, err));
     CHECK(manifest(with(R"(, "icon": "icon")").c_str(), m, err));
+    // Description: kept for the Mods screen.
+    CHECK(manifest(with(R"(, "description": "Adds a MODS entry.")").c_str(), m, err));
+    CHECK_STR(m.description, "Adds a MODS entry.");
+    CHECK(!manifest(with((", \"description\": \"" + std::string(300, 'd') + "\"").c_str()).c_str(), m, err));
+
+    // "ui" block (UI patches): a UI-only mod has no module.
+    const char* ui_ok = R"(, "ui": {"version": 1, "inject": [{"screen": "MainMenu", "movie": "ui/luna_mods.swf"}],
+        "lang": "ui/lang", "override": {"/scaleform/mainmenu.swf": "ui/mainmenu.swf"}})";
+    CHECK(manifest(with(ui_ok).c_str(), m, err));
+    CHECK(m.ui.present && m.ui.inject_count == 1 && m.ui.override_count == 1);
+    CHECK_STR(m.ui.injects[0].screen, "MainMenu");
+    CHECK_STR(m.ui.injects[0].movie, "ui/luna_mods.swf");
+    CHECK_STR(m.ui.overrides[0].game_file, "/scaleform/mainmenu.swf");
+    CHECK_STR(m.ui.overrides[0].path, "ui/mainmenu.swf");
+    CHECK_STR(m.ui.lang, "ui/lang");
+    CHECK_STR(m.module, "");   // UI-only
+    CHECK(manifest(with(R"(, "module": "a.sprx", "ui": {"version": 1})").c_str(), m, err));
+    CHECK_STR(m.module, "a.sprx");   // UI and code
+    CHECK(manifest(with("").c_str(), m, err) && !m.ui.present);
+    CHECK_STR(m.module, "a.sprx");   // no "ui": default module
+    CHECK(!manifest(with(R"(, "ui": {})").c_str(), m, err));   // version required
+    CHECK(err.find("version") != std::string::npos);
+    CHECK(!manifest(with(R"(, "ui": {"version": 2})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "depth": 3})").c_str(), m, err));   // unknown key
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "inject": [{"screen": "MainMenu"}]})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "inject": [{"screen": "MainMenu", "movie": "ui/x.gfx"}]})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "inject": [{"screen": "Main Menu", "movie": "ui/x.swf"}]})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "inject": [{"screen": "MainMenu", "movie": "../x.swf"}]})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "inject": [{"screen": "MainMenu", "movie": "x.swf", "depth": 1}]})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "override": {"scaleform/mainmenu.swf": "ui/m.swf"}})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "override": {"/scaleform/../x.swf": "ui/m.swf"}})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "override": {"/scaleform/mainmenu.swf": 1}})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": {"version": 1, "lang": "/abs"})").c_str(), m, err));
+    CHECK(!manifest(with(R"(, "ui": [1])").c_str(), m, err));
+    std::string many = R"(, "ui": {"version": 1, "inject": [)";
+    for (int i = 0; i < 5; ++i) many += std::string(i ? "," : "") + R"({"screen": "MainMenu", "movie": "x.swf"})";
+    CHECK(!manifest(with((many + "]}").c_str()).c_str(), m, err));
+
     CHECK(!manifest(R"([1])", m, err));
     CHECK(!manifest(R"({"guid": "a",)", m, err));
     CHECK(err.find("line 1, column") == 0);
