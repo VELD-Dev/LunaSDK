@@ -63,21 +63,28 @@ Every mod movie is loaded from the mod folder, so this is the critical test.
    **`/dev_hdd0/game/NPUA80966/USRDIR/luna_test.swf`**, and copy its image
    `loadicon_i1.tga` (same source folder) next to it, unrenamed; without it
    the icon is blank even if the movie loads.
-2. In the memory viewer, write the ASCII string
+2. The load-icon movie is opened **once, at boot** (step 1 result), so the
+   redirect happens during boot. Breakpoint on **`0x68E730`**, then boot.
+3. At the **first** hit (`/scaleform/gfxfontlib_latin.swf`), before
+   resuming: in the memory viewer, write the ASCII string
    `/dev_hdd0/game/NPUA80966/USRDIR/luna_test.swf` followed by a **0 byte**
-   at **`0xFAD328`**. (That is the 200th tween-name buffer, 128 bytes, only
-   used when 200 UI tweens run at once; free in practice.)
-3. Breakpoint on **`0x68E730`**. Trigger the load icon (save the game, or
-   go back to the main menu). At the hit whose r4 string is the load-icon
-   name from step 1, set **r4 = `0x00FAD328`**, remove the breakpoint,
-   resume.
-4. Expected (success): the save icon still shows (blank image = the
-   movie loaded but `loadicon_i1.tga` was not found next to it: note it), and RPCS3.log shows
-   `luna_test.swf` being opened without an error. Failure: no icon, and a
-   file-system error in the log; copy the log lines.
-5. Variant if step 4 fails: repeat with the relative name
-   `luna_test.swf` and with `/app_home/luna_test.swf`, and write down which
-   ones work.
+   at **`0xFAD328`** (the 200th tween-name buffer, 128 bytes, only used when
+   200 UI tweens run at once; free in practice, and .bss, so write it after
+   the game has started, not before). Resume.
+4. At the hit whose r4 string is **`/scaleform/loadicon.swf`**, set
+   **r4 = `0x00FAD328`**, remove the breakpoint, resume.
+5. Expected (success): the save icon shows when the game saves or loads
+   (blank image = the movie loaded but `loadicon_i1.tga` was not found next
+   to it: note it), and RPCS3.log shows `luna_test.swf` being opened without
+   an error. Failure: no save icon, and a file-system error in the log; copy
+   the log lines.
+6. Variants if step 5 fails, each from a fresh boot (write the string at
+   step 3, redirect at step 4):
+   - `/app_home/luna_test.swf` (same file location as above);
+   - `/scaleform/luna_test.swf`, with both files copied into
+     `USRDIR/packed/game/global_cached/scaleform/` (where the loose retail
+     copies are): this tells whether the game's `/` is that folder.
+   Write down which ones work.
 
 If it works, mods can ship their own `.swf` files and the loader only has
 to rewrite the name in the opener hook. If none works, the loader has to
@@ -122,3 +129,13 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
 - **Icons** (`img://`): registering a texture needs more RE; the Mods screen
   uses a placeholder for now.
 - **Mod configuration** from the Mods screen: later, after this works.
+
+## Results
+
+- **2026-12-22, step 1 (user, RPCS3):** five hits during the boot, before
+  the main menu, all with r3 = `0xFA58E0` (first word `0x00C53618`, the
+  opener's vtable): `/scaleform/gfxfontlib_latin.swf`,
+  `/scaleform/loadicon.swf`, `/scaleform/mainmenu.swf`,
+  `/scaleform/leaderboard.swf`, `/scaleform/profile.swf`. File names are
+  `/scaleform/<lowercase>.swf` (no `.gfx` swap at this point); the movies
+  are opened once and kept. Steps 1.3 (pause menu) and 2–5: pending.
