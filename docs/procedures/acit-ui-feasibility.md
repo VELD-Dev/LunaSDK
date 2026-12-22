@@ -48,7 +48,7 @@ In the main menu (no breakpoint):
    other three words (+8, +0xC, +0x10) of the MainMenu entry.
 
 Expected: N is a few dozen; MainMenu's file name is one of the names from
-step 1. This decides how the loader resolves `"inject": [{ "movie":
+step 1. (Done 2026-12-22, see Results: the table is the UI file list.) This decides how the loader resolves `"inject": [{ "movie":
 "MainMenu" }]` and whether a new screen ("LunaMods") can be added by
 giving the game a longer copy of the table.
 
@@ -148,3 +148,18 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
   the loader must inject again after each setup; (b) external images
   (`.tga`) go through the same opener, so a mod's images can be served the
   same way as its movies. Steps 1.3 (pause menu) and 2–5: pending.
+- **2026-12-22, step 2 (user + read-only dump of RPCS3 memory):** word at
+  `0xFADED0` = `0x409C9F50` → `0x409CC264`, count **60**. It is **not a
+  screen table but the UI folder's file list**: entry = +0 name, +4 path,
+  +8 file size, +0xC and +0x10 zero. Entries 0–25 are the movies, named by
+  their lowercase base name (`arena`, `controlchoice`, `credits`,
+  `difficultychoice`, `galacticmap`, `gfxfontlib*` ×8, `greatclockteleporter`,
+  `leaderboard`, `loadicon`, `loadingui`, `mainmenu`, `museumui`,
+  `myblaster`, `pausemenu`, `pausemenubg`, `profile`, `shipupgrade`,
+  `vendor`, `weaponlevelup`) with path `/scaleform/<name>.swf`; entries
+  26–59 are `Misc File: <base>` (`gfx.bat`, `gfxexport.exe`, the `key_*.tga.tga`
+  button images, `loadicon_i1.tga`, `mainmenu_i1/_i3.tga`,
+  `myblaster_i*.tga`). The lookup (`UI_FindFilePath`) is case-insensitive,
+  so `UI_SetScreen("MainMenu")` finds `mainmenu`: a screen is any movie of
+  this list, and a new screen = a new entry. (`loadicon` size `0x3167` =
+  12,647 bytes, same as the extracted test file.)
