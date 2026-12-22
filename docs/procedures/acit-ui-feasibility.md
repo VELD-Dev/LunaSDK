@@ -178,6 +178,7 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
     fd 10, 0x3167 bytes read in full.** The game's `/` is USRDIR, so a mod
     movie is reachable as `/mods/<folder>/<path>` with no loader-side file
     serving: the opener hook only rewrites the name.
-  - The save icon was not seen on screen; whether the redirected movie
-    renders (and finds its `.tga`) is checked with the first injected mod
-    movie.
+  - Nothing was expected on screen: per the user, `loadicon` (and its
+    `loadicon_i1.tga`) is a developer leftover the game never shows. This
+    step proves file access only; rendering a redirected movie and finding
+    its `.tga` next to it are checked with the first injected mod movie.

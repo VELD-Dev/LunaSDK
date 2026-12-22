@@ -9,7 +9,9 @@
   luna.py hooks-from-elf --elf <mod.elf> --manifest <mod.json>      (build step)
 
 install copies a mod folder (mod.json, module, files) into
-<rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/mods/<folder name>/, remove deletes
+<rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/mods/<folder name>/, and turns its
+manifest "icon" (PNG) into .luna/icon.swf + .luna/icon.tga for the in-game
+Mods screen (tools/luna/icon.py); remove deletes
 the folder of the mod with that guid; both then sync. install-loader copies
 the built loader (<build>/USRDIR/LunaModLoader.sprx) next to the EBOOT, in
 <rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/, then syncs (the bootstrap patch).
@@ -50,6 +52,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "rpcs3patch"))
 
 import rpcs3patch  # noqa: E402
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import icon as luna_icon  # noqa: E402
 
 HOOKS_SECTION = ".luna.hooks"
 LOADER = "LunaModLoader.sprx"                # the bootstrap loads USRDIR/<this>
@@ -336,6 +341,13 @@ def install(game: Game, src: pathlib.Path, out=sys.stdout) -> None:
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
     print(f"installed {guid} {data.get('version', '')} in {dst}", file=out)
+    # The in-game Mods screen shows the manifest icon through a generated icon movie (tools/luna/icon.py).
+    icon = data.get("icon")
+    if isinstance(icon, str) and icon:
+        try:
+            luna_icon.write_icon(dst / icon, dst)
+        except luna_icon.IconError as exc:
+            print(f"warning: icon '{icon}': {exc}; the Mods screen shows a placeholder", file=out)
     # A first install (fresh RPCS3, dev container): put the loader in too.
     if not (game.usrdir / LOADER).is_file():
         if game.loader.is_file():

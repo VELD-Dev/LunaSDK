@@ -12,6 +12,72 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "luna"))
 
 import luna as L  # noqa: E402
+import icon as I  # noqa: E402
+import zlib  # noqa: E402
+
+
+def png(width, height, rows, ctype=6, depth=8, palette=None, trns=None, filt=0):
+    """A PNG from raw scanlines (without filter bytes)."""
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    raw = b"".join(bytes([filt]) + r for r in rows)
+    out = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, depth, ctype, 0, 0, 0))
+    if palette:
+        out += chunk(b"PLTE", palette)
+    if trns:
+        out += chunk(b"tRNS", trns)
+    return out + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+class Icon(unittest.TestCase):
+    def test_rgba_fit_and_tga(self):
+        # 4x2 opaque red: fits as 64x32, centred, transparent above and below.
+        w, h, px = I.read_png(png(4, 2, [b"\xff\0\0\xff" * 4] * 2))
+        self.assertEqual((w, h, px[0]), (4, 2, (255, 0, 0, 255)))
+        t = I.tga(I.fit(w, h, px))
+        self.assertEqual(len(t), 18 + 64 * 64 * 4)
+        self.assertEqual(t[2], 2)
+        self.assertEqual(struct.unpack_from("<HHBB", t, 12), (64, 64, 32, 0x28))
+        pix = lambda x, y: t[18 + (y * 64 + x) * 4:18 + (y * 64 + x) * 4 + 4]
+        self.assertEqual(pix(0, 0), b"\0\0\0\0")          # padding row
+        self.assertEqual(pix(10, 32), b"\0\0\xff\xff")    # BGRA red
+        self.assertEqual(pix(63, 63), b"\0\0\0\0")
+
+    def test_shrink_averages_with_alpha(self):
+        # 128x128: left half opaque white, right half transparent black.
+        row = b"\xff\xff\xff\xff" * 64 + b"\0\0\0\0" * 64
+        px = I.fit(*I.read_png(png(128, 128, [row] * 128)))
+        self.assertEqual(px[0], (255, 255, 255, 255))
+        self.assertEqual(px[63], (0, 0, 0, 0))
+
+    def test_formats(self):
+        rgb = I.read_png(png(1, 1, [b"\x10\x20\x30"], ctype=2))[2][0]
+        self.assertEqual(rgb, (0x10, 0x20, 0x30, 255))
+        pal = I.read_png(png(2, 1, [b"\x01"], ctype=3, depth=4, palette=b"\0\0\0\x01\x02\x03", trns=b"\xff\x80"))
+        self.assertEqual(pal[2], [(0, 0, 0, 255), (1, 2, 3, 0x80)])
+        grey = I.read_png(png(1, 1, [b"\x7f\x40"], ctype=4))[2][0]
+        self.assertEqual(grey, (0x7F, 0x7F, 0x7F, 0x40))
+        sub = I.read_png(png(2, 1, [b"\x01\x02\x03\x04\x01\x01\x01\x01"], filt=1))[2]   # Sub filter
+        self.assertEqual(sub[1], (2, 3, 4, 5))
+
+    def test_errors(self):
+        with self.assertRaises(I.IconError):
+            I.read_png(b"GIF89a")
+        bad = bytearray(png(1, 1, [b"\0\0\0\0"]))
+        bad[8 + 8 + 12] = 1   # interlace byte of IHDR
+        with self.assertRaises(I.IconError):
+            I.read_png(bytes(bad))
+
+    def test_write_icon(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "icon.png").write_bytes(png(1, 1, [b"\0\xff\0\xff"]))
+            swf = I.write_icon(d / "icon.png", d)
+            self.assertEqual(swf, d / ".luna" / "icon.swf")
+            self.assertEqual(swf.read_bytes(), I.TEMPLATE.read_bytes())
+            self.assertEqual(len(I.TEMPLATE.read_bytes()), 121)
+            self.assertIn(b"icon.tga", I.TEMPLATE.read_bytes())
+            self.assertEqual(len((d / ".luna" / "icon.tga").read_bytes()), 16402)
 
 
 def elf_with_section(name: str, data: bytes) -> bytes:
@@ -131,6 +197,17 @@ class InstallSync(unittest.TestCase):
         L.remove(self.game, "a", self.out)
         self.assertEqual(self.stubs(), 0)
         self.assertIn('"LunaModLoader bootstrap"', self.game.patch.read_text())
+
+    def test_install_writes_the_icon_movie(self):
+        d = self.mod("ic", "ic", icon="icon.png")
+        (d / "icon.png").write_bytes(png(2, 2, [b"\xff\0\0\xff" * 2] * 2))
+        L.install(self.game, d, self.out)
+        self.assertTrue((self.game.mods / "ic" / ".luna" / "icon.swf").is_file())
+        self.assertTrue((self.game.mods / "ic" / ".luna" / "icon.tga").is_file())
+        d2 = self.mod("bad", "bad", icon="missing.png")
+        L.install(self.game, d2, self.out)   # a bad icon warns, the install goes on
+        self.assertIn("placeholder", self.out.getvalue())
+        self.assertTrue((self.game.mods / "bad" / "bad.sprx").is_file())
 
     def test_install_loader(self):
         with self.assertRaisesRegex(L.LunaError, "LunaModLoader.sprx not found"):
