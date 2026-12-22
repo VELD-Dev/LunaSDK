@@ -64,6 +64,8 @@ mods. In RPCS3's Patch Manager, "LunaModLoader bootstrap" is still ticked.
 
 Install a mod whose `mod.json` has an `"icon"` PNG (`luna install` then writes
 `.luna/icon.swf`). Its row shows the icon; the others show a grey square.
+In RPCS3's log, search for `icon.tga` and write down the full path the game asks
+for. Expected: `USRDIR/mods/<folder>/.luna/icon.tga`.
 
 ## If something fails
 

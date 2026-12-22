@@ -67,5 +67,6 @@ Details:
   how a live movie is matched to a screen (checked for the main menu).
 - **100 UI files at most** between two UI rebuilds (`UIFileOpener_OpenFile`
   never reuses a slot): the game's own, plus one per mod movie and two per
-  icon. 5 are used at the main menu.
+  icon. 5 are used at the main menu. `luna.ui` therefore sends the icons of
+  the first 30 mods that have one; the others show the placeholder.
 - Language numbering: the PS3's (`Language_Current`).

@@ -29,6 +29,9 @@ constexpr std::uint32_t kOpenFile = 2;    // UIFileOpener_Vtable
 constexpr std::uint32_t kMaxTableEntries = 100;   // UI_LiveMovies, UI_MovieDefs
 constexpr std::uint32_t kMaxInjects = 32, kMaxOverrides = 32;
 constexpr std::uint32_t kFirstDepth = 100000;     // above the screens' own clips
+// The game opens at most 100 UI files between two UI rebuilds, and an icon is
+// two (.swf and .tga): the mods after these get the placeholder.
+constexpr std::uint32_t kMaxIcons = 30;
 constexpr const char* kMarker = "_root.luna_ui";  // set in a movie once its clips are in
 
 // ---- Values and calls ---------------------------------------------------------
@@ -319,10 +322,10 @@ void send_mods(const Movie& movie, const char* clip) {
         return;
     }
     LunaModInfo m;
-    std::uint32_t sent = 0;
+    std::uint32_t sent = 0, icons = 0;
     for (std::uint32_t i = 0; Luna::Api().mod_info(i, &m) == LUNA_OK; ++i) {
         Text<192> icon;
-        if (m.has_icon_movie) icon.add("/mods/").add(m.folder).add("/.luna/icon.swf");
+        if (m.has_icon_movie && icons++ < kMaxIcons) icon.add("/mods/").add(m.folder).add("/.luna/icon.swf");
         // A mod that did not load says why instead of what it does.
         Text<320> failed;
         if (m.state == LUNA_MOD_FAILED) failed.add("NOT LOADED: ").add(m.reason);
@@ -334,6 +337,7 @@ void send_mods(const Movie& movie, const char* clip) {
         }
         ++sent;
     }
+    if (icons > kMaxIcons) Luna::Log("Luna.GetMods: %u icons, only the first %u are shown", icons, kMaxIcons);
     if (movie.invoke(end.c_str())) Luna::Log("Luna.GetMods: %u mods sent to %s", sent, clip);
     else Luna::Log("Luna.GetMods: %s is not callable", end.c_str());
 }
