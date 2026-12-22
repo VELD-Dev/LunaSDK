@@ -21,6 +21,7 @@ constexpr std::uint32_t kR11ToOriginal = 36;            // stub layout, tools/rp
 constexpr std::size_t kMaxSites = 256;
 constexpr std::size_t kMaxHooks = 512;
 constexpr std::uint32_t kMaxSlots = 0x4000;              // the patch's 64 KiB table
+constexpr std::uint32_t kMaxTableSlots = 256;            // hook_table: slots of a declared vtable
 
 namespace platform {
 std::uint32_t read32(std::uint32_t address);
@@ -47,6 +48,10 @@ std::int32_t hook_code(LunaMod* mod, std::uint32_t code, LunaHookFn prefix, Luna
                        std::int32_t priority, LunaHook** out);
 std::int32_t hook_vtable(LunaMod* mod, std::uint32_t class_id, std::uint32_t slot, LunaHookFn prefix,
                          LunaHookFn postfix, void* user, std::int32_t priority, LunaHook** out);
+// A table hook on entry `slot` of a vtable that decls/ declares as a global
+// (engine objects outside the class table). The name must end in "_Vtable".
+std::int32_t hook_table(LunaMod* mod, const char* vtable_global, std::uint32_t slot, LunaHookFn prefix,
+                        LunaHookFn postfix, void* user, std::int32_t priority, LunaHook** out);
 std::int32_t unhook(LunaHook* hook);
 void call_original(LunaHookContext* ctx);
 // The function's descriptor address, 0 if unknown or none.

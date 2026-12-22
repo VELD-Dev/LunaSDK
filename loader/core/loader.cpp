@@ -192,6 +192,7 @@ void run(const void* directory) {
     Target t{Str(g.title_id), AppVersion{}, LUNA_API_VERSION, Str(g.eboot_sha1)};
     parse_app_version(Str(g.app_ver), t.app_ver);   // checked by gamestable.py
     std::size_t n = plan_load_order(g_mods, count, t, g_order);
+    api::set_mods(g_mods, count, g_order, n);   // mod_count / mod_info (API 3)
     log::line("%u mod folders, %u to load", unsigned(count), unsigned(n));
     for (std::size_t i = 0; i < count; ++i)
         if (g_mods[i].skipped) log::line("skipped %s: %s", g_mods[i].folder, g_mods[i].reason);
@@ -217,6 +218,7 @@ void run(const void* directory) {
             log::line("warning: %s uses unsafe features (Luna::Unsafe: raw addresses or unknown symbols)",
                       m.manifest.guid);
         if (load(mods_dir, m, g_order[k])) {
+            m.loaded = true;
             ++loaded;
             log::line("loaded %s", m.manifest.guid);
         } else {

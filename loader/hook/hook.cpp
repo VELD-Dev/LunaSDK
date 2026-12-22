@@ -195,6 +195,30 @@ std::int32_t hook_vtable(LunaMod* mod, std::uint32_t class_id, std::uint32_t slo
     return add(s, created, mod, prefix, postfix, user, priority, out);
 }
 
+std::int32_t hook_table(LunaMod* mod, const char* vtable_global, std::uint32_t slot, LunaHookFn prefix,
+                        LunaHookFn postfix, void* user, std::int32_t priority, LunaHook** out) {
+    if (!prefix && !postfix) return LUNA_E_ARGS;
+    if (!vtable_global || slot >= kMaxTableSlots) return LUNA_E_NO_VTABLE;
+    std::size_t n = cstrlen(vtable_global);
+    const char* suffix = "_Vtable";
+    if (n < 7) return LUNA_E_NO_VTABLE;
+    for (std::size_t i = 0; i < 7; ++i)
+        if (vtable_global[n - 7 + i] != suffix[i]) return LUNA_E_NO_VTABLE;
+    std::uint32_t base = resolve_global(vtable_global);
+    if (!base) return LUNA_E_NO_VTABLE;
+    std::uint32_t entry = base + 4 * slot;
+    Site* s = find_site(Kind::Table, entry);
+    bool created = !s;
+    if (created) {
+        std::uint32_t orig = platform::read32(entry);
+        if (!orig) return LUNA_E_NO_VTABLE;   // an empty slot: nothing to call
+        s = new_site(Kind::Table, entry);
+        if (!s) return LUNA_E_FULL;
+        s->orig = orig;
+    }
+    return add(s, created, mod, prefix, postfix, user, priority, out);
+}
+
 std::int32_t unhook(LunaHook* hook) {
     if (!hook || hook < g_hooks || hook >= g_hooks + kMaxHooks || !hook->used) return LUNA_E_ARGS;
     Site& s = g_sites[hook->site];

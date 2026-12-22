@@ -363,6 +363,38 @@ static void test_hook_code_by_address() {
     CHECK(ctx.ret == 6);
 }
 
+// hook_table: a vtable declared as a global (engine objects outside the class table).
+static void test_table_hook_on_a_declared_vtable() {
+    setup();
+    constexpr std::uint32_t kUiVtable = 0x00C53600, kCallbackDesc = 0x00D19570;
+    GlobalEntry g[] = {{h("UIFSCommandHandler_Vtable"), kUiVtable}, {h("Level_Current"), 0x00EF7D90}};
+    std::sort(g, g + 2, [](const GlobalEntry& x, const GlobalEntry& y) { return x.hash < y.hash; });
+    g_game.globals = g;
+    g_game.global_count = 2;
+    g_mem[kUiVtable + 8] = kCallbackDesc;
+    g_mem[kCallbackDesc] = 0x00690C14;
+    g_mem[kCallbackDesc + 4] = 0x00D34770;
+    Tag a{"a"};
+    LunaHook* hk = nullptr;
+    CHECK(hook::hook_table(kMod1, "UIFSCommandHandler_Vtable", 2, nullptr, postfix, &a, 0, &hk) == LUNA_OK);
+    CHECK(g_writes.size() == 1 && g_writes[0].first == kUiVtable + 8);
+    LunaHookContext ctx{};
+    ctx._site = 0;
+    luna_hook_dispatch(&ctx, 1);
+    CHECK(events() == "original post:a");
+    CHECK(g_seen._orig_code == 0x00690C14);
+    CHECK(hook::unhook(hk) == LUNA_OK);
+    CHECK(g_mem[kUiVtable + 8] == kCallbackDesc);
+    // Refused: not a "_Vtable" global, unknown, empty slot, slot out of range, no function.
+    CHECK(hook::hook_table(kMod1, "Level_Current", 0, prefix, nullptr, &a, 0, nullptr) == LUNA_E_NO_VTABLE);
+    CHECK(hook::hook_table(kMod1, "Nope_Vtable", 0, prefix, nullptr, &a, 0, nullptr) == LUNA_E_NO_VTABLE);
+    CHECK(hook::hook_table(kMod1, "UIFSCommandHandler_Vtable", 3, prefix, nullptr, &a, 0, nullptr) == LUNA_E_NO_VTABLE);
+    CHECK(hook::hook_table(kMod1, "UIFSCommandHandler_Vtable", hook::kMaxTableSlots, prefix, nullptr, &a, 0, nullptr) ==
+          LUNA_E_NO_VTABLE);
+    CHECK(hook::hook_table(kMod1, nullptr, 2, prefix, nullptr, &a, 0, nullptr) == LUNA_E_NO_VTABLE);
+    CHECK(hook::hook_table(kMod1, "UIFSCommandHandler_Vtable", 2, nullptr, nullptr, &a, 0, nullptr) == LUNA_E_ARGS);
+}
+
 int main() {
     test_resolve();
     test_globals_and_memory_writes();
@@ -378,6 +410,7 @@ int main() {
     test_skip_stops_original_not_later_prefixes();
     test_table_hook();
     test_table_restore_only_if_ours();
+    test_table_hook_on_a_declared_vtable();
     test_capacity();
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;

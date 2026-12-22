@@ -117,6 +117,48 @@ typedef struct LunaJsonError {
     const char* message;     /* static string */
 } LunaJsonError;
 
+/* ---- API 3: the mod list (UI patches, the in-game Mods screen) ---- */
+
+#define LUNA_UI_MAX_INJECTS   4
+#define LUNA_UI_MAX_OVERRIDES 4
+
+#define LUNA_MOD_PENDING 0   /* not started yet (later in the load order) */
+#define LUNA_MOD_LOADED  1   /* started (or a UI-only mod) */
+#define LUNA_MOD_FAILED  2   /* skipped or failed: see reason */
+
+typedef struct LunaUiInject {
+    const char* screen;      /* a movie of the game's UI file list: "MainMenu" */
+    const char* movie;       /* path in the mod's folder: "ui/x.swf" */
+} LunaUiInject;
+
+typedef struct LunaUiOverride {
+    const char* game_file;   /* as the game opens it: "/scaleform/mainmenu.swf" */
+    const char* path;        /* path in the mod's folder */
+} LunaUiOverride;
+
+/* One mod, from its mod.json. Strings are "" when absent; they stay valid
+   while the game runs. */
+typedef struct LunaModInfo {
+    const char* guid;
+    const char* name;
+    const char* author;
+    const char* description;
+    const char* version;
+    const char* folder;      /* USRDIR/mods/<folder> */
+    const char* module;      /* "" for a UI-only mod */
+    const char* icon;        /* manifest "icon" (PNG path in the folder) */
+    const char* reason;      /* why it failed or was skipped */
+    uint8_t state;           /* LUNA_MOD_* */
+    uint8_t unsafe;
+    uint8_t has_ui;          /* a "ui" block */
+    uint8_t _pad;
+    uint32_t inject_count;
+    LunaUiInject injects[LUNA_UI_MAX_INJECTS];
+    uint32_t override_count;
+    LunaUiOverride overrides[LUNA_UI_MAX_OVERRIDES];
+    const char* lang;        /* folder of <code>.json string files, "" if none */
+} LunaModInfo;
+
 typedef struct LunaApi {
     uint32_t size;          /* sizeof(LunaApi) of the loader */
     uint32_t api_version;   /* LUNA_API_VERSION of the loader */
@@ -173,6 +215,19 @@ typedef struct LunaApi {
                             int32_t priority, LunaHook** out);
     /* Unsafe mods only. Writes size bytes to the game's memory at address. */
     int32_t (*write_memory)(LunaMod* mod, uint32_t address, const void* data, uint32_t size);
+
+    /* ---- API 3 (phase 7b). Check `size` before using these. ---- */
+
+    /* Number of mod folders the loader found (loaded or not). */
+    uint32_t (*mod_count)(void);
+    /* Mod `index` (0..mod_count), in load order, then the ones that do not
+       load. LUNA_E_ARGS if index is out of range. */
+    int32_t (*mod_info)(uint32_t index, LunaModInfo* out);
+    /* A table hook on entry `slot` of a vtable that decls/ declares as a
+       global named "<Something>_Vtable" (engine objects outside the class
+       table). LUNA_E_NO_VTABLE if unknown or the slot is empty. */
+    int32_t (*hook_table)(LunaMod* mod, const char* vtable_global, uint32_t slot, LunaHookFn prefix,
+                          LunaHookFn postfix, void* user, int32_t priority, LunaHook** out);
 } LunaApi;
 
 typedef struct LunaStart {

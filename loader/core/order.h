@@ -27,6 +27,7 @@ struct Mod {
     bool has_manifest = false;   // false: the reason says why
     Manifest manifest;
     bool skipped = false;
+    bool loaded = false;         // started (or UI-only)
     char reason[kReasonMax] = {};
 };
 

@@ -208,11 +208,56 @@ std::int32_t api_write_memory(LunaMod* mod, std::uint32_t address, const void* d
     return LUNA_OK;
 }
 
+const Mod* g_mods = nullptr;
+std::size_t g_mod_count = 0;
+std::size_t g_list[kMaxMods];   // load order, then the others
+
+std::uint32_t api_mod_count() { return static_cast<std::uint32_t>(g_mod_count); }
+
+std::int32_t api_mod_info(std::uint32_t index, LunaModInfo* out) {
+    if (!out || index >= g_mod_count) return LUNA_E_ARGS;
+    const Mod& m = g_mods[g_list[index]];
+    const Manifest& f = m.manifest;
+    *out = LunaModInfo{};
+    out->guid = f.guid[0] ? f.guid : m.folder;
+    out->name = f.name[0] ? f.name : m.folder;
+    out->author = f.author;
+    out->description = f.description;
+    out->version = f.version_text;
+    out->folder = m.folder;
+    out->module = f.module;
+    out->icon = f.icon;
+    out->reason = m.reason;
+    out->state = m.loaded ? LUNA_MOD_LOADED : (m.skipped || !m.has_manifest) ? LUNA_MOD_FAILED : LUNA_MOD_PENDING;
+    out->unsafe = f.unsafe;
+    out->has_ui = f.ui.present;
+    out->inject_count = static_cast<std::uint32_t>(f.ui.inject_count);
+    for (std::size_t i = 0; i < f.ui.inject_count; ++i)
+        out->injects[i] = LunaUiInject{f.ui.injects[i].screen, f.ui.injects[i].movie};
+    out->override_count = static_cast<std::uint32_t>(f.ui.override_count);
+    for (std::size_t i = 0; i < f.ui.override_count; ++i)
+        out->overrides[i] = LunaUiOverride{f.ui.overrides[i].game_file, f.ui.overrides[i].path};
+    out->lang = f.ui.lang;
+    return LUNA_OK;
+}
+
+std::int32_t api_hook_table(LunaMod* mod, const char* vtable_global, std::uint32_t slot, LunaHookFn prefix,
+                            LunaHookFn postfix, void* user, std::int32_t priority, LunaHook** out) {
+    std::int32_t r = hook::hook_table(mod, vtable_global, slot, prefix, postfix, user, priority, out);
+    if (r == LUNA_OK)
+        log::line("%s hooks %s slot %u (priority %d)", guid(mod), vtable_global, slot, priority);
+    else
+        log::line("%s cannot hook %s slot %u: %s", guid(mod), vtable_global ? vtable_global : "?", slot,
+                  error_text(r));
+    return r;
+}
+
 const LunaApi kApi = {
     sizeof(LunaApi), LUNA_API_VERSION, api_log, api_hook_function, api_hook_vtable, api_unhook,
     hook::call_original, api_resolve,
     &g_game, api_mod_guid, api_resolve_global, api_file_read, api_file_write, api_file_list, api_json_parse,
     api_hook_address, api_write_memory,
+    api_mod_count, api_mod_info, api_hook_table,
 };
 
 }  // namespace
@@ -223,6 +268,17 @@ void init(const LunaGameInfo& game, const char* usrdir) {
 }
 
 const LunaApi& table() { return kApi; }
+
+void set_mods(const Mod* mods, std::size_t count, const std::size_t* order, std::size_t order_count) {
+    g_mods = mods;
+    g_mod_count = 0;
+    for (std::size_t k = 0; k < order_count && g_mod_count < kMaxMods; ++k) g_list[g_mod_count++] = order[k];
+    for (std::size_t i = 0; i < count && g_mod_count < kMaxMods; ++i) {
+        bool planned = false;
+        for (std::size_t k = 0; k < order_count; ++k) planned = planned || order[k] == i;
+        if (!planned) g_list[g_mod_count++] = i;
+    }
+}
 
 const char* error_text(std::int32_t error) {
     switch (error) {
