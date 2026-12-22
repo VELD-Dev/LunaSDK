@@ -89,11 +89,7 @@ bool full_path(LunaMod* mod, std::int32_t root, const char* path, Buf& out, bool
     return !out.truncated();
 }
 
-std::int32_t api_file_read(LunaMod* mod, std::int32_t root, const char* path, void* buffer, std::uint32_t capacity,
-                           std::uint32_t* size) {
-    char p[kPathMax];
-    Buf b(p, sizeof p);
-    if (!full_path(mod, root, path, b, false)) return LUNA_E_PATH;
+std::int32_t read_whole(const char* p, void* buffer, std::uint32_t capacity, std::uint32_t* size) {
     if (!buffer && capacity) return LUNA_E_ARGS;
     std::int32_t fd;
     if (lv2::open(p, lv2::kOpenRead, fd) != 0) return LUNA_E_IO;
@@ -118,6 +114,14 @@ std::int32_t api_file_read(LunaMod* mod, std::int32_t root, const char* path, vo
     lv2::close(fd);
     if (size) *size = n;
     return r;
+}
+
+std::int32_t api_file_read(LunaMod* mod, std::int32_t root, const char* path, void* buffer, std::uint32_t capacity,
+                           std::uint32_t* size) {
+    char p[kPathMax];
+    Buf b(p, sizeof p);
+    if (!full_path(mod, root, path, b, false)) return LUNA_E_PATH;
+    return read_whole(p, buffer, capacity, size);
 }
 
 std::int32_t api_file_write(LunaMod* mod, std::int32_t root, const char* path, const void* data,
@@ -211,8 +215,30 @@ std::int32_t api_write_memory(LunaMod* mod, std::uint32_t address, const void* d
 const Mod* g_mods = nullptr;
 std::size_t g_mod_count = 0;
 std::size_t g_list[kMaxMods];   // load order, then the others
+bool g_icon_movie[kMaxMods];     // per g_mods entry: .luna/icon.swf exists
 
 std::uint32_t api_mod_count() { return static_cast<std::uint32_t>(g_mod_count); }
+
+bool has_icon_movie(const Mod& m) {
+    char p[kPathMax];
+    Buf b(p, sizeof p);
+    b.fmt("%s/mods/%s/.luna/icon.swf", g_usrdir, m.folder);
+    std::int32_t fd;
+    if (b.truncated() || lv2::open(p, lv2::kOpenRead, fd) != 0) return false;
+    lv2::close(fd);
+    return true;
+}
+
+std::int32_t api_mod_file_read(std::uint32_t index, const char* path, void* buffer, std::uint32_t capacity,
+                               std::uint32_t* size) {
+    if (!path || index >= g_mod_count) return LUNA_E_ARGS;
+    if (!valid_relative_path(Str(path))) return LUNA_E_PATH;
+    char p[kPathMax];
+    Buf b(p, sizeof p);
+    b.fmt("%s/mods/%s/%s", g_usrdir, g_mods[g_list[index]].folder, path);
+    if (b.truncated()) return LUNA_E_PATH;
+    return read_whole(p, buffer, capacity, size);
+}
 
 std::int32_t api_mod_info(std::uint32_t index, LunaModInfo* out) {
     if (!out || index >= g_mod_count) return LUNA_E_ARGS;
@@ -231,6 +257,7 @@ std::int32_t api_mod_info(std::uint32_t index, LunaModInfo* out) {
     out->state = m.loaded ? LUNA_MOD_LOADED : (m.skipped || !m.has_manifest) ? LUNA_MOD_FAILED : LUNA_MOD_PENDING;
     out->unsafe = f.unsafe;
     out->has_ui = f.ui.present;
+    out->has_icon_movie = g_icon_movie[g_list[index]];
     out->inject_count = static_cast<std::uint32_t>(f.ui.inject_count);
     for (std::size_t i = 0; i < f.ui.inject_count; ++i)
         out->injects[i] = LunaUiInject{f.ui.injects[i].screen, f.ui.injects[i].movie};
@@ -257,7 +284,7 @@ const LunaApi kApi = {
     hook::call_original, api_resolve,
     &g_game, api_mod_guid, api_resolve_global, api_file_read, api_file_write, api_file_list, api_json_parse,
     api_hook_address, api_write_memory,
-    api_mod_count, api_mod_info, api_hook_table,
+    api_mod_count, api_mod_info, api_hook_table, api_mod_file_read,
 };
 
 }  // namespace
@@ -272,6 +299,7 @@ const LunaApi& table() { return kApi; }
 void set_mods(const Mod* mods, std::size_t count, const std::size_t* order, std::size_t order_count) {
     g_mods = mods;
     g_mod_count = 0;
+    for (std::size_t i = 0; i < count && i < kMaxMods; ++i) g_icon_movie[i] = has_icon_movie(mods[i]);
     for (std::size_t k = 0; k < order_count && g_mod_count < kMaxMods; ++k) g_list[g_mod_count++] = order[k];
     for (std::size_t i = 0; i < count && g_mod_count < kMaxMods; ++i) {
         bool planned = false;

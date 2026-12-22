@@ -98055,3 +98055,64 @@ symbols:
     signature: "90830000 4E800020 F8A10040 F8C10048"
     status: named
     evidence: "Static analysis: .opd descriptor; called by the tolua++ glue 0x522588"
+
+  # The Scaleform UI (decls/acit/globals.yaml).
+  - name: GFxMovieRoot_Vtable
+    kind: global
+    address: 0x00C54B30
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: word 0 of the movie in UI_LiveMovies; 47 descriptors. Slots by static analysis: 12 (0x773C18) names itself in its error message, 13 is 0x76DE48, 18 is 0x778138."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UIFSCommandHandler_Vtable
+    kind: global
+    address: 0x00C53600
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: word 0 of the handler (0xFA58A0); slot 2 is the descriptor of 0x690C14. Its arguments are from static analysis."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UIFileOpener_Vtable
+    kind: global
+    address: 0x00C53618
+    status: verified
+    evidence: "RPCS3 2026-12-22: breakpoint on 0x68E730 hit with r3 = 0xFA58E0, whose word 0 is this address, and r4 = the path (docs/procedures/acit-ui-feasibility.md, steps 1 and 3)."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_LiveMovies
+    kind: global
+    address: 0x00FBA738
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: one entry, a movie whose def is registered as /scaleform/mainmenu.swf. Filled by UI_CreateMovieInstance (0x6921A4), emptied by UI_ShutdownSystem (0x690C24). 100: the space up to UI_LiveMovieCount."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_LiveMovieCount
+    kind: global
+    address: 0x00FBA8C8
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: 1 at the main menu, 0 with no movie open."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_MovieDefs
+    kind: global
+    address: 0x00FB05F4
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: entry 0 is the def of the live main menu movie. 100: the space up to UI_MovieDefHashes."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_MovieDefHashes
+    kind: global
+    address: 0x00FB0784
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: entry 0 is 0x1A061CB7, the hash of /scaleform/mainmenu.swf."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_MovieDefCount
+    kind: global
+    address: 0x00FA5534
+    status: verified
+    evidence: "RPCS3 2026-12-22, main menu, live memory: 3, with 3 movie defs in the table."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: UI_FileList
+    kind: global
+    address: 0x00FADED0
+    status: verified
+    evidence: "RPCS3 2026-12-22: 60 entries dumped (docs/procedures/acit-ui-feasibility.md, step 2)."
+    verified: "2026-12-22, RPCS3: see evidence"
+  - name: Language_Current
+    kind: global
+    address: 0x00D3FA30
+    status: named
+    evidence: "Static analysis 2026-12-22: 0x61D2F4 sets it from a language name (french = 2, danish = 14...); returned by Language_GetCurrent (0x61D090)."

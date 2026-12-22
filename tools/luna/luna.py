@@ -14,7 +14,8 @@ manifest "icon" (PNG) into .luna/icon.swf + .luna/icon.tga for the in-game
 Mods screen (tools/luna/icon.py); remove deletes
 the folder of the mod with that guid; both then sync. install-loader copies
 the built loader (<build>/USRDIR/LunaModLoader.sprx) next to the EBOOT, in
-<rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/, then syncs (the bootstrap patch).
+<rpcs3>/dev_hdd0/game/<TITLE_ID>/USRDIR/, and the built-in mods for that title
+(luna.ui) into its mods/ folder, then syncs (the bootstrap patch).
 
 sync regenerates <rpcs3>/patches/<TITLE_ID>_patch.yml: the bootstrap, plus a
 hook stub for every function the installed mods declare in their mod.json
@@ -58,6 +59,7 @@ import icon as luna_icon  # noqa: E402
 
 HOOKS_SECTION = ".luna.hooks"
 LOADER = "LunaModLoader.sprx"                # the bootstrap loads USRDIR/<this>
+BUILTIN_MODS = ("luna.ui",)                  # built with the loader, installed with it
 PATCH_ENTRY = "LunaModLoader bootstrap"   # tools/rpcs3patch
 NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ADDRESS_RE = re.compile(r"0x[0-9A-F]{8}")   # Luna::Unsafe *_AT targets
@@ -353,10 +355,23 @@ def install(game: Game, src: pathlib.Path, out=sys.stdout) -> None:
         if game.loader.is_file():
             shutil.copyfile(game.loader, game.usrdir / LOADER)
             print(f"installed {LOADER} in {game.usrdir} (it was missing)", file=out)
+            install_builtins(game, out)
         else:
             print(f"warning: {LOADER} is not installed and {game.loader} is not built: "
                   "mods do not load without it (install-loader)", file=out)
     sync(game, out)
+
+
+def install_builtins(game: Game, out=sys.stdout) -> None:
+    """The built-in mods for this title go with the loader (docs/ui-patches.md)."""
+    for guid in BUILTIN_MODS:
+        src = game.loader.parent / "mods" / guid
+        if not (src / "mod.json").is_file():
+            continue
+        data = read_manifest(src / "mod.json")
+        if any(str(t).split(":")[0] == game.title_id for t in data.get("games", [])):
+            shutil.copytree(src, game.mods / guid, dirs_exist_ok=True)
+            print(f"installed the built-in mod {guid}", file=out)
 
 
 def install_loader(game: Game, out=sys.stdout) -> None:
@@ -365,6 +380,7 @@ def install_loader(game: Game, out=sys.stdout) -> None:
     game.usrdir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(game.loader, game.usrdir / LOADER)
     print(f"installed {LOADER} in {game.usrdir}", file=out)
+    install_builtins(game, out)
     sync(game, out)
 
 

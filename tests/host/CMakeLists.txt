@@ -74,4 +74,10 @@ if(NOT LUNA_PPU)
                                "${_luna_core}")
     target_compile_options(sdk_tests PRIVATE -Wall -Wextra -Werror)
     add_test(NAME host.sdk COMMAND sdk_tests)
+
+    # Phase 7b: the game-independent part of the built-in UI mod.
+    add_executable(ui_logic_tests sdk/test_ui_logic.cpp)
+    target_include_directories(ui_logic_tests PRIVATE "${PROJECT_SOURCE_DIR}/mods/luna.ui/src")
+    target_compile_options(ui_logic_tests PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME host.ui_logic COMMAND ui_logic_tests)
 endif()

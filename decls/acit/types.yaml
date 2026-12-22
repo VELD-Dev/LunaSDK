@@ -228,6 +228,39 @@ structs:
       and adds Game_Clocks.frame.dt (0xF70E44, i.e. +0x64) to +0; GameStates_Init
       (0x66A1A8) sets +8 and +4 from its arguments (the 14 definitions at 0xDE197C). Game_Clocks follows at +0x20.
 
+  - name: UIFile
+    status: verified
+    size: 0x14
+    fields:
+      - { offset: 0x0, type: "char*", name: name, doc: "Screen name in lower case (\"mainmenu\"), or \"Misc File: <file>\"." }
+      - { offset: 0x4, type: "char*", name: path, doc: "The file as the UI opens it: \"/scaleform/mainmenu.swf\"." }
+      - { offset: 0x8, type: u32, name: size, doc: "File size in bytes." }
+    doc: "One entry of the UI file list (UI_FileList)."
+    evidence: >-
+      RPCS3 2026-12-22: 60 entries dumped from the running game, stride 0x14
+      (docs/procedures/acit-ui-feasibility.md, step 2). UI_FindFilePath (0x68E0DC)
+      compares the name without case and returns the path.
+
+  - name: UIFileList
+    status: verified
+    size: 0x4
+    fields:
+      - { offset: 0x0, type: "UIFile*", name: files, doc: "The entries. Their count is the u32 just before the first one." }
+    doc: "The UI's file list. The game's object goes on after this field; the rest is not understood."
+    evidence: "RPCS3 2026-12-22: 60 at files - 4, then 60 entries (docs/procedures/acit-ui-feasibility.md, step 2)."
+
+  - name: GFxValue
+    status: named
+    size: 0x10
+    fields:
+      - { offset: 0x0, type: u32, name: type, doc: "0 undefined, 1 null, 2 boolean, 3 number, 4 string, 5 wide string." }
+      - { offset: 0x8, type: u64, name: value, doc: "Boolean: first byte. Number: a double. String: a char* in the first 4 bytes." }
+    doc: "A value passed to or from ActionScript (Scaleform GFx 2.x), 8-byte aligned."
+    evidence: >-
+      Static analysis 2026-12-22: GFxMovieRoot's Invoke (0x778138) walks its
+      arguments in 0x10-byte steps and switches on the type (jump table 0x778234):
+      2 loads the byte at +8, 3 the 64-bit word at +8, 4 and 5 the pointer at +8.
+
   - name: MobyInstance
     status: verified
     size: 0x180

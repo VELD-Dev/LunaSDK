@@ -15,18 +15,18 @@ FSCommand, Invoke, SetVariable, movie instance.
   - `hook_table()`: a table hook on a slot of a vtable that `decls/`
     declares as a **global** (for engine objects outside the game's class
     table, like the GFx state objects). Safe: the address comes from `decls/`.
-- **A built-in mod per game does the UI work**: `luna.ui` (folder
-  `mods/luna.ui/`), built with the SDK, installed with the loader. For
-  ACIT it hooks:
-  - the FSCommand handler (`UIFSCommandHandler_Vtable`, slot 2): answers
-    `Luna.GetMods`, `Localize2` keys `luna.*` and `Luna.<guid>.<cmd>`, and
-    passes everything else on;
-  - the file opener (`UIFileOpener_Vtable`, slot 2): rewrites overridden
-    game files to the mod's file (`/mods/<folder>/<path>`, which the game's
-    file system opens as `USRDIR/mods/...`, RPCS3 2026-12-22);
-  - movie instance creation (`UI_CreateMovieInstance`) or a per-frame scan
-    of the live movie list: injects each `"inject"` movie once into each new
-    instance of the screen's movie.
+- **A built-in mod per game does the UI work**: `luna.ui` (sources in
+  `mods/luna.ui/`), built with the SDK, installed by `luna.py
+  install-loader`. For ACIT:
+  - it hooks the FSCommand handler (`UIFSCommandHandler_Vtable`, slot 2):
+    answers `Luna.GetMods` and `Localize2` keys `luna.*`, and keeps every
+    other `Luna.*` command from the game;
+  - it hooks the file opener (`UIFileOpener_Vtable`, slot 2) if a mod has an
+    `"override"`: the game gets `/mods/<folder>/<path>`, which its file system
+    opens as `USRDIR/mods/...` (RPCS3 2026-12-22). Two mods replacing the same
+    file: the one loaded later wins, and `luna.log` names both;
+  - once per frame it looks for new instances of the screens' movies
+    (`UI_LiveMovies`) and loads the `"inject"` movies into each, once.
 - **The Mods screen** is a UI-only mod (ReLunacy's `luna.mods_screen`): it
   pulls the list with `Luna.GetMods`.
 
@@ -41,14 +41,31 @@ FSCommand, Invoke, SetVariable, movie instance.
 | injection | clip `luna_<guid>` (non `[A-Za-z0-9_]` → `_`) created in the screen movie's `_root`, at a depth assigned by load order, then `loadMovie("/mods/<folder>/<movie>")` |
 | icon | `iconUrl` = `/mods/<folder>/.luna/icon.swf` (written by `luna install`), `""` without icon |
 
+Details:
+
+- A mod's second movie in the **same** screen gets the clip name
+  `luna_<guid>_2`, the third `_3`...
+- `unsafe` is a Boolean; the other arguments of `luna_addMod` are strings. The
+  list has every mod folder, in load order; one that did not load has "NOT
+  LOADED: <reason>" as its description.
+- A key missing in the current language is taken from `en.json`; if it is
+  missing there too, the variable is left alone (the movie's default stays).
+  A language file is at most 16 KB and 255 values.
+- `Luna.<guid>.<cmd>` has no C++ callback in the SDK yet: `luna.ui` only keeps
+  it from the game.
+
 ## Facts it relies on (Ghidra names, `docs/procedures/acit-ui-feasibility.md`)
 
-- GFx 2.x; GFxValue 16 bytes (+0 type, 4 = string, +8 value).
-- Movie vtable by use: +0x08 def, +0x30 `SetVariable(path, value, type)`,
-  +0x48 `Invoke(method, result, args, n)` (static; to verify).
-- `UIFileOpener_OpenFile` 0x68E730 = slot 2 of vtable 0xC53618, object
-  0xFA58E0 (verified in RPCS3: r3 and its vtable word).
-- `UIFSCommandHandler_Callback` 0x690C14 = slot 2 of vtable 0xC53600
-  (static; step 5 of the procedure).
-- Language: `Language_Current` 0xD3FA30 (PS3 system language numbering,
-  to verify: step 4).
+- GFx 2.x; `GFxValue` is 16 bytes (types 2 Boolean, 3 number, 4 string).
+- Movie vtable (`GFxMovieRoot_Vtable` 0xC54B30, read from the live main menu
+  movie on 2026-12-22): slot 2 def, 12 `SetVariable`, 13 `GetVariable`, 18
+  `Invoke`.
+- `Invoke` finds the method by path like any variable and calls it with
+  `this` = the object or clip that holds it, so
+  `_root.<clip>.loadMovie(url)` replaces that clip only (static, 0x80BA18).
+- A loaded movie def is registered under the hash of its file path; that is
+  how a live movie is matched to a screen (checked for the main menu).
+- **100 UI files at most** between two UI rebuilds (`UIFileOpener_OpenFile`
+  never reuses a slot): the game's own, plus one per mod movie and two per
+  icon. 5 are used at the main menu.
+- Language numbering: the PS3's (`Language_Current`).

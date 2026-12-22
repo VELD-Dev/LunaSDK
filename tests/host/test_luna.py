@@ -218,6 +218,20 @@ class InstallSync(unittest.TestCase):
         self.assertEqual((self.game.usrdir / "LunaModLoader.sprx").read_bytes(), b"SCE")
         self.assertIn('"LunaModLoader bootstrap"', self.game.patch.read_text())
 
+    def test_install_loader_adds_the_builtin_mods_of_the_title(self):
+        src = self.game.loader.parent / "mods" / "luna.ui"
+        src.mkdir(parents=True)
+        self.game.loader.write_bytes(b"SCE")
+        manifest = {"guid": "luna.ui", "name": "Luna UI", "version": "1.0.0", "api": 3, "games": ["BCES00000"]}
+        (src / "mod.json").write_text(json.dumps(manifest))
+        (src / "luna.ui.sprx").write_bytes(b"UI")
+        L.install_loader(self.game, self.out)                # another title's: not installed
+        self.assertFalse((self.game.mods / "luna.ui").exists())
+        manifest["games"] = [self.game.title_id + ":[01.20,01.20]"]
+        (src / "mod.json").write_text(json.dumps(manifest))
+        L.install_loader(self.game, self.out)
+        self.assertEqual((self.game.mods / "luna.ui" / "luna.ui.sprx").read_bytes(), b"UI")
+
     def test_install_puts_a_missing_loader(self):
         L.install(self.game, self.mod("a", "a"), self.out)   # loader not built: a warning only
         self.assertIn("LunaModLoader.sprx is not installed", self.out.getvalue())

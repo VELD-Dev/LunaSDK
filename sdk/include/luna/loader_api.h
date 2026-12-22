@@ -151,7 +151,7 @@ typedef struct LunaModInfo {
     uint8_t state;           /* LUNA_MOD_* */
     uint8_t unsafe;
     uint8_t has_ui;          /* a "ui" block */
-    uint8_t _pad;
+    uint8_t has_icon_movie;  /* `luna install` made .luna/icon.swf in the folder */
     uint32_t inject_count;
     LunaUiInject injects[LUNA_UI_MAX_INJECTS];
     uint32_t override_count;
@@ -228,6 +228,10 @@ typedef struct LunaApi {
        table). LUNA_E_NO_VTABLE if unknown or the slot is empty. */
     int32_t (*hook_table)(LunaMod* mod, const char* vtable_global, uint32_t slot, LunaHookFn prefix,
                           LunaHookFn postfix, void* user, int32_t priority, LunaHook** out);
+    /* Reads a file of mod `index` (as in mod_info): read-only, path in that
+       mod's folder. Same rules and results as file_read. */
+    int32_t (*mod_file_read)(uint32_t index, const char* path, void* buffer, uint32_t capacity,
+                             uint32_t* size);
 } LunaApi;
 
 typedef struct LunaStart {

@@ -126,6 +126,9 @@ struct GameClock;
 struct GameClocks;
 struct GameStateDef;
 struct GameStateStack;
+struct UIFile;
+struct UIFileList;
+struct GFxValue;
 struct MobyInstance;
 struct MobyTable;
 struct area_handle;
@@ -374,6 +377,58 @@ static_assert(offsetof(GameStateStack, unwindTarget) == 0x14, "GameStateStack::u
 static_assert(offsetof(GameStateStack, current) == 0x18, "GameStateStack::current");
 static_assert(sizeof(GameStateStack) == 0x20, "GameStateStack size");
 static_assert(std::is_standard_layout<GameStateStack>::value, "GameStateStack standard layout");
+
+/// One entry of the UI file list (UI_FileList).
+/// Status: verified. Evidence: RPCS3 2026-12-22: 60 entries dumped from the running game,
+/// stride 0x14 (docs/procedures/acit-ui-feasibility.md, step 2). UI_FindFilePath (0x68E0DC)
+/// compares the name without case and returns the path.
+struct UIFile {
+    /// Screen name in lower case ("mainmenu"), or "Misc File: <file>".
+    /// Offset 0x0, char*.
+    Luna::Ptr32<char> name;
+    /// The file as the UI opens it: "/scaleform/mainmenu.swf".
+    /// Offset 0x4, char*.
+    Luna::Ptr32<char> path;
+    /// File size in bytes.
+    /// Offset 0x8, u32.
+    std::uint32_t size;
+    std::uint8_t _pad_0xC[0x8];
+};
+static_assert(offsetof(UIFile, name) == 0x0, "UIFile::name");
+static_assert(offsetof(UIFile, path) == 0x4, "UIFile::path");
+static_assert(offsetof(UIFile, size) == 0x8, "UIFile::size");
+static_assert(sizeof(UIFile) == 0x14, "UIFile size");
+static_assert(std::is_standard_layout<UIFile>::value, "UIFile standard layout");
+
+/// The UI's file list. The game's object goes on after this field; the rest is not understood.
+/// Status: verified. Evidence: RPCS3 2026-12-22: 60 at files - 4, then 60 entries
+/// (docs/procedures/acit-ui-feasibility.md, step 2).
+struct UIFileList {
+    /// The entries. Their count is the u32 just before the first one.
+    /// Offset 0x0, UIFile*.
+    Luna::Ptr32<UIFile> files;
+};
+static_assert(offsetof(UIFileList, files) == 0x0, "UIFileList::files");
+static_assert(sizeof(UIFileList) == 0x4, "UIFileList size");
+static_assert(std::is_standard_layout<UIFileList>::value, "UIFileList standard layout");
+
+/// A value passed to or from ActionScript (Scaleform GFx 2.x), 8-byte aligned.
+/// Status: named. Evidence: Static analysis 2026-12-22: GFxMovieRoot's Invoke (0x778138) walks
+/// its arguments in 0x10-byte steps and switches on the type (jump table 0x778234): 2 loads the
+/// byte at +8, 3 the 64-bit word at +8, 4 and 5 the pointer at +8.
+struct GFxValue {
+    /// 0 undefined, 1 null, 2 boolean, 3 number, 4 string, 5 wide string.
+    /// Offset 0x0, u32.
+    std::uint32_t type;
+    std::uint8_t _pad_0x4[0x4];
+    /// Boolean: first byte. Number: a double. String: a char* in the first 4 bytes.
+    /// Offset 0x8, u64.
+    std::uint64_t value;
+};
+static_assert(offsetof(GFxValue, type) == 0x0, "GFxValue::type");
+static_assert(offsetof(GFxValue, value) == 0x8, "GFxValue::value");
+static_assert(sizeof(GFxValue) == 0x10, "GFxValue size");
+static_assert(std::is_standard_layout<GFxValue>::value, "GFxValue standard layout");
 
 /// A moby: an object placed in the level. Only the link to its update object and its handle are
 /// declared so far.

@@ -47,5 +47,5 @@ foreach(symbols IN LISTS LUNA_LOADER_SYMBOLS)
     list(APPEND _install COMMAND ${LUNA_PYTHON} "${PROJECT_SOURCE_DIR}/tools/luna/luna.py" -t ${_title}
          ${_rpcs3} --build "${CMAKE_BINARY_DIR}" install-loader)
 endforeach()
-add_custom_target(luna_loader_install ${_install} DEPENDS luna_loader luna_bootstrap VERBATIM
+add_custom_target(luna_loader_install ${_install} DEPENDS luna_loader luna_bootstrap luna_ui VERBATIM
                   COMMENT "Installing LunaModLoader.sprx into RPCS3")

@@ -222,6 +222,105 @@ struct LUNA_NAMED GameClocks_LevelMaxDt {
     using Type = float;
 };
 
+/// Vtable of a Scaleform GFx movie instance. Slots: 2 get the movie def, 12 SetVariable(path,
+/// GFxValue*, setType), 13 GetVariable(GFxValue* out, path), 18 Invoke(method, GFxValue*
+/// result, GFxValue* args, count).
+/// Status: named. Evidence: RPCS3 2026-12-22, main menu, live memory: word 0 of the movie in
+/// UI_LiveMovies; 47 descriptors. Slots by static analysis: 12 (0x773C18) names itself in its
+/// error message, 13 is 0x76DE48, 18 is 0x778138.
+struct LUNA_NAMED GFxMovieRoot_Vtable {
+    static constexpr const char* kName = "GFxMovieRoot_Vtable";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = std::uint32_t[0x2F];
+};
+
+/// Vtable of the object that receives every movie's FSCommands. Slot 2: callback(this, movie,
+/// command, args).
+/// Status: named. Evidence: RPCS3 2026-12-22, main menu, live memory: word 0 of the handler
+/// (0xFA58A0); slot 2 is the descriptor of 0x690C14. Its arguments are from static analysis.
+struct LUNA_NAMED UIFSCommandHandler_Vtable {
+    static constexpr const char* kName = "UIFSCommandHandler_Vtable";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = std::uint32_t[0x3];
+};
+
+/// Vtable of the object that opens every UI file (.swf, .tga). Slot 2: open(this, path), a file
+/// or null.
+/// Status: verified. Evidence: RPCS3 2026-12-22: breakpoint on 0x68E730 hit with r3 = 0xFA58E0,
+/// whose word 0 is this address, and r4 = the path (docs/procedures/acit-ui-feasibility.md,
+/// steps 1 and 3).
+struct UIFileOpener_Vtable {
+    static constexpr const char* kName = "UIFileOpener_Vtable";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t[0x3];
+};
+
+/// Addresses of the movie instances now loaded; UI_LiveMovieCount of them.
+/// Status: verified. Evidence: RPCS3 2026-12-22, main menu, live memory: one entry, a movie
+/// whose def is registered as /scaleform/mainmenu.swf. Filled by UI_CreateMovieInstance
+/// (0x6921A4), emptied by UI_ShutdownSystem (0x690C24). 100: the space up to UI_LiveMovieCount.
+struct UI_LiveMovies {
+    static constexpr const char* kName = "UI_LiveMovies";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t[0x64];
+};
+
+/// Number of entries of UI_LiveMovies.
+/// Status: verified. Evidence: RPCS3 2026-12-22, main menu, live memory: 1 at the main menu, 0
+/// with no movie open.
+struct UI_LiveMovieCount {
+    static constexpr const char* kName = "UI_LiveMovieCount";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t;
+};
+
+/// Addresses of the loaded movie defs; UI_MovieDefCount of them.
+/// Status: verified. Evidence: RPCS3 2026-12-22, main menu, live memory: entry 0 is the def of
+/// the live main menu movie. 100: the space up to UI_MovieDefHashes.
+struct UI_MovieDefs {
+    static constexpr const char* kName = "UI_MovieDefs";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t[0x64];
+};
+
+/// For each entry of UI_MovieDefs, the djb2 hash (h = h * 33 + c, from 5381) of its file path.
+/// Status: verified. Evidence: RPCS3 2026-12-22, main menu, live memory: entry 0 is 0x1A061CB7,
+/// the hash of /scaleform/mainmenu.swf.
+struct UI_MovieDefHashes {
+    static constexpr const char* kName = "UI_MovieDefHashes";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t[0x64];
+};
+
+/// Number of entries of UI_MovieDefs.
+/// Status: verified. Evidence: RPCS3 2026-12-22, main menu, live memory: 3, with 3 movie defs
+/// in the table.
+struct UI_MovieDefCount {
+    static constexpr const char* kName = "UI_MovieDefCount";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = std::uint32_t;
+};
+
+/// The UI's file list: screen name to file.
+/// Status: verified. Evidence: RPCS3 2026-12-22: 60 entries dumped
+/// (docs/procedures/acit-ui-feasibility.md, step 2).
+struct UI_FileList {
+    static constexpr const char* kName = "UI_FileList";
+    static constexpr Luna::Status kStatus = Luna::Status::Verified;
+    using Type = Luna::Ptr32<UIFileList>;
+};
+
+/// The game's language, in the PS3 system numbering: 0 Japanese, 1 English, 2 French, 3
+/// Spanish, 4 German, 5 Italian, 6 Dutch, 7 Portuguese, 9 Korean, 10 Chinese, 12 Finnish, 13
+/// Swedish, 14 Danish, 15 Norwegian.
+/// Status: named. Evidence: Static analysis 2026-12-22: 0x61D2F4 sets it from a language name
+/// (french = 2, danish = 14...); returned by Language_GetCurrent (0x61D090).
+struct LUNA_NAMED Language_Current {
+    static constexpr const char* kName = "Language_Current";
+    static constexpr Luna::Status kStatus = Luna::Status::Named;
+    using Type = std::uint32_t;
+};
+
 }  // namespace Luna::Games::ACIT::Globals
 
 #endif  // LUNA_GAMES_ACIT_GLOBALS_H
