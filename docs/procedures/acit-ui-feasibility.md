@@ -138,4 +138,13 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
   `/scaleform/loadicon.swf`, `/scaleform/mainmenu.swf`,
   `/scaleform/leaderboard.swf`, `/scaleform/profile.swf`. File names are
   `/scaleform/<lowercase>.swf` (no `.gfx` swap at this point); the movies
-  are opened once and kept. Steps 1.3 (pause menu) and 2–5: pending.
+  are opened once and kept. - **2026-12-22, loading a save (user, RPCS3):** the opener runs again:
+  `/scaleform/gfxfontlib_latin.swf`, `/scaleform/loadicon.swf`,
+  `/scaleform/loadingui.swf`, then the button images
+  `/scaleform/key_x.tga.tga`, `key_triangle`, `key_start`, `key_square`,
+  `key_space_planet`, `key_space_objective`, `key_space_moon`,
+  `key_space_enemy`, `key_space_arrow`, `key_select` (all `.tga.tga`) and a
+  few more. So: (a) the UI system is set up again on a save/level load, and
+  the loader must inject again after each setup; (b) external images
+  (`.tga`) go through the same opener, so a mod's images can be served the
+  same way as its movies. Steps 1.3 (pause menu) and 2–5: pending.
