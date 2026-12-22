@@ -1,6 +1,6 @@
-# ACIT: UI feasibility (a new menu, localized)
+# ACIT: UI feasibility (a new screen, localized)
 
-What this checks: whether a mod can add its own Scaleform menu to ACIT and
+What this checks: whether a mod can add its own screen (a Scaleform movie) to ACIT and
 show localized text in it, before any loader code is written. It uses only
 the RPCS3 debugger and memory viewer (no test mod). Every address comes from
 static analysis in Ghidra (2026-12-22, names saved in the shared project);
@@ -13,7 +13,7 @@ memory viewer for "read X" (32-bit big-endian words; strings as ASCII).
 Arguments: argument *i* is in **r(3+i)**; a return value is in **r3**.
 Write down every value you read. Remove each breakpoint before the next step.
 
-Background: menus are GFx 2.x movies. The game names them by **screen**
+Background: ACIT's UI is Scaleform GFx 2.x (Flash) movies. The game names them by **screen**
 ("MainMenu", "PauseMenu", "LoadSaveIcon"...); a runtime table maps each
 screen to a movie **file name**; GFx opens files through the game's
 **file opener** (`UIFileOpener_OpenFile`), which passes the name to the
@@ -54,12 +54,15 @@ giving the game a longer copy of the table.
 
 ## 3. Can the game open a file under /dev_hdd0?
 
-Every mod menu is loaded from the mod folder, so this is the critical test.
+Every mod movie is loaded from the mod folder, so this is the critical test.
 
-1. Put a copy of a retail movie in the game folder:
-   **`/dev_hdd0/game/NPUA80966/USRDIR/luna_test.swf`**. Use the load-icon
-   movie (ask the ReLunacy session for the file extracted from the psarc,
-   e.g. `loadicon.swf`).
+1. Put a copy of a retail movie in the game folder: copy
+   `/var/home/veld/RiderProjects/ReLunacy/dev/tools/scaleform/out/loadicon.swf`
+   (12,647 bytes, sha1 `a1303870c9aad9d3483759f5a092800ccc4192ba`, the
+   retail `scaleform/loadicon.swf`) to
+   **`/dev_hdd0/game/NPUA80966/USRDIR/luna_test.swf`**, and copy its image
+   `loadicon_i1.tga` (same source folder) next to it, unrenamed; without it
+   the icon is blank even if the movie loads.
 2. In the memory viewer, write the ASCII string
    `/dev_hdd0/game/NPUA80966/USRDIR/luna_test.swf` followed by a **0 byte**
    at **`0xFAD328`**. (That is the 200th tween-name buffer, 128 bytes, only
@@ -68,7 +71,8 @@ Every mod menu is loaded from the mod folder, so this is the critical test.
    go back to the main menu). At the hit whose r4 string is the load-icon
    name from step 1, set **r4 = `0x00FAD328`**, remove the breakpoint,
    resume.
-4. Expected (success): the save icon still shows, and RPCS3.log shows
+4. Expected (success): the save icon still shows (blank image = the
+   movie loaded but `loadicon_i1.tga` was not found next to it: note it), and RPCS3.log shows
    `luna_test.swf` being opened without an error. Failure: no icon, and a
    file-system error in the log; copy the log lines.
 5. Variant if step 4 fails: repeat with the relative name
@@ -94,7 +98,7 @@ serve the file itself (more work, still possible).
 3. Read the word at **`0xFBA734`** (the function that turns a Localize2 key
    into a string id) and write it down.
 
-If it matches: a mod menu can request its strings with
+If it matches: a mod movie can request its strings with
 `fscommand("Localize2", "luna.<guid>.<key>:<variable>")`. The loader answers
 keys that start with `luna.` from the mod's own string files in language L
 (falling back to English) and leaves every other key to the game.
@@ -114,7 +118,7 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
 
 - **Glyphs:** mod text renders only with the characters of the language's
   font library (`gfxfontlib_Latin`, `_Japanese`, `_Korean`, `_Chinese` and
-  `*Lite`). That gets checked with the first real mod menu.
-- **Icons** (`img://`): registering a texture needs more RE; the Mods page
+  `*Lite`). That gets checked with the first real mod movie.
+- **Icons** (`img://`): registering a texture needs more RE; the Mods screen
   uses a placeholder for now.
-- **Mod configuration** from the menu: later, after this works.
+- **Mod configuration** from the Mods screen: later, after this works.
