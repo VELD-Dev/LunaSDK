@@ -83,4 +83,11 @@ remove luna.mods_screen`) and send `luna.log` and RPCS3's log.
 
 ## Results
 
-(to fill in)
+| Date | RPCS3 | Result | Notes |
+|---|---|---|---|
+| 2026-12-22 | Flatpak (user's) | Sections 1-3: **works** | The user opened MODS and saw the loaded mods. RPCS3's log: the movie "loaded into MainMenu", then 13 ms later "Luna.GetMods: 3 mods sent to `_level0.luna_luna_mods_screen`". The game first asks for `luna_mods.gfx`, which does not exist, then opens the `.swf`: that error in RPCS3's log is normal. Not reported: whether MODS is there on the menu's first display, or only after a submenu |
+| | | Sections 4-6: not run | Languages, return from a level, icon (no installed mod had one) |
+
+In that run the two in-game `[luna.ui]` lines were only in RPCS3's log: the
+loader closed `luna.log` when startup ended. Since then it stays open until the
+game exits (not run in game yet).

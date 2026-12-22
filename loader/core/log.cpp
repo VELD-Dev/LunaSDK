@@ -32,11 +32,6 @@ void open_file(const char* path) {
     g_early_len = 0;
 }
 
-void close_file() {
-    if (g_fd >= 0) lv2::close(g_fd);
-    g_fd = -1;
-}
-
 void line(const char* format, ...) {
     char storage[512];
     Buf b(storage, sizeof storage - 1);   // room for the newline

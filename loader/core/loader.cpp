@@ -228,7 +228,8 @@ void run(const void* directory) {
         }
     }
     log::line("done: %u loaded, %u skipped", unsigned(loaded), unsigned(count - loaded));
-    log::close_file();
+    // The log file stays open: mods log while the game runs. Every line is
+    // written at once, and the system closes the file when the game exits.
 }
 
 }  // namespace
