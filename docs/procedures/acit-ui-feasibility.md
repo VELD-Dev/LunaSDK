@@ -163,3 +163,21 @@ replacing the word at `0xC53608` (a table hook, no RPCS3 code patch).
   so `UI_SetScreen("MainMenu")` finds `mainmenu`: a screen is any movie of
   this list, and a new screen = a new entry. (`loadicon` size `0x3167` =
   12,647 bytes, same as the extracted test file.)
+- **2026-12-22, step 3 (user + host-side memory writes):** the memory viewer
+  cannot write, so the name was rewritten in place in the buffer r4 points
+  to (same or shorter length). Findings from RPCS3.log:
+  - Retail names first get `sys_fs_stat("/scaleform/<x>.swf")` →
+    `CELL_ENOTMOUNTED` (a loose-file check that fails), then come from the
+    packed archive.
+  - `/app_home/loadicon.swf` became
+    `sys_fs_open("/dev_hdd0/game/NPUA80966/USRDIR/app_home/loadicon.swf")`
+    → `CELL_ENOENT`: the game prefixes its own root, it does not know
+    `/app_home`.
+  - **`/loadicon.swf` became
+    `sys_fs_open("/dev_hdd0/game/NPUA80966/USRDIR/loadicon.swf")` →
+    fd 10, 0x3167 bytes read in full.** The game's `/` is USRDIR, so a mod
+    movie is reachable as `/mods/<folder>/<path>` with no loader-side file
+    serving: the opener hook only rewrites the name.
+  - The save icon was not seen on screen; whether the redirected movie
+    renders (and finds its `.tga`) is checked with the first injected mod
+    movie.
