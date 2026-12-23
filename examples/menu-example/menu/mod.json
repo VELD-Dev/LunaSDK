@@ -1,0 +1,20 @@
+{
+  "api": 2,
+  "guid": "luna.menu_example",
+  "name": "Menu Example",
+  "version": "1.0.0",
+  "author": "LunaSDK",
+  "description": "A main menu entry whose menu is filled and driven by C\u002B\u002B.",
+  "games": [
+    "NPUA80966:[01.20,01.20]"
+  ],
+  "ui": {
+    "version": 1,
+    "inject": [
+      {
+        "screen": "MainMenu",
+        "movie": "ui/menu_example.swf"
+      }
+    ]
+  }
+}

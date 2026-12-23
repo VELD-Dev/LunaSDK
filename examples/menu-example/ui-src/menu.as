@@ -30,8 +30,11 @@ _root.OptionSelected = function(index) {
 };
 addEntry();
 
-// slide: when the menu opens, not each time a number changes.
-function showList(items, slide) {
+function rows() {
+    return [["frames", "FRAMES: " + frames], ["step", "STEP: " + step], ["again", "REFRESH"]];
+}
+
+function showList(items) {
     _root.mainMenu.luna_example_list.removeMovieClip();
     _root.mainMenu.attachMovie("ListClass", "luna_example_list", 22000, {
         looping: true, selector_bg: "undefined", listArray: items, defListDelta: 40, textBoxes: 1,
@@ -39,18 +42,21 @@ function showList(items, slide) {
         textAlignment: ["left"], textBoxArrayIndex: 1, textAutosize: [true], itemScale: 100, defTextWidth: 0
     });
     var list = _root.mainMenu.luna_example_list;
-    list._x = slide ? 1300 : 640;
+    list._x = 1300;
     list._y = 200;
     list.SetSelection(0);
-    if (slide) { GFuncs.MoveMC(list, 640, undefined, false, 0.4); }
+    GFuncs.MoveMC(list, 640, undefined, false, 0.4);
     GFuncs.FadeMC(list, 100, 0);
 }
 
+// The list is built when the menu opens; after that only its texts change, so it doesn't blink.
 function show() {
+    var items = rows();
     var list = _root.mainMenu.luna_example_list;
-    var row = list != undefined ? list._I : 0;
-    showList([["frames", "FRAMES: " + frames], ["step", "STEP: " + step], ["again", "REFRESH"]], false);
-    _root.mainMenu.luna_example_list.SetSelection(row);
+    for (var i = 0; i < items.length; i++) {
+        list["option_" + i].text_0.text = items[i][1];
+        list.SetTextFormat(i);
+    }
 }
 
 // Called by the C++ code.
@@ -69,7 +75,7 @@ function open() {
     previousFocus = _root.focus;
     _root.focus = "luna_example";
     _root.mainMenu.popupList._visible = _root.mainMenu.popupList2._visible = false;
-    showList([["wait", "..."]], true);
+    showList(rows());
     fscommand("Luna.luna.menu_example.getFrames", path);
 }
 

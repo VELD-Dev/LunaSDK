@@ -5,8 +5,7 @@ C++ calls the movie and reads it (`UI::Clip`), and one mod holds both
 (`luna_add_mod(... UI)`). The mod is `examples/menu-example`. Two mods in the
 same main menu is checked too, if `luna.mods_screen` stays installed.
 
-Needs NPUA80966 01.20 in RPCS3, and ReLunacy's export in
-`examples/menu-example/menu/`.
+Needs NPUA80966 01.20 in RPCS3.
 
 ## 1. Install
 
@@ -24,10 +23,10 @@ cmake --build build/menu-example --target menu_example_install
 1. Boot to the main menu. Expected: MENU EXAMPLE is there (and MODS).
 2. `luna.log` has `[luna.menu_example] menu ready: _level0.luna_luna_menu_example`:
    the movie called C++.
-3. Open MENU EXAMPLE. Expected: FRAMES with a number, not "..." and not 0: C++
-   called the movie.
+3. Open MENU EXAMPLE. Expected: the list slides in, and FRAMES has a number
+   other than 0: C++ called the movie.
 4. Wait. Expected: FRAMES changes by about 60 each second at 60 fps, without a
-   press: `FindClip` and `Get` work.
+   press and without blinking: `FindClip` and `Get` work.
 5. Go to STEP and press Cross. Expected: STEP goes 1, 2... 5, 1, and FRAMES
    goes up that many times faster: an argument reached C++.
 6. Press Circle. Expected: back in the main menu, which did not also react to
@@ -44,7 +43,7 @@ entry there once, and STEP as it was left.
 |---|---|
 | no "loaded into MainMenu" for `luna.menu_example` | the movie was not injected: send the `[luna.ui]` lines |
 | "loaded into" but no "menu ready" | the script did not run, or the export has another guid in its commands |
-| "menu ready", but "..." stays | C++ cannot call the movie |
+| "menu ready", but FRAMES stays at 0 | C++ cannot call the movie |
 
 ## Results
 
