@@ -8,7 +8,6 @@
 #include <luna/games/acit/game.h>
 #include <luna/games/acit/re.h>
 #include <luna/games/acit/lua.h>
-#include <luna/unsafe.h>
 #include "../main.hpp"
 
 using namespace std;
@@ -16,13 +15,13 @@ using namespace Luna::Games::ACIT;
 
 // This is how we figured the offset of HP in the class of Ratchet, and also in the class of Clank and Aphelion.
 namespace {
-    constexpr uint32_t kWords = sizeof(ClankSettings) / 4;
+    constexpr uint32_t kWords = sizeof(Clank) / 4;
     bool g_candidate[kWords];
     bool g_started = false;
     float g_last = -1.0f;
     Re::Watch g_watch;
 
-    void Narrow(Luna::Ptr32<ClankSettings> clank, float hp)
+    void Narrow(Luna::Ptr32<Clank> clank, float hp)
     {
         const float* words = reinterpret_cast<float*>(clank.get());
         int left = 0;
@@ -89,5 +88,5 @@ LUNA_ON_LEVEL_LOAD() {
     g_last = -1.0f;
     g_watch = Re::Watch();
 
-    Game::SetMaxFrameRate(maxFps);
+    Game::SetMaxFrameRate(ExampleMod::maxFps);
 }
