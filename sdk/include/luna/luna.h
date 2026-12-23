@@ -331,6 +331,7 @@ struct HookRecord {
     std::int32_t priority;
     std::uint32_t code;   // Luna::Unsafe: hooked by code address (hook_address); 0: by name
     void* user;
+    std::int32_t slot = -1;   // >= 0: a table hook on this slot of the vtable global `name` (hook_table)
 };
 
 // The hook's target name in .luna.hooks (non-allocated: read by the build,

@@ -1,0 +1,90 @@
+# The UI folder of a mod (luna_add_mod(... UI <folder>)): what the ReLunacy UI
+# editor exports, that is mod.json with a "ui" block, and ui/ with the movies,
+# images and language files. Only the "ui" block of that mod.json is used: the
+# rest of the manifest comes from luna_add_mod.
+#
+# luna_read_ui(<out: "ui" block, JSON> <folder> <guid>)
+#   Fails if the folder is for another guid (the movies' commands and clip
+#   names contain the guid) or if a file the block names is missing.
+# luna_copy_ui(<folder> <staged mod folder>)
+#   Makes <staged mod folder>/ui a copy of <folder>/ui, subfolders included,
+#   without the editor's backups (*.bak*).
+#
+# As a script: cmake -DUI_FROM=<folder> -DUI_TO=<staged mod folder> -P LunaUi.cmake
+
+function(luna_read_ui out folder guid)
+    set(_file "${folder}/mod.json")
+    if(NOT EXISTS "${_file}")
+        message(FATAL_ERROR "UI: '${_file}' does not exist (UI is the folder exported by the ReLunacy UI editor)")
+    endif()
+    file(READ "${_file}" _json)
+    string(JSON _its_guid ERROR_VARIABLE _error GET "${_json}" guid)
+    if(_error)
+        message(FATAL_ERROR "UI: ${_file}: ${_error}")
+    endif()
+    if(NOT _its_guid STREQUAL guid)
+        message(FATAL_ERROR "UI: ${_file} is for the mod '${_its_guid}', and this mod's GUID is '${guid}'. The movies "
+                            "would never reach the C++ code: export them from ReLunacy with the guid '${guid}'")
+    endif()
+    string(JSON _type ERROR_VARIABLE _error TYPE "${_json}" ui)
+    if(_error OR NOT _type STREQUAL "OBJECT")
+        message(FATAL_ERROR "UI: ${_file} has no \"ui\" block")
+    endif()
+    string(JSON _ui GET "${_json}" ui)
+
+    set(_paths)
+    string(JSON _n ERROR_VARIABLE _error LENGTH "${_ui}" inject)
+    if(NOT _error AND _n GREATER 0)
+        math(EXPR _last "${_n} - 1")
+        foreach(_i RANGE ${_last})
+            string(JSON _p ERROR_VARIABLE _error GET "${_ui}" inject ${_i} movie)
+            if(_error)
+                message(FATAL_ERROR "UI: ${_file}: ${_error}")
+            endif()
+            list(APPEND _paths "${_p}")
+        endforeach()
+    endif()
+    string(JSON _n ERROR_VARIABLE _error LENGTH "${_ui}" override)
+    if(NOT _error AND _n GREATER 0)
+        math(EXPR _last "${_n} - 1")
+        foreach(_i RANGE ${_last})
+            string(JSON _k MEMBER "${_ui}" override ${_i})
+            string(JSON _p GET "${_ui}" override "${_k}")
+            list(APPEND _paths "${_p}")
+        endforeach()
+    endif()
+    string(JSON _p ERROR_VARIABLE _error GET "${_ui}" lang)
+    if(NOT _error)
+        list(APPEND _paths "${_p}")
+    endif()
+    foreach(_p IN LISTS _paths)
+        if(NOT _p MATCHES "^ui/")
+            message(FATAL_ERROR "UI: ${_file}: '${_p}' is not in ui/, the only folder that is copied")
+        endif()
+        if(NOT EXISTS "${folder}/${_p}")
+            message(FATAL_ERROR "UI: ${_file} names '${_p}', which is not in ${folder}")
+        endif()
+    endforeach()
+    set(${out} "${_ui}" PARENT_SCOPE)
+endfunction()
+
+function(luna_copy_ui folder to)
+    file(GLOB_RECURSE _files RELATIVE "${folder}/ui" "${folder}/ui/*")
+    list(FILTER _files EXCLUDE REGEX "\\.bak[^/]*$")
+    file(GLOB_RECURSE _old RELATIVE "${to}/ui" "${to}/ui/*")
+    foreach(_f IN LISTS _old)
+        if(NOT _f IN_LIST _files)
+            file(REMOVE "${to}/ui/${_f}")   # no longer exported
+        endif()
+    endforeach()
+    foreach(_f IN LISTS _files)
+        get_filename_component(_d "${to}/ui/${_f}" DIRECTORY)
+        file(MAKE_DIRECTORY "${_d}")
+        file(COPY_FILE "${folder}/ui/${_f}" "${to}/ui/${_f}" ONLY_IF_DIFFERENT)
+    endforeach()
+endfunction()
+
+if(CMAKE_SCRIPT_MODE_FILE STREQUAL CMAKE_CURRENT_LIST_FILE AND DEFINED UI_FROM)
+    cmake_policy(VERSION 3.22)
+    luna_copy_ui("${UI_FROM}" "${UI_TO}")
+endif()

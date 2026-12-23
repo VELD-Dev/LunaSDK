@@ -57,6 +57,31 @@ int main() {
     CHECK(equal(language_code(1), "en") && equal(language_code(2), "fr") && equal(language_code(15), "no"));
     CHECK(equal(language_code(99), "en"));
 
+    // luna/ui.h: a mod's commands and their arguments.
+    CHECK(valid_command("getFrames_2") && !valid_command("") && !valid_command("a.b") && !valid_command("a b"));
+    CHECK(is_command("Luna.me.mod.go", "me.mod", "go"));
+    CHECK(!is_command("Luna.me.mod.go", "me", "go") && !is_command("Luna.me.mod.gone", "me.mod", "go"));
+    CHECK(!is_command("Luna.me.mod.g", "me.mod", "go") && !is_command("Luna.me.modx.go", "me.mod", "go"));
+    CHECK(!is_command("Luna.me.mod", "me.mod", "go") && !is_command("me.mod.go", "me.mod", "go"));
+
+    using Luna::UICommon::Args;
+    CHECK(Args("").Count() == 0 && std::strcmp(Args("")[0], "") == 0);
+    const Args a("wrench|3||-2.5e1|true|x1|0");
+    CHECK(a.Count() == 7 && equal(a[0], "wrench") && equal(a[2], "") && equal(a[7], "") && !a.IsCut());
+    CHECK(a.AsInt(1) == 3 && a.AsNumber(3) == -25.0 && a.AsInt(3) == -25);
+    CHECK(a.AsInt(0, 7) == 7 && a.AsInt(2, 7) == 7 && a.AsInt(5, 7) == 7 && a.AsInt(99, 7) == 7);
+    CHECK(a.AsBool(4) && !a.AsBool(6, true) && a.AsBool(0, true) && !a.AsBool(0));
+    CHECK(Args("|").Count() == 2 && Args("a|").Count() == 2);
+    const Args many("1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17");
+    CHECK(many.Count() == 16 && equal(many[15], "16|17"));
+    const Args cut_args(std::string(2000, 'x').c_str());
+    CHECK(cut_args.IsCut() && std::strlen(cut_args[0]) == 1023);
+    CHECK(Args("99999999999").AsInt(0, 5) == 5 && Args("-2147483648").AsInt(0) == -2147483647 - 1);
+    double d = 0;
+    CHECK(parse_number(".5", d) && d == 0.5 && parse_number("1.25", d) && d == 1.25);
+    CHECK(!parse_number("", d) && !parse_number("-", d) && !parse_number(".", d) && !parse_number("1e", d) &&
+          !parse_number("1 ", d) && !parse_number("NaN", d));
+
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures != 0;
 }

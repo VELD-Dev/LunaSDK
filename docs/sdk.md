@@ -431,6 +431,89 @@ Sticks go from -1 (left, up) to 1 (right, down). The same reads on a
 `PadSlot` you hold are in `Game::Pad::` (`Pad::IsHeld(slot, b)`, ...), and
 `pad->Slot()` gives the raw `PadSlot` (`types.h`).
 
+## Menus (ACIT)
+
+The menu itself is a Scaleform movie made in the ReLunacy UI editor
+([ui-patches.md](ui-patches.md)). `<luna/games/acit/ui.h>` is the C++ behind
+it. `examples/menu-example/` shows all of this in one mod.
+
+**One mod for both.** Export the UI from ReLunacy **with the mod's guid** into
+a folder of the project, and name it in `luna_add_mod`:
+
+```cmake
+luna_add_mod(my_mod
+    GUID me.mymod
+    ...
+    UI menu                  # menu/mod.json and menu/ui/, as exported
+    SOURCES src/main.cpp)
+```
+
+Only the `"ui"` block of `menu/mod.json` is used; the rest of the manifest
+comes from CMake. `menu/ui/` is copied with its subfolders at each build,
+without the editor's `*.bak*` files. The configuration stops if the export has
+another guid, or if a file it names is missing.
+
+**The movie calls C++.** `fscommand("Luna.<guid>.<name>", "a|b")` runs:
+
+```cpp
+#include <luna/games/acit/ui.h>
+using namespace Luna::Games::ACIT;
+
+LUNA_UI_COMMAND("buy", movie, args) {       // fscommand("Luna.me.mymod.buy", "wrench|3")
+    Luna::Log("%s x%d", args[0], args.AsInt(1));
+}
+```
+
+- The guid is always this mod's own. The name is letters, digits and `_`.
+- `args` is the text split at each `|`: `Count()`, `args[i]` (text),
+  `AsInt(i, fallback)`, `AsNumber`, `AsBool`. At most 16 arguments and 1023
+  characters.
+- It is a table hook: no `luna sync` needed. Several mods can have commands.
+
+**C++ calls the movie.** `UI::Movie` works with full paths (`"_root.a.b"`);
+`UI::Clip` is this mod's own clip, and its names are inside the clip:
+
+```cpp
+UI::Clip menu(movie, args[0]);              // a clip path sent by the movie
+menu.Invoke("setBolts", 1200);              // calls the function setBolts(1200)
+menu.Set("title", "SHOP");                  // a variable
+bool open = menu.Get("isOpen").AsBool();
+UI::Value v;
+if (menu.InvokeResult(v, "getPrice", "wrench")) Luna::Log("%d", int(v.AsNumber()));
+```
+
+Arguments may be booleans, numbers, `const char*` and `nullptr`. `Invoke`
+returns false if the function does not exist. A text read from a movie is
+valid only until the next call to that movie: copy it to keep it.
+
+**Without being asked.** `UI::FindClip("MainMenu")` is this mod's clip in a
+screen that is loaded now, else empty; `UI::FindMovie` is the screen's whole
+movie.
+
+```cpp
+LUNA_ON_FRAME() {
+    if (UI::Clip menu = UI::FindClip("MainMenu")) menu.Invoke("setBolts", g_bolts);
+}
+```
+
+**Rules**
+
+- Never keep a `Movie`, a `Clip` or a text read from one: the game deletes
+  its movies when the screen or the level changes. Find them again.
+- Main thread only: a command, `LUNA_ON_FRAME`, `LUNA_ON_STATE_CHANGE`...
+- The clip exists before its script has run. The movie tells when it is
+  ready, with a command as the **last line** of its first frame's script, so
+  that everything the script defines exists by then:
+
+  ```actionscript
+  fscommand("Luna.me.mymod.ready", String(this));
+  ```
+
+  The game makes a new movie each time it rebuilds the screen, and `ready`
+  comes again: treat it as "new movie, send it everything".
+- A menu that closes on Circle gives `_root.focus` back **one frame later**,
+  or the game's own menu handles the same press (`close()` in the example).
+
 ## Reverse-engineering helpers (ACIT)
 
 `<luna/games/acit/re.h>`, read-only (it never writes game memory), for every

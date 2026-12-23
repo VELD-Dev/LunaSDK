@@ -180,7 +180,8 @@ luna_add_mod(my_mod
     SOURCES mod.cpp)
 ```
 
-Add `UNSAFE` if the mod uses `Luna::Unsafe`. Quote the ranges. One CMake
+`UI <folder>` adds menus exported by the ReLunacy UI editor
+([sdk.md](sdk.md#menus-acit)). Add `UNSAFE` if the mod uses `Luna::Unsafe`. Quote the ranges. One CMake
 pitfall: a range such as `[01.00,)` has an unbalanced bracket, and CMake
 doesn't split a list at a `;` inside brackets. So pass ranges to
 `luna_add_mod` directly, and not through a wrapper function's `${ARGN}`.

@@ -12,91 +12,27 @@
 #include <luna/games/acit/game.h>
 #include <luna/games/acit/globals.h>
 #include <luna/games/acit/types.h>
+#include <luna/games/acit/ui.h>
 
 #include "logic.h"
 
 using namespace Luna::Games::ACIT;
 using namespace Luna::Games::ACIT::Globals;
 using luna_ui::Text;
+using UI::Movie;
 
 namespace {
 
 // Slots of the vtables (decls/acit/globals.yaml).
-constexpr std::uint32_t kGetDef = 2, kSetVariable = 12, kGetVariable = 13, kInvoke = 18;   // GFxMovieRoot_Vtable
 constexpr std::uint32_t kOnCommand = 2;   // UIFSCommandHandler_Vtable
 constexpr std::uint32_t kOpenFile = 2;    // UIFileOpener_Vtable
 
-constexpr std::uint32_t kMaxTableEntries = 100;   // UI_LiveMovies, UI_MovieDefs
 constexpr std::uint32_t kMaxInjects = 32, kMaxOverrides = 32;
 constexpr std::uint32_t kFirstDepth = 100000;     // above the screens' own clips
 // The game opens at most 100 UI files between two UI rebuilds, and an icon is
 // two (.swf and .tga): the mods after these get the placeholder.
 constexpr std::uint32_t kMaxIcons = 30;
 constexpr const char* kMarker = "_root.luna_ui";  // set in a movie once its clips are in
-
-// ---- Values and calls ---------------------------------------------------------
-
-std::uint32_t address(const void* p) { return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(p)); }
-
-GFxValue undefined() { return GFxValue{}; }
-GFxValue boolean(bool v) {
-    GFxValue r{};
-    r.type = 2;
-    r.value = static_cast<std::uint64_t>(v) << 56;   // the first byte
-    return r;
-}
-GFxValue number(double v) {
-    GFxValue r{};
-    r.type = 3;
-    __builtin_memcpy(&r.value, &v, sizeof v);
-    return r;
-}
-GFxValue string(const char* s) {
-    GFxValue r{};
-    r.type = 4;
-    r.value = static_cast<std::uint64_t>(address(s)) << 32;   // the first word
-    return r;
-}
-
-/// A movie instance of the game. Valid only during the call it was got in.
-class Movie {
-public:
-    /// Null unless `a` is an object with the GFx movie vtable.
-    explicit Movie(std::uint32_t a) {
-        const std::uint32_t vtable = Luna::GlobalPtr<GFxMovieRoot_Vtable>().address();
-        if (a && vtable && Luna::detail::read_word(a) == vtable) movie_ = a, vtable_ = vtable;
-    }
-    explicit operator bool() const { return movie_ != 0; }
-
-    std::uint32_t def() const { return call(kGetDef, movie_); }
-
-    bool set(const char* path, GFxValue value) const {
-        // 1 = sticky: also applied if the clip appears later, as the game does.
-        return call(kSetVariable, movie_, address(path), address(&value), 1u) & 0xFF;
-    }
-    bool has(const char* path) const {
-        GFxValue out = undefined();
-        return call(kGetVariable, movie_, address(&out), address(path)) & 0xFF;
-    }
-    template <class... V>
-    bool invoke(const char* method, V... values) const {
-        GFxValue result = undefined();
-        GFxValue args[sizeof...(V) + 1] = {values...};
-        return call(kInvoke, movie_, address(method), address(&result), address(args),
-                    static_cast<std::uint32_t>(sizeof...(V))) & 0xFF;
-    }
-
-private:
-    // Every argument of these slots is a word; so is the result (r3).
-    template <class... A>
-    std::uint32_t call(std::uint32_t slot, A... args) const {
-        asm volatile("" : : : "memory");   // the game reads the values behind the addresses
-        const auto r = Luna::detail::SlotCall<std::uint32_t(A...)>::at(vtable_, slot, args...);
-        asm volatile("" : : : "memory");
-        return r;
-    }
-    std::uint32_t movie_ = 0, vtable_ = 0;
-};
 
 // ---- What the mods ask for ------------------------------------------------------
 
@@ -164,7 +100,7 @@ void on_open_file(LunaHookContext* ctx, void*) {
     if (!path) return;
     for (std::uint32_t i = 0; i < g_override_count; ++i)
         if (luna_ui::equal_no_case(path, g_overrides[i].game_file)) {
-            ctx->gpr[1] = address(g_overrides[i].file.c_str());
+            ctx->gpr[1] = UI::detail::address(g_overrides[i].file.c_str());
             return;
         }
 }
@@ -183,27 +119,8 @@ void find_screens() {
     for (std::uint32_t i = 0; i < g_inject_count; ++i) missing = missing || !g_injects[i].file_hash;
     if (!missing) return;
     wait = 60;
-    const auto list = Luna::Global<UI_FileList>();
-    if (!list || !list->files) return;
-    const std::uint32_t count = Luna::detail::read_word(list->files.address() - 4);
-    if (count > 1000) return;
-    const UIFile* files = list->files.get();
-    for (std::uint32_t i = 0; i < g_inject_count; ++i) {
-        Inject& in = g_injects[i];
-        for (std::uint32_t k = 0; k < count && !in.file_hash; ++k)
-            if (files[k].name && files[k].path && luna_ui::equal_no_case(files[k].name.get(), in.screen))
-                in.file_hash = luna_ui::hash(files[k].path.get());
-    }
-}
-
-/// Hash of the file a movie was made from, 0 if unknown.
-std::uint32_t file_hash_of(const Movie& movie) {
-    const std::uint32_t def = movie.def();
-    std::uint32_t count = Luna::Global<UI_MovieDefCount>();
-    if (count > kMaxTableEntries) count = kMaxTableEntries;
-    for (std::uint32_t i = 0; i < count; ++i)
-        if (Luna::Global<UI_MovieDefs>()[i] == def) return Luna::Global<UI_MovieDefHashes>()[i];
-    return 0;
+    for (std::uint32_t i = 0; i < g_inject_count; ++i)
+        if (!g_injects[i].file_hash) g_injects[i].file_hash = UI::ScreenHash(g_injects[i].screen);
 }
 
 void inject(const Movie& movie, const Inject& in, std::uint32_t depth) {
@@ -215,9 +132,9 @@ void inject(const Movie& movie, const Inject& in, std::uint32_t depth) {
         Luna::Log("%s: name too long, not loaded into %s", in.guid, in.screen);
         return;
     }
-    if (!movie.invoke("_root.createEmptyMovieClip", string(name.c_str()), number(depth)))
+    if (!movie.Invoke("_root.createEmptyMovieClip", name.c_str(), depth))
         Luna::Log("%s: cannot create %s in %s", in.guid, name.c_str(), in.screen);
-    else if (!movie.invoke(load.c_str(), string(in.url.c_str())))
+    else if (!movie.Invoke(load.c_str(), in.url.c_str()))
         Luna::Log("%s: cannot load %s into %s", in.guid, in.url.c_str(), in.screen);
     else
         Luna::Log("%s: %s loaded into %s (%s)", in.guid, in.url.c_str(), in.screen, name.c_str());
@@ -225,27 +142,24 @@ void inject(const Movie& movie, const Inject& in, std::uint32_t depth) {
 
 void inject_all() {
     find_screens();
-    std::uint32_t count = Luna::Global<UI_LiveMovieCount>();
-    if (count > kMaxTableEntries) count = kMaxTableEntries;
-    for (std::uint32_t i = 0; i < count; ++i) {
-        const Movie movie(Luna::Global<UI_LiveMovies>()[i]);
-        if (!movie) continue;
-        const std::uint32_t hash = file_hash_of(movie);
-        if (!hash) continue;
+    UI::ForEachMovie([](const Movie& movie) {
+        const std::uint32_t hash = movie.FileHash();
+        if (!hash) return false;
         bool wanted = false;
         for (std::uint32_t k = 0; k < g_inject_count; ++k) wanted = wanted || g_injects[k].file_hash == hash;
-        if (!wanted || movie.has(kMarker)) continue;
+        if (!wanted || movie.Has(kMarker)) return false;
         // The mark is in the movie itself: a new instance does not have it,
         // even at the address of a deleted one.
-        movie.set(kMarker, boolean(true));
-        if (!movie.has(kMarker)) {
+        movie.Set(kMarker, true);
+        if (!movie.Has(kMarker)) {
             Luna::Log("cannot mark a movie as done: injected movies are off");
             g_injecting = false;
-            return;
+            return true;
         }
         for (std::uint32_t k = 0; k < g_inject_count; ++k)
             if (g_injects[k].file_hash == hash) inject(movie, g_injects[k], kFirstDepth + k);
-    }
+        return false;
+    });
 }
 
 // ---- Texts --------------------------------------------------------------------------
@@ -307,7 +221,7 @@ bool localize(const Movie& movie, const char* args) {
     }
     static char value[1024];
     if (!t.CopyTo(value, sizeof value)) Luna::Log("text cut: %s", args);
-    if (!movie.set(r.variable, string(value))) Luna::Log("cannot set %s", r.variable);
+    if (!movie.Set(r.variable, static_cast<const char*>(value))) Luna::Log("cannot set %s", r.variable);
     return true;
 }
 
@@ -329,16 +243,15 @@ void send_mods(const Movie& movie, const char* clip) {
         // A mod that did not load says why instead of what it does.
         Text<320> failed;
         if (m.state == LUNA_MOD_FAILED) failed.add("NOT LOADED: ").add(m.reason);
-        if (!movie.invoke(add.c_str(), string(m.guid), string(m.name), string(m.version), string(m.author),
-                          string(m.state == LUNA_MOD_FAILED ? failed.c_str() : m.description),
-                          boolean(m.unsafe != 0), string(icon.c_str()))) {
+        if (!movie.Invoke(add.c_str(), m.guid, m.name, m.version, m.author,
+                          m.state == LUNA_MOD_FAILED ? failed.c_str() : m.description, m.unsafe != 0, icon.c_str())) {
             Luna::Log("Luna.GetMods: %s is not callable", add.c_str());
             return;
         }
         ++sent;
     }
     if (icons > kMaxIcons) Luna::Log("Luna.GetMods: %u icons, only the first %u are shown", icons, kMaxIcons);
-    if (movie.invoke(end.c_str())) Luna::Log("Luna.GetMods: %u mods sent to %s", sent, clip);
+    if (movie.Invoke(end.c_str())) Luna::Log("Luna.GetMods: %u mods sent to %s", sent, clip);
     else Luna::Log("Luna.GetMods: %s is not callable", end.c_str());
 }
 
@@ -355,8 +268,8 @@ void on_command(LunaHookContext* ctx, void*) {
         if (movie && localize(movie, args)) ctx->skip_original = 1;
     } else if (luna_ui::after(command, "Luna.")) {
         // The game never sees a Luna command. Those of a mod
-        // ("Luna.<guid>.<command>") are for that mod's own hook on this slot,
-        // which runs after this one.
+        // ("Luna.<guid>.<command>") are for that mod's LUNA_UI_COMMAND, a hook
+        // on this slot too: it runs after this one.
         ctx->skip_original = 1;
         if (!luna_ui::equal(command, "Luna.GetMods")) return;
         const Movie movie(static_cast<std::uint32_t>(ctx->gpr[1]));

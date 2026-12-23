@@ -1,0 +1,12 @@
+{
+  "api": 3,
+  "guid": "sdk.smoke_ui",
+  "name": "not used: luna_add_mod's NAME is",
+  "version": "9.9.9",
+  "games": ["NPXX00000"],
+  "ui": {
+    "version": 1,
+    "inject": [{ "screen": "MainMenu", "movie": "ui/smoke.swf" }],
+    "lang": "ui/lang"
+  }
+}

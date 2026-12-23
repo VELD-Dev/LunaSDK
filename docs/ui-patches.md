@@ -51,8 +51,12 @@ Details:
 - A key missing in the current language is taken from `en.json`; if it is
   missing there too, the variable is left alone (the movie's default stays).
   A language file is at most 16 KB and 255 values.
-- `Luna.<guid>.<cmd>` has no C++ callback in the SDK yet: `luna.ui` only keeps
-  it from the game.
+- `Luna.<guid>.<cmd>` runs the mod's `LUNA_UI_COMMAND("<cmd>", ...)`
+  ([sdk.md](sdk.md#menus-acit)); `<cmd>` is `[A-Za-z0-9_]+`. The game never
+  sees a `Luna.*` command, with or without a callback.
+- By convention `fscommand("Luna.<guid>.ready", String(this))`, last line of
+  the movie's first frame script, says that C++ may call it. It is an ordinary
+  command: `luna.ui` does nothing with it.
 
 ## Facts it relies on (Ghidra names, `docs/procedures/acit-ui-feasibility.md`)
 

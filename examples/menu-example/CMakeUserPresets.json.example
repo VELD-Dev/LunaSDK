@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "ppu-local",
+      "displayName": "PS3 PPU mod (this machine)",
+      "inherits": "ppu",
+      "cacheVariables": {
+        "PS3DEV": "/path/to/ps3dev",
+        "LUNA_SDK": "/path/to/LunaSDK"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "ppu-local", "configurePreset": "ppu-local" }]
+}

@@ -75,6 +75,9 @@ extern "C" __attribute__((weak)) int module_start(std::uint64_t, void* argp) {
     for (const auto* r = __luna_hookreg_start; r < __luna_hookreg_end; ++r) {
         if (r->code)   // Luna::Unsafe (unsafe mods only; the loader refuses the others)
             g_api->hook_address(g_self, r->code, r->prefix, r->postfix, r->user, r->priority, nullptr);
+        else if (r->slot >= 0)   // LUNA_UI_COMMAND
+            g_api->hook_table(g_self, r->name, static_cast<std::uint32_t>(r->slot), r->prefix, r->postfix, r->user,
+                              r->priority, nullptr);
         else
             g_api->hook_function(g_self, r->name, r->prefix, r->postfix, r->user, r->priority, nullptr);
     }

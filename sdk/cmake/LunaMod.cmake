@@ -22,9 +22,12 @@
 #                                             default: the one symbols/ file of its GAMES title
 #              [DEPENDS <guid[:range]>...]    e.g. "me.lib:[1.0.0,2.0.0)"
 #              [ICON <png file>]
+#              [UI <folder>]                  menus exported by the ReLunacy UI editor (mod.json
+#                                             with the same guid, and ui/): docs/sdk.md "Menus"
 #              [FILES <extra files...>])      copied next to the module
 #   Builds <guid>.sprx, writes its mod.json (docs/mod-manifest.md) and stages
-#   both, with the icon and the extra files, in <build>/USRDIR/mods/<guid>/.
+#   both, with the icon, the ui/ folder and the extra files, in
+#   <build>/USRDIR/mods/<guid>/.
 #   Target <target>_install (not built by default) installs the staged mod
 #   (luna_deploy installs every mod of the project: the IDE task's target)
 #   into RPCS3 with tools/luna/luna.py install, for each GAMES title that has
@@ -39,6 +42,7 @@
 
 include_guard(GLOBAL)
 include("${CMAKE_CURRENT_LIST_DIR}/LunaPrx.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/LunaUi.cmake")
 
 set(LUNA_STAGE_DIR "${CMAKE_BINARY_DIR}/USRDIR")
 
@@ -106,7 +110,7 @@ endfunction()
 function(luna_add_mod target)
     # PARSE_ARGV, not ${ARGN}: an unbalanced '[' in a range would swallow the
     # following keywords.
-    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;AUTHOR;API;PRIORITY;ICON;EBOOT_SHA1"
+    cmake_parse_arguments(PARSE_ARGV 1 MOD "UNSAFE" "GUID;VERSION;NAME;DESCRIPTION;AUTHOR;API;PRIORITY;ICON;UI;EBOOT_SHA1"
                           "SOURCES;GAMES;DEPENDS;FILES")
     foreach(_required GUID VERSION GAMES SOURCES)
         if(NOT MOD_${_required})
@@ -206,6 +210,14 @@ function(luna_add_mod target)
         list(APPEND _extra "${MOD_ICON}")
     endif()
 
+    if(MOD_UI)
+        get_filename_component(_ui_folder "${MOD_UI}" ABSOLUTE)
+        luna_read_ui(_v "${_ui_folder}" "${MOD_GUID}")
+        string(JSON _json SET "${_json}" ui "${_v}")
+        # A new export changes the manifest: configure again.
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_ui_folder}/mod.json")
+    endif()
+
     set(_manifest "${CMAKE_CURRENT_BINARY_DIR}/${MOD_GUID}.mod.json")
     file(WRITE "${_manifest}.tmp" "${_json}\n")
     file(COPY_FILE "${_manifest}.tmp" "${_manifest}" ONLY_IF_DIFFERENT)
@@ -215,6 +227,10 @@ function(luna_add_mod target)
         get_filename_component(_f "${_f}" ABSOLUTE)
         list(APPEND _copies COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_f}" "${_dir}/")
     endforeach()
+    if(MOD_UI)
+        list(APPEND _copies COMMAND "${CMAKE_COMMAND}" "-DUI_FROM=${_ui_folder}" "-DUI_TO=${_dir}"
+                                    -P "${LUNA_SDK_ROOT}/sdk/cmake/LunaUi.cmake")
+    endif()
     # The code hook targets declared with LUNA_CODE_HOOK_TARGET go into the
     # staged mod.json ("hooks"), read by `luna sync` (docs/hooks.md).
     get_target_property(_elf ${target} LUNA_ELF_FILE)

@@ -68,6 +68,13 @@ add_test(NAME ppu.sdk_smoke_hooks
          COMMAND ${LUNA_PYTHON} -c "import json,sys; h=json.load(open(sys.argv[1]))['hooks']; sys.exit(h != ['Class_SizeOf','GameStates_Request','GameStates_Update','Hero_Get','Level_StartGameplay'])"
                  "${LUNA_STAGE_DIR}/mods/sdk-smoke/mod.json")
 
+# Menus: LUNA_UI_COMMAND, UI::Movie / Clip, and luna_add_mod(... UI). The
+# "movies" of the fixture are text files; the mod is never loaded.
+luna_add_mod(luna_sdk_smoke_ui GUID sdk.smoke_ui VERSION 1.0.0 GAMES NPXX00000 UI sdk/ui SOURCES sdk/smoke_ui.cpp)
+add_test(NAME ppu.sdk_smoke_ui
+         COMMAND ${LUNA_PYTHON} "${CMAKE_CURRENT_SOURCE_DIR}/sdk/check_ui.py"
+                 "${LUNA_STAGE_DIR}/mods/sdk.smoke_ui")
+
 # In-game check of the second Lua pass (docs/procedures/acit-lua-second-pass.md):
 # a test fixture for the real title, logging Lua native results.
 luna_add_mod(luna_test_lua_check GUID lua-check VERSION 1.0.0 GAMES ${_game} SOURCES sdk/lua_check.cpp)

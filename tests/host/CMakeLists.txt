@@ -1,6 +1,6 @@
 # Host tests: pure Python, no compiler needed; registered in both
 # configurations so `ctest` always covers them.
-foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind test_gamestable test_luna test_symboldb)
+foreach(module test_prxgen test_rpcs3patch test_unself test_fieldslint test_headergen test_declslint test_lunasym test_lunasync test_ps3mem test_skeletons test_ppcflow test_luabind test_gamestable test_luna test_symboldb test_luna_ui)
     add_test(NAME host.${module}
              COMMAND ${LUNA_PYTHON} -m unittest -v ${module}
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -77,7 +77,8 @@ if(NOT LUNA_PPU)
 
     # Phase 7b: the game-independent part of the built-in UI mod.
     add_executable(ui_logic_tests sdk/test_ui_logic.cpp)
-    target_include_directories(ui_logic_tests PRIVATE "${PROJECT_SOURCE_DIR}/mods/luna.ui/src")
+    target_include_directories(ui_logic_tests PRIVATE "${PROJECT_SOURCE_DIR}/mods/luna.ui/src"
+                               "${PROJECT_SOURCE_DIR}/sdk/include")
     target_compile_options(ui_logic_tests PRIVATE -Wall -Wextra -Werror)
     add_test(NAME host.ui_logic COMMAND ui_logic_tests)
 endif()

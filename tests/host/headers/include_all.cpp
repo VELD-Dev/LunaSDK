@@ -12,6 +12,7 @@
 #include <luna/games/acit/game.h>
 #include <luna/games/acit/lua.h>
 #include <luna/games/acit/re.h>
+#include <luna/games/acit/ui.h>
 
 #include <type_traits>
 

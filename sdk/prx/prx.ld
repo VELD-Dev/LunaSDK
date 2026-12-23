@@ -42,7 +42,13 @@ SECTIONS
     } :text
 
     . = ALIGN(0x10000);
-    .rodata : { *(.rodata .rodata.*) } :data
+    .rodata : {
+        /* GCC walks strings with lbzu, from a pointer to the byte before the
+           first: with an object at the very start of the segment that pointer
+           is outside the module, which prxgen refuses. */
+        QUAD(0)
+        *(.rodata .rodata.*)
+    } :data
     .data   : {
         *(.data .data.*)
         . = ALIGN(8);
