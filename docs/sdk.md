@@ -673,8 +673,23 @@ void Luna::OnLoad() {
 // later: lives.Value(), lives.Set(5), Luna::ConfigManager::InitConfig().Save()
 ```
 
-Types: `bool`, integers, `float`/`double`, `const char*` (127 characters at
-most). A key whose value in the file is missing or of another type takes
+A fourth argument sets what the value may be, and what one press adds in the
+in-game Mods menu:
+
+```cpp
+enum class Mode { Easy, Normal, Hard };   // 0, 1, 2...
+cfg.Bind("speed", 1.0f, "Walk speed", Luna::ConfigRange(0.5, 3, 0.1));   // smallest, largest, step
+cfg.Bind("max_bolts", 5000, "Bolts at most", Luna::ConfigStep(500));     // no limits
+cfg.Bind("mode", Mode::Normal, "Difficulty", Luna::ConfigNames("Easy", "Normal", "Hard"));
+```
+
+Without a step: 1 for an integer, a twentieth of the range (0.1 without a
+range) for a float. A value out of its range is brought back into it. The menu
+changes the value in memory, then saves the file when it closes: read
+`Value()` when you need it, not once in `OnLoad`.
+
+Types: `bool`, integers, `float`/`double`, enums (at most 16 names; the file
+has the name), `const char*` (127 characters at most). A key whose value in the file is missing or of another type takes
 the default (an invalid one is logged). After `OnLoad`, the file is written
 if any key was missing: it is created on the first run, and completed when
 a new version of the mod binds new keys. Each key gets its description and

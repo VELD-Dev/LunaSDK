@@ -35,7 +35,11 @@ FSCommand, Invoke, SetVariable, movie instance.
 | Direction | Form |
 |---|---|
 | movie → loader | `fscommand("Luna.GetMods", "<clip path>")` |
-| loader → movie | Invoke `<clip path>.luna_addMod(guid, name, version, author, description, unsafe, iconUrl)` per mod, then `<clip path>.luna_endMods()` |
+| loader → movie | Invoke `<clip path>.luna_addMod(guid, name, version, author, description, unsafe, iconUrl, configCount)` per mod, then `<clip path>.luna_endMods()` |
+| movie → loader | `fscommand("Luna.GetConfig", "<clip path>\|<guid>")` |
+| loader → movie | Invoke `<clip path>.luna_addConfig(key, type, value, text, description, min, max, step)` per setting, then `<clip path>.luna_endConfig(guid)` |
+| movie → loader | `fscommand("Luna.StepConfig", "<clip path>\|<guid>\|<key>\|<steps>")`, answered with `<clip path>.luna_setConfig(key, value, text)` |
+| movie → loader | `fscommand("Luna.SaveConfig", "<guid>")` writes the mod's config file |
 | movie → loader | `fscommand("Localize2", "luna.<guid>.<key>:<variable path>")`; answered with SetVariable from `ui/lang/<code>.json` (fallback `en`) |
 | movie → mod | `fscommand("Luna.<guid>.<cmd>", "a\|b")` → the mod's C++ callback |
 | injection | clip `luna_<guid>` (non `[A-Za-z0-9_]` → `_`) created in the screen movie's `_root`, at a depth assigned by load order, then `loadMovie("/mods/<folder>/<movie>")` |
@@ -48,6 +52,12 @@ Details:
 - `unsafe` is a Boolean; the other arguments of `luna_addMod` are strings. The
   list has every mod folder, in load order; one that did not load has "NOT
   LOADED: <reason>" as its description.
+- `configCount` is the number of settings a menu can change (all but the
+  texts). A setting's `type` is `"bool"`, `"int"`, `"float"`, `"enum"` or
+  `"string"` (cannot be stepped); `value` is a Boolean for a bool, the index of
+  the name for an enum; `text` is the value to show; `min` and `max` are
+  undefined without a range. The mod's binding decides what a step does
+  ([sdk.md](sdk.md#configuration)).
 - A key missing in the current language is taken from `en.json`; if it is
   missing there too, the variable is left alone (the movie's default stays).
   A language file is at most 16 KB and 255 values.

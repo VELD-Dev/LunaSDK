@@ -4,7 +4,8 @@
 //   - the file opener hook gives the game a mod's file for an "override";
 //   - once per frame, each new instance of a screen's movie gets the clips of
 //     the mods that inject into it;
-//   - the FSCommand hook answers Luna.GetMods and Localize2 "luna.*".
+//   - the FSCommand hook answers Luna.GetMods, the settings commands
+//     (Luna.GetConfig, Luna.StepConfig, Luna.SaveConfig) and Localize2 "luna.*".
 // The game creates, runs and deletes its movies on the main thread, inside
 // GameStates_Update; LUNA_ON_FRAME runs after it.
 #define LUNA_ALLOW_NAMED
@@ -227,6 +228,15 @@ bool localize(const Movie& movie, const char* args) {
 
 // ---- Luna.GetMods ---------------------------------------------------------------------
 
+/// The settings that a Mods screen can change: all but the texts.
+std::uint32_t settings(std::uint32_t mod) {
+    const LunaConfigOps* ops = Luna::Api().mod_config(mod);
+    std::uint32_t n = 0;
+    LunaConfigItem item;
+    for (std::uint32_t i = 0; ops && ops->get(i, &item) == LUNA_OK; ++i) n += item.type != LUNA_CONFIG_STRING;
+    return n;
+}
+
 void send_mods(const Movie& movie, const char* clip) {
     Text<256> add, end;
     add.add(clip).add(".luna_addMod");
@@ -244,7 +254,7 @@ void send_mods(const Movie& movie, const char* clip) {
         Text<320> failed;
         if (m.state == LUNA_MOD_FAILED) failed.add("NOT LOADED: ").add(m.reason);
         if (!movie.Invoke(add.c_str(), m.guid, m.name, m.version, m.author,
-                          m.state == LUNA_MOD_FAILED ? failed.c_str() : m.description, m.unsafe != 0, icon.c_str())) {
+                          m.state == LUNA_MOD_FAILED ? failed.c_str() : m.description, m.unsafe != 0, icon.c_str(), settings(i))) {
             Luna::Log("Luna.GetMods: %s is not callable", add.c_str());
             return;
         }
@@ -253,6 +263,51 @@ void send_mods(const Movie& movie, const char* clip) {
     if (icons > kMaxIcons) Luna::Log("Luna.GetMods: %u icons, only the first %u are shown", icons, kMaxIcons);
     if (movie.Invoke(end.c_str())) Luna::Log("Luna.GetMods: %u mods sent to %s", sent, clip);
     else Luna::Log("Luna.GetMods: %s is not callable", end.c_str());
+}
+
+// ---- Settings -------------------------------------------------------------------------
+
+const LunaConfigOps* config_of(const char* guid) {
+    LunaModInfo m;
+    for (std::uint32_t i = 0; Luna::Api().mod_info(i, &m) == LUNA_OK; ++i)
+        if (luna_ui::equal(m.guid, guid)) return Luna::Api().mod_config(i);
+    return nullptr;
+}
+
+UI::Value value_of(const LunaConfigItem& item) {
+    return item.type == LUNA_CONFIG_BOOL ? UI::Value(item.value != 0) : UI::Value(item.value);
+}
+
+/// "<clip>|<guid>": luna_addConfig for each setting, then luna_endConfig.
+void send_config(const Movie& movie, const UI::Args& args) {
+    static const char* const kTypes[] = {"bool", "int", "float", "string", "enum"};
+    const UI::Clip clip(movie, args[0]);
+    const LunaConfigOps* ops = config_of(args[1]);
+    LunaConfigItem s;
+    for (std::uint32_t i = 0; ops && ops->get(i, &s) == LUNA_OK; ++i) {
+        if (s.type >= sizeof kTypes / sizeof kTypes[0]) continue;
+        const UI::Value none;
+        if (!clip.Invoke("luna_addConfig", s.key, kTypes[s.type], value_of(s), s.text, s.description,
+                         s.has_range ? UI::Value(s.min) : none, s.has_range ? UI::Value(s.max) : none, s.step)) {
+            Luna::Log("Luna.GetConfig: %s.luna_addConfig is not callable", args[0]);
+            return;
+        }
+    }
+    if (!clip.Invoke("luna_endConfig", args[1]))
+        Luna::Log("Luna.GetConfig: %s.luna_endConfig is not callable", args[0]);
+}
+
+/// "<clip>|<guid>|<key>|<steps>": changes the setting, then luna_setConfig.
+void step_config(const Movie& movie, const UI::Args& args) {
+    const LunaConfigOps* ops = config_of(args[1]);
+    LunaConfigItem s;
+    for (std::uint32_t i = 0; ops && ops->get(i, &s) == LUNA_OK; ++i) {
+        if (!luna_ui::equal(s.key, args[2])) continue;
+        if (ops->step(i, args.AsInt(3, 1)) == LUNA_OK && ops->get(i, &s) == LUNA_OK)
+            UI::Clip(movie, args[0]).Invoke("luna_setConfig", s.key, value_of(s), s.text);
+        return;
+    }
+    Luna::Log("Luna.StepConfig: %s has no setting %s", args[1], args[2]);
 }
 
 // callback(this, movie, command, args)
@@ -271,9 +326,17 @@ void on_command(LunaHookContext* ctx, void*) {
         // ("Luna.<guid>.<command>") are for that mod's LUNA_UI_COMMAND, a hook
         // on this slot too: it runs after this one.
         ctx->skip_original = 1;
-        if (!luna_ui::equal(command, "Luna.GetMods")) return;
         const Movie movie(static_cast<std::uint32_t>(ctx->gpr[1]));
-        if (movie) send_mods(movie, args);
+        if (!movie) return;
+        if (luna_ui::equal(command, "Luna.GetMods")) {
+            send_mods(movie, args);
+        } else if (luna_ui::equal(command, "Luna.GetConfig")) {
+            send_config(movie, UI::Args(args));
+        } else if (luna_ui::equal(command, "Luna.StepConfig")) {
+            step_config(movie, UI::Args(args));
+        } else if (luna_ui::equal(command, "Luna.SaveConfig")) {
+            if (const LunaConfigOps* ops = config_of(args)) ops->save();   // logs its failure
+        }
     }
 }
 

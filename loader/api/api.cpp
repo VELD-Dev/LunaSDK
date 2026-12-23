@@ -217,6 +217,8 @@ std::size_t g_mod_count = 0;
 std::size_t g_list[kMaxMods];   // load order, then the others
 bool g_icon_movie[kMaxMods];     // per g_mods entry: .luna/icon.swf exists
 
+const LunaConfigOps* g_config[kMaxMods];   // per g_mods entry: config_publish
+
 std::uint32_t api_mod_count() { return static_cast<std::uint32_t>(g_mod_count); }
 
 bool has_icon_movie(const Mod& m) {
@@ -279,12 +281,28 @@ std::int32_t api_hook_table(LunaMod* mod, const char* vtable_global, std::uint32
     return r;
 }
 
+std::int32_t api_config_publish(LunaMod* mod, const LunaConfigOps* ops) {
+    if (!mod || !ops || ops->size < sizeof(LunaConfigOps)) return LUNA_E_ARGS;
+    for (std::size_t k = 0; k < g_mod_count; ++k)
+        if (g_mods[g_list[k]].manifest.guid == mod->guid) {   // the same string, not an equal one
+            g_config[g_list[k]] = ops;
+            return LUNA_OK;
+        }
+    return LUNA_E_ARGS;
+}
+
+// Not those of a mod that failed to start: its module is gone.
+const LunaConfigOps* api_mod_config(std::uint32_t index) {
+    return index < g_mod_count && g_mods[g_list[index]].loaded ? g_config[g_list[index]] : nullptr;
+}
+
 const LunaApi kApi = {
     sizeof(LunaApi), LUNA_API_VERSION, api_log, api_hook_function, api_hook_vtable, api_unhook,
     hook::call_original, api_resolve,
     &g_game, api_mod_guid, api_resolve_global, api_file_read, api_file_write, api_file_list, api_json_parse,
     api_hook_address, api_write_memory,
     api_mod_count, api_mod_info, api_hook_table, api_mod_file_read,
+    api_config_publish, api_mod_config,
 };
 
 }  // namespace

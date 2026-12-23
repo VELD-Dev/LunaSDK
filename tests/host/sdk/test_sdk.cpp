@@ -58,6 +58,12 @@ static std::int32_t fake_parse(char* text, std::uint32_t size, LunaJsonNode* nod
     return e.too_many ? LUNA_E_TOO_LARGE : LUNA_E_JSON;
 }
 
+static const LunaConfigOps* g_ops = nullptr;
+static std::int32_t fake_publish(LunaMod*, const LunaConfigOps* ops) {
+    g_ops = ops;
+    return LUNA_OK;
+}
+
 static LunaApi make_api() {
     LunaApi a{};
     a.size = sizeof a;
@@ -65,6 +71,7 @@ static LunaApi make_api() {
     a.file_read = fake_read;
     a.file_write = fake_write;
     a.json_parse = fake_parse;
+    a.config_publish = fake_publish;
     return a;
 }
 static const LunaApi g_api = make_api();
@@ -217,6 +224,81 @@ static void test_config() {
     CHECK(g_log.size() == 2);
 }
 
+// Ranges, steps and enums, and the settings as the Mods menu gets them.
+enum class Mode { Easy, Normal, Hard };
+
+static LunaConfigItem item(const char* key, std::uint32_t* index = nullptr) {
+    LunaConfigItem s{};
+    for (std::uint32_t i = 0; g_ops->get(i, &s) == LUNA_OK; ++i)
+        if (std::strcmp(s.key, key) == 0) {
+            if (index) *index = i;
+            return s;
+        }
+    CHECK(!"no such setting");
+    return {};
+}
+static std::string step(const char* key, std::int32_t steps) {
+    std::uint32_t i = 0;
+    item(key, &i);
+    CHECK(g_ops->step(i, steps) == LUNA_OK);
+    return item(key).text;
+}
+
+static void test_config_menu() {
+    g_files["1:me.test.json"] = "{ \"scale\": 9, \"mode\": \"hARD\", \"other_mode\": \"Brutal\", \"odd\": 7 }";
+    auto& cfg = Luna::ConfigManager::InitConfig();
+    cfg.Reload();
+    g_log.clear();
+    auto scale = cfg.Bind("scale", 1.0f, "Size", Luna::ConfigRange(0.5, 3, 0.1));
+    auto mode = cfg.Bind("mode", Mode::Normal, "How hard", Luna::ConfigNames("Easy", "Normal", "Hard"));
+    auto other = cfg.Bind("other_mode", Mode::Normal, nullptr, Luna::ConfigNames("Easy", "Normal", "Hard"));
+    CHECK(scale.Value() == 3.0f && mode.Value() == Mode::Hard && other.Value() == Mode::Normal);
+    CHECK(g_log.size() == 2 && g_log[0] == "config: 'scale' is out of its range; using the nearest value" &&
+          g_log[1] == "config: 'other_mode' should be one of its names; using its default");
+
+    CHECK(g_ops && g_ops->size == sizeof(LunaConfigOps) && g_ops->get(g_ops->count(), nullptr) == LUNA_E_ARGS);
+    LunaConfigItem s = item("scale");
+    CHECK(s.type == LUNA_CONFIG_FLOAT && s.has_range && s.min == 0.5 && s.max == 3 && s.step == 0.1 && s.value == 3 &&
+          std::strcmp(s.text, "3") == 0 && std::strcmp(s.description, "Size") == 0);
+    // The steps add up exactly, and stop at the limits.
+    CHECK(step("scale", 1) == "3" && step("scale", -1) == "2.9" && step("scale", -19) == "1");
+    CHECK(step("scale", -100) == "0.5");
+    for (int k = 0; k < 7; ++k) step("scale", 1);
+    CHECK(std::strcmp(item("scale").text, "1.2") == 0);
+    scale.Set(99);
+    CHECK(scale.Value() == 3.0f);
+    // From between two steps: to the next one on that side.
+    scale.Set(0.77f);
+    CHECK(step("scale", 1) == "0.8");
+    scale.Set(0.77f);
+    CHECK(step("scale", -1) == "0.7");
+
+    auto bolts = cfg.Bind("bolts", 5000, nullptr, Luna::ConfigStep(500));
+    CHECK(!item("bolts").has_range && step("bolts", 2) == "6000" && step("bolts", -3) == "4500" && bolts == 4500);
+    auto odd = cfg.Bind("odd", 0, nullptr, Luna::ConfigRange(0, 10, 4));
+    CHECK(odd == 7 && step("odd", 1) == "8" && step("odd", 1) == "10" && step("odd", -1) == "8");
+    cfg.Bind("plain", 1);
+    cfg.Bind("ratio", 1.0, nullptr, Luna::ConfigRange(0, 1));
+    CHECK(step("plain", 1) == "2" && item("ratio").step == 0.05 && step("ratio", -1) == "0.95");
+
+    // An enum goes round; a Boolean flips; a text cannot be stepped.
+    CHECK(item("mode").type == LUNA_CONFIG_ENUM && item("mode").max == 2 && step("mode", 1) == "Easy" &&
+          step("mode", -1) == "Hard" && step("mode", -4) == "Normal" && mode.Value() == Mode::Normal);
+    CHECK(item("god").type == LUNA_CONFIG_BOOL && step("god", 1) == "true" && step("god", 1) == "false");
+    std::uint32_t title = 0;
+    CHECK(item("title", &title).type == LUNA_CONFIG_STRING && g_ops->step(title, 1) == LUNA_E_ARGS);
+
+    CHECK(g_ops->save() == LUNA_OK);
+    const std::string& file = g_files["1:me.test.json"];
+    CHECK(file.find("// Size\n  // Default: 1.0\n  // Range: 0.5 to 3\n  \"scale\": 0.7") != std::string::npos);
+    CHECK(file.find("// Values: Easy, Normal, Hard\n  \"mode\": \"Normal\"") != std::string::npos);
+
+    // Mistakes in the binding.
+    CHECK(!cfg.Bind("upside_down", 1, nullptr, Luna::ConfigRange(5, 1)).IsBound());
+    CHECK(!cfg.Bind("unnamed", Mode::Hard, nullptr, Luna::ConfigNames("Easy")).IsBound());
+    CHECK(cfg.Bind("default_out", 50, nullptr, Luna::ConfigRange(0, 10)) == 10);
+}
+
 static void collect(const char* line, void* user) { static_cast<std::vector<std::string>*>(user)->push_back(line); }
 
 static void test_reflect() {
@@ -351,6 +433,7 @@ int main() {
     test_json_values();
     test_json_writer();
     test_config();
+    test_config_menu();
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
 }

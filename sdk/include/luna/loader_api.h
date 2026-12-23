@@ -159,6 +159,40 @@ typedef struct LunaModInfo {
     const char* lang;        /* folder of <code>.json string files, "" if none */
 } LunaModInfo;
 
+/* ---- API 4: the mods' settings, for the in-game Mods screen ---- */
+
+#define LUNA_CONFIG_BOOL   0
+#define LUNA_CONFIG_INT    1
+#define LUNA_CONFIG_FLOAT  2
+#define LUNA_CONFIG_STRING 3  /* shown only: step refuses it */
+#define LUNA_CONFIG_ENUM   4
+
+/* One setting. Strings are the mod's; `text` is valid until the next get. */
+typedef struct LunaConfigItem {
+    const char* key;
+    const char* description; /* "" if none */
+    const char* text;        /* the value, to show; an enum's name */
+    uint8_t type;            /* LUNA_CONFIG_* */
+    uint8_t has_range;       /* min and max are limits */
+    uint8_t _pad[6];
+    double value;            /* Boolean: 0 or 1; enum: the index of the name; string: 0 */
+    double default_value;
+    double min, max;
+    double step;             /* what one step adds */
+} LunaConfigItem;
+
+/* A mod's settings, as functions of that mod. Main thread only. */
+typedef struct LunaConfigOps {
+    uint32_t size;           /* sizeof(LunaConfigOps) of the mod */
+    uint32_t (*count)(void);
+    int32_t (*get)(uint32_t index, LunaConfigItem* out);
+    /* Moves a setting by `steps` (negative: down), within its limits. A
+       Boolean changes on an odd number, an enum goes round. */
+    int32_t (*step)(uint32_t index, int32_t steps);
+    /* Writes the mod's config file. */
+    int32_t (*save)(void);
+} LunaConfigOps;
+
 typedef struct LunaApi {
     uint32_t size;          /* sizeof(LunaApi) of the loader */
     uint32_t api_version;   /* LUNA_API_VERSION of the loader */
@@ -232,6 +266,14 @@ typedef struct LunaApi {
        mod's folder. Same rules and results as file_read. */
     int32_t (*mod_file_read)(uint32_t index, const char* path, void* buffer, uint32_t capacity,
                              uint32_t* size);
+
+    /* ---- API 4. Check `size` before using these. ---- */
+
+    /* Makes the mod's settings readable by mod_config. `ops` must stay valid
+       while the game runs. The SDK calls it (Luna::ConfigManager). */
+    int32_t (*config_publish)(LunaMod* mod, const LunaConfigOps* ops);
+    /* The settings of mod `index` (as in mod_info), null if it has none. */
+    const LunaConfigOps* (*mod_config)(uint32_t index);
 } LunaApi;
 
 typedef struct LunaStart {

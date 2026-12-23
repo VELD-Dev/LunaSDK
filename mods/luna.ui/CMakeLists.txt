@@ -3,7 +3,7 @@
 # game; A Crack in Time (Scaleform GFx 2.x) is the only one so far.
 luna_add_mod(luna_ui
     GUID luna.ui
-    VERSION 1.0.0
+    VERSION 1.1.0
     NAME "Luna UI"
     DESCRIPTION "Loads the mods' movies, texts and icons into the game's screens."
     AUTHOR "LunaSDK"
